@@ -229,18 +229,36 @@
     const descanso = fuerza && ex.main && slot === 0 ? [3, 4] : ex.t === "c" ? (nivel === "casual" ? [1.5, 2] : [2, 3]) : [1, 2];
     return { reps, descanso };
   }
-  // RIR por semana del mesociclo (1..4 progresión, 5 descarga)
-  function rirSemana(ex, musc, p, k) {
-    const L = M[musc], exp = Number(p.exp || 0), nivel = p.nivel || "constante";
-    if (k === 5) return [3, 4];
-    if (nivel === "casual" || exp === 0) return [2, 3];
-    const grande = L.g && ex.t === "c";
-    const curva = grande ? [3, 2, 2, 1] : [2, 1, 1, 0];
-    let r = curva[k - 1];
-    if (exp === 1) r = Math.max(r, 1);
-    if (p.objetivo === "fuerza" && ex.main) r = Math.max(r, 1);   // fuerza: no hace falta llegar al fallo
-    return [r, r + 1 > L.rir[1] + 1 ? r : r + 1];
+  // RIR por semana del mesociclo (1..4 progresión, 5 descarga).
+  // Aislados y máquinas: al fallo (RIR 0). Riesgo bajo y poca fatiga sistémica; la
+  // hipertrofia mejora cuanto más cerca del fallo (Robinson y cols., 2024).
+  // Compuestos con peso libre: RIR 1-3. El fallo ahí casi no suma músculo y sí fatiga,
+  // técnica peor y más riesgo (Refalo y cols., 2023 y 2024).
+  const MAQ = ["prensa", "hack", "smith", "presspecho", "jalon", "remomaq", "hipthrust", "polea", "pecdeck", "extension", "femoral", "gemelosmaq", "abductor"];
+  const SIN_FALLO = ["nordic", "sissy", "rueda", "frances", "colgado", "farmer", "plancha", "swing", "dl"];
+  function tipoRIR(ex) {
+    if (SIN_FALLO.includes(ex.id) || ex.seg) return "tecnico";
+    if (ex.t === "a") return "aislado";
+    if (ex.eq.every(alt => alt.some(k => MAQ.includes(k)))) return "maquina";
+    return "libre";
   }
+  function rirSemana(ex, musc, p, k) {
+    const exp = Number(p.exp || 0), nivel = p.nivel || "constante", tipo = tipoRIR(ex);
+    const fuerza = p.objetivo === "fuerza" && ex.main;
+    const T = {
+      libre:   { prog: [3, 2, 2, 1], desc: 4 },
+      maquina: { prog: [2, 1, 1, 0], desc: 3 },
+      aislado: { prog: [0, 0, 0, 0], desc: 3 },
+      tecnico: { prog: [2, 2, 1, 1], desc: 3 }
+    }[tipo];
+    if (k === 5) return [T.desc, T.desc];
+    let r = T.prog[Math.min(k, 4) - 1];
+    if (nivel === "casual") r = tipo === "aislado" ? 1 : Math.max(r, 2);
+    else if (exp === 0 && tipo !== "aislado") r = Math.max(r, 2);   // quien empieza: técnica primero
+    if (fuerza) r = Math.max(r, 1);                                  // fuerza: el fallo no agrega
+    return [r, r];
+  }
+  function rirExamen(ex) { const t = tipoRIR(ex); return t === "aislado" || t === "maquina" ? [1, 1] : [3, 3]; }
 
   // ------------------------------------------------------------------ elegir ejercicio
   function elegir(musc, p, eq, usadosSemana, usadosSesion, idx, sesion) {
@@ -382,8 +400,8 @@
         if (k >= 2 && k <= 4 && n === 5) series = Math.round(e.series * (1 + (ratio - 1) * (k - 1) / 3));
         if (k === 5 && n === 5) series = Math.max(1, Math.ceil(e.series / 2));
         let rir = rirSemana(BY[e.id], e.m, p, n === 5 ? k : Math.min(k, 4));
-        if (examen) { series = Math.max(1, Math.round(series * .5)); rir = [Math.max(rir[0], 2), Math.max(rir[1], 3)]; }
-        return Object.assign({}, e, { series, rir });
+        if (examen) { series = Math.max(1, Math.round(series * .5)); rir = rirExamen(BY[e.id]); }
+        return Object.assign({}, e, { series, rir, tipoRIR: tipoRIR(BY[e.id]) });
       })
     }));
   }
@@ -392,6 +410,8 @@
     ["Hitos de volumen MV, MEV, MAV y MRV por músculo", "Israetel, Hoffmann y Smith · Renaissance Periodization"],
     ["Conteo fraccional: el trabajo indirecto cuenta media serie", "Pelland y cols., 2024 · SportRχiv"],
     ["Más cerca del fallo, más hipertrofia; la fuerza no depende tanto de eso", "Refalo y cols., 2023 · Robinson y cols., 2024 · Sports Medicine"],
+    ["Al fallo en aislados y máquinas; a 1-3 RIR en compuestos libres", "Refalo y cols., 2024 · J Sports Sci"],
+    ["Peso estimado (e1RM) con repeticiones en reserva", "Epley ajustada por RIR · Helms y cols., 2016"],
     ["Curl femoral sentado: más hipertrofia que acostado", "Maeo y cols., 2021 · Med Sci Sports Exerc"],
     ["Extensión de tríceps sobre la cabeza: más hipertrofia", "Maeo y cols., 2023 · Eur J Sport Sci"],
     ["Gemelos: elevación de pie mejor que sentado", "Kinoshita y cols., 2023 · Frontiers in Physiology"],
@@ -402,5 +422,16 @@
     ["Actividad física para la salud: 150-300 min y 2 días de fuerza", "OMS, 2020"]
   ];
 
-  window.GGMotor = { M, ORDEN, EQUIPOS, PRESETS, E, BY, generar, semanaDe, REFS };
+  // incremento de carga sugerido según el implemento
+  function incremento(id, kg) {
+    const ex = BY[id]; if (!ex) return 2.5;
+    const eq = ex.eq.find(alt => alt.length) || [];
+    if (eq.includes("prensa") || eq.includes("hack")) return 5;
+    if (eq.includes("barra") || eq.includes("smith")) return kg >= 60 ? 5 : 2.5;
+    if (eq.includes("mancuernas") || eq.includes("kettlebell")) return 2;
+    return Math.max(1, Math.round(kg * .05 * 2) / 2);
+  }
+  const e1rm = (kg, reps, rir) => kg > 0 ? kg * (1 + ((reps || 0) + (rir || 0)) / 30) : 0;
+
+  window.GGMotor = { M, ORDEN, EQUIPOS, PRESETS, E, BY, generar, semanaDe, REFS, tipoRIR, incremento, e1rm };
 })();

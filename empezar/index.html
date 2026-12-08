@@ -220,6 +220,49 @@ h1:focus{outline:none}
 details.panel summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--muted);list-style:none;display:flex;justify-content:space-between}
 details.panel summary::after{content:"+";font-size:20px;line-height:1}details.panel[open] summary::after{content:"−"}
 .tip{margin:0;color:var(--muted);font-size:14px;line-height:1.5}.tip b{color:var(--ink);font-weight:500}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.today .acts{position:relative;display:grid;gap:2px}
+.exd .fallo{color:#ffb3c0}
+/* registro del entreno */
+.lg-top{display:flex;justify-content:space-between;align-items:center}
+.lg-top .ghost{height:40px;padding:0 16px}
+.lg-t{margin:2px 0 0;font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.lgl{display:grid;gap:14px}
+.lx{border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:16px;display:grid;gap:10px}
+.lx-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lx-h b{font-weight:500;font-size:17px}.lx-h span{color:var(--muted);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lx-m{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted);padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.04)}
+.lx-m b{color:var(--ink);font-weight:500}.lx-m .up{color:#8fe3a8}.lx-m .f{color:#ffb3c0}
+.lg{display:grid;gap:6px}
+.lg .lh,.lg .lr{display:grid;grid-template-columns:26px minmax(0,1fr) 62px 52px 50px 40px;gap:6px;align-items:center}
+.lg .lh span{font-size:12px;color:var(--dim);font-weight:500;text-align:center}.lg .lh span:nth-child(2){text-align:left}
+.lg .sn{text-align:center;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.lg .pv{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg input,.lg select{width:100%;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);text-align:center;font:500 16px var(--font);padding:0;appearance:none;font-variant-numeric:tabular-nums}
+.lg input::placeholder{color:var(--dim);font-weight:400}
+.lg input:focus,.lg select:focus{outline:none;border-color:var(--accent)}
+.lg .ck{height:40px;width:40px;border-radius:12px;border:1.5px solid var(--line2);background:none;color:var(--dim);font-size:18px;cursor:pointer}
+.lg .lr.ok .ck{background:#6fd39a;border-color:#6fd39a;color:#0d0e11}
+.lg .lr.ok input,.lg .lr.ok select{background:rgba(111,211,154,.08);border-color:rgba(111,211,154,.3)}
+.lx-add{justify-self:start;border:0;background:none;color:var(--muted);font-weight:500;cursor:pointer;padding:4px 0;font-size:14px}
+.rest{position:fixed;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom));z-index:7;padding:0 16px}
+.rest[hidden]{display:none}
+.rest .in{max-width:488px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-radius:99px;background:#f7f6f3;color:#121316;box-shadow:0 20px 40px -10px rgba(0,0,0,.7)}
+.rest b{font-weight:500;font-variant-numeric:tabular-nums;font-size:17px;margin-right:auto}
+.rest button{height:38px;padding:0 14px;border-radius:99px;border:0;background:rgba(0,0,0,.08);color:#121316;font-weight:500;cursor:pointer}
+.done-p{border-color:rgba(111,211,154,.35)}
+.done-p .big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.done-p .big b{display:block;font-family:var(--font);font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}.done-p .big span{font-size:13px;color:var(--muted)}
+/* profesional */
+.coach{background:radial-gradient(120% 90% at 100% 0%,rgba(224,107,127,.16),transparent 60%),var(--card)}
+.coach-p{display:flex;gap:12px;align-items:center}
+.coach-p .av{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
+.coach-p b{display:block;font-weight:500;color:var(--ink)}.coach-p small{color:var(--muted);font-size:13.5px}
+.seg.wrap{flex-wrap:wrap;overflow:visible}
+.field textarea{width:100%;min-height:84px;border-radius:16px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:12px 14px;font:400 16px/1.4 var(--font);resize:vertical}
+.field textarea:focus{outline:none;border-color:var(--accent)}
+.coach pre{white-space:pre-wrap;margin:8px 0 0;font:400 13px/1.45 var(--font);color:var(--muted);max-height:260px;overflow:auto}
+.coach summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:500}
 @media (prefers-reduced-motion:reduce){.step,.orbit .sat{animation:none}.bar i{transition:none}}
 </style>
 <script src="../config.js"></script>
@@ -600,10 +643,36 @@ details.panel summary::after{content:"+";font-size:20px;line-height:1}details.pa
           <span class="k">ENTRENAMIENTO INICIAL</span>
           <h2 id="t-tit"></h2>
           <p id="t-meta"></p>
-          <button class="btn" type="button" id="ver-entreno">Ver entreno</button>
+          <div class="acts"><button class="btn" type="button" id="empezar">Empezar entreno</button><button class="btn btn--text" type="button" id="ver-entreno">Ver ejercicios</button></div>
         </div>
+        <div class="panel done-p" id="done" hidden></div>
         <div class="panel" id="entreno" hidden><h2>Ejercicios <span class="chip" id="e-chip"></span></h2><div class="seg" id="wk"></div><ul class="ex exd" id="e-list"></ul><p class="tip" id="e-tip"></p></div>
         <div class="panel"><h2>Tu semana <span class="chip">Toca un día</span></h2><ul class="week" id="week2"></ul></div>
+        <div class="panel"><h2>Tus entrenos <span class="chip" id="h-chip"></span></h2><ul class="week" id="hist"></ul></div>
+        <div class="panel coach" id="coach">
+          <h2>Entrena con un profesional <span class="chip">WhatsApp</span></h2>
+          <div class="coach-p"><span class="av">🩺</span><div><b>Kinesiología y entrenamiento personal</b><small>Estudiante de 5.º año de Kinesiología, Universidad de los Andes</small></div></div>
+          <p class="tip">Si estás empezando o quieres ir más en serio: revisa tu técnica, ajusta tu rutina a tus molestias y te acompaña en el gimnasio.</p>
+          <div class="seg wrap" id="coach-s">
+            <button type="button" data-c="Evaluación inicial" aria-pressed="true">Evaluación inicial</button>
+            <button type="button" data-c="Clases presenciales" aria-pressed="false">Clases presenciales</button>
+            <button type="button" data-c="Plan y seguimiento online" aria-pressed="false">Seguimiento online</button>
+            <button type="button" data-c="Revisión de mi rutina" aria-pressed="false">Revisar mi rutina</button>
+          </div>
+          <div class="field" style="margin:0"><label for="coach-msg">¿Algo más? (opcional)</label><textarea id="coach-msg" rows="3" placeholder="Ej.: puedo martes y jueves en la tarde, entreno en el gimnasio de la U"></textarea></div>
+          <a class="btn" id="coach-go" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <p class="tip">Se abre WhatsApp con tu perfil y tu rutina ya escritos. Solo tienes que enviarlo.</p>
+          <details><summary>Ver el mensaje</summary><pre id="coach-pre"></pre></details>
+        </div>
+      </div>
+      <div class="view" data-view="log">
+        <div class="lg-top"><button class="ghost" type="button" id="lg-back">‹ Volver</button><span class="chip" id="lg-clock">0:00</span></div>
+        <div><p class="label" id="lg-sub" style="margin:0"></p><h2 class="lg-t" id="lg-tit"></h2></div>
+        <p class="tip">Anota peso, repeticiones y RIR de cada serie. Toca ✓ al terminarla: si la dejas vacía, copia lo de la vez anterior y parte el descanso.</p>
+        <div class="lgl" id="lg-list"></div>
+        <button class="btn" type="button" id="lg-fin">Terminar y guardar</button>
+        <button class="btn btn--text" type="button" id="lg-des">Descartar entreno</button>
+        <p class="err" id="lg-err"></p>
       </div>
       <div class="view" data-view="semestre">
         <div class="panel"><h2>Próximas evaluaciones</h2><ul class="week" id="ev-list"></ul></div>
@@ -630,6 +699,7 @@ details.panel summary::after{content:"+";font-size:20px;line-height:1}details.pa
   </main>
 </div>
 
+<div class="rest" id="rest" hidden><div class="in"><b id="rest-t">Descanso</b><button type="button" id="rest-mas">+30 s</button><button type="button" id="rest-no">Saltar</button></div></div>
 <div class="cta" id="cta"><div class="in"><button class="btn" type="button" id="next">Continuar</button><button class="btn btn--text" type="button" id="alt" hidden>Ahora no</button></div></div>
 
 <nav class="tabs" id="tabs" hidden aria-label="Secciones"><div class="in" role="tablist">
@@ -800,8 +870,9 @@ details.panel summary::after{content:"+";font-size:20px;line-height:1}details.pa
   const coma = (x) => String(x).replace(".", ",");
   const rango = (a) => a[0] === a[1] ? coma(a[0]) : `${coma(a[0])}-${coma(a[1])}`;
   const repsTxt = (e) => e.seg ? `${rango(e.reps)} s` : rango(e.reps);
+  const rirTxt = (r) => r[1] === 0 ? "RIR 0 · al fallo" : `RIR ${rango(r)}`;
   function filaEj(e, larga) {
-    const extra = [G.M[e.m].n, e.rir ? `RIR ${rango(e.rir)}` : "", `descanso ${rango(e.descanso)} min`, e.ss ? "en superserie" : "", e.s ? "músculo estirado" : ""].filter(Boolean).join(" · ");
+    const extra = [G.M[e.m].n, e.rir ? (e.rir[1] === 0 ? `<span class="fallo">RIR 0 · al fallo</span>` : `RIR ${rango(e.rir)}`) : "", `descanso ${rango(e.descanso)} min`, e.ss ? "en superserie" : "", e.s ? "músculo estirado" : ""].filter(Boolean).join(" · ");
     return `<li><span class="n">${esc(e.n)}</span><span class="s">${e.series} × ${repsTxt(e)}</span>${larga ? `<small>${extra}</small>` : ""}</li>`;
   }
   // semana del bloque según la fecha de creación; semana de pruebas si hay evaluación esa semana
@@ -853,12 +924,12 @@ details.panel summary::after{content:"+";font-size:20px;line-height:1}details.pa
     const filas = [];
     for (let k = 1; k <= g.meso; k++) {
       const w = G.semanaDe(g, p.perfil, k, false), tot = w.reduce((a, s) => a + s.ejs.reduce((b, e) => b + e.series, 0), 0);
-      const e0 = w[0].ejs[0], desc = g.meso === 5 && k === 5;
-      filas.push(`<li class="${desc ? "rest" : ""}"><span class="d">Semana ${k}</span><span class="w">${desc ? "Descarga" : k === 1 ? "Base" : g.meso === 5 ? "Más series" : "Más peso"}</span><span class="m" style="white-space:nowrap">${tot} series · RIR ${rango(e0.rir)}</span></li>`);
+      const todos = w.flatMap(s => s.ejs), e0 = todos.find(e => e.tipoRIR === "libre") || todos[0], ea = todos.find(e => e.tipoRIR === "aislado"), desc = g.meso === 5 && k === 5;
+      filas.push(`<li class="${desc ? "rest" : ""}"><span class="d">Semana ${k}</span><span class="w">${desc ? "Descarga" : k === 1 ? "Base" : g.meso === 5 ? "Más series" : "Más peso"}</span><span class="m" style="white-space:nowrap">${tot} series · RIR ${rango(e0.rir)}${ea ? `/${rango(ea.rir)}` : ""}</span></li>`);
     }
     $("#meso").innerHTML = filas.join("");
     $("#meso-chip").textContent = `${g.meso} semanas`;
-    $("#prog-txt").innerHTML = (g.meso === 5 ? "Cada semana sumas algunas series y te acercas un poco más al fallo. La semana 5 baja a la mitad para recuperarte y volver más fuerte. " : "Mismas series todo el bloque, a 2 o 3 repeticiones del fallo. ") + "<b>Doble progresión:</b> cuando completas el tope de repeticiones en todas las series, sube el peso entre 2,5 y 5 %.";
+    $("#prog-txt").innerHTML = (g.meso === 5 ? "Cada semana sumas algunas series y te acercas un poco más al fallo. La semana 5 baja a la mitad para recuperarte y volver más fuerte. " : "Mismas series todo el bloque, a 2 o 3 repeticiones del fallo. ") + "RIR: básicos libres / aislados. " + "<b>Doble progresión:</b> cuando completas el tope de repeticiones en todas las series, sube el peso entre 2,5 y 5 %.";
     const prox = st.pruebas.slice().sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
     $("#exam-txt").textContent = (prox ? `Tu próxima evaluación es ${prox.tipo.toLowerCase()} de ${prox.ramo}, el ${fechaCorta(prox.fecha)}. ` : "") + `Esa semana haces la mitad de las series, te quedas a 2 o 3 repeticiones del fallo y mantienes los pesos. Así conservas lo ganado con mucho menos tiempo, y no entrenas pesado el día antes de la evaluación.`;
     $("#refs").innerHTML = G.REFS.map(([a, b]) => `<li>${esc(a)}<small>${esc(b)}</small></li>`).join("");
@@ -918,7 +989,7 @@ details.panel summary::after{content:"+";font-size:20px;line-height:1}details.pa
     const opts = Array.from({ length: g.meso }, (_, i) => [i + 1, g.meso === 5 && i === 4 ? "S5 · Descarga" : `Semana ${i + 1}`]).concat([["x", "Pruebas"]]);
     $("#wk").innerHTML = opts.map(([v, t]) => `<button type="button" data-wk="${v}" aria-pressed="${String(v) === String(wkSel)}">${t}</button>`).join("");
     $("#e-list").innerHTML = s.ejs.map(e => filaEj(e, true)).join("") + (s.potencia ? s.potencia.map(x => `<li class="pw"><span class="n">${esc(x.n)}</span><span class="s">${x.series} × ${rango(x.reps)}</span><small>Potencia · al inicio, antes de las pesas · ${esc(x.nota)}</small></li>`).join("") : "");
-    $("#e-tip").innerHTML = wkSel === "x" ? "<b>Semana de pruebas:</b> mitad de series y mismos pesos. Mantienes lo ganado y te queda tiempo para estudiar." : "<b>RIR</b> = repeticiones que te quedan en reserva. RIR 2 significa que podrías hacer 2 más. Cuando completes el tope de repeticiones en todas las series, sube el peso.";
+    $("#e-tip").innerHTML = wkSel === "x" ? "<b>Semana de pruebas:</b> mitad de series y mismos pesos. Mantienes lo ganado y te queda tiempo para estudiar." : "<b>RIR</b> = repeticiones en reserva: RIR 2 es que podrías hacer 2 más. <b>Aislados y máquinas van al fallo (RIR 0):</b> son seguros y es donde más estímulo sacas. <b>Básicos con peso libre</b> se quedan a 1-3 del fallo: llegar al límite ahí casi no suma músculo y sí fatiga y riesgo.";
     $("#week2").innerHTML = p.semana.map((x, i) => `<li class="${x.m ? "" : "rest"}${x.k === sesSel ? " sel" : ""}"${x.k >= 0 ? ` data-k="${x.k}"` : ""}><span class="d">${i === hoyIdx ? "Hoy" : x.d}</span><span class="w">${esc(x.w)}</span><span class="m">${x.m ? "~" + x.m + " min" : ""}</span></li>`).join("");
     const evs = st.pruebas.slice().sort((a, b) => a.fecha.localeCompare(b.fecha));
     $("#ev-list").innerHTML = evs.length ? evs.map(x => `<li><span class="d">${fechaCorta(x.fecha)}</span><span class="w">${esc(x.tipo)} · ${esc(x.ramo)}</span><span class="m"></span></li>`).join("") : `<li class="rest"><span class="d">—</span><span class="w">Sin evaluaciones todavía</span><span></span></li>`;
@@ -930,11 +1001,160 @@ details.panel summary::after{content:"+";font-size:20px;line-height:1}details.pa
       + fila("Plan", `${p.dias} × ${p.min} min · carga ${p.c.txt.toLowerCase()}`) + fila("Nivel", NIVEL[g.nivel]) + fila("Prioridad", g.prioridad.map(m => G.M[m].n).join(", ") || "Equilibrado") + fila("Molestias", mol.length ? mol.map(x => ({ hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Muñeca", codo: "Codo" })[x] || x).join(", ") : "Ninguna");
     $("#save-note").textContent = st.nota || "";
     if (!$("#eqg2").children.length) renderEquipo($("#eqg2"));
+    renderHist(); renderCoach();
   }
+  // ---------------------------------------------------------------- registro de entrenos
+  const LOG = "gg_log_v1", DRAFT = "gg_draft_v1";
+  let log = load(LOG) || [], draft = load(DRAFT), reloj = null;
+  const num = (v) => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) ? n : 0; };
+  const diaLocal = () => new Date().toLocaleDateString("en-CA");
+  function previo(id) {
+    for (let i = log.length - 1; i >= 0; i--) { const e = log[i].ejs.find(x => x.id === id); if (e && e.sets.length) return { dia: log[i].dia, sets: e.sets }; }
+    return null;
+  }
+  const kgTxt = (s) => s.kg ? `${coma(s.kg)}×${s.reps}` : `${s.reps}`;
+  // meta de la sesión: doble progresión sobre la vez anterior
+  function meta(e, prev) {
+    const rir = e.rir[1] === 0 ? `<span class="f">hasta el fallo (RIR 0)</span>` : `dejando ${rango(e.rir)} en reserva`;
+    if (!prev) return `<b>Primera vez:</b> elige un peso con el que hagas ${repsTxt(e)} ${e.seg ? "" : "reps "}${rir}. Ese será tu punto de partida.`;
+    const top = e.reps[1], low = e.reps[0], kg = Math.max(...prev.sets.map(s => s.kg || 0));
+    const hechas = prev.sets.map(s => s.reps).join(", ");
+    if (prev.sets.length >= Math.min(e.series, prev.sets.length) && prev.sets.every(s => s.reps >= top)) {
+      if (!kg) return `<span class="up"><b>¡Superaste el rango!</b></span> Hiciste ${hechas}. Súmale dificultad: más lento al bajar, pausa abajo o un lastre, y vuelve a ${low} reps.`;
+      const inc = G.incremento(e.id, kg);
+      return `<span class="up"><b>Sube a ${coma(kg + inc)} kg.</b></span> La vez pasada hiciste ${hechas} con ${coma(kg)} kg, el tope del rango. Apunta a ${low}+ reps ${rir}.`;
+    }
+    return `<b>Supera tu marca:</b> la vez pasada ${prev.sets.map(kgTxt).join(", ")}. Mismo peso y al menos 1 rep más en alguna serie, ${rir}.`;
+  }
+  function empezar() {
+    const p = plan(), hoy = semanaHoy(p), wk = wkSel === "x" ? hoy.k : wkSel, ses = G.semanaDe(p.g, p.perfil, wk, wkSel === "x")[sesSel];
+    draft = { inicio: Date.now(), k: sesSel, wk: wkSel, nombre: ses.nombre, ejs: ses.ejs.map(e => ({ id: e.id, n: e.n, m: e.m, reps: e.reps, rir: e.rir, descanso: e.descanso, seg: !!e.seg, series: e.series,
+      sets: Array.from({ length: e.series }, () => ({ kg: "", reps: "", rir: String(e.rir[0]), ok: false })) })) };
+    save(DRAFT, draft); abrirLog();
+  }
+  function verVista(v) { $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === v)); window.scrollTo(0, 0); }
+  function abrirLog() {
+    verVista("log"); renderLog();
+    clearInterval(reloj); const tick = () => { if (!draft) return clearInterval(reloj); const t = Math.floor((Date.now() - draft.inicio) / 1000); $("#lg-clock").textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+    tick(); reloj = setInterval(tick, 1000);
+  }
+  function renderLog() {
+    const wkt = draft.wk === "x" ? "SEMANA DE PRUEBAS" : `SEMANA ${draft.wk}`;
+    $("#lg-sub").textContent = `${wkt} · ${new Date(draft.inicio).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })}`;
+    $("#lg-tit").textContent = draft.nombre; $("#lg-err").textContent = "";
+    $("#lg-list").innerHTML = draft.ejs.map((e, i) => {
+      const prev = previo(e.id);
+      const rows = e.sets.map((s, j) => { const pv = prev && prev.sets[j];
+        return `<div class="lr${s.ok ? " ok" : ""}" data-i="${i}" data-j="${j}"><span class="sn">${j + 1}</span><span class="pv">${pv ? kgTxt(pv) : "—"}</span>`
+          + `<input data-f="kg" inputmode="decimal" value="${esc(s.kg)}" placeholder="${pv && pv.kg ? coma(pv.kg) : "kg"}" aria-label="${esc(e.n)}, kilos serie ${j + 1}">`
+          + `<input data-f="reps" inputmode="numeric" value="${esc(s.reps)}" placeholder="${pv ? pv.reps : e.seg ? "seg" : "reps"}" aria-label="${esc(e.n)}, ${e.seg ? "segundos" : "repeticiones"} serie ${j + 1}">`
+          + `<select data-f="rir" aria-label="${esc(e.n)}, RIR serie ${j + 1}">${[0, 1, 2, 3, 4, 5].map(r => `<option value="${r}"${String(s.rir) === String(r) ? " selected" : ""}>${r}</option>`).join("")}</select>`
+          + `<button class="ck" type="button" data-ok aria-pressed="${s.ok}" aria-label="Serie ${j + 1} lista">✓</button></div>`; }).join("");
+      return `<section class="lx"><div class="lx-h"><b>${esc(e.n)}</b><span>${e.series} × ${repsTxt(e)} · ${rirTxt(e.rir)}</span></div><p class="lx-m">${meta(e, prev)}</p>`
+        + `<div class="lg"><div class="lh"><span>#</span><span>Anterior</span><span>kg</span><span>${e.seg ? "Seg" : "Reps"}</span><span>RIR</span><span></span></div>${rows}</div>`
+        + `<button class="lx-add" type="button" data-add="${i}">＋ Agregar serie</button></section>`;
+    }).join("");
+  }
+  $("#lg-list").addEventListener("input", (ev) => { const r = ev.target.closest(".lr"), f = ev.target.dataset.f; if (!r || !f) return; draft.ejs[r.dataset.i].sets[r.dataset.j][f] = ev.target.value; save(DRAFT, draft); });
+  $("#lg-list").addEventListener("click", (ev) => {
+    const add = ev.target.closest("[data-add]");
+    if (add) { const e = draft.ejs[add.dataset.add], u = e.sets[e.sets.length - 1] || {}; e.sets.push({ kg: u.kg || "", reps: "", rir: u.rir || String(e.rir[0]), ok: false }); save(DRAFT, draft); renderLog(); return; }
+    const b = ev.target.closest("[data-ok]"); if (!b) return;
+    const r = b.closest(".lr"), e = draft.ejs[r.dataset.i], s = e.sets[r.dataset.j];
+    if (!s.ok) {
+      const kgI = $("[data-f=kg]", r), rpI = $("[data-f=reps]", r);
+      if (!s.kg && kgI.placeholder !== "kg") s.kg = kgI.placeholder;
+      if (!s.reps && /^\d+$/.test(rpI.placeholder)) s.reps = rpI.placeholder;
+      if (!s.reps) { rpI.focus(); $("#lg-err").textContent = `Anota las ${e.seg ? "segundos" : "repeticiones"} de esa serie.`; return; }
+      s.ok = true; descanso(Math.round(e.descanso[0] * 60));
+    } else s.ok = false;
+    $("#lg-err").textContent = ""; save(DRAFT, draft); renderLog();
+  });
+  let rt = null, rfin = 0;
+  function descanso(seg) {
+    clearInterval(rt); rfin = Date.now() + seg * 1000; $("#rest").hidden = false;
+    const tick = () => { const r = Math.max(0, Math.round((rfin - Date.now()) / 1000));
+      $("#rest-t").textContent = r > 0 ? `Descanso ${Math.floor(r / 60)}:${String(r % 60).padStart(2, "0")}` : "¡A la siguiente serie!";
+      if (r <= 0) { clearInterval(rt); try { navigator.vibrate && navigator.vibrate([80, 60, 80]); } catch (e) {} setTimeout(() => { if (rfin <= Date.now()) $("#rest").hidden = true; }, 4000); } };
+    tick(); rt = setInterval(tick, 500);
+  }
+  $("#rest-mas").onclick = () => { rfin = Math.max(rfin, Date.now()) + 30000; };
+  $("#rest-no").onclick = () => { clearInterval(rt); $("#rest").hidden = true; };
+  function terminar() {
+    const ejs = draft.ejs.map(e => ({ id: e.id, n: e.n, m: e.m, seg: e.seg, sets: e.sets.filter(s => num(s.reps) > 0).map(s => ({ kg: num(s.kg), reps: Math.round(num(s.reps)), rir: Number(s.rir) })) })).filter(e => e.sets.length);
+    if (!ejs.length) { $("#lg-err").textContent = "Anota al menos una serie para guardar el entreno."; return; }
+    // récords: mejor peso estimado (e1RM ajustado por RIR) frente a todo lo anterior
+    const records = [];
+    ejs.forEach(e => {
+      const best = (sets) => Math.max(0, ...sets.map(s => G.e1rm(s.kg, s.reps, s.rir)));
+      const antes = Math.max(0, ...log.flatMap(l => l.ejs.filter(x => x.id === e.id)).map(x => best(x.sets)));
+      const hoy = best(e.sets); if (hoy > 0 && antes > 0 && hoy > antes * 1.005) records.push(e.n);
+    });
+    const series = ejs.reduce((a, e) => a + e.sets.length, 0), vol = ejs.reduce((a, e) => a + e.sets.reduce((b, s) => b + s.kg * s.reps, 0), 0);
+    const dur = Math.max(1, Math.round((Date.now() - draft.inicio) / 60000));
+    log.push({ dia: diaLocal(), fecha: new Date().toISOString(), nombre: draft.nombre, k: draft.k, wk: draft.wk, dur, ejs });
+    if (log.length > 400) log = log.slice(-400);
+    save(LOG, log); draft = null; localStorage.removeItem(DRAFT); clearInterval(reloj); $("#rest").hidden = true;
+    $("#done").hidden = false;
+    $("#done").innerHTML = `<h2>Entreno guardado <span class="chip">${esc(log[log.length - 1].nombre)}</span></h2><div class="big"><div><b>${series}</b><span>series</span></div><div><b>${Math.round(vol).toLocaleString("es-CL")}</b><span>kg movidos</span></div><div><b>${dur}</b><span>minutos</span></div></div>`
+      + `<p class="tip">${records.length ? `<b>Nuevo récord en ${esc(records.join(", "))}.</b> ` : ""}La próxima vez te mostramos estos números para que los superes.</p>`;
+    verVista("entrenar"); renderHome(); enviarLog();
+  }
+  // respaldo en la cuenta (si hay sesión y endpoint); si falla, queda en el navegador
+  async function enviarLog() {
+    if (!CFG.endpoint || !ses || !ses.t) return;
+    try { await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "registro", credential: ses.t, perfil: Object.assign({}, st, { entrenos: log.slice(-10) }) }) }); } catch (e) {}
+  }
+  $("#empezar").onclick = () => draft ? abrirLog() : empezar();
+  $("#lg-back").onclick = () => { clearInterval(reloj); verVista("entrenar"); renderHome(); };
+  $("#lg-fin").onclick = terminar;
+  $("#lg-des").onclick = () => { const b = $("#lg-des"); if (b.dataset.sure) { draft = null; localStorage.removeItem(DRAFT); delete b.dataset.sure; b.textContent = "Descartar entreno"; clearInterval(reloj); $("#rest").hidden = true; verVista("entrenar"); renderHome(); } else { b.dataset.sure = "1"; b.textContent = "Toca otra vez para descartar"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Descartar entreno"; }, 3000); } };
+  function racha() {
+    // semanas seguidas con al menos un entreno (la semana actual cuenta si ya entrenaste)
+    const sem = new Set(log.map(l => lunesDe(new Date(l.dia + "T12:00:00")).getTime()));
+    let w = lunesDe(new Date()); if (!sem.has(w.getTime())) w.setDate(w.getDate() - 7);
+    let n = 0; while (sem.has(w.getTime())) { n++; w.setDate(w.getDate() - 7); }
+    return n;
+  }
+  function renderHist() {
+    $(".streak span").textContent = racha();
+    $("#h-chip").textContent = log.length ? `${log.length} en total` : "Aún ninguno";
+    $("#hist").innerHTML = log.length ? log.slice(-6).reverse().map(l => { const se = l.ejs.reduce((a, e) => a + e.sets.length, 0), v = l.ejs.reduce((a, e) => a + e.sets.reduce((b, s) => b + s.kg * s.reps, 0), 0);
+      return `<li><span class="d">${fechaCorta(l.dia)}</span><span class="w">${esc(l.nombre)}</span><span class="m">${se} series${v ? ` · ${Math.round(v).toLocaleString("es-CL")} kg` : ""}</span></li>`; }).join("")
+      : `<li class="rest"><span class="d">—</span><span class="w">Toca «Empezar entreno» cuando llegues al gimnasio y anota cada serie.</span><span></span></li>`;
+    $("#empezar").textContent = draft ? "Continuar entreno" : "Empezar entreno";
+  }
+  // ---------------------------------------------------------------- profesional por WhatsApp
+  const WA = "56999019210";
+  const OBJ = { definir: "Perder peso y definir", fuerza: "Ser más fuerte", masa: "Ganar masa muscular", atletico: "Ser más atlético", salud: "Cuidar mi salud" };
+  const EXPN = ["Nunca he entrenado", "Principiante", "Intermedio", "Avanzado"];
+  const LUG = { casa: "en casa", u: "en el gimnasio de la U", calistenia: "calistenia", comercial: "en un gimnasio comercial" };
+  const MOLN = { hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Muñeca", codo: "Codo" };
+  function mensajeCoach() {
+    const p = plan(), g = p.g, sel = $$("#coach-s [aria-pressed=true]").map(b => b.dataset.c), mol = (st.molestias || []).filter(x => x !== "ninguna");
+    const L = [`Hola! Te escribo desde Gains & Grades. Me interesa: ${sel.join(", ") || "saber más de tus servicios"}.`, "", "*Sobre mí*"];
+    if (ses && (ses.n || ses.e)) L.push(`- Nombre: ${ses.n || ses.e}`);
+    L.push(`- Objetivo: ${OBJ[st.objetivo] || "—"} · Nivel: ${NIVEL[g.nivel]}`, `- Experiencia: ${EXPN[Number(st.exp || 0)]}`);
+    if (st.carrera) L.push(`- Estudio: ${st.carrera}${st.uni ? `, ${st.uni}` : ""} (carga ${p.c.txt.toLowerCase()})`);
+    L.push(`- Entreno: ${p.dias} días × ${p.min} min, ${LUG[st.lugar] || ""}`.trim());
+    L.push(`- Molestias: ${mol.length ? mol.map(x => MOLN[x] || x).join(", ") : "ninguna"}`);
+    if (g.prioridad.length) L.push(`- Quiero priorizar: ${g.prioridad.map(m => G.M[m].n).join(", ")}`);
+    L.push("", "*Mi rutina*");
+    G.semanaDe(g, p.perfil, 1, false).forEach(s => L.push(`${s.nombre}: ${s.ejs.map(e => `${e.n} ${e.series}x${repsTxt(e)}`).join("; ")}`));
+    const u = log[log.length - 1];
+    if (u) { L.push("", `*Último entreno* (${fechaCorta(u.dia)}, ${u.nombre})`); u.ejs.slice(0, 6).forEach(e => L.push(`${e.n}: ${e.sets.map(s => `${s.kg ? coma(s.kg) + " kg × " : ""}${s.reps}${e.seg ? " s" : ""} @RIR ${s.rir}`).join(", ")}`)); }
+    const extra = $("#coach-msg").value.trim(); if (extra) L.push("", extra);
+    return L.join("\n");
+  }
+  function renderCoach() { const m = mensajeCoach(); $("#coach-pre").textContent = m; $("#coach-go").href = `https://wa.me/${WA}?text=${encodeURIComponent(m)}`; }
+  $("#coach-s").onclick = (e) => { const b = e.target.closest("[data-c]"); if (!b) return; b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); renderCoach(); };
+  $("#coach-msg").addEventListener("input", renderCoach);
+  $("#coach-go").addEventListener("click", renderCoach);
+
   $("#wk").onclick = (e) => { const b = e.target.closest("[data-wk]"); if (!b) return; wkSel = b.dataset.wk === "x" ? "x" : Number(b.dataset.wk); renderHome(); };
-  $("#week2").onclick = (e) => { const li = e.target.closest("[data-k]"); if (!li) return; sesSel = Number(li.dataset.k); renderHome(); const en = $("#entreno"); en.hidden = false; $("#ver-entreno").textContent = "Ocultar entreno"; en.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  $("#ver-entreno").onclick = () => { const e = $("#entreno"); e.hidden = !e.hidden; $("#ver-entreno").textContent = e.hidden ? "Ver entreno" : "Ocultar entreno"; };
-  $$("#tabs [data-tab]").forEach(b => b.onclick = () => { $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); window.scrollTo(0, 0); });
+  $("#week2").onclick = (e) => { const li = e.target.closest("[data-k]"); if (!li) return; sesSel = Number(li.dataset.k); renderHome(); const en = $("#entreno"); en.hidden = false; $("#ver-entreno").textContent = "Ocultar ejercicios"; en.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  $("#ver-entreno").onclick = () => { const e = $("#entreno"); e.hidden = !e.hidden; $("#ver-entreno").textContent = e.hidden ? "Ver ejercicios" : "Ocultar ejercicios"; };
+  $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); window.scrollTo(0, 0); });
   $$("[data-goto]").forEach(b => b.onclick = () => go(b.dataset.goto));
   $("#invitar").onclick = async () => { const url = location.href.replace(/empezar\/?.*$/, ""); try { if (navigator.share) await navigator.share({ title: "Gains & Grades", text: "Entrenemos sin descuidar la U:", url }); else { await navigator.clipboard.writeText(url); $("#inv-msg").textContent = "Link copiado. Pégalo en el grupo de tu carrera."; } } catch (e) {} };
   $("#rehacer").onclick = () => go("objetivo");
