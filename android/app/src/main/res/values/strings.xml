@@ -4,4 +4,5 @@
     <string name="title_activity_main">Gains &amp; Grades</string>
     <string name="package_name">cl.tszenit.gainsgrades</string>
     <string name="custom_url_scheme">cl.tszenit.gainsgrades</string>
+    <string name="widget_desc">Tu próximo entreno y tu racha</string>
 </resources>
