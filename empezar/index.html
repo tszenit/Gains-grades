@@ -258,7 +258,11 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .coach{background:radial-gradient(120% 90% at 100% 0%,rgba(224,107,127,.16),transparent 60%),var(--card)}
 .coach-p{display:flex;gap:12px;align-items:center}
 .coach-p .av{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
-.coach-p b{display:block;font-weight:500;color:var(--ink)}.coach-p small{color:var(--muted);font-size:13.5px}
+.coach-p b{display:block;font-weight:500;color:var(--ink)}
+.pasos{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:p}
+.pasos li{display:grid;grid-template-columns:28px 1fr;gap:2px 12px;counter-increment:p}
+.pasos li::before{content:counter(p);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line2);font-size:13px;font-weight:600;color:var(--ink)}
+.pasos b{font-weight:500;color:var(--ink);font-size:15px}.pasos small{color:var(--muted);font-size:13.5px;line-height:1.4}.coach-p small{color:var(--muted);font-size:13.5px}
 .seg.wrap{flex-wrap:wrap;overflow:visible}
 .field textarea{width:100%;min-height:84px;border-radius:16px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:12px 14px;font:400 16px/1.4 var(--font);resize:vertical}
 .field textarea:focus{outline:none;border-color:var(--accent)}
@@ -713,18 +717,29 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         <div class="panel"><h2>Tu semana <span class="chip">Toca un día</span></h2><ul class="week" id="week2"></ul></div>
         <div class="panel"><h2>Tus entrenos <span class="chip" id="h-chip"></span></h2><ul class="week" id="hist"></ul></div>
         <div class="panel coach" id="coach">
-          <h2>Entrena con un profesional <span class="chip">WhatsApp</span></h2>
-          <div class="coach-p"><span class="av">🩺</span><div><b>Evaluación y coaching online</b><small>Estudiante de 5.º año de Kinesiología, Universidad de los Andes</small></div></div>
-          <p class="tip">Si estás empezando o quieres ir más en serio: una sesión de evaluación y luego coaching online, con tu rutina escrita, recomendaciones y correcciones de técnica por video.</p>
-          <div class="seg wrap" id="coach-s">
-            <button type="button" data-c="Evaluación inicial (1 sesión)" aria-pressed="true">Evaluación inicial</button>
-            <button type="button" data-c="Coaching online" aria-pressed="false">Coaching online</button>
-            <button type="button" data-c="Rutina escrita personalizada" aria-pressed="false">Rutina escrita</button>
-            <button type="button" data-c="Revisión de técnica por video" aria-pressed="false">Revisar mi técnica</button>
+          <h2>Evaluación con kinesiólogo <span class="chip">WhatsApp</span></h2>
+          <div class="coach-p"><span class="av">🩺</span><div><b>Evaluación presencial y coaching online</b><small>Estudiante de 5.º año de Kinesiología, Universidad de los Andes</small></div></div>
+          <ol class="pasos">
+            <li><b>Evaluación presencial</b><small>Una sesión: movilidad, técnica, molestias y fuerza. En tu gimnasio si lo permite, o en un lugar que coordinen.</small></li>
+            <li><b>Tu plan por escrito</b><small>Rutina y recomendaciones según tu evaluación, con videos de los ejercicios.</small></li>
+            <li><b>Seguimiento online</b><small>Le mandas videos de tus series y te corrige la técnica y ajusta el plan.</small></li>
+          </ol>
+          <p class="label" style="margin:0">¿Qué te interesa?</p>
+          <div class="seg wrap" id="coach-s" data-uno="1">
+            <button type="button" data-c="Evaluación presencial + plan escrito y seguimiento online" aria-pressed="true">Evaluación + coaching online</button>
+            <button type="button" data-c="Solo la evaluación presencial" aria-pressed="false">Solo evaluación</button>
           </div>
-          <div class="field" style="margin:0"><label for="coach-msg">¿Algo más? (opcional)</label><textarea id="coach-msg" rows="3" placeholder="Ej.: quiero mejorar mi sentadilla, puedo martes y jueves en la tarde"></textarea></div>
+          <div class="field" style="margin:0"><label for="coach-lugar">¿Dónde entrenas?</label><input id="coach-lugar" maxlength="80" placeholder="Ej.: Smart Fit Los Dominicos, Las Condes"></div>
+          <p class="label" style="margin:0">¿Cuándo te acomoda?</p>
+          <div class="seg wrap" id="coach-h">
+            <button type="button" data-h="Mañanas" aria-pressed="false">Mañanas</button>
+            <button type="button" data-h="Tardes" aria-pressed="false">Tardes</button>
+            <button type="button" data-h="Noches" aria-pressed="false">Noches</button>
+            <button type="button" data-h="Fines de semana" aria-pressed="false">Fines de semana</button>
+          </div>
+          <div class="field" style="margin:0"><label for="coach-msg">¿Algo más? (opcional)</label><textarea id="coach-msg" rows="3" placeholder="Ej.: me molesta el hombro en el press, quiero mejorar mi sentadilla"></textarea></div>
           <a class="btn" id="coach-go" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-          <p class="tip">Se abre WhatsApp con tu perfil y tu rutina ya escritos. Solo tienes que enviarlo.</p>
+          <p class="tip">Se abre WhatsApp con tu perfil, tu rutina y tus horarios ya escritos. Él te responde con su disponibilidad para agendar la evaluación.</p>
           <details><summary>Ver el mensaje</summary><pre id="coach-pre"></pre></details>
         </div>
       </div>
@@ -1289,7 +1304,11 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   const MOLN = { hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Muñeca", codo: "Codo" };
   function mensajeCoach() {
     const p = plan(), g = p.g, sel = $$("#coach-s [aria-pressed=true]").map(b => b.dataset.c), mol = (st.molestias || []).filter(x => x !== "ninguna");
-    const L = [`Hola! Te escribo desde Gains & Grades. Me interesa: ${sel.join(", ") || "saber más de tus servicios"}.`, "", "*Sobre mí*"];
+    const hs = $$("#coach-h [aria-pressed=true]").map(b => b.dataset.h), lugar = $("#coach-lugar").value.trim();
+    const L = [`Hola! Te escribo desde Gains & Grades. Me interesa: ${sel.join(", ") || "la evaluación presencial"}.`,
+      `- Dónde entreno: ${lugar || (LUG[st.lugar] ? LUG[st.lugar].replace(/^en /, "") : "por definir")}`,
+      `- Me acomoda: ${hs.length ? hs.join(", ").toLowerCase() : "a coordinar"}`,
+      "¿Qué horarios tienes disponibles para la evaluación?", "", "*Sobre mí*"];
     if (ses && (ses.n || ses.e)) L.push(`- Nombre: ${ses.n || ses.e}`);
     L.push(`- Objetivo: ${OBJ[st.objetivo] || "—"} · Nivel: ${NIVEL[g.nivel]}`, `- Experiencia: ${EXPN[Number(st.exp || 0)]}`);
     if (st.carrera) L.push(`- Estudio: ${st.carrera}${st.uni ? `, ${st.uni}` : ""} (carga ${p.c.txt.toLowerCase()})`);
@@ -1309,7 +1328,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     return L.join("\n");
   }
   function renderCoach() { const m = mensajeCoach(); $("#coach-pre").textContent = m; $("#coach-go").href = `https://wa.me/${WA}?text=${encodeURIComponent(m)}`; }
-  $("#coach-s").onclick = (e) => { const b = e.target.closest("[data-c]"); if (!b) return; b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); renderCoach(); };
+  $("#coach-s").onclick = (e) => { const b = e.target.closest("[data-c]"); if (!b) return; $$("#coach-s [data-c]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderCoach(); };
+  $("#coach-h").onclick = (e) => { const b = e.target.closest("[data-h]"); if (!b) return; b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); renderCoach(); };
+  $("#coach-lugar").addEventListener("input", renderCoach);
   $("#coach-msg").addEventListener("input", renderCoach);
   $("#coach-go").addEventListener("click", renderCoach);
 
