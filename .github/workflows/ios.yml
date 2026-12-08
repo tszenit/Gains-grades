@@ -47,6 +47,14 @@ jobs:
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          # Firma provisoria (ad hoc) solo para dejar los permisos (Salud y grupo del widget) dentro del binario.
+          # xtool los lee y vuelve a firmar con tu Apple ID al instalar.
+          APP=Payload/App.app
+          ls "$APP/PlugIns"
+          for f in "$APP"/Frameworks/*; do [ -e "$f" ] && codesign -f -s - "$f"; done
+          codesign -f -s - --entitlements ios/App/GGWidget/GGWidget.entitlements "$APP/PlugIns/GGWidgetExtension.appex"
+          codesign -f -s - --entitlements ios/App/App/App.entitlements "$APP"
+          codesign -d --entitlements - "$APP"
           zip -qry GainsGrades.ipa Payload
       - uses: actions/upload-artifact@v5
         with:

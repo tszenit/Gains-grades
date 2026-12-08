@@ -48,5 +48,15 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Gains &amp; Grades revisa si ya diste permiso para guardar tus entrenos en Salud.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Gains &amp; Grades guarda cada entreno de fuerza en Salud, con su duración y calorías estimadas, para que sume a tus anillos.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>Gains &amp; Grades agrega tus entrenos y tus pruebas a tu calendario.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Gains &amp; Grades agrega tus entrenos y tus pruebas a tu calendario, y los actualiza si cambias tu plan.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Gains &amp; Grades agrega tus entrenos y tus pruebas a tu calendario, y los actualiza si cambias tu plan.</string>
 </dict>
 </plist>
