@@ -192,6 +192,7 @@ h1:focus{outline:none}
 .tabs button{border:0;background:none;display:grid;justify-items:center;gap:4px;color:var(--dim);font-size:13px;font-weight:500;cursor:pointer;padding:6px 0}
 .tabs button[aria-selected=true]{color:var(--ink)} .tabs svg{width:24px;height:24px}
 .tabs[hidden]{display:none}
+[hidden]{display:none!important}
 .view{display:none;flex-direction:column;gap:18px}.view.on{display:flex}
 .eqg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .eqg .opt{min-height:58px;padding:10px 14px;font-size:15px;gap:10px;line-height:1.2}
@@ -245,11 +246,11 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .lg .lr.ok .ck{background:#6fd39a;border-color:#6fd39a;color:#0d0e11}
 .lg .lr.ok input,.lg .lr.ok select{background:rgba(111,211,154,.08);border-color:rgba(111,211,154,.3)}
 .lx-add{justify-self:start;border:0;background:none;color:var(--muted);font-weight:500;cursor:pointer;padding:4px 0;font-size:14px}
-.rest{position:fixed;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom));z-index:7;padding:0 16px}
-.rest[hidden]{display:none}
-.rest .in{max-width:488px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-radius:99px;background:#f7f6f3;color:#121316;box-shadow:0 20px 40px -10px rgba(0,0,0,.7)}
-.rest b{font-weight:500;font-variant-numeric:tabular-nums;font-size:17px;margin-right:auto}
-.rest button{height:38px;padding:0 14px;border-radius:99px;border:0;background:rgba(0,0,0,.08);color:#121316;font-weight:500;cursor:pointer}
+.timer{position:fixed;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom));z-index:7;padding:0 16px}
+.timer[hidden]{display:none}
+.timer .in{max-width:488px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-radius:99px;background:#f7f6f3;color:#121316;box-shadow:0 20px 40px -10px rgba(0,0,0,.7)}
+.timer b{font-weight:500;font-variant-numeric:tabular-nums;font-size:17px;margin-right:auto}
+.timer button{height:38px;padding:0 14px;border-radius:99px;border:0;background:rgba(0,0,0,.08);color:#121316;font-weight:500;cursor:pointer}
 .done-p{border-color:rgba(111,211,154,.35)}
 .done-p .big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .done-p .big b{display:block;font-family:var(--font);font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}.done-p .big span{font-size:13px;color:var(--muted)}
@@ -699,7 +700,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   </main>
 </div>
 
-<div class="rest" id="rest" hidden><div class="in"><b id="rest-t">Descanso</b><button type="button" id="rest-mas">+30 s</button><button type="button" id="rest-no">Saltar</button></div></div>
+<div class="timer" id="rest" hidden><div class="in"><b id="rest-t">Descanso</b><button type="button" id="rest-mas">+30 s</button><button type="button" id="rest-no">Saltar</button></div></div>
 <div class="cta" id="cta"><div class="in"><button class="btn" type="button" id="next">Continuar</button><button class="btn btn--text" type="button" id="alt" hidden>Ahora no</button></div></div>
 
 <nav class="tabs" id="tabs" hidden aria-label="Secciones"><div class="in" role="tablist">
