@@ -406,98 +406,40 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
       <p class="note">Solo usamos tu nombre y tu correo. Al seguir aceptas los <a href="../terminos.html">Términos</a> y la <a href="../privacidad.html">Privacidad</a>.</p>
     </section>
 
-    <section class="step" data-step="objetivo" data-cta="Continuar" data-need="objetivo">
+    <section class="step" data-step="u" data-cta="Continuar">
       <p class="label" id="hola" style="margin:0"></p>
-      <h1>¿Cuál es tu mayor objetivo físico?</h1>
-      <ul class="opts" data-pick="objetivo">
-        <li><button class="opt" type="button" data-v="definir"><span class="em">⚖️</span>Perder peso y definir</button></li>
-        <li><button class="opt" type="button" data-v="fuerza"><span class="em">💪</span>Ser más fuerte</button></li>
-        <li><button class="opt" type="button" data-v="masa"><span class="em">🏋️</span>Ganar masa muscular</button></li>
-        <li><button class="opt" type="button" data-v="atletico"><span class="em">👟</span>Ser más atlético</button></li>
-        <li><button class="opt" type="button" data-v="salud"><span class="em">🌿</span>Solo cuidar mi salud</button></li>
+      <h1>Partamos por la U</h1>
+      <p class="sub">Tu carrera define cuánto tiempo real te queda para entrenar. Con eso armamos todo lo demás.</p>
+      <div class="field"><label for="f-uni">Universidad</label><input id="f-uni" list="unis" autocomplete="off" placeholder="Escribe y elige de la lista"></div>
+      <div class="field"><label for="f-carrera">Carrera</label><input id="f-carrera" list="carreras" autocomplete="off" placeholder="Ej.: Ingeniería Civil"></div>
+      <div class="field"><label for="f-anio">Año de carrera</label><select id="f-anio"><option value="1">1.er año</option><option value="2">2.º año</option><option value="3">3.er año</option><option value="4">4.º año</option><option value="5">5.º año</option><option value="6">6.º año o más</option></select></div>
+      <p class="err" data-err></p>
+    </section>
+
+    <section class="step" data-step="ramos" data-cta="Continuar">
+      <h1>¿Qué ramos tomaste este semestre?</h1>
+      <p class="sub">El nombre y cuántas horas a la semana le dedicas fuera de clases.</p>
+      <div class="opts" id="ramos" style="gap:10px"></div>
+      <button class="ghost" type="button" id="add-ramo">＋ Agregar ramo</button>
+      <p class="err" data-err></p>
+    </section>
+
+    <section class="step" data-step="pruebas" data-cta="Continuar" data-skip="1">
+      <h1>Marca tus pruebas en el calendario</h1>
+      <p class="sub">Esas semanas bajamos las series y mantenemos los pesos. Puedes agregarlas después.</p>
+      <div class="opts" id="pruebas"></div>
+      <button class="ghost" type="button" id="add-prueba">＋ Agregar evaluación</button>
+      <p class="err" data-err></p>
+    </section>
+
+    <section class="step" data-step="enpruebas" data-cta="Continuar" data-need="enPruebas">
+      <h1>Llega semana de pruebas. ¿Qué pasa con el gimnasio?</h1>
+      <ul class="opts" data-pick="enPruebas">
+        <li><button class="opt" type="button" data-v="dejo"><span>Lo dejo hasta que terminan<small>Y después cuesta volver</small></span></button></li>
+        <li><button class="opt" type="button" data-v="menos"><span>Voy menos y sin plan<small>Hago lo que alcanzo</small></span></button></li>
+        <li><button class="opt" type="button" data-v="igual"><span>Sigo igual que siempre<small>Aunque llegue cansado</small></span></button></li>
+        <li><button class="opt" type="button" data-v="nuevo"><span>Todavía no entreno<small>Quiero partir este semestre</small></span></button></li>
       </ul>
-    </section>
-
-    <section class="step" data-step="nivel" data-cta="Continuar" data-need="nivel">
-      <h1>¿Qué tan en serio quieres entrenar?</h1>
-      <p class="sub">Define cuántas series haces y qué tan cerca del fallo llegas.</p>
-      <ul class="opts" data-pick="nivel">
-        <li><button class="opt" type="button" data-v="casual"><span class="em">🌱</span><span>Casual<small>Lo mínimo que da resultados. Sesiones cortas y sin llegar al límite</small></span></button></li>
-        <li><button class="opt" type="button" data-v="constante"><span class="em">📈</span><span>Constante<small>Progreso estable sin que el gimnasio te coma el semestre</small></span></button></li>
-        <li><button class="opt" type="button" data-v="serio"><span class="em">🔥</span><span>Serio<small>Más series, más cerca del fallo y progresión cada semana</small></span></button></li>
-        <li><button class="opt" type="button" data-v="competitivo"><span class="em">🏆</span><span>Competitivo<small>Volumen alto y bloques con descarga. Para competir o buscar el máximo</small></span></button></li>
-      </ul>
-    </section>
-
-    <section class="step" data-step="impide" data-cta="Continuar" data-need="impide">
-      <h1>¿Qué te impide alcanzar este objetivo?</h1>
-      <ul class="opts" data-pick="impide">
-        <li><button class="opt" type="button" data-v="tiempo"><span class="em">🕐</span>Falta de tiempo por la U</button></li>
-        <li><button class="opt" type="button" data-v="pruebas"><span class="em">📚</span>Las pruebas me desordenan</button></li>
-        <li><button class="opt" type="button" data-v="conocimiento"><span class="em">📖</span>Falta de conocimiento</button></li>
-        <li><button class="opt" type="button" data-v="motivacion"><span class="em">🔻</span>Motivación baja</button></li>
-        <li><button class="opt" type="button" data-v="lesion"><span class="em">🤕</span>Lesiones o molestias</button></li>
-        <li><button class="opt" type="button" data-v="nunca"><span class="em">😐</span>Nunca lo he intentado</button></li>
-      </ul>
-    </section>
-
-    <section class="step" data-step="uso" data-cta="Continuar" data-need="uso">
-      <h1>¿Para qué quieres usar Gains &amp; Grades?</h1>
-      <p class="sub">Elige hasta 3 opciones.</p>
-      <ul class="opts" data-multi="uso" data-max="3">
-        <li><button class="opt" type="button" data-v="registro"><span class="em">📒</span><span>Registrar mis pesos y repeticiones<small>Guarda cada serie y te muestra cómo subes semana a semana</small></span></button></li>
-        <li><button class="opt" type="button" data-v="plan"><span class="em">📋</span>Tener un plan de entrenamiento personalizado</button></li>
-        <li><button class="opt" type="button" data-v="semestre"><span class="em">🗓️</span>Ordenar mis ramos y pruebas</button></li>
-        <li><button class="opt" type="button" data-v="adaptar"><span class="em">🧠</span>Que mi rutina se adapte a mis pruebas</button></li>
-        <li><button class="opt" type="button" data-v="competir"><span class="em">🏅</span>Competir con mis compañeros</button></li>
-        <li><button class="opt" type="button" data-v="racha"><span class="em">🔥</span>Mantener la constancia con la racha</button></li>
-      </ul>
-    </section>
-
-    <section class="step" data-step="conocio" data-cta="Continuar" data-need="conocio">
-      <h1>¿Cómo nos conociste?</h1>
-      <ul class="opts" data-pick="conocio">
-        <li><button class="opt" type="button" data-v="amigos"><span class="em">👫</span>Amigos o compañeros</button></li>
-        <li><button class="opt" type="button" data-v="instagram"><span class="em">📸</span>Instagram</button></li>
-        <li><button class="opt" type="button" data-v="tiktok"><span class="em">🎵</span>TikTok</button></li>
-        <li><button class="opt" type="button" data-v="youtube"><span class="em">▶️</span>YouTube</button></li>
-        <li><button class="opt" type="button" data-v="ia"><span class="em">✨</span>ChatGPT, Gemini o Claude</button></li>
-        <li><button class="opt" type="button" data-v="tszenit"><span class="em">🪐</span>TS Zenit</button></li>
-        <li><button class="opt" type="button" data-v="otro"><span class="em">💬</span>Otro</button></li>
-      </ul>
-    </section>
-
-    <section class="step" data-step="exp" data-cta="Continuar" data-need="exp">
-      <h1>¿Cuánta experiencia tienes entrenando?</h1>
-      <ul class="opts" data-pick="exp">
-        <li><button class="opt" type="button" data-v="0"><span class="lv"><b></b><b></b><b></b></span>Nunca he entrenado</button></li>
-        <li><button class="opt" type="button" data-v="1"><span class="lv"><b class="on"></b><b></b><b></b></span>Principiante: lo he intentado antes</button></li>
-        <li><button class="opt" type="button" data-v="2"><span class="lv"><b class="on"></b><b class="on"></b><b></b></span>Intermedio: entreno seguido</button></li>
-        <li><button class="opt" type="button" data-v="3"><span class="lv"><b class="on"></b><b class="on"></b><b class="on"></b></span>Avanzado: años entrenando</button></li>
-      </ul>
-    </section>
-
-    <section class="step" data-step="edad" data-cta="Continuar" data-need="edad">
-      <h1>¿Cuántos años tienes?</h1>
-      <ul class="opts" data-pick="edad">
-        <li><button class="opt" type="button" data-v="17">17 o menos</button></li>
-        <li><button class="opt" type="button" data-v="18">18 a 20</button></li>
-        <li><button class="opt" type="button" data-v="21">21 a 23</button></li>
-        <li><button class="opt" type="button" data-v="24">24 a 26</button></li>
-        <li><button class="opt" type="button" data-v="27">27 o más</button></li>
-      </ul>
-    </section>
-
-    <section class="step" data-step="frase1" data-cta="">
-      <h1>¿Te sientes identificado con esta frase?</h1>
-      <blockquote class="quote">“Cuando llegan las pruebas, dejo de entrenar y después me cuesta volver.”</blockquote>
-      <div class="yn" data-yn="frase1"><button type="button" data-v="no"><i style="color:#ff6b7f">✕</i>No</button><button type="button" data-v="si"><i style="color:#6fd39a">✓</i>Sí</button></div>
-    </section>
-
-    <section class="step" data-step="frase2" data-cta="">
-      <h1>¿Te sientes identificado con esta frase?</h1>
-      <blockquote class="quote">“Me cuesta saber cuándo es el momento de subir de peso o hacer más repeticiones.”</blockquote>
-      <div class="yn" data-yn="frase2"><button type="button" data-v="no"><i style="color:#ff6b7f">✕</i>No</button><button type="button" data-v="si"><i style="color:#6fd39a">✓</i>Sí</button></div>
     </section>
 
     <section class="step center" data-step="dolor1" data-cta="Continuar">
@@ -509,51 +451,44 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         </svg>
         <img src="../img/libros-frente.webp" alt="">
       </div>
-      <h1>Entrenas duro, pero la U te desordena el semestre</h1>
-      <p class="sub">Vas bien hasta que llegan las pruebas. Dejas de ir dos semanas y vuelves más débil. Sin un plan, cada semestre empiezas de cero.</p>
+      <h1>El problema no es la fuerza de voluntad, es el calendario</h1>
+      <p class="sub">Dos semanas sin entrenar en pruebas y vuelves más débil. Con un plan para esas semanas, mantienes lo ganado entrenando la mitad.</p>
     </section>
 
-    <section class="step center" data-step="dolor2" data-cta="Continuar">
-      <div class="orbit" aria-hidden="true">
-        <span class="ring" style="--i:0"></span><span class="ring" style="--i:14%"></span><span class="ring" style="--i:28%"></span>
-        <div class="core"><svg viewBox="0 0 24 24" fill="#f4f1ec"><circle cx="6.5" cy="6.5" r="4.5"/><circle cx="17.5" cy="6.5" r="4.5"/><circle cx="6.5" cy="17.5" r="4.5"/><rect x="13" y="13" width="9" height="9" rx="1.5" fill="#e06b7f"/></svg></div>
-        <span class="sat" style="left:50%;top:7%"><img src="../img/mancuerna.webp" alt=""></span>
-        <span class="sat" style="left:89%;top:36%;animation-delay:-2s">📚</span>
-        <span class="sat" style="left:18%;top:76%;animation-delay:-4s">🗓️</span>
-        <span class="sat" style="left:80%;top:80%;animation-delay:-1s">🔥</span>
-        <span class="sat" style="left:11%;top:30%;animation-delay:-3s"><img src="../img/pesa-rusa.webp" alt="" style="width:58%"></span>
-      </div>
-      <h1>No es tu culpa. Necesitas un sistema que entienda tu semestre</h1>
-      <p class="sub">Los que logran resultados no son distintos a ti. Tienen un plan que se adapta cuando la U se pone difícil.</p>
+    <section class="step" data-step="objetivo" data-cta="Continuar" data-need="objetivo">
+      <h1>¿Qué quieres lograr este semestre?</h1>
+      <ul class="opts" data-pick="objetivo">
+        <li><button class="opt" type="button" data-v="masa"><span>Ganar masa muscular<small>Más series por músculo y progresión de peso</small></span></button></li>
+        <li><button class="opt" type="button" data-v="fuerza"><span>Ser más fuerte<small>Básicos pesados, pocas repeticiones</small></span></button></li>
+        <li><button class="opt" type="button" data-v="definir"><span>Bajar grasa sin perder músculo<small>Mantener la fuerza mientras comes menos</small></span></button></li>
+        <li><button class="opt" type="button" data-v="atletico"><span>Rendir en mi deporte<small>Fuerza y potencia para la cancha</small></span></button></li>
+        <li><button class="opt" type="button" data-v="salud"><span>Moverme y sentirme mejor<small>Lo justo y constante</small></span></button></li>
+      </ul>
     </section>
 
-    <section class="step" data-step="u" data-cta="Continuar">
-      <h1>¿Dónde y qué estudias?</h1>
-      <p class="sub">Con tu carrera estimamos cuánto tiempo te deja el semestre.</p>
-      <div class="field"><label for="f-uni">Universidad</label><input id="f-uni" list="unis" autocomplete="off" placeholder="Escribe y elige de la lista"></div>
-      <div class="field"><label for="f-carrera">Carrera</label><input id="f-carrera" list="carreras" autocomplete="off" placeholder="Ej.: Ingeniería Civil"></div>
-      <div class="field"><label for="f-anio">Año de carrera</label><select id="f-anio"><option value="1">1.er año</option><option value="2">2.º año</option><option value="3">3.er año</option><option value="4">4.º año</option><option value="5">5.º año</option><option value="6">6.º año o más</option></select></div>
-      <p class="err" data-err></p>
+    <section class="step" data-step="exp" data-cta="Continuar" data-need="exp">
+      <h1>¿Desde cuándo entrenas con pesas?</h1>
+      <ul class="opts" data-pick="exp">
+        <li><button class="opt" type="button" data-v="0"><span class="lv"><b></b><b></b><b></b></span>Todavía no</button></li>
+        <li><button class="opt" type="button" data-v="1"><span class="lv"><b class="on"></b><b></b><b></b></span>Menos de 6 meses</button></li>
+        <li><button class="opt" type="button" data-v="2"><span class="lv"><b class="on"></b><b class="on"></b><b></b></span>Entre 6 meses y 2 años</button></li>
+        <li><button class="opt" type="button" data-v="3"><span class="lv"><b class="on"></b><b class="on"></b><b class="on"></b></span>Más de 2 años</button></li>
+      </ul>
     </section>
 
-    <section class="step" data-step="ramos" data-cta="Continuar">
-      <h1>Agrega tus ramos</h1>
-      <p class="sub">El nombre y cuántas horas a la semana le dedicas fuera de clases.</p>
-      <div class="opts" id="ramos" style="gap:10px"></div>
-      <button class="ghost" type="button" id="add-ramo">＋ Agregar ramo</button>
-      <p class="err" data-err></p>
-    </section>
-
-    <section class="step" data-step="pruebas" data-cta="Continuar" data-skip="1">
-      <h1>¿Cuándo son tus próximas evaluaciones?</h1>
-      <p class="sub">Con esto ajustamos tu rutina en semana de pruebas. Puedes agregarlas después.</p>
-      <div class="opts" id="pruebas"></div>
-      <button class="ghost" type="button" id="add-prueba">＋ Agregar evaluación</button>
-      <p class="err" data-err></p>
+    <section class="step" data-step="nivel" data-cta="Continuar" data-need="nivel">
+      <h1>¿Cuánto espacio le das al gimnasio este semestre?</h1>
+      <p class="sub">Cambia cuántas series haces y qué tan cerca del fallo llegas. Lo puedes cambiar cuando quieras.</p>
+      <ul class="opts" data-pick="nivel">
+        <li><button class="opt" type="button" data-v="casual"><span>Casual<small>Lo mínimo que da resultados. Sesiones cortas y sin llegar al límite</small></span></button></li>
+        <li><button class="opt" type="button" data-v="constante"><span>Constante<small>Progreso estable sin que el gimnasio te coma el semestre</small></span></button></li>
+        <li><button class="opt" type="button" data-v="serio"><span>Serio<small>Más series, más cerca del fallo y progresión cada semana</small></span></button></li>
+        <li><button class="opt" type="button" data-v="competitivo"><span>Competitivo<small>Volumen alto y bloques con descarga. Para competir o buscar el máximo</small></span></button></li>
+      </ul>
     </section>
 
     <section class="step" data-step="lugar" data-cta="Continuar" data-need="lugar">
-      <h1>¿Qué equipamiento tienes disponible?</h1>
+      <h1>¿Dónde vas a entrenar?</h1>
       <ul class="opts grid2" data-pick="lugar">
         <li><button class="opt tile" type="button" data-v="casa"><span class="ti">Equipamiento en casa</span><span class="ic">🏠</span></button></li>
         <li><button class="opt tile" type="button" data-v="u"><span class="ti">Gimnasio de la U</span><span class="ic">🎓</span></button></li>
@@ -570,33 +505,34 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     </section>
 
     <section class="step" data-step="dias" data-cta="Continuar" data-need="dias">
-      <h1>¿Cuántos días a la semana quieres entrenar?</h1>
-      <ul class="opts" data-pick="dias" style="gap:10px">
-        <li><button class="opt" type="button" data-v="1" style="min-height:58px">1 día / semana<span class="tag">Es un comienzo</span></button></li>
-        <li><button class="opt" type="button" data-v="2" style="min-height:58px">2 días / semana<span class="tag">Sólido</span></button></li>
-        <li><button class="opt" type="button" data-v="3" style="min-height:58px">3 días / semana<span class="tag">Constante</span></button></li>
-        <li><button class="opt" type="button" data-v="4" style="min-height:58px">4 días / semana<span class="tag">Comprometido</span></button></li>
-        <li><button class="opt" type="button" data-v="5" style="min-height:58px">5 días / semana<span class="tag">Increíble</span></button></li>
-        <li><button class="opt" type="button" data-v="6" style="min-height:58px">6 días / semana<span class="tag">Sin excusas</span></button></li>
-        <li><button class="opt" type="button" data-v="7" style="min-height:58px">Todos los días<span class="tag">Imparable</span></button></li>
+      <h1>¿Cuántos días puedes ir, siendo realista?</h1>
+      <p class="sub">Si tu carrera es pesada, al final te sugerimos menos. Mejor 3 días que cumples que 5 que no.</p>
+      <ul class="opts compact" data-pick="dias">
+        <li><button class="opt" type="button" data-v="1"><span>1 día<small>Cuerpo completo</small></span></button></li>
+        <li><button class="opt" type="button" data-v="2"><span>2 días<small>Cuerpo completo, 2 sesiones distintas</small></span></button></li>
+        <li><button class="opt" type="button" data-v="3"><span>3 días<small>Cuerpo completo, 3 sesiones distintas</small></span></button></li>
+        <li><button class="opt" type="button" data-v="4"><span>4 días<small>Torso y pierna, cada uno 2 veces</small></span></button></li>
+        <li><button class="opt" type="button" data-v="5"><span>5 días<small>Torso, pierna, empuje y tirón</small></span></button></li>
+        <li><button class="opt" type="button" data-v="6"><span>6 días<small>Empuje, tirón y pierna, 2 veces</small></span></button></li>
       </ul>
     </section>
 
     <section class="step" data-step="min" data-cta="Continuar" data-need="min">
-      <h1>¿Cuánto tiempo tienes para entrenar?</h1>
-      <ul class="opts" data-pick="min">
-        <li><button class="opt" type="button" data-v="15">15 minutos<span class="tag">Express</span></button></li>
-        <li><button class="opt" type="button" data-v="30">30 minutos<span class="tag">Eficiente</span></button></li>
-        <li><button class="opt" type="button" data-v="45">45 minutos<span class="tag">En serio</span></button></li>
-        <li><button class="opt" type="button" data-v="60">60 minutos<span class="tag">Intenso</span></button></li>
-        <li><button class="opt" type="button" data-v="90">90 minutos o más<span class="tag">Obsesivo</span></button></li>
+      <h1>¿Cuánto dura cada sesión?</h1>
+      <p class="sub">Contando calentamiento y descansos.</p>
+      <ul class="opts grid2 compact" data-pick="min">
+        <li><button class="opt" type="button" data-v="15">15 min</button></li>
+        <li><button class="opt" type="button" data-v="30">30 min</button></li>
+        <li><button class="opt" type="button" data-v="45">45 min</button></li>
+        <li><button class="opt" type="button" data-v="60">1 hora</button></li>
+        <li><button class="opt" type="button" data-v="90">1 h 30 o más</button></li>
       </ul>
     </section>
 
     <section class="step" data-step="prioridad" data-cta="Continuar" data-skip="1">
-      <h1>¿Qué músculos quieres priorizar?</h1>
-      <p class="sub">Hasta 3. Reciben más series y van primero en la sesión, cuando estás más fresco.</p>
-      <ul class="opts grid2 compact" data-multi="prioridad" data-max="3">
+      <h1>Elige 2 músculos para priorizar</h1>
+      <p class="sub">Reciben más series y van primero en la sesión, cuando estás más fresco. Priorizar más de 2 a la vez diluye el efecto.</p>
+      <ul class="opts grid2 compact" data-multi="prioridad" data-max="2">
         <li><button class="opt" type="button" data-v="pecho">Pecho</button></li>
         <li><button class="opt" type="button" data-v="espalda">Espalda</button></li>
         <li><button class="opt" type="button" data-v="deltoides">Hombros</button></li>
@@ -620,6 +556,43 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         <li><button class="opt" type="button" data-v="espalda"><span class="em">🔙</span>Espalda baja</button></li>
         <li><button class="opt" type="button" data-v="muneca"><span class="em">✋</span>Muñeca</button></li>
         <li><button class="opt" type="button" data-v="codo"><span class="em">💪</span>Codo</button></li>
+      </ul>
+    </section>
+
+    <section class="step" data-step="edad" data-cta="Continuar" data-need="edad">
+      <h1>¿Qué edad tienes?</h1>
+      <ul class="opts" data-pick="edad">
+        <li><button class="opt" type="button" data-v="17">17 o menos</button></li>
+        <li><button class="opt" type="button" data-v="18">18 a 20</button></li>
+        <li><button class="opt" type="button" data-v="21">21 a 23</button></li>
+        <li><button class="opt" type="button" data-v="24">24 a 26</button></li>
+        <li><button class="opt" type="button" data-v="27">27 o más</button></li>
+      </ul>
+    </section>
+
+    <section class="step" data-step="uso" data-cta="Continuar" data-need="uso">
+      <h1>¿Qué vas a usar más?</h1>
+      <p class="sub">Elige hasta 3.</p>
+      <ul class="opts" data-multi="uso" data-max="3">
+        <li><button class="opt" type="button" data-v="registro"><span>Registrar mis pesos y repeticiones<small>Guarda cada serie y te muestra cómo subes semana a semana</small></span></button></li>
+        <li><button class="opt" type="button" data-v="plan">Tener un plan de entrenamiento personalizado</button></li>
+        <li><button class="opt" type="button" data-v="semestre">Ordenar mis ramos y pruebas</button></li>
+        <li><button class="opt" type="button" data-v="adaptar">Que mi rutina se adapte a mis pruebas</button></li>
+        <li><button class="opt" type="button" data-v="competir">Competir con mis compañeros</button></li>
+        <li><button class="opt" type="button" data-v="racha">Mantener la constancia con la racha</button></li>
+      </ul>
+    </section>
+
+    <section class="step" data-step="conocio" data-cta="Continuar" data-need="conocio">
+      <h1>Última: ¿quién te habló de nosotros?</h1>
+      <ul class="opts" data-pick="conocio">
+        <li><button class="opt" type="button" data-v="amigos"><span class="em">👫</span>Amigos o compañeros</button></li>
+        <li><button class="opt" type="button" data-v="instagram"><span class="em">📸</span>Instagram</button></li>
+        <li><button class="opt" type="button" data-v="tiktok"><span class="em">🎵</span>TikTok</button></li>
+        <li><button class="opt" type="button" data-v="youtube"><span class="em">▶️</span>YouTube</button></li>
+        <li><button class="opt" type="button" data-v="ia"><span class="em">✨</span>ChatGPT, Gemini o Claude</button></li>
+        <li><button class="opt" type="button" data-v="tszenit"><span class="em">🪐</span>TS Zenit</button></li>
+        <li><button class="opt" type="button" data-v="otro"><span class="em">💬</span>Otro</button></li>
       </ul>
     </section>
 
@@ -869,12 +842,13 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const params = new URLSearchParams(location.search);
   const ORDER = $$(".step").map(s => s.dataset.step);
-  const Q0 = ORDER.indexOf("objetivo"), QN = ORDER.indexOf("firma");
+  const Q0 = ORDER.indexOf("u"), QN = ORDER.indexOf("firma");
   let ses = load(SES); if (ses && ses.exp && ses.exp < Date.now()) ses = null;
-  const st = Object.assign({ objetivo: "", impide: "", uso: [], conocio: "", exp: "", edad: "", frase1: "", frase2: "", uni: "", carrera: "", anio: "1", ramos: [], pruebas: [], lugar: "", equipo: null, equipoDe: "", nivel: "", prioridad: [], molestias: [], dias: "", min: "", interesPro: params.get("plan") === "pro", firmado: false }, load(KEY) || {});
+  const st = Object.assign({ objetivo: "", impide: "", enPruebas: "", uso: [], conocio: "", exp: "", edad: "", frase1: "", frase2: "", uni: "", carrera: "", anio: "1", ramos: [], pruebas: [], lugar: "", equipo: null, equipoDe: "", nivel: "", prioridad: [], molestias: [], dias: "", min: "", interesPro: params.get("plan") === "pro", firmado: false }, load(KEY) || {});
   const keep = () => save(KEY, st);
   const G = window.GGMotor;
   ["prioridad", "molestias", "uso", "ramos", "pruebas", "rutinas", "ejPropios"].forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
+  if (st.prioridad.length > 2) st.prioridad = st.prioridad.slice(-2);
   if (!Array.isArray(st.diasPropios) || st.diasPropios.length !== 7) st.diasPropios = [null, null, null, null, null, null, null];
   const LB = window.GGLib;
   let cur = 0;
@@ -888,7 +862,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     $(".top").hidden = name === "home";
     const k = cur <= Q0 ? 0 : Math.min(100, Math.round((cur - Q0) / (QN - Q0) * 100));
     $(".bar i").style.setProperty("--k", k + "%"); $(".bar").setAttribute("aria-valuenow", k);
-    $(".back").hidden = cur === 0 || name === "gen" || (name === "objetivo" && !!ses);
+    $(".back").hidden = cur === 0 || name === "gen" || (name === "u" && !!ses);
     $(".skip").hidden = !el.dataset.skip;
     const cta = el.dataset.cta || "";
     $("#cta").hidden = !cta; $("#next").textContent = cta;
@@ -927,7 +901,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   async function next() {
     const name = ORDER[cur];
     if (!valid(name)) return;
-    if (name === "intro3") return go(ses ? "objetivo" : "google");
+    if (name === "intro3") return go(ses ? "u" : "google");
     if (name === "notif") { try { if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission(); } catch (e) {} }
     if (name === "pro") { st.interesPro = $("#pro-sw").checked; keep(); await guardar(); return go("home"); }
     show(cur + 1);
@@ -1556,7 +1530,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") renderRutinas(); window.scrollTo(0, 0); });
   $$("[data-goto]").forEach(b => b.onclick = () => go(b.dataset.goto));
   $("#invitar").onclick = async () => { const url = location.href.replace(/empezar\/?.*$/, ""); try { if (navigator.share) await navigator.share({ title: "Gains & Grades", text: "Entrenemos sin descuidar la U:", url }); else { await navigator.clipboard.writeText(url); $("#inv-msg").textContent = "Link copiado. Pégalo en el grupo de tu carrera."; } } catch (e) {} };
-  $("#rehacer").onclick = () => go("objetivo");
+  $("#rehacer").onclick = () => go("u");
   $("#logout").onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} ses = null; localStorage.removeItem(SES); go("google"); };
 
   const jwt = (t) => { try { const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return {}; } };
@@ -1564,11 +1538,11 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   function alEntrar(resp) {
     const c = jwt(resp.credential);
     ses = { t: resp.credential, e: String(c.email || "").toLowerCase(), n: c.given_name || c.name || "", exp: (c.exp || 0) * 1000 };
-    save(SES, ses); saludo(); go(st.plan ? "home" : "objetivo");
+    save(SES, ses); saludo(); go(st.plan ? "home" : "u");
   }
   // dentro de la app (Capacitor) Google no permite su botón web: se continúa sin cuenta y los datos quedan en el teléfono
   const NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-  $("#sin-cuenta").onclick = () => { ses = { t: "", e: "", n: "", local: true, exp: 0 }; save(SES, ses); saludo(); go(st.plan ? "home" : "objetivo"); };
+  $("#sin-cuenta").onclick = () => { ses = { t: "", e: "", n: "", local: true, exp: 0 }; save(SES, ses); saludo(); go(st.plan ? "home" : "u"); };
   function cargarGIS() {
     if (NATIVO) { const g = $(".step[data-step=google]"); $("h1", g).textContent = "Crea tu perfil"; $(".sub", g).textContent = "Armamos tu semestre y tu rutina en dos minutos."; $(".note", g).innerHTML = 'Al seguir aceptas los <a href="../terminos.html">Términos</a> y la <a href="../privacidad.html">Privacidad</a>.'; $("#sin-cuenta").hidden = false; $("#gerr").style.color = "var(--muted)"; $("#gerr").textContent = "El inicio con Google llega pronto a la app. Por ahora tus datos quedan guardados en este teléfono."; return; }
     if (!CFG.clientId) { $("#gerr").textContent = "Falta el ID de Google en config.js."; return; }
@@ -1580,7 +1554,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 
   $("#f-uni").value = st.uni; $("#f-carrera").value = st.carrera; $("#f-anio").value = st.anio || "1";
   paint(); renderRamos(); cargarGIS(); saludo();
-  if (ses && st.plan) go("home"); else if (ses) go("objetivo"); else if (location.hash === "#entrar") go("google"); else show(0);
+  if (ses && st.plan) go("home"); else if (ses) go("u"); else if (location.hash === "#entrar") go("google"); else show(0);
 })();
 </script>
 </body>
