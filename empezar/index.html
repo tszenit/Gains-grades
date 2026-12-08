@@ -158,11 +158,15 @@ h1:focus{outline:none}
 .sign{min-height:72svh;justify-content:space-between;text-align:center;align-items:center;padding-top:8svh}
 .sign .p1{font-size:30px;line-height:1.25;letter-spacing:-.02em;margin:0}.sign .p1 b{display:block;font-weight:500;font-size:34px;margin-top:6px}
 .sign .p2{font-size:26px;font-weight:500;color:var(--muted);margin:28px 0 0}
-.fp{position:relative;width:132px;height:132px;border-radius:50%;border:0;background:none;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;display:grid;place-items:center}
-.fp svg.f{width:84px;height:84px;color:var(--ink);transition:color .3s}
-.fp svg.ringp{position:absolute;inset:0;transform:rotate(-90deg)}
-.fp circle.pr{stroke:var(--accent);stroke-dasharray:390;stroke-dashoffset:390}
-.fp.done svg.f{color:var(--accent)}
+.pad-w{width:100%;max-width:460px;display:grid;gap:8px}
+.pad{position:relative;height:200px;border-radius:22px;background:#f4f1ec;overflow:hidden;touch-action:none;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.pad-ph{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);color:#9a958d;font-size:16px;pointer-events:none;transition:opacity .25s}
+.pad-x{position:absolute;left:22px;bottom:34px;color:#121316;font-size:18px;pointer-events:none}
+.pad-l{position:absolute;left:46px;right:22px;bottom:40px;border-bottom:1.5px dashed #b9b3aa;pointer-events:none}
+.pad.on .pad-ph{opacity:0}
+.pad-f{display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 6px;color:var(--muted);font-size:14px}
+.pad-f .btn--text{width:auto;height:40px;font-size:15px;padding:0 6px}
 .hint{color:var(--muted);font-size:16px;margin:12px 0 0}
 .pro-v{position:relative;margin:0 -20px;height:280px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(60% 70% at 50% 40%,#25304a,transparent 70%)}
 .pro-v img{width:86%;transform:rotate(-6deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
@@ -665,17 +669,18 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
       <details class="panel"><summary>Cómo armamos tu rutina</summary><ul class="refs" id="refs"></ul></details>
     </section>
 
-    <section class="step sign" data-step="firma" data-cta="">
+    <section class="step sign" data-step="firma" data-cta="Firmar" data-need="firmaOk">
       <div>
-        <p class="p1">Prometo entrenar con Gains &amp; Grades<b id="firma-n"></b></p>
-        <p class="p2">Sin excusas, sin fallar,<br>también en semana de pruebas</p>
+        <p class="p1">Me comprometo a entrenar<b id="firma-n"></b></p>
+        <p class="p2">Y si llegan las pruebas, entreno menos, pero no lo dejo.</p>
       </div>
-      <div style="display:grid;justify-items:center">
-        <button class="fp" type="button" id="fp" aria-label="Mantén pulsado para firmar">
-          <svg class="ringp" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="62" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3"/><circle class="pr" cx="66" cy="66" r="62" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
-          <svg class="f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 11c0 3.5-1 6.5-3 9"/><path d="M8.5 11a3.5 3.5 0 0 1 7 0c0 2-.3 4-1 6"/><path d="M5.5 9.5a6.8 6.8 0 0 1 13 1.5c0 1.4-.1 2.8-.4 4.2"/><path d="M4 15.5c.4-1.4.5-2.9.5-4.5"/><path d="M7.5 4.5A8.5 8.5 0 0 1 20 9"/><path d="M12 14.5c-.2 2.4-.9 4.5-2.1 6.5"/><path d="M15 18.5c-.3.9-.7 1.7-1.1 2.5"/></svg>
-        </button>
-        <p class="hint" id="fp-hint">Mantén pulsado para firmar</p>
+      <div class="pad-w">
+        <div class="pad" id="pad">
+          <canvas id="pad-c" aria-label="Espacio para firmar con el dedo"></canvas>
+          <span class="pad-ph" id="pad-ph">Firma aquí con el dedo</span>
+          <span class="pad-x" aria-hidden="true">✕</span><span class="pad-l" aria-hidden="true"></span>
+        </div>
+        <div class="pad-f"><span id="pad-nom"></span><button class="btn btn--text" type="button" id="pad-borrar" hidden>Borrar</button></div>
       </div>
     </section>
 
@@ -919,7 +924,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     if (name === "notif") { const p = plan(), d = p.semana.find(x => x.m); $("#notif-txt").textContent = `${d ? d.w : "Entreno"}: ${d ? d.m : p.min} min`; }
     if (name === "gen") generar();
     if (name === "plan") renderPlan();
-    if (name === "firma") { const n = plan().dias; $("#firma-n").textContent = `${n} ${n === 1 ? "vez" : "veces"} a la semana`; }
+    if (name === "firma") { const n = plan().dias; $("#firma-n").textContent = `${n} ${n === 1 ? "vez" : "veces"} a la semana`; $("#pad-nom").textContent = (ses && ses.n) || st.nombre || ""; requestAnimationFrame(() => window.firmaReset()); }
     if (name === "pro") $("#pro-sw").checked = !!st.interesPro;
     if (name === "home") renderHome();
     window.scrollTo(0, 0);
@@ -944,6 +949,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     const name = ORDER[cur];
     if (!valid(name)) return;
     if (name === "intro3") return go(ses ? "u" : "google");
+    if (name === "firma") { st.firmado = true; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} keep(); }
     if (name === "notif") { try { if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission(); } catch (e) {} }
     if (name === "pro") { st.interesPro = $("#pro-sw").checked; keep(); await guardar(); return go("home"); }
     show(cur + 1);
@@ -1114,14 +1120,22 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
 
   (() => {
-    const fp = $("#fp"), pr = $(".pr", fp); let t = null, start = 0;
-    const tick = () => { const k = Math.min(1, (performance.now() - start) / 1300); pr.style.strokeDashoffset = 390 * (1 - k); if (k < 1) t = requestAnimationFrame(tick); else done(); };
-    const down = (e) => { e.preventDefault(); if (fp.classList.contains("done")) return; start = performance.now(); t = requestAnimationFrame(tick); };
-    const up = () => { if (fp.classList.contains("done")) return; cancelAnimationFrame(t); pr.style.strokeDashoffset = 390; };
-    const done = () => { fp.classList.add("done"); $("#fp-hint").textContent = "Firmado"; st.firmado = true; keep(); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} setTimeout(() => go("pro"), 650); };
-    fp.addEventListener("pointerdown", down); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => fp.addEventListener(ev, up));
-    fp.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) down(e); });
-    fp.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") up(); });
+    // firma a mano alzada: cualquier trazo vale
+    const pad = $("#pad"), cv = $("#pad-c"), cx = cv.getContext("2d");
+    let dib = false, largo = 0, ult = null;
+    const ajustar = () => { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; if (!r.width) return; cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); cx.lineCap = "round"; cx.lineJoin = "round"; cx.strokeStyle = "#121316"; };
+    const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() }; };
+    window.firmaReset = () => { ajustar(); cx.clearRect(0, 0, cv.width, cv.height); largo = 0; st.firmaOk = false; pad.classList.remove("on"); $("#pad-borrar").hidden = true; enable(); };
+    cv.addEventListener("pointerdown", e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); dib = true; ult = pos(e); pad.classList.add("on"); cx.beginPath(); cx.arc(ult.x, ult.y, 1.2, 0, Math.PI * 2); cx.fillStyle = "#121316"; cx.fill(); });
+    cv.addEventListener("pointermove", e => {
+      if (!dib) return; const p = pos(e), dx = p.x - ult.x, dy = p.y - ult.y, dist = Math.hypot(dx, dy); if (dist < 1) return;
+      const v = dist / Math.max(1, p.t - ult.t); cx.lineWidth = Math.max(1.6, Math.min(3.4, 3.6 - v * 1.2));
+      cx.beginPath(); cx.moveTo(ult.x, ult.y); cx.lineTo(p.x, p.y); cx.stroke(); ult = p; largo += dist;
+      if (largo > 30 && !st.firmaOk) { st.firmaOk = true; $("#pad-borrar").hidden = false; enable(); }
+    });
+    ["pointerup", "pointercancel"].forEach(ev => cv.addEventListener(ev, () => { dib = false; }));
+    $("#pad-borrar").onclick = () => window.firmaReset();
+    window.addEventListener("resize", () => { if (ORDER[cur] === "firma" && !largo) ajustar(); });
   })();
 
   function resumen(p) {
