@@ -148,11 +148,12 @@ form{display:grid;gap:14px}
     const b = $("#enviar"); b.disabled = true; b.textContent = "Enviando…"; err("");
     try {
       const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "kine_solicitud", datos }) });
-      const j = await r.json();
-      if (!j.ok) throw new Error(j.error);
+      let j; try { j = await r.json(); } catch (_) { throw new Error("respuesta"); }
+      if (!j.ok) throw new Error(j.error || "desconocido");
       $("#registro").hidden = true; $("#hecho").hidden = false; $("#hecho").scrollIntoView({ behavior: "smooth" });
     } catch (x) {
-      err(String(x.message) === "espera" ? "Ya recibimos tu postulación. Te escribiremos pronto." : "No pudimos enviarla. Revisa tu conexión e inténtalo de nuevo.");
+      const m = String(x.message);
+      err(m === "espera" ? "Ya recibimos tu postulación. Te escribiremos pronto." : m === "Failed to fetch" || m === "Load failed" ? "Sin conexión. Revisa tu internet e inténtalo de nuevo." : `No pudimos enviarla (código: ${m}). Inténtalo más tarde.`);
       b.disabled = false; b.textContent = "Enviar postulación";
     }
   });

@@ -266,7 +266,16 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .kc b{display:block;font-weight:500;font-size:15.5px}.kc small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
 .kc .ver{color:#9be3b6;font-size:12.5px;font-weight:500}.kc .pr{color:var(--muted);font-size:13px;white-space:nowrap}
 .kl.uno .kc{cursor:default;border-color:var(--line)}
-.kine-link{color:var(--muted);font-size:14px;font-weight:500;text-decoration:none}
+.kine-link{color:var(--muted);font-size:14px;font-weight:500;text-decoration:none;background:none;border:0;padding:0;text-align:left;cursor:pointer;font-family:inherit}
+.kf{display:grid;gap:14px}.kf .field{margin:0}
+.kf .field input,.kf .field select{background:var(--card2)}
+.kf .tel{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}.kf .tel span{height:56px;display:grid;place-items:center;padding:0 14px;border-radius:16px;background:var(--card2);border:1.5px solid var(--line);color:var(--muted)}
+.kf .chks{display:grid;gap:10px}.kf .chk{display:flex;align-items:center;gap:10px;font-size:15px}
+.kf .chk input,.kf .ok input{width:20px;height:20px;accent-color:var(--accent);flex:none;appearance:auto;padding:0;border:0;border-radius:4px;background:none}
+.kf .chk{margin:0}
+.kf .ok{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.45}
+.kp{display:grid;gap:6px;padding:16px;border-radius:18px;background:linear-gradient(180deg,rgba(224,107,127,.16),rgba(224,107,127,.05));border:1px solid rgba(224,107,127,.35)}
+.kp b{font-size:24px;font-weight:600;letter-spacing:-.02em}.kp span{font-size:14px;color:var(--muted)}
 .pasos{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:p}
 .pasos li{display:grid;grid-template-columns:28px 1fr;gap:2px 12px;counter-increment:p}
 .pasos li::before{content:counter(p);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line2);font-size:13px;font-weight:600;color:var(--ink)}
@@ -722,7 +731,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
           <a class="btn" id="coach-go" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
           <p class="tip">Se abre WhatsApp con tu perfil, tu rutina y tus horarios ya escritos. Él te responde con su disponibilidad para agendar la evaluación.</p>
           <details><summary>Ver el mensaje</summary><pre id="coach-pre"></pre></details>
-          <a class="kine-link" href="../kine/">¿Eres kinesiólogo? Súmate a Gains &amp; Grades →</a>
+          <button class="kine-link" type="button" data-kine>¿Eres kinesiólogo? Súmate a Gains &amp; Grades →</button>
         </div>
       </div>
       <div class="view" data-view="log">
@@ -803,9 +812,42 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
           <p class="err" id="inv-msg" style="color:var(--muted)"></p>
         </div>
       </div>
+      <div class="view" data-view="kine">
+        <div class="lg-top"><button class="ghost" type="button" id="kn-back">‹ Perfil</button><span class="chip">Kinesiólogos</span></div>
+        <h2 class="lg-t">Súmate a Gains &amp; Grades</h2>
+        <p class="tip">Te mostramos en la sección de evaluación. Los usuarios te escriben por WhatsApp con su rutina, sus molestias y sus horarios. Tú pones tu precio.</p>
+        <div class="kp"><span>Plan Fundador · primeros 10</span><b>3 meses gratis</b><span>Luego $9.990 al mes. Sin comisión por paciente.</span></div>
+        <form class="panel kf" id="kn-form" novalidate>
+          <div class="field"><label for="kn-nombre">Nombre y apellido</label><input id="kn-nombre" autocomplete="name" maxlength="80"></div>
+          <div class="field"><label for="kn-tel">WhatsApp</label><div class="tel"><span>+56</span><input id="kn-tel" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678" maxlength="16"></div></div>
+          <div class="field"><label for="kn-correo">Correo</label><input id="kn-correo" type="email" autocomplete="email" maxlength="120"></div>
+          <div class="field"><label for="kn-titulo">Título</label><select id="kn-titulo"><option>Kinesiólogo/a titulado/a</option><option>Estudiante de Kinesiología de último año</option></select></div>
+          <div class="field"><label for="kn-univ">Universidad</label><input id="kn-univ" maxlength="120" placeholder="Ej.: Universidad de los Andes"></div>
+          <div class="field" id="kn-f-reg"><label for="kn-reg">N.º de registro en la Superintendencia de Salud</label><input id="kn-reg" maxlength="40" placeholder="Para verificar tu título"></div>
+          <div class="field"><label for="kn-comunas">Comunas donde atiendes</label><input id="kn-comunas" maxlength="200" placeholder="Ej.: Las Condes, Providencia, Ñuñoa"></div>
+          <div class="field"><label>Servicios</label><div class="chks" id="kn-serv">
+            <label class="chk"><input type="checkbox" value="Evaluación presencial" checked>Evaluación presencial</label>
+            <label class="chk"><input type="checkbox" value="Coaching online" checked>Coaching online</label>
+            <label class="chk"><input type="checkbox" value="Rutina escrita con videos">Rutina escrita con videos</label>
+            <label class="chk"><input type="checkbox" value="Revisión de técnica por video">Revisión de técnica por video</label></div></div>
+          <div class="field"><label for="kn-ig">Instagram (opcional)</label><input id="kn-ig" maxlength="80" placeholder="@tu_usuario"></div>
+          <div class="field"><label for="kn-msg">Cuéntanos de ti (opcional)</label><textarea id="kn-msg" maxlength="1000" placeholder="Experiencia, especialidad, precio de tu evaluación…"></textarea></div>
+          <label class="ok"><input type="checkbox" id="kn-ok">Acepto que Gains &amp; Grades me contacte por WhatsApp y muestre en la app mi nombre, título, comunas, servicios y número.</label>
+          <button class="btn" type="submit" id="kn-env">Enviar postulación</button>
+          <p class="err" id="kn-err" role="alert"></p>
+        </form>
+        <div class="panel" id="kn-hecho" hidden style="text-align:center;justify-items:center;padding:28px 20px">
+          <img src="../img/pesa-rusa.webp" alt="" style="width:96px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))">
+          <h2 style="justify-content:center;color:var(--ink);font-size:22px">¡Postulación enviada!</h2>
+          <p class="tip">Te escribiremos por WhatsApp para verificar tu título y activar tu perfil.</p>
+        </div>
+      </div>
       <div class="view" data-view="perfil">
         <div class="panel"><h2>Tu cuenta</h2><ul class="week" id="perfil"></ul></div>
         <details class="panel"><summary>Tu equipamiento</summary><ul class="eqg" id="eqg2"></ul><p class="tip">Cada cambio rearma tu rutina al tiro.</p></details>
+        <div class="panel"><h2>¿Eres kinesiólogo? <span class="chip">Plan Fundador</span></h2>
+          <p class="tip">Aparece en la app y recibe pacientes que ya entrenan, directo a tu WhatsApp. Sin comisión por paciente.</p>
+          <button class="btn" type="button" data-kine>Soy kinesiólogo</button></div>
         <p class="note" id="save-note"></p>
         <button class="ghost" type="button" id="rehacer">Rehacer mi plan</button>
         <button class="ghost" type="button" id="logout">Cerrar sesión</button>
@@ -1187,6 +1229,44 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     save(DRAFT, draft); abrirLog();
   }
   function verVista(v) { $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === v)); window.scrollTo(0, 0); }
+
+  // ---------------------------------------------------------------- postular como kinesiólogo (dentro de la app)
+  const KN_ENV = "gg_kine_postulacion";
+  function abrirKine() {
+    irTab("perfil"); verVista("kine");
+    const ya = load(KN_ENV);
+    $("#kn-form").hidden = !!ya; $("#kn-hecho").hidden = !ya;
+    if (!$("#kn-nombre").value && ses && ses.n) $("#kn-nombre").value = ses.n;
+    if (!$("#kn-correo").value && ses && ses.e) $("#kn-correo").value = ses.e;
+  }
+  document.addEventListener("click", e => { if (e.target.closest("[data-kine]")) abrirKine(); });
+  $("#kn-back").onclick = () => verVista("perfil");
+  const knReg = () => { $("#kn-f-reg").hidden = !/titulado/.test($("#kn-titulo").value); };
+  $("#kn-titulo").onchange = knReg; knReg();
+  $("#kn-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const tel = $("#kn-tel").value.replace(/\D/g, "").replace(/^56/, "");
+    const err = (t, el) => { $("#kn-err").textContent = t; if (el) el.focus(); return false; };
+    if ($("#kn-nombre").value.trim().length < 3) return err("Escribe tu nombre y apellido.", $("#kn-nombre"));
+    if (!/^9\d{8}$/.test(tel)) return err("Escribe un celular chileno de 9 dígitos, por ejemplo 9 1234 5678.", $("#kn-tel"));
+    if (!$("#kn-ok").checked) return err("Necesitamos tu autorización para contactarte y mostrar tu perfil.", $("#kn-ok"));
+    if (!CFG.endpoint) return err("El registro no está disponible en este momento. Inténtalo más tarde.");
+    const datos = { nombre: $("#kn-nombre").value.trim(), telefono: "56" + tel, correo: $("#kn-correo").value.trim(), titulo: $("#kn-titulo").value, univ: $("#kn-univ").value.trim(),
+      registro: $("#kn-f-reg").hidden ? "" : $("#kn-reg").value.trim(), comunas: $("#kn-comunas").value.trim(),
+      servicios: $$("#kn-serv input:checked").map(x => x.value).join(", "), instagram: $("#kn-ig").value.trim(), mensaje: $("#kn-msg").value.trim(), origen: "app" };
+    const b = $("#kn-env"); b.disabled = true; b.textContent = "Enviando…"; err("");
+    let j = null;
+    try {
+      const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "kine_solicitud", datos }) });
+      j = await r.json();
+    } catch (x) { j = { ok: false, error: "red" }; }
+    b.disabled = false; b.textContent = "Enviar postulación";
+    if (j && j.ok) { save(KN_ENV, { t: Date.now() }); $("#kn-form").hidden = true; $("#kn-hecho").hidden = false; window.scrollTo(0, 0); return; }
+    const motivo = j && j.error;
+    if (motivo === "espera") { save(KN_ENV, { t: Date.now() }); $("#kn-form").hidden = true; $("#kn-hecho").hidden = false; return; }
+    err(motivo === "red" ? "Sin conexión. Revisa tu internet e inténtalo de nuevo."
+      : `No pudimos enviarla (código: ${motivo || "desconocido"}). Inténtalo más tarde.`);
+  });
   function abrirLog() {
     verVista("log"); renderLog();
     clearInterval(reloj); const tick = () => { if (!draft) return clearInterval(reloj); const t = Math.floor((Date.now() - draft.inicio) / 1000); $("#lg-clock").textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
