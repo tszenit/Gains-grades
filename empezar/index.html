@@ -188,7 +188,7 @@ h1:focus{outline:none}
 .ex li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .ex li:first-child{border-top:0}.ex span{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(13,14,17,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
-.tabs .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .tabs button{border:0;background:none;display:grid;justify-items:center;gap:4px;color:var(--dim);font-size:13px;font-weight:500;cursor:pointer;padding:6px 0}
 .tabs button[aria-selected=true]{color:var(--ink)} .tabs svg{width:24px;height:24px}
 .tabs[hidden]{display:none}
@@ -226,7 +226,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .exd .fallo{color:#ffb3c0}
 /* registro del entreno */
 .lg-top{display:flex;justify-content:space-between;align-items:center}
-.lg-top .ghost{height:40px;padding:0 16px}
+.lg-top{gap:10px}.lg-top .ghost{height:40px;padding:0 16px;white-space:nowrap;flex:none}
 .lg-t{margin:2px 0 0;font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
 .lgl{display:grid;gap:14px}
 .lx{border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:16px;display:grid;gap:10px}
@@ -264,10 +264,72 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .field textarea:focus{outline:none;border-color:var(--accent)}
 .coach pre{white-space:pre-wrap;margin:8px 0 0;font:400 13px/1.45 var(--font);color:var(--muted);max-height:260px;overflow:auto}
 .coach summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:500}
+/* rutinas propias */
+.modo2{display:grid;gap:10px}
+.modo2 button{text-align:left;border:1.5px solid var(--line2);background:var(--card2);border-radius:18px;padding:14px 16px;color:var(--ink);cursor:pointer;display:grid;gap:3px;font:inherit}
+.modo2 button b{font-weight:500;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.modo2 button small{color:var(--muted);font-size:13.5px;line-height:1.4}
+.modo2 button[aria-pressed=true]{border-color:var(--accent);background:linear-gradient(180deg,rgba(224,107,127,.14),rgba(224,107,127,.05))}
+.modo2 button[aria-pressed=true] b::after{content:"✓";color:#ffb3c0}
+.pl{display:grid;gap:8px}
+.pl-i{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;text-align:left;border:0;background:none;color:var(--ink);padding:6px 0;cursor:pointer;font:inherit}
+.pl-i b{display:block;font-weight:500;font-size:16px}.pl-i small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.pl-i .go{color:var(--dim);font-size:22px}
+.pl-c{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-weight:600;font-size:18px;color:rgba(255,255,255,.92);letter-spacing:-.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 24px -12px rgba(0,0,0,.8)}
+.pl-c.big{width:76px;height:76px;border-radius:16px;font-size:24px;flex:none}
+.re-head{display:flex;gap:14px;align-items:center}
+.re-n{flex:1;min-width:0;height:52px;border:0;border-bottom:1.5px solid var(--line2);background:none;color:var(--ink);font:500 24px var(--font);letter-spacing:-.02em;padding:0}
+.re-n:focus{outline:none;border-color:var(--accent)}
+.rl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rx{border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.rx-h{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 10px 12px 14px}
+.rx-h .num{color:var(--dim);font-size:14px;text-align:center;font-variant-numeric:tabular-nums}
+.rx-h b{display:block;font-weight:500;font-size:15.5px;line-height:1.3}
+.rx-h small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.35}
+.rx-o{display:flex;gap:2px}
+.rx-o button{width:34px;height:34px;border-radius:10px;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer}
+.rx-o button:hover{background:rgba(255,255,255,.06)}
+.rx-o button[aria-expanded=true]{background:rgba(255,255,255,.08);color:var(--ink)}
+.rx.ssl{border-bottom-left-radius:6px;border-bottom-right-radius:6px;margin-bottom:-4px;border-color:rgba(224,107,127,.4)}
+.rx.ssl+.rx{border-top-left-radius:6px;border-top-right-radius:6px;border-color:rgba(224,107,127,.4)}
+.rx-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 14px 14px;border-top:1px solid var(--line)}
+.rx-g label{display:grid;gap:6px;font-size:12.5px;color:var(--muted);font-weight:500;padding-top:10px}
+.rx-g .full{grid-column:1/-1}
+.rx-g input,.rx-g select{height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:500 15px var(--font);padding:0 10px;width:100%;min-width:0}
+.rx-g input:focus,.rx-g select:focus{outline:none;border-color:var(--accent)}
+.rx-g .rr{display:flex;gap:6px;align-items:center}.rx-g .rr input{text-align:center}
+.rx-g .chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);font-weight:400}
+.rx-g .chk input{width:20px;height:20px;accent-color:var(--accent)}
+.stp{display:grid;grid-template-columns:40px 1fr 40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);overflow:hidden}
+.stp button{border:0;background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.stp b{display:grid;place-items:center;font-weight:500;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.rx-del{grid-column:1/-1;justify-self:start;border:0;background:none;color:#ff8a9b;font-weight:500;font-size:14px;cursor:pointer;padding:2px 0}
+.tp{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:2px 7px;border-radius:6px;margin-right:6px;vertical-align:1px}
+.tp-c{background:rgba(143,180,255,.16);color:#b9cdff}.tp-a{background:rgba(111,211,154,.15);color:#9be3b6}
+.tp-p{background:rgba(255,196,110,.16);color:#ffd28a}.tp-k{background:rgba(224,107,127,.16);color:#ffb3c0}
+.bi-q{width:100%;height:50px;border-radius:99px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font:400 16px var(--font);padding:0 20px}
+.bi-q:focus{outline:none;border-color:var(--accent)}
+.bl{list-style:none;margin:0;padding:0;display:grid}
+.bl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.bl li:first-child{border-top:0}
+.bl b{display:block;font-weight:500;font-size:15.5px}.bl small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.4}
+.bl .add{width:42px;height:42px;border-radius:99px;border:1.5px solid var(--line2);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.bl .add[aria-pressed=true]{background:#6fd39a;border-color:#6fd39a;color:#0d0e11;font-size:17px}
+.bi-done{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom));z-index:3}
+.bi-done .btn{box-shadow:0 18px 40px -12px rgba(0,0,0,.9)}
+.ins{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ins li{display:grid;grid-template-columns:10px 1fr;gap:10px;font-size:14px;line-height:1.45;color:var(--muted)}
+.ins li::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:6px;background:#8fb4ff}
+.ins li.ok::before{background:#6fd39a}.ins li.warn::before{background:#ffc46e}.ins li.bad::before{background:#ff6b7f}
+.ins b{color:var(--ink);font-weight:500}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form2 .full{grid-column:1/-1}
+.form2 select,.form2 input{height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:400 15px var(--font);padding:0 12px;width:100%}
 @media (prefers-reduced-motion:reduce){.step,.orbit .sat{animation:none}.bar i{transition:none}}
 </style>
 <script src="../config.js"></script>
 <script src="motor.js"></script>
+<script src="biblioteca.js"></script>
 </head>
 <body>
 <div class="app">
@@ -675,6 +737,61 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         <button class="btn btn--text" type="button" id="lg-des">Descartar entreno</button>
         <p class="err" id="lg-err"></p>
       </div>
+      <div class="view" data-view="rutinas">
+        <div class="panel">
+          <h2>¿Qué rutina sigues?</h2>
+          <div class="modo2" id="modo">
+            <button type="button" data-modo="app" aria-pressed="true"><b>La que arma la app</b><small>Según tu carrera, tus pruebas y tu equipo. Sube series y peso cada semana.</small></button>
+            <button type="button" data-modo="propia" aria-pressed="false"><b>Mis rutinas</b><small>Tú eliges ejercicios, orden, series, reps y RIR o RPE. La app las analiza y las ajusta en semana de pruebas.</small></button>
+          </div>
+          <p class="tip" id="mr-warn" hidden></p>
+        </div>
+        <div class="panel">
+          <h2>Mis rutinas <span class="chip" id="mr-chip"></span></h2>
+          <div class="pl" id="mr-list"></div>
+          <button class="ghost" type="button" id="mr-new">＋ Nueva rutina</button>
+          <button class="btn btn--text" type="button" id="mr-copy" style="height:auto;padding:4px 0;justify-content:flex-start">Copiar la rutina de la app para editarla</button>
+        </div>
+        <div class="panel"><h2>Mi semana <span class="chip">Mis rutinas</span></h2><ul class="week" id="mr-sem"></ul><p class="tip">Elige los días dentro de cada rutina.</p></div>
+        <div class="panel">
+          <h2>Análisis de tu semana <span class="chip" id="an-chip"></span></h2>
+          <div class="vol" id="an-vol"></div>
+          <div class="legend" style="flex-wrap:wrap"><span><i style="background:var(--ink)"></i>Tus series</span><span><i style="background:rgba(111,211,154,.5)"></i>Rango útil</span><span><i style="background:#ff6b7f"></i>Máximo recuperable</span></div>
+          <ul class="ins" id="an-list"></ul>
+        </div>
+        <label class="sw"><span><b style="font-weight:500">Adaptar en semana de pruebas</b><br><small style="color:var(--muted)">Mitad de series y más lejos del fallo en básicos. Si lo apagas, entrenas igual.</small></span><input type="checkbox" id="ex-sw" checked></label>
+      </div>
+      <div class="view" data-view="rutina">
+        <div class="lg-top"><button class="ghost" type="button" id="re-back">‹ Rutinas</button><span class="chip" id="re-sum"></span></div>
+        <div class="re-head"><span class="pl-c big" id="re-cover"></span><input class="re-n" id="re-nombre" maxlength="40" placeholder="Nombre de la rutina" aria-label="Nombre de la rutina"></div>
+        <div style="display:grid;gap:8px"><p class="label" style="margin:0">Días</p><div class="seg wrap" id="re-dias"></div></div>
+        <div style="display:grid;gap:8px"><p class="label" style="margin:0">Medir intensidad con</p><div class="seg" id="re-sc"><button type="button" data-sc="rir">RIR</button><button type="button" data-sc="rpe">RPE</button></div>
+          <p class="tip"><b>RIR</b>: repeticiones que te quedan en reserva. <b>RPE</b>: esfuerzo de 1 a 10 (RPE 8 = RIR 2), el que más se usa en fuerza.</p></div>
+        <ul class="rl" id="re-list"></ul>
+        <button class="btn" type="button" id="re-add">＋ Agregar ejercicios</button>
+        <div class="panel"><h2>Análisis de esta rutina</h2><ul class="ins" id="re-ins"></ul></div>
+        <button class="ghost" type="button" id="re-dup">Duplicar rutina</button>
+        <button class="btn btn--text" type="button" id="re-del">Eliminar rutina</button>
+      </div>
+      <div class="view" data-view="biblio">
+        <div class="lg-top"><button class="ghost" type="button" id="bi-back">‹ Volver</button><span class="chip" id="bi-n"></span></div>
+        <h2 class="lg-t">Agregar ejercicios</h2>
+        <input class="bi-q" id="bi-q" type="search" placeholder="Busca: remo gironda, hip thrust, curl…" aria-label="Buscar ejercicio" autocomplete="off">
+        <div class="seg" id="bi-mus"></div>
+        <div class="seg" id="bi-tipo"></div>
+        <div class="seg" id="bi-imp"></div>
+        <ul class="bl" id="bi-list"></ul>
+        <details class="panel" id="bi-crear"><summary>¿No está? Crea tu ejercicio</summary>
+          <div class="form2" style="margin-top:12px">
+            <input class="full" id="cu-n" maxlength="50" placeholder="Nombre del ejercicio" aria-label="Nombre del ejercicio">
+            <select id="cu-m" aria-label="Músculo principal"></select>
+            <select id="cu-t" aria-label="Tipo"><option value="c">Compuesto</option><option value="a">Analítico</option><option value="p">Potencia</option><option value="k">Cardio</option></select>
+            <select class="full" id="cu-i" aria-label="Implemento"></select>
+            <button class="ghost full" type="button" id="cu-ok" style="align-self:stretch">Crear y agregar</button>
+          </div>
+        </details>
+        <div class="bi-done"><button class="btn" type="button" id="bi-ok">Listo</button></div>
+      </div>
       <div class="view" data-view="semestre">
         <div class="panel"><h2>Próximas evaluaciones</h2><ul class="week" id="ev-list"></ul></div>
         <div class="panel"><h2>Ramos <span class="chip" id="r-chip"></span></h2><ul class="week" id="r-list"></ul></div>
@@ -705,6 +822,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 
 <nav class="tabs" id="tabs" hidden aria-label="Secciones"><div class="in" role="tablist">
   <button type="button" role="tab" data-tab="entrenar" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>Entrenar</button>
+  <button type="button" role="tab" data-tab="rutinas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6.5h11M4 11.5h11M4 16.5h7"/><circle cx="17.5" cy="17" r="2.5"/><path d="M20 17V6.5l-2.5.8"/></svg>Rutinas</button>
   <button type="button" role="tab" data-tab="semestre" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Semestre</button>
   <button type="button" role="tab" data-tab="amigos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="3.5"/><path d="M2.5 19.5c.8-3 3.4-4.8 6.5-4.8s5.7 1.8 6.5 4.8"/><path d="M16 5.5a3.3 3.3 0 0 1 0 6.5M18.5 14.8c1.6.7 2.7 2.4 3 4.7"/></svg>Amigos</button>
   <button type="button" role="tab" data-tab="perfil" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c1.2-3.6 4.2-5.5 8-5.5s6.8 1.9 8 5.5"/></svg>Perfil</button>
@@ -732,7 +850,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   const st = Object.assign({ objetivo: "", impide: "", uso: [], conocio: "", exp: "", edad: "", frase1: "", frase2: "", uni: "", carrera: "", anio: "1", ramos: [], pruebas: [], lugar: "", equipo: null, equipoDe: "", nivel: "", prioridad: [], molestias: [], dias: "", min: "", interesPro: params.get("plan") === "pro", firmado: false }, load(KEY) || {});
   const keep = () => save(KEY, st);
   const G = window.GGMotor;
-  ["prioridad", "molestias", "uso", "ramos", "pruebas"].forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
+  ["prioridad", "molestias", "uso", "ramos", "pruebas", "rutinas", "ejPropios"].forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
+  if (!Array.isArray(st.diasPropios) || st.diasPropios.length !== 7) st.diasPropios = [null, null, null, null, null, null, null];
+  const LB = window.GGLib;
   let cur = 0;
 
   function show(i) {
@@ -870,17 +990,20 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   const coma = (x) => String(x).replace(".", ",");
   const rango = (a) => a[0] === a[1] ? coma(a[0]) : `${coma(a[0])}-${coma(a[1])}`;
-  const repsTxt = (e) => e.seg ? `${rango(e.reps)} s` : rango(e.reps);
+  const repsTxt = (e) => e.u === "min" ? `${rango(e.reps)} min` : e.seg || e.u === "seg" ? `${rango(e.reps)} s` : rango(e.reps);
+  const musN = (m) => G.M[m] ? G.M[m].n : LB.NOMBRE[m] || m;
+  const intTxt = (e) => !e.rir ? "" : e.sc === "rpe" ? `RPE ${coma(10 - e.rir[0])}${e.rir[0] === 0 ? " · al fallo" : ""}` : e.rir[1] === 0 ? "RIR 0 · al fallo" : `RIR ${rango(e.rir)}`;
   const rirTxt = (r) => r[1] === 0 ? "RIR 0 · al fallo" : `RIR ${rango(r)}`;
   function filaEj(e, larga) {
-    const extra = [G.M[e.m].n, e.rir ? (e.rir[1] === 0 ? `<span class="fallo">RIR 0 · al fallo</span>` : `RIR ${rango(e.rir)}`) : "", `descanso ${rango(e.descanso)} min`, e.ss ? "en superserie" : "", e.s ? "músculo estirado" : ""].filter(Boolean).join(" · ");
+    const it = intTxt(e);
+    const extra = [e.sc && e.t ? `<span class="tp tp-${e.t}">${LB.TIPO[e.t]}</span>${musN(e.m)}` : musN(e.m), it ? (e.rir[0] === 0 ? `<span class="fallo">${it}</span>` : it) : "", e.descanso[0] ? `descanso ${rango(e.descanso)} min` : "", e.ss ? "superserie con el siguiente" : "", e.s ? "músculo estirado" : "", e.nota ? esc(e.nota) : ""].filter(Boolean).join(" · ");
     return `<li><span class="n">${esc(e.n)}</span><span class="s">${e.series} × ${repsTxt(e)}</span>${larga ? `<small>${extra}</small>` : ""}</li>`;
   }
   // semana del bloque según la fecha de creación; semana de pruebas si hay evaluación esa semana
   function lunesDe(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
-  function semanaHoy(p) {
+  function semanaHoy(meso) {
     const ini = lunesDe(st.creado ? new Date(st.creado) : new Date()), hoy = lunesDe(new Date());
-    const n = Math.max(0, Math.round((hoy - ini) / 6048e5)), k = (n % p.g.meso) + 1;
+    const n = Math.max(0, Math.round((hoy - ini) / 6048e5)), k = (n % meso) + 1;
     const fin = new Date(hoy); fin.setDate(fin.getDate() + 7);
     const examen = st.pruebas.some(x => { const d = new Date(x.fecha + "T12:00:00"); return d >= hoy && d < fin; });
     return { k, examen };
@@ -974,24 +1097,53 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     st.nota = nota + (st.interesPro ? " Te avisaremos cuando salga Pro." : " Te avisaremos cuando salga la app."); keep();
   }
 
-  let wkSel = null, sesSel = null;
+  // ---------------------------------------------------------------- fuente del plan: app o rutinas propias
+  const exDe = (id) => LB.LIB[id] || st.ejPropios.find(x => x.id === id);
+  function sesionPropia(r, examen) {
+    const adapta = examen && st.examenAdapta !== false;
+    const ejs = r.ejs.map(x => {
+      const ex = exDe(x.id); if (!ex) return null;
+      let series = x.series, rir = x.int.t === "-" ? null : x.int.t === "rpe" ? Math.round((10 - x.int.v) * 2) / 2 : x.int.v;
+      if (adapta && ex.t !== "k") { series = Math.max(1, Math.round(series * .5)); if (rir !== null) rir = Math.max(rir, ex.t === "a" ? 1 : 3); }
+      return { id: x.id, n: ex.n, m: LB.principal(ex), t: ex.t, series, reps: x.reps.slice(), u: x.u, seg: x.u === "seg", rir: rir === null ? null : [rir, rir], sc: x.int.t, descanso: [x.desc, x.desc], nota: x.nota || "", ss: !!x.ss };
+    }).filter(Boolean);
+    return { nombre: r.nombre, ejs, min: minDe(ejs) };
+  }
+  function minDe(ejs) { return Math.round(5 + ejs.reduce((a, e) => a + (e.u === "min" ? e.series * e.reps[1] : e.series * ((e.u === "seg" ? e.reps[1] / 60 : .75) + (e.ss ? 0 : e.descanso[0]))), 0)); }
+  const rutinasActivas = () => st.diasPropios.some(id => id && st.rutinas.some(r => r.id === id));
+  function fuente() {
+    const p = plan();
+    if (st.modoRutina === "propia" && rutinasActivas()) {
+      const semana = DIAS.map((d, i) => { const k = st.rutinas.findIndex(r => r.id === st.diasPropios[i]); if (k < 0) return { d, w: "Descanso", m: 0, k: -1 }; const x = sesionPropia(st.rutinas[k], false); return { d, w: x.nombre, m: Math.max(1, x.min), k }; });
+      return { tipo: "propia", p, semana, meso: 1, hoy: semanaHoy(1), sesiones: (wk, ex) => st.rutinas.map(r => sesionPropia(r, ex)), opciones: [["n", "Mi rutina"], ["x", "Semana de pruebas"]] };
+    }
+    const g = p.g;
+    return { tipo: "app", p, semana: p.semana, meso: g.meso, hoy: semanaHoy(g.meso), sesiones: (wk, ex) => G.semanaDe(g, p.perfil, wk, ex),
+      opciones: Array.from({ length: g.meso }, (_, i) => [i + 1, g.meso === 5 && i === 4 ? "S5 · Descarga" : `Semana ${i + 1}`]).concat([["x", "Pruebas"]]) };
+  }
+  const wkNum = (f) => wkSel === "x" ? f.hoy.k : wkSel === "n" ? 1 : wkSel;
+
+  let wkSel = null, sesSel = null, modoVisto = null;
   function renderHome() {
-    const p = plan(), g = p.g, hoy = semanaHoy(p);
-    if (wkSel === null) wkSel = hoy.examen ? "x" : hoy.k;
-    const hoyIdx = (new Date().getDay() + 6) % 7, rot = p.semana.slice(hoyIdx).concat(p.semana.slice(0, hoyIdx)), prox = rot.find(x => x.m) || p.semana.find(x => x.m);
-    if (sesSel === null || !p.semana.some(x => x.k === sesSel)) sesSel = prox.k;
-    const dia = p.semana.find(x => x.k === sesSel);
-    const semana = G.semanaDe(g, p.perfil, wkSel === "x" ? hoy.k : wkSel, wkSel === "x"), s = semana[sesSel];
-    $(".today .k").textContent = hoy.examen ? "SEMANA DE PRUEBAS" : `SEMANA ${hoy.k} DE ${g.meso}`;
+    const f = fuente(), p = f.p, g = p.g, hoy = f.hoy;
+    if (modoVisto !== f.tipo) { wkSel = null; sesSel = null; modoVisto = f.tipo; }
+    if (wkSel === null) wkSel = hoy.examen ? "x" : f.tipo === "propia" ? "n" : hoy.k;
+    const hoyIdx = (new Date().getDay() + 6) % 7, rot = f.semana.slice(hoyIdx).concat(f.semana.slice(0, hoyIdx)), prox = rot.find(x => x.m) || f.semana.find(x => x.m);
+    if (sesSel === null || !f.semana.some(x => x.k === sesSel)) sesSel = prox.k;
+    const dia = f.semana.find(x => x.k === sesSel);
+    const semana = f.sesiones(wkNum(f), wkSel === "x"), s = semana[sesSel];
+    $(".today .k").textContent = f.tipo === "propia" ? (hoy.examen ? (st.examenAdapta !== false ? "SEMANA DE PRUEBAS · ADAPTADA" : "SEMANA DE PRUEBAS") : "MI RUTINA") : hoy.examen ? "SEMANA DE PRUEBAS" : `SEMANA ${hoy.k} DE ${g.meso}`;
     $("#t-tit").textContent = prox.w;
     const sp = semana[prox.k] || s;
-    $("#t-meta").textContent = `${prox.d === DIAS[hoyIdx] ? "Hoy" : prox.d} · ~${sp.min} min · ${sp.ejs.length} ejercicios`;
+    $("#t-meta").textContent = `${prox.d === DIAS[hoyIdx] ? "Hoy" : prox.d} · ~${sp.min} min · ${sp.ejs.length} ejercicio${sp.ejs.length === 1 ? "" : "s"}`;
     $("#e-chip").textContent = `${dia.d} · ${s.nombre}`;
-    const opts = Array.from({ length: g.meso }, (_, i) => [i + 1, g.meso === 5 && i === 4 ? "S5 · Descarga" : `Semana ${i + 1}`]).concat([["x", "Pruebas"]]);
-    $("#wk").innerHTML = opts.map(([v, t]) => `<button type="button" data-wk="${v}" aria-pressed="${String(v) === String(wkSel)}">${t}</button>`).join("");
-    $("#e-list").innerHTML = s.ejs.map(e => filaEj(e, true)).join("") + (s.potencia ? s.potencia.map(x => `<li class="pw"><span class="n">${esc(x.n)}</span><span class="s">${x.series} × ${rango(x.reps)}</span><small>Potencia · al inicio, antes de las pesas · ${esc(x.nota)}</small></li>`).join("") : "");
-    $("#e-tip").innerHTML = wkSel === "x" ? "<b>Semana de pruebas:</b> mitad de series y mismos pesos. Mantienes lo ganado y te queda tiempo para estudiar." : "<b>RIR</b> = repeticiones en reserva: RIR 2 es que podrías hacer 2 más. <b>Aislados y máquinas van al fallo (RIR 0):</b> son seguros y es donde más estímulo sacas. <b>Básicos con peso libre</b> se quedan a 1-3 del fallo: llegar al límite ahí casi no suma músculo y sí fatiga y riesgo.";
-    $("#week2").innerHTML = p.semana.map((x, i) => `<li class="${x.m ? "" : "rest"}${x.k === sesSel ? " sel" : ""}"${x.k >= 0 ? ` data-k="${x.k}"` : ""}><span class="d">${i === hoyIdx ? "Hoy" : x.d}</span><span class="w">${esc(x.w)}</span><span class="m">${x.m ? "~" + x.m + " min" : ""}</span></li>`).join("");
+    $("#wk").innerHTML = f.opciones.map(([v, t]) => `<button type="button" data-wk="${v}" aria-pressed="${String(v) === String(wkSel)}">${t}</button>`).join("");
+    $("#e-list").innerHTML = s.ejs.length ? s.ejs.map(e => filaEj(e, true)).join("") + (s.potencia ? s.potencia.map(x => `<li class="pw"><span class="n">${esc(x.n)}</span><span class="s">${x.series} × ${rango(x.reps)}</span><small>Potencia · al inicio, antes de las pesas · ${esc(x.nota)}</small></li>`).join("") : "")
+      : `<li><span class="n" style="color:var(--muted)!important">Esta rutina no tiene ejercicios. Agrégalos en Rutinas.</span><span></span></li>`;
+    $("#e-tip").innerHTML = wkSel === "x" ? (f.tipo === "propia" && st.examenAdapta === false ? "<b>Semana de pruebas:</b> elegiste entrenar igual. Si te falta tiempo, activa la adaptación en Rutinas." : "<b>Semana de pruebas:</b> mitad de series y mismos pesos. Mantienes lo ganado y te queda tiempo para estudiar.")
+      : f.tipo === "propia" ? "<b>Tu rutina, tus reglas.</b> Revisa el análisis en Rutinas: te avisa si un músculo queda corto, si te pasas de series o si un básico va al fallo."
+      : "<b>RIR</b> = repeticiones en reserva: RIR 2 es que podrías hacer 2 más. <b>Aislados y máquinas van al fallo (RIR 0):</b> son seguros y es donde más estímulo sacas. <b>Básicos con peso libre</b> se quedan a 1-3 del fallo: llegar al límite ahí casi no suma músculo y sí fatiga y riesgo.";
+    $("#week2").innerHTML = f.semana.map((x, i) => `<li class="${x.m ? "" : "rest"}${x.k === sesSel ? " sel" : ""}"${x.k >= 0 ? ` data-k="${x.k}"` : ""}><span class="d">${i === hoyIdx ? "Hoy" : x.d}</span><span class="w">${esc(x.w)}</span><span class="m">${x.m ? "~" + x.m + " min" : ""}</span></li>`).join("");
     const evs = st.pruebas.slice().sort((a, b) => a.fecha.localeCompare(b.fecha));
     $("#ev-list").innerHTML = evs.length ? evs.map(x => `<li><span class="d">${fechaCorta(x.fecha)}</span><span class="w">${esc(x.tipo)} · ${esc(x.ramo)}</span><span class="m"></span></li>`).join("") : `<li class="rest"><span class="d">—</span><span class="w">Sin evaluaciones todavía</span><span></span></li>`;
     $("#r-chip").textContent = st.ramos.length;
@@ -999,10 +1151,10 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     const fila = (a, b) => `<li><span class="d">${a}</span><span class="w">${esc(b)}</span><span></span></li>`;
     const mol = (st.molestias || []).filter(x => x !== "ninguna");
     $("#perfil").innerHTML = fila("Nombre", ses ? ses.n || ses.e : "Sin sesión") + fila("Correo", ses ? ses.e : "—") + fila("Universidad", st.uni) + fila("Carrera", `${st.carrera}, año ${st.anio}`)
-      + fila("Plan", `${p.dias} × ${p.min} min · carga ${p.c.txt.toLowerCase()}`) + fila("Nivel", NIVEL[g.nivel]) + fila("Prioridad", g.prioridad.map(m => G.M[m].n).join(", ") || "Equilibrado") + fila("Molestias", mol.length ? mol.map(x => ({ hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Muñeca", codo: "Codo" })[x] || x).join(", ") : "Ninguna");
+      + fila("Rutina", f.tipo === "propia" ? "Mis rutinas" : "La que arma la app") + fila("Plan", `${p.dias} × ${p.min} min · carga ${p.c.txt.toLowerCase()}`) + fila("Nivel", NIVEL[g.nivel]) + fila("Prioridad", g.prioridad.map(m => G.M[m].n).join(", ") || "Equilibrado") + fila("Molestias", mol.length ? mol.map(x => ({ hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Muñeca", codo: "Codo" })[x] || x).join(", ") : "Ninguna");
     $("#save-note").textContent = st.nota || "";
     if (!$("#eqg2").children.length) renderEquipo($("#eqg2"));
-    renderHist(); renderCoach();
+    renderHist(); renderCoach(); renderRutinas();
   }
   // ---------------------------------------------------------------- registro de entrenos
   const LOG = "gg_log_v1", DRAFT = "gg_draft_v1";
@@ -1016,7 +1168,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   const kgTxt = (s) => s.kg ? `${coma(s.kg)}×${s.reps}` : `${s.reps}`;
   // meta de la sesión: doble progresión sobre la vez anterior
   function meta(e, prev) {
-    const rir = e.rir[1] === 0 ? `<span class="f">hasta el fallo (RIR 0)</span>` : `dejando ${rango(e.rir)} en reserva`;
+    if (e.u === "min") return prev ? `<b>La vez pasada:</b> ${prev.sets.map(s => s.reps + " min").join(", ")}. Anota los minutos y qué tan duro fue (RPE).` : "<b>Cardio:</b> anota los minutos y qué tan duro fue (RPE de 6 a 10).";
+    const rir = !e.rir ? "con buena técnica" : e.rir[1] === 0 ? `<span class="f">hasta el fallo (${e.sc === "rpe" ? "RPE 10" : "RIR 0"})</span>` : e.sc === "rpe" ? `a RPE ${coma(10 - e.rir[0])}` : `dejando ${rango(e.rir)} en reserva`;
     if (!prev) return `<b>Primera vez:</b> elige un peso con el que hagas ${repsTxt(e)} ${e.seg ? "" : "reps "}${rir}. Ese será tu punto de partida.`;
     const top = e.reps[1], low = e.reps[0], kg = Math.max(...prev.sets.map(s => s.kg || 0));
     const hechas = prev.sets.map(s => s.reps).join(", ");
@@ -1028,9 +1181,11 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     return `<b>Supera tu marca:</b> la vez pasada ${prev.sets.map(kgTxt).join(", ")}. Mismo peso y al menos 1 rep más en alguna serie, ${rir}.`;
   }
   function empezar() {
-    const p = plan(), hoy = semanaHoy(p), wk = wkSel === "x" ? hoy.k : wkSel, ses = G.semanaDe(p.g, p.perfil, wk, wkSel === "x")[sesSel];
-    draft = { inicio: Date.now(), k: sesSel, wk: wkSel, nombre: ses.nombre, ejs: ses.ejs.map(e => ({ id: e.id, n: e.n, m: e.m, reps: e.reps, rir: e.rir, descanso: e.descanso, seg: !!e.seg, series: e.series,
-      sets: Array.from({ length: e.series }, () => ({ kg: "", reps: "", rir: String(e.rir[0]), ok: false })) })) };
+    const f = fuente(), ses = f.sesiones(wkNum(f), wkSel === "x")[sesSel];
+    if (!ses || !ses.ejs.length) { $("#t-meta").textContent = "Esta rutina no tiene ejercicios. Agrégalos en Rutinas."; return; }
+    draft = { inicio: Date.now(), k: sesSel, wk: wkSel, nombre: ses.nombre, ejs: ses.ejs.map(e => { const sc = e.sc === "rir" || !e.sc ? "rir" : "rpe", r0 = e.rir ? e.rir[0] : 2;
+      return { id: e.id, n: e.n, m: e.m, t: e.t, reps: e.reps, rir: e.rir, sc, scP: e.sc, descanso: e.descanso, seg: !!e.seg, u: e.u || (e.seg ? "seg" : "reps"), series: e.series, nota: e.nota || "",
+        sets: Array.from({ length: e.series }, () => ({ kg: "", reps: "", rir: String(sc === "rpe" ? 10 - r0 : r0), ok: false })) }; }) };
     save(DRAFT, draft); abrirLog();
   }
   function verVista(v) { $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === v)); window.scrollTo(0, 0); }
@@ -1040,7 +1195,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     tick(); reloj = setInterval(tick, 1000);
   }
   function renderLog() {
-    const wkt = draft.wk === "x" ? "SEMANA DE PRUEBAS" : `SEMANA ${draft.wk}`;
+    const wkt = draft.wk === "x" ? "SEMANA DE PRUEBAS" : draft.wk === "n" ? "MI RUTINA" : `SEMANA ${draft.wk}`;
     $("#lg-sub").textContent = `${wkt} · ${new Date(draft.inicio).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })}`;
     $("#lg-tit").textContent = draft.nombre; $("#lg-err").textContent = "";
     $("#lg-list").innerHTML = draft.ejs.map((e, i) => {
@@ -1049,10 +1204,11 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         return `<div class="lr${s.ok ? " ok" : ""}" data-i="${i}" data-j="${j}"><span class="sn">${j + 1}</span><span class="pv">${pv ? kgTxt(pv) : "—"}</span>`
           + `<input data-f="kg" inputmode="decimal" value="${esc(s.kg)}" placeholder="${pv && pv.kg ? coma(pv.kg) : "kg"}" aria-label="${esc(e.n)}, kilos serie ${j + 1}">`
           + `<input data-f="reps" inputmode="numeric" value="${esc(s.reps)}" placeholder="${pv ? pv.reps : e.seg ? "seg" : "reps"}" aria-label="${esc(e.n)}, ${e.seg ? "segundos" : "repeticiones"} serie ${j + 1}">`
-          + `<select data-f="rir" aria-label="${esc(e.n)}, RIR serie ${j + 1}">${[0, 1, 2, 3, 4, 5].map(r => `<option value="${r}"${String(s.rir) === String(r) ? " selected" : ""}>${r}</option>`).join("")}</select>`
+          + `<select data-f="rir" aria-label="${esc(e.n)}, ${e.sc === "rpe" ? "RPE" : "RIR"} serie ${j + 1}">${(e.sc === "rpe" ? [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10] : [0, 1, 2, 3, 4, 5]).map(r => `<option value="${r}"${String(s.rir) === String(r) ? " selected" : ""}>${coma(r)}</option>`).join("")}</select>`
           + `<button class="ck" type="button" data-ok aria-pressed="${s.ok}" aria-label="Serie ${j + 1} lista">✓</button></div>`; }).join("");
-      return `<section class="lx"><div class="lx-h"><b>${esc(e.n)}</b><span>${e.series} × ${repsTxt(e)} · ${rirTxt(e.rir)}</span></div><p class="lx-m">${meta(e, prev)}</p>`
-        + `<div class="lg"><div class="lh"><span>#</span><span>Anterior</span><span>kg</span><span>${e.seg ? "Seg" : "Reps"}</span><span>RIR</span><span></span></div>${rows}</div>`
+      const it = intTxt({ rir: e.rir, sc: e.scP || e.sc });
+      return `<section class="lx"><div class="lx-h"><b>${esc(e.n)}</b><span>${e.series} × ${repsTxt(e)}${it ? " · " + it : ""}</span></div><p class="lx-m">${meta(e, prev)}${e.nota ? `<br>📝 ${esc(e.nota)}` : ""}</p>`
+        + `<div class="lg"><div class="lh"><span>#</span><span>Anterior</span><span>kg</span><span>${e.u === "min" ? "Min" : e.u === "seg" || e.seg ? "Seg" : "Reps"}</span><span>${e.sc === "rpe" ? "RPE" : "RIR"}</span><span></span></div>${rows}</div>`
         + `<button class="lx-add" type="button" data-add="${i}">＋ Agregar serie</button></section>`;
     }).join("");
   }
@@ -1082,7 +1238,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   $("#rest-mas").onclick = () => { rfin = Math.max(rfin, Date.now()) + 30000; };
   $("#rest-no").onclick = () => { clearInterval(rt); $("#rest").hidden = true; };
   function terminar() {
-    const ejs = draft.ejs.map(e => ({ id: e.id, n: e.n, m: e.m, seg: e.seg, sets: e.sets.filter(s => num(s.reps) > 0).map(s => ({ kg: num(s.kg), reps: Math.round(num(s.reps)), rir: Number(s.rir) })) })).filter(e => e.sets.length);
+    const ejs = draft.ejs.map(e => ({ id: e.id, n: e.n, m: e.m, seg: e.seg, u: e.u, sets: e.sets.filter(s => num(s.reps) > 0).map(s => e.sc === "rpe" ? { kg: num(s.kg), reps: Math.round(num(s.reps)), rir: Math.max(0, 10 - Number(s.rir)), rpe: Number(s.rir) } : { kg: num(s.kg), reps: Math.round(num(s.reps)), rir: Number(s.rir) }) })).filter(e => e.sets.length);
     if (!ejs.length) { $("#lg-err").textContent = "Anota al menos una serie para guardar el entreno."; return; }
     // récords: mejor peso estimado (e1RM ajustado por RIR) frente a todo lo anterior
     const records = [];
@@ -1141,7 +1297,12 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     L.push(`- Molestias: ${mol.length ? mol.map(x => MOLN[x] || x).join(", ") : "ninguna"}`);
     if (g.prioridad.length) L.push(`- Quiero priorizar: ${g.prioridad.map(m => G.M[m].n).join(", ")}`);
     L.push("", "*Mi rutina*");
-    G.semanaDe(g, p.perfil, 1, false).forEach(s => L.push(`${s.nombre}: ${s.ejs.map(e => `${e.n} ${e.series}x${repsTxt(e)}`).join("; ")}`));
+    const f = fuente();
+    if (f.tipo === "propia") {
+      L[L.length - 1] = "*Mi rutina (armada por mí)*";
+      st.rutinas.forEach((r, k) => { const dd = f.semana.filter(x => x.k === k).map(x => x.d.slice(0, 3)).join(", "); if (!dd) return;
+        L.push(`${r.nombre} (${dd}): ${sesionPropia(r, false).ejs.map(e => `${e.n} ${e.series}x${repsTxt(e)}${intTxt(e) ? " " + intTxt(e) : ""}`).join("; ")}`); });
+    } else G.semanaDe(g, p.perfil, 1, false).forEach(s => L.push(`${s.nombre}: ${s.ejs.map(e => `${e.n} ${e.series}x${repsTxt(e)}`).join("; ")}`));
     const u = log[log.length - 1];
     if (u) { L.push("", `*Último entreno* (${fechaCorta(u.dia)}, ${u.nombre})`); u.ejs.slice(0, 6).forEach(e => L.push(`${e.n}: ${e.sets.map(s => `${s.kg ? coma(s.kg) + " kg × " : ""}${s.reps}${e.seg ? " s" : ""} @RIR ${s.rir}`).join(", ")}`)); }
     const extra = $("#coach-msg").value.trim(); if (extra) L.push("", extra);
@@ -1155,7 +1316,199 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   $("#wk").onclick = (e) => { const b = e.target.closest("[data-wk]"); if (!b) return; wkSel = b.dataset.wk === "x" ? "x" : Number(b.dataset.wk); renderHome(); };
   $("#week2").onclick = (e) => { const li = e.target.closest("[data-k]"); if (!li) return; sesSel = Number(li.dataset.k); renderHome(); const en = $("#entreno"); en.hidden = false; $("#ver-entreno").textContent = "Ocultar ejercicios"; en.scrollIntoView({ behavior: "smooth", block: "start" }); };
   $("#ver-entreno").onclick = () => { const e = $("#entreno"); e.hidden = !e.hidden; $("#ver-entreno").textContent = e.hidden ? "Ver ejercicios" : "Ocultar ejercicios"; };
-  $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); window.scrollTo(0, 0); });
+  // ---------------------------------------------------------------- rutinas propias (tipo playlist)
+  const nid = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const DESC = [0, .5, 1, 1.5, 2, 2.5, 3, 4, 5];
+  const snap = (x) => DESC.reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a, 2);
+  const escala = () => st.objetivo === "fuerza" ? "rpe" : "rir";
+  function defEj(ex, sc) {
+    const fuerza = st.objetivo === "fuerza"; let series = 3, reps = [8, 12], rir = 1, desc = 2, u = ex.u || "reps";
+    if (ex.t === "c") { reps = fuerza ? [3, 6] : [6, 10]; rir = LB.libre(ex) ? 2 : 1; desc = fuerza ? 3 : 2.5; }
+    else if (ex.t === "a") { reps = [10, 15]; rir = 0; desc = 1.5; }
+    else if (ex.t === "p") { reps = [3, 5]; rir = 3; desc = 2; }
+    else { rir = null; if (u === "min") { series = 1; reps = [20, 30]; desc = 0; } else if (u === "seg") { series = 6; reps = [20, 30]; desc = 1.5; } else { reps = [10, 15]; desc = 1; } }
+    if (u === "seg" && ex.t !== "k") reps = [30, 45];
+    const t = rir === null ? "-" : sc;
+    return { id: ex.id, series, reps, u, int: { t, v: t === "rpe" ? 10 - rir : rir === null ? 0 : rir }, desc, nota: "", ss: false };
+  }
+  const HUES = [350, 18, 38, 152, 172, 200, 222, 262, 288, 320];
+  function portada(r) {
+    let h = 0; for (const c of r.id) h = (h * 31 + c.charCodeAt(0)) >>> 0; const a = HUES[h % HUES.length];
+    const ini = (r.nombre || "R").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+    return { bg: `linear-gradient(140deg,hsl(${a} 55% 52%),hsl(${(a + 40) % 360} 60% 22%))`, ini: esc(ini || "R") };
+  }
+  const diasDe = (r) => st.diasPropios.map((id, i) => id === r.id ? DIAS[i].slice(0, 3) : null).filter(Boolean);
+  const resumenR = (r, corto) => { const x = sesionPropia(r, false), se = x.ejs.reduce((a, e) => a + e.series, 0); return corto ? `${se} series · ~${x.min} min` : `${x.ejs.length} ejercicio${x.ejs.length === 1 ? "" : "s"} · ${se} series · ~${x.min} min`; };
+  function volRutina(r) { const v = {}; r.ejs.forEach(x => { const ex = exDe(x.id); if (!ex || ex.t === "k") return; for (const [m, f] of Object.entries(ex.m)) v[m] = (v[m] || 0) + f * x.series; }); return v; }
+  const molUser = () => (st.molestias || []).filter(x => x !== "ninguna");
+  function analisisRutina(r, conNombre) {
+    const pre = conNombre ? `<b>${esc(r.nombre)}:</b> ` : "", ins = [], mol = molUser();
+    if (!r.ejs.length) return [["info", pre + "agrega ejercicios para empezar."]];
+    const v = volRutina(r);
+    for (const [m, x] of Object.entries(v)) if (G.M[m] && x > 11) ins.push(["warn", `${pre}${musN(m)} suma ${coma(x)} series en una sesión. Pasado ~10-11 por sesión el estímulo extra es poco: mueve algunas a otro día.`]);
+    r.ejs.forEach((x, i) => { const ex = exDe(x.id); if (!ex || ex.t !== "a") return; const m = LB.principal(ex);
+      const j = r.ejs.findIndex((y, k) => { const ey = exDe(y.id); return k > i && ey && ey.t === "c" && LB.principal(ey) === m; });
+      if (j > i) ins.push(["info", `${pre}${esc(ex.n)} va antes que ${esc(exDe(r.ejs[j].id).n)}. Los compuestos rinden más al principio, salvo que busques pre-fatiga.`]); });
+    r.ejs.forEach(x => { const ex = exDe(x.id); if (!ex) return;
+      if (x.int.t !== "-") { const rir = x.int.t === "rpe" ? 10 - x.int.v : x.int.v;
+        if (ex.t === "c" && LB.libre(ex) && rir <= 0) ins.push(["warn", `${pre}<b>${esc(ex.n)} al fallo.</b> En básicos con peso libre casi no suma músculo y sube el riesgo. Prueba ${x.int.t === "rpe" ? "RPE 8-9" : "RIR 1-2"}.`]);
+        if (ex.t === "a" && rir >= 3) ins.push(["info", `${pre}${esc(ex.n)} queda lejos del fallo. En analíticos puedes ir a ${x.int.t === "rpe" ? "RPE 9-10" : "RIR 0-1"}: es seguro y estimula más.`]); }
+      if (ex.t !== "k" && x.u === "reps" && x.reps[1] > 30) ins.push(["info", `${pre}${esc(ex.n)} pasa de 30 reps. Sube el peso para quedar entre 5 y 30.`]);
+      if (x.reps[0] > x.reps[1]) ins.push(["warn", `${pre}${esc(ex.n)}: el mínimo de reps es mayor que el máximo.`]);
+      if (x.series > 6) ins.push(["info", `${pre}${esc(ex.n)} tiene ${x.series} series. Sobre 5-6 conviene repartirlas en otro ejercicio o día.`]);
+      const choque = (ex.ev || []).filter(z => mol.includes(z));
+      if (choque.length) { const alt = G.E.find(e => e.m[LB.principal(ex)] === 1 && e.t === ex.t && !e.ev.some(z => mol.includes(z)));
+        ins.push(["warn", `${pre}${esc(ex.n)} suele cargar ${choque.map(z => (MOLN[z] || z).toLowerCase()).join(" y ")}.${alt ? ` Una opción más amable: ${esc(alt.n)}.` : ""}`]); } });
+    const t = sesionPropia(r, false).min;
+    if (st.min && t > Number(st.min) + 10) ins.push(["warn", `${pre}dura ~${t} min y dijiste que tienes ${st.min}. Quita series, baja descansos o usa superseries.`]);
+    return ins;
+  }
+  function analisisSemana() {
+    const dias = st.diasPropios.map(id => st.rutinas.find(r => r.id === id)).filter(Boolean), vol = {}, freq = {}, ins = [];
+    dias.forEach(r => { const v = volRutina(r); for (const [m, x] of Object.entries(v)) { vol[m] = (vol[m] || 0) + x; if (x >= 2) freq[m] = (freq[m] || 0) + 1; } });
+    if (!dias.length) ins.push(["info", "Asigna tus rutinas a días de la semana para ver el análisis completo."]);
+    else {
+      const ok = [];
+      G.ORDEN.forEach(m => { const L = G.M[m], v = Math.round((vol[m] || 0) * 2) / 2;
+        if (v > L.mrv) ins.push(["bad", `<b>${L.n}: ${coma(v)} series.</b> Sobre lo que se recupera bien (MRV ≈ ${L.mrv}). Baja hacia ${L.mav[0]}-${L.mav[1]}.`]);
+        else if (v >= L.mev[0] && v > 0) ok.push(L.n);
+        else if (L.mev[0] >= 6) ins.push(["warn", v ? `<b>${L.n}: ${coma(v)} series.</b> Bajo el mínimo que suele dar resultados (MEV ≈ ${L.mev[0]}). Suma unas ${Math.ceil(L.mev[0] - v)}.` : `<b>${L.n}: no lo entrenas.</b> Con ${L.mev[0]}-${L.mev[1]} series a la semana ya crece.`]);
+        if (v >= 6 && (freq[m] || 0) === 1) ins.push(["info", `<b>${L.n}</b> va en un solo día. Repartirlo en 2 días suele rendir más con las mismas series.`]); });
+      if (ok.length) ins.push(["ok", `<b>En rango:</b> ${ok.join(", ")}.`]);
+      [...new Set(dias)].forEach(r => analisisRutina(r, true).forEach(x => ins.push(x)));
+    }
+    const o = { bad: 0, warn: 1, info: 2, ok: 3 };
+    return { vol, ins: ins.sort((a, b) => o[a[0]] - o[b[0]]), dias: dias.length };
+  }
+  const insHTML = (ins) => ins.length ? ins.map(([t, x]) => `<li class="${t}"><span>${x}</span></li>`).join("") : `<li class="ok"><span><b>Todo en orden.</b> Sin alertas para esta rutina.</span></li>`;
+  function renderRutinas() {
+    const propia = st.modoRutina === "propia";
+    $$("#modo [data-modo]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.modo === "propia") === propia)));
+    const w = $("#mr-warn"); w.hidden = !(propia && !rutinasActivas());
+    w.innerHTML = st.rutinas.length ? "<b>Asigna al menos una rutina a un día</b> para usarla. Mientras, sigues la de la app." : "<b>Crea tu primera rutina</b> para usarla. Mientras, sigues la de la app.";
+    $("#mr-chip").textContent = st.rutinas.length || "Ninguna";
+    $("#mr-list").innerHTML = st.rutinas.map(r => { const c = portada(r), d = diasDe(r);
+      return `<button class="pl-i" type="button" data-r="${r.id}"><span class="pl-c" style="background:${c.bg}">${c.ini}</span><span><b>${esc(r.nombre)}</b><small>${resumenR(r)}</small><small>${d.length ? d.join(" · ") : "Sin día asignado"}</small></span><span class="go">›</span></button>`; }).join("")
+      || `<p class="tip">Arma rutinas como playlists: eliges los ejercicios, el orden, las series, las reps y la intensidad.</p>`;
+    $("#mr-sem").innerHTML = DIAS.map((d, i) => { const r = st.rutinas.find(x => x.id === st.diasPropios[i]);
+      return `<li class="${r ? "" : "rest"}"${r ? ` data-r="${r.id}"` : ""}><span class="d">${d}</span><span class="w">${r ? esc(r.nombre) : "Descanso"}</span><span class="m">${r ? "~" + sesionPropia(r, false).min + " min" : ""}</span></li>`; }).join("");
+    const a = analisisSemana();
+    $("#an-chip").textContent = a.dias ? `${a.dias} día${a.dias === 1 ? "" : "s"}` : "Sin días";
+    $("#an-vol").innerHTML = G.ORDEN.map(m => { const L = G.M[m], v = Math.round((a.vol[m] || 0) * 2) / 2, top = Math.max(L.mrv * 1.12, v + 1), pc = (x) => Math.min(100, x / top * 100).toFixed(1);
+      return `<div class="r"><span>${L.n.replace(" y sóleo", "")}</span><span class="b"><i class="z" style="left:${pc(L.mev[0])}%;width:${(pc(L.mav[1]) - pc(L.mev[0])).toFixed(1)}%"></i><i class="f" style="width:${pc(v)}%"></i><i class="mk" style="left:${pc(L.mrv)}%"></i></span><span>${coma(v)}</span></div>`; }).join("");
+    $("#an-list").innerHTML = insHTML(a.ins);
+    $("#ex-sw").checked = st.examenAdapta !== false;
+  }
+  function irTab(t) { $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x.dataset.tab === t))); }
+  $("#modo").onclick = (e) => { const b = e.target.closest("[data-modo]"); if (!b) return; st.modoRutina = b.dataset.modo; keep(); renderHome(); };
+  $("#ex-sw").onchange = () => { st.examenAdapta = $("#ex-sw").checked; keep(); renderHome(); };
+  $("#mr-list").onclick = (e) => { const b = e.target.closest("[data-r]"); if (b) abrirEditor(b.dataset.r); };
+  $("#mr-sem").onclick = (e) => { const b = e.target.closest("[data-r]"); if (b) abrirEditor(b.dataset.r); };
+  $("#mr-new").onclick = () => { const r = { id: nid("r"), nombre: `Rutina ${st.rutinas.length + 1}`, sc: escala(), ejs: [] }; st.rutinas.push(r); keep(); abrirEditor(r.id); setTimeout(() => { $("#re-nombre").focus(); $("#re-nombre").select(); }, 50); };
+  $("#mr-copy").onclick = () => {
+    const p = plan(), ses = G.semanaDe(p.g, p.perfil, 1, false), sc = escala();
+    const nuevas = ses.map(x => ({ id: nid("r"), nombre: x.nombre, sc, ejs: x.ejs.map(e => ({ id: e.id, series: e.series, reps: e.reps.slice(), u: e.seg ? "seg" : "reps", int: { t: sc, v: sc === "rpe" ? 10 - e.rir[0] : e.rir[0] }, desc: snap((e.descanso[0] + e.descanso[1]) / 2), nota: "", ss: !!e.ss })) }));
+    st.rutinas.push(...nuevas); st.diasPropios = p.semana.map(x => x.k >= 0 ? nuevas[x.k].id : null); st.modoRutina = "propia"; keep(); renderHome();
+    $("#mr-list").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  // editor de una rutina
+  let edId = null; const abiertos = new WeakSet();
+  const rutina = () => st.rutinas.find(r => r.id === edId);
+  function abrirEditor(id) { edId = id; irTab("rutinas"); verVista("rutina"); renderEditor(); }
+  const opcInt = (t) => t === "rpe" ? [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10].map(v => [v, v === 10 ? "10 · fallo" : coma(v)]) : [0, 1, 2, 3, 4, 5].map(v => [v, v === 0 ? "0 · fallo" : String(v)]);
+  function cabeza(x, i, n) {
+    const ex = exDe(x.id) || { n: "Ejercicio eliminado", t: "a", m: {} }, sx = sesionPropia({ nombre: "", ejs: [x] }, false).ejs[0] || {};
+    const it = sx.rir ? intTxt(sx) : "";
+    return `<span class="num">${i + 1}</span><div><b>${esc(ex.n)}</b><small><span class="tp tp-${ex.t}">${LB.TIPO[ex.t]}</span>${x.series} × ${repsTxt(x)}${it ? " · " + it : ""}${x.desc ? ` · ${coma(x.desc)} min` : ""}${x.ss ? " · superserie" : ""}</small></div>`
+      + `<div class="rx-o"><button type="button" data-mv="-1" aria-label="Subir"${i === 0 ? " disabled" : ""}>↑</button><button type="button" data-mv="1" aria-label="Bajar"${i === n - 1 ? " disabled" : ""}>↓</button><button type="button" data-ed aria-expanded="${abiertos.has(x)}" aria-label="Editar">✎</button></div>`;
+  }
+  function cuerpo(x) {
+    const ints = x.int.t === "-" ? "" : opcInt(x.int.t).map(([v, t]) => `<option value="${v}"${Number(x.int.v) === v ? " selected" : ""}>${t}</option>`).join("");
+    return `<label>Series<div class="stp"><button type="button" data-st="-1" aria-label="Menos series">−</button><b>${x.series}</b><button type="button" data-st="1" aria-label="Más series">+</button></div></label>`
+      + `<label>Descanso<select data-f="desc">${DESC.map(d => `<option value="${d}"${x.desc === d ? " selected" : ""}>${d ? coma(d) + " min" : "Sin descanso"}</option>`).join("")}</select></label>`
+      + `<label class="full">Rango<div class="rr"><input data-f="r0" inputmode="numeric" value="${x.reps[0]}" aria-label="Mínimo"><span>a</span><input data-f="r1" inputmode="numeric" value="${x.reps[1]}" aria-label="Máximo"><select data-f="u" aria-label="Unidad">${[["reps", "reps"], ["seg", "seg"], ["min", "min"]].map(([v, t]) => `<option value="${v}"${x.u === v ? " selected" : ""}>${t}</option>`).join("")}</select></div></label>`
+      + `<label class="full">Intensidad<div class="rr"><select data-f="it" aria-label="Escala">${[["rir", "RIR"], ["rpe", "RPE"], ["-", "Sin medir"]].map(([v, t]) => `<option value="${v}"${x.int.t === v ? " selected" : ""}>${t}</option>`).join("")}</select>${ints ? `<select data-f="iv" aria-label="Valor">${ints}</select>` : ""}</div></label>`
+      + `<label class="full">Nota<input data-f="nota" maxlength="80" value="${esc(x.nota || "")}" placeholder="Ej.: 3 s al bajar, agarre cerrado"></label>`
+      + `<label class="chk full"><input type="checkbox" data-f="ss"${x.ss ? " checked" : ""}>Superserie con el siguiente</label>`
+      + `<button type="button" class="rx-del" data-del>Quitar de la rutina</button>`;
+  }
+  function renderEditor() {
+    const r = rutina(); if (!r) { verVista("rutinas"); renderRutinas(); return; }
+    const c = portada(r); $("#re-cover").style.background = c.bg; $("#re-cover").innerHTML = c.ini;
+    if (document.activeElement !== $("#re-nombre")) $("#re-nombre").value = r.nombre;
+    $("#re-sum").textContent = resumenR(r, true);
+    $("#re-dias").innerHTML = DIAS.map((d, i) => { const otro = st.diasPropios[i] && st.diasPropios[i] !== r.id ? st.rutinas.find(x => x.id === st.diasPropios[i]) : null;
+      return `<button type="button" data-d="${i}" aria-pressed="${st.diasPropios[i] === r.id}" title="${otro ? "Ahora: " + esc(otro.nombre) : ""}">${d.slice(0, 3)}</button>`; }).join("");
+    $$("#re-sc [data-sc]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sc === (r.sc || "rir"))));
+    $("#re-list").innerHTML = r.ejs.map((x, i) => `<li class="rx${x.ss && i < r.ejs.length - 1 ? " ssl" : ""}" data-i="${i}"><div class="rx-h">${cabeza(x, i, r.ejs.length)}</div><div class="rx-g"${abiertos.has(x) ? "" : " hidden"}>${cuerpo(x)}</div></li>`).join("")
+      || `<li><p class="tip" style="padding:6px 2px">Tu rutina está vacía. Agrega ejercicios: los puedes ordenar y editar uno por uno.</p></li>`;
+    $("#re-ins").innerHTML = insHTML(analisisRutina(r, false));
+  }
+  const filaR = (i) => { const r = rutina(), li = $(`#re-list .rx[data-i="${i}"]`); if (li) { $(".rx-h", li).innerHTML = cabeza(r.ejs[i], i, r.ejs.length); } $("#re-sum").textContent = resumenR(r, true); $("#re-ins").innerHTML = insHTML(analisisRutina(r, false)); };
+  $("#re-nombre").addEventListener("input", () => { const r = rutina(); r.nombre = $("#re-nombre").value.trim() || "Sin nombre"; keep(); const c = portada(r); $("#re-cover").innerHTML = c.ini; });
+  $("#re-dias").onclick = (e) => { const b = e.target.closest("[data-d]"); if (!b) return; const i = Number(b.dataset.d), r = rutina(); st.diasPropios[i] = st.diasPropios[i] === r.id ? null : r.id; keep(); renderEditor(); };
+  $("#re-sc").onclick = (e) => { const b = e.target.closest("[data-sc]"); if (!b) return; const r = rutina(), sc = b.dataset.sc; if ((r.sc || "rir") === sc) return;
+    r.sc = sc; r.ejs.forEach(x => { if (x.int.t === "-" || x.int.t === sc) return; x.int = sc === "rpe" ? { t: "rpe", v: Math.min(10, Math.max(6, 10 - x.int.v)) } : { t: "rir", v: Math.min(5, Math.max(0, Math.round(10 - x.int.v))) }; }); keep(); renderEditor(); };
+  $("#re-list").addEventListener("click", (e) => {
+    const li = e.target.closest(".rx"); if (!li) return; const r = rutina(), i = Number(li.dataset.i), x = r.ejs[i];
+    const mv = e.target.closest("[data-mv]"), ed = e.target.closest("[data-ed]"), stp = e.target.closest("[data-st]"), del = e.target.closest("[data-del]");
+    if (mv) { const j = i + Number(mv.dataset.mv); if (j < 0 || j >= r.ejs.length) return; [r.ejs[i], r.ejs[j]] = [r.ejs[j], r.ejs[i]]; keep(); renderEditor(); return; }
+    if (ed) { abiertos.has(x) ? abiertos.delete(x) : abiertos.add(x); renderEditor(); return; }
+    if (stp) { x.series = Math.max(1, Math.min(10, x.series + Number(stp.dataset.st))); keep(); $(".stp b", li).textContent = x.series; filaR(i); return; }
+    if (del) { r.ejs.splice(i, 1); keep(); renderEditor(); }
+  });
+  $("#re-list").addEventListener("change", (e) => {
+    const li = e.target.closest(".rx"), f = e.target.dataset.f; if (!li || !f) return; const r = rutina(), i = Number(li.dataset.i), x = r.ejs[i], v = e.target.value;
+    if (f === "desc") x.desc = Number(v);
+    else if (f === "r0" || f === "r1") { const n = Math.max(1, Math.min(600, Math.round(num(v)) || 1)); x.reps[f === "r0" ? 0 : 1] = n; e.target.value = n; }
+    else if (f === "u") { x.u = v; if (v === "min" && x.reps[1] > 120) x.reps = [20, 30]; }
+    else if (f === "it") { const old = x.int; x.int = v === "-" ? { t: "-", v: 0 } : v === "rpe" ? { t: "rpe", v: old.t === "rir" ? Math.min(10, Math.max(6, 10 - old.v)) : 8 } : { t: "rir", v: old.t === "rpe" ? Math.min(5, Math.max(0, Math.round(10 - old.v))) : 2 };
+      keep(); $(".rx-g", li).innerHTML = cuerpo(x); filaR(i); return; }
+    else if (f === "iv") x.int.v = Number(v);
+    else if (f === "ss") { x.ss = e.target.checked; keep(); renderEditor(); return; }
+    else if (f === "nota") x.nota = v.trim();
+    keep(); filaR(i);
+  });
+  $("#re-list").addEventListener("input", (e) => { if (e.target.dataset.f === "nota") { const li = e.target.closest(".rx"); rutina().ejs[Number(li.dataset.i)].nota = e.target.value.trim(); keep(); } });
+  $("#re-back").onclick = () => { verVista("rutinas"); renderHome(); };
+  $("#re-dup").onclick = () => { const r = rutina(), c = JSON.parse(JSON.stringify(r)); c.id = nid("r"); c.nombre = (r.nombre + " (copia)").slice(0, 40); st.rutinas.push(c); keep(); abrirEditor(c.id); };
+  $("#re-del").onclick = () => { const b = $("#re-del"); if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Toca otra vez para eliminar"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Eliminar rutina"; }, 3000); return; }
+    delete b.dataset.sure; b.textContent = "Eliminar rutina"; st.rutinas = st.rutinas.filter(r => r.id !== edId); st.diasPropios = st.diasPropios.map(id => id === edId ? null : id); keep(); edId = null; verVista("rutinas"); renderHome(); };
+
+  // biblioteca de ejercicios
+  const filtro = { q: "", mus: "", tipo: "", imp: "" };
+  const MUSF = ["", "pecho", "espalda", "deltoides", "biceps", "triceps", "antebrazo", "cuadriceps", "isquios", "gluteos", "aductores", "gemelos", "trapecio", "core", "cardio"];
+  function chips(box, key, opts) { box.innerHTML = opts.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${filtro[key] === v}">${t}</button>`).join(""); box.onclick = (e) => { const b = e.target.closest("[data-v]"); if (!b) return; filtro[key] = filtro[key] === b.dataset.v && b.dataset.v ? "" : b.dataset.v; renderBiblio(); }; }
+  function renderBiblio() {
+    const r = rutina(); if (!r) return;
+    chips($("#bi-mus"), "mus", MUSF.map(m => [m, m ? LB.NOMBRE[m] : "Todos"]));
+    chips($("#bi-tipo"), "tipo", [["", "Todos los tipos"], ["c", "Compuesto"], ["a", "Analítico"], ["p", "Potencia"], ["k", "Cardio"]]);
+    chips($("#bi-imp"), "imp", [["", "Todo implemento"]].concat(Object.entries(LB.IMP)));
+    const lista = LB.buscar(LB.todos(st.ejPropios), filtro.q, filtro.mus, filtro.tipo, filtro.imp), en = new Set(r.ejs.map(x => x.id)), N = 150;
+    $("#bi-list").innerHTML = lista.slice(0, N).map(ex => { const sec = Object.keys(ex.m).filter(k => ex.m[k] < 1 && k !== "cardio").map(k => LB.NOMBRE[k]);
+      return `<li><div><b>${esc(ex.n)}</b><small><span class="tp tp-${ex.t}">${LB.TIPO[ex.t]}</span>${LB.IMP[ex.imp] || ""} · ${LB.NOMBRE[LB.principal(ex)] || ""}${sec.length ? " + " + sec.join(", ") : ""}</small></div><button class="add" type="button" data-add="${ex.id}" aria-pressed="${en.has(ex.id)}" aria-label="${en.has(ex.id) ? "Quitar" : "Agregar"} ${esc(ex.n)}">${en.has(ex.id) ? "✓" : "＋"}</button></li>`; }).join("")
+      + (lista.length > N ? `<li><small>Mostrando ${N} de ${lista.length}. Usa el buscador o los filtros.</small></li>` : "")
+      + (!lista.length ? `<li><small>No encontramos «${esc(filtro.q)}». Créalo abajo en un toque.</small></li>` : "");
+    $("#bi-n").textContent = `${r.ejs.length} en la rutina`;
+    $("#bi-ok").textContent = r.ejs.length ? `Listo · ${r.ejs.length} ejercicio${r.ejs.length === 1 ? "" : "s"}` : "Listo";
+    if (filtro.mus) $("#cu-m").value = filtro.mus; if (filtro.tipo) $("#cu-t").value = filtro.tipo; if (filtro.imp) $("#cu-i").value = filtro.imp;
+    if (!lista.length) { $("#bi-crear").open = true; $("#cu-n").value = filtro.q; }
+  }
+  $("#re-add").onclick = () => { verVista("biblio"); filtro.q = ""; $("#bi-q").value = "";
+    $("#cu-m").innerHTML = Object.entries(LB.NOMBRE).map(([v, t]) => `<option value="${v}">${t}</option>`).join(""); $("#cu-i").innerHTML = Object.entries(LB.IMP).map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+    renderBiblio(); };
+  let bt = null; $("#bi-q").addEventListener("input", () => { clearTimeout(bt); bt = setTimeout(() => { filtro.q = $("#bi-q").value; renderBiblio(); }, 120); });
+  $("#bi-list").onclick = (e) => { const b = e.target.closest("[data-add]"); if (!b) return; const r = rutina(), id = b.dataset.add, k = r.ejs.map(x => x.id).lastIndexOf(id);
+    if (k >= 0) r.ejs.splice(k, 1); else r.ejs.push(defEj(exDe(id), r.sc || "rir")); keep();
+    b.setAttribute("aria-pressed", String(k < 0)); b.textContent = k < 0 ? "✓" : "＋"; $("#bi-n").textContent = `${r.ejs.length} en la rutina`; $("#bi-ok").textContent = r.ejs.length ? `Listo · ${r.ejs.length} ejercicio${r.ejs.length === 1 ? "" : "s"}` : "Listo"; };
+  $("#cu-ok").onclick = () => { const n = $("#cu-n").value.trim(); if (!n) { $("#cu-n").focus(); return; }
+    const m = $("#cu-m").value, t = $("#cu-t").value, ex = { id: nid("u"), n: n.slice(0, 50), m: { [m]: 1 }, t: m === "cardio" ? "k" : t, imp: $("#cu-i").value, u: t === "k" || m === "cardio" ? "min" : "reps", propio: 1 };
+    st.ejPropios.push(ex); const r = rutina(); r.ejs.push(defEj(ex, r.sc || "rir")); keep(); $("#cu-n").value = ""; $("#bi-crear").open = false; filtro.q = n; $("#bi-q").value = n; renderBiblio(); };
+  const volverEditor = () => { verVista("rutina"); renderEditor(); };
+  $("#bi-ok").onclick = volverEditor; $("#bi-back").onclick = volverEditor;
+
+  $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") renderRutinas(); window.scrollTo(0, 0); });
   $$("[data-goto]").forEach(b => b.onclick = () => go(b.dataset.goto));
   $("#invitar").onclick = async () => { const url = location.href.replace(/empezar\/?.*$/, ""); try { if (navigator.share) await navigator.share({ title: "Gains & Grades", text: "Entrenemos sin descuidar la U:", url }); else { await navigator.clipboard.writeText(url); $("#inv-msg").textContent = "Link copiado. Pégalo en el grupo de tu carrera."; } } catch (e) {} };
   $("#rehacer").onclick = () => go("objetivo");
