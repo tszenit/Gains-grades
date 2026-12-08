@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es" data-type="software" data-radius="round" data-buttons="arrow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crea tu cuenta · Gains &amp; Grades</title>
+<meta name="description" content="Crea tu cuenta de Gains &amp; Grades con Google y arma tu semestre y tu rutina en dos minutos.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f0eb">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../assets/system.css">
+<style>
+:root {
+  --p-bg: #f6f0eb; --p-surface: #ebe0d9; --p-ink: #2c2325; --p-muted: #6a5d5e;
+  --p-accent: #9a3c4c; --p-accent-ink: #ffffff; --p-action: #9a3c4c; --p-action-ink: #ffffff;
+  --p-inv-bg: #2c2325; --p-inv-surface: #382f31; --p-inv-ink: #f6f0eb; --p-inv-muted: #a39b99;
+  --p-inv-accent: #f6f0eb; --p-inv-accent-ink: #2c2325; --p-inv-action: #f6f0eb; --p-inv-action-ink: #2c2325;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --display-weight: 400; --display-tracking: -0.035em;
+}
+html { background: var(--bg); }
+.step h1:focus { outline: none; }
+body { min-height: 100svh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); }
+.ob-top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.ob-top .wrap { height: 64px; display: flex; align-items: center; gap: var(--s-5); }
+.ob-top .nav__logo { flex: none; }
+.ob-back { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+.ob-back[hidden] { display: none; }
+.ob-progress { flex: 1; height: 6px; border-radius: 999px; background: var(--p-surface); overflow: hidden; }
+.ob-progress i { display: block; height: 100%; width: var(--k, 0%); background: var(--action); border-radius: inherit; transition: width .35s var(--ease, ease); }
+.ob-main { flex: 1; display: flex; }
+.ob-main > .wrap { display: flex; flex-direction: column; padding-block: var(--s-8) var(--s-8); max-width: 640px; }
+.step { display: none; flex-direction: column; gap: var(--s-5); animation: ob-in .35s var(--ease, ease); }
+.step.is-on { display: flex; }
+@keyframes ob-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .step { animation: none; } .ob-progress i { transition: none; } }
+.step h1 { font: var(--display-weight) clamp(34px, 3vw + 18px, 52px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); margin: 0; }
+.step .lead { font-size: var(--t-lead); color: var(--muted); margin: 0; max-width: 46ch; }
+.opts { display: grid; gap: var(--s-3); margin: var(--s-3) 0 0; padding: 0; list-style: none; }
+.opts--2 { grid-template-columns: 1fr 1fr; }
+.opts--days { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.opt { position: relative; display: flex; align-items: center; gap: var(--s-4); width: 100%; text-align: left; padding: var(--s-5); min-height: 64px; border-radius: var(--r-lg); border: 1px solid var(--line); background: #fff; color: var(--ink); font: 500 var(--t-body)/1.35 var(--font-text); cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.opt:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.opt:active { transform: translateY(0); }
+.opt[aria-pressed="true"] { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); background: #fbf5f6; }
+.opt small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+.opt .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--p-surface); flex: none; font-size: 20px; }
+.opts--days .opt { justify-content: center; padding: 0; min-height: 52px; border-radius: 14px; }
+.field label { display: block; font-size: var(--t-small); font-weight: 500; margin-bottom: var(--s-2); }
+.field input, .field select { width: 100%; height: 48px; padding: 0 var(--s-4); border-radius: 12px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font: 400 16px var(--font-text); }
+.field input:focus, .field select:focus { outline: 2px solid var(--action); outline-offset: 1px; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.list { display: grid; gap: var(--s-3); }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) 140px 44px; gap: var(--s-3); align-items: end; }
+.item--ev { grid-template-columns: minmax(0, 1fr) 130px 150px 44px; }
+.rm { height: 48px; width: 44px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; font-size: 18px; }
+.add { align-self: flex-start; }
+.ob-foot { display: flex; gap: var(--s-4); align-items: center; margin-top: var(--s-6); flex-wrap: wrap; }
+.ob-foot .btn--primary { min-width: 200px; }
+.ob-err { color: #9a1f2f; font-size: var(--t-small); min-height: 20px; margin: 0; }
+.gbtn-wrap { min-height: 48px; margin-top: var(--s-3); }
+.ob-note { font-size: var(--t-small); color: var(--muted); max-width: 52ch; margin: 0; }
+.panel-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-6); display: grid; gap: var(--s-4); }
+.load { display: flex; align-items: center; gap: var(--s-4); }
+.load__meter { flex: 1; height: 10px; border-radius: 999px; background: var(--p-surface); overflow: hidden; }
+.load__meter i { display: block; height: 100%; width: var(--k); background: var(--action); border-radius: inherit; }
+.load b { font-weight: 500; font-size: var(--t-lead); }
+.week { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.week li { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--s-4); padding: var(--s-3) 0; border-top: 1px solid var(--line); align-items: baseline; }
+.week li:first-child { border-top: 0; }
+.week .d { color: var(--muted); font-size: var(--t-small); }
+.week .w { font-weight: 500; }
+.week .m { color: var(--muted); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+.week .rest .w { font-weight: 400; color: var(--muted); }
+.tag { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: #f3e4e7; color: #7d2f3d; font-size: 13px; font-weight: 500; }
+.hello { display: flex; align-items: center; gap: var(--s-3); }
+.hello img { width: 40px; height: 40px; border-radius: 50%; }
+@media (max-width: 639px) {
+  .ob-main > .wrap { padding-block: var(--s-6) var(--s-8); }
+  .opts--2, .row-2 { grid-template-columns: 1fr; }
+  .opts--days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .item { grid-template-columns: minmax(0, 1fr) 110px 44px; }
+  .item--ev { grid-template-columns: 1fr 1fr; }
+  .item--ev .field:first-child { grid-column: 1 / -1; }
+  .ob-foot .btn { width: 100%; }
+  .week li { grid-template-columns: 76px minmax(0, 1fr) auto; }
+}
+</style>
+<script src="../config.js"></script>
+</head>
+<body>
+<header class="ob-top">
+  <div class="wrap">
+    <button class="ob-back" type="button" aria-label="Volver" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <a class="nav__logo" href="../"><span class="mark" data-mark="dots" aria-hidden="true"></span>Gains &amp; Grades</a>
+    <div class="ob-progress" role="progressbar" aria-label="Avance del registro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  </div>
+</header>
+
+<main class="ob-main" id="entrar">
+  <div class="wrap">
+
+    <!-- 0. Google -->
+    <section class="step is-on" data-step="google" aria-labelledby="s0">
+      <h1 id="s0">Crea tu cuenta gratis</h1>
+      <p class="lead">Entra con Google y en dos minutos armamos tu semestre y tu rutina. Si ya tienes cuenta, entras con el mismo botón.</p>
+      <div class="gbtn-wrap" id="gbtn"></div>
+      <p class="ob-err" id="gerr" role="status"></p>
+      <p class="ob-note">Solo usamos tu nombre y tu correo para crear tu cuenta. Al continuar aceptas los <a class="link" href="../terminos.html">Términos</a> y la <a class="link" href="../privacidad.html">Privacidad</a>.</p>
+    </section>
+
+    <!-- 1. Objetivo -->
+    <section class="step" data-step="objetivo" aria-labelledby="s1">
+      <div class="hello" id="hello"></div>
+      <h1 id="s1">¿Para qué quieres entrenar?</h1>
+      <p class="lead">Elige un modo. Lo puedes cambiar cuando quieras.</p>
+      <ul class="opts" data-pick="modo">
+        <li><button class="opt" type="button" data-v="salud"><span class="ico" aria-hidden="true">🌿</span><span>Por salud<small>Moverme, dormir mejor y no lesionarme</small></span></button></li>
+        <li><button class="opt" type="button" data-v="serio"><span class="ico" aria-hidden="true">💪</span><span>En serio<small>Ganar fuerza y músculo con sobrecarga progresiva</small></span></button></li>
+        <li><button class="opt" type="button" data-v="competir"><span class="ico" aria-hidden="true">🏆</span><span>Para competir<small>Bloques hacia una fecha de competencia</small></span></button></li>
+      </ul>
+      <p class="ob-err" data-err></p>
+    </section>
+
+    <!-- 2. Universidad -->
+    <section class="step" data-step="u" aria-labelledby="s2">
+      <h1 id="s2">¿Dónde y qué estudias?</h1>
+      <p class="lead">Con tu carrera estimamos cuánto tiempo te deja el semestre.</p>
+      <div class="field"><label for="f-uni">Universidad</label><input id="f-uni" list="unis" autocomplete="off" placeholder="Escribe y elige de la lista"></div>
+      <div class="row-2">
+        <div class="field"><label for="f-carrera">Carrera</label><input id="f-carrera" list="carreras" autocomplete="off"></div>
+        <div class="field"><label for="f-anio">Año</label><select id="f-anio"><option value="1">1.er año</option><option value="2">2.º año</option><option value="3">3.er año</option><option value="4">4.º año</option><option value="5">5.º año</option><option value="6">6.º año o más</option></select></div>
+      </div>
+      <p class="ob-err" data-err></p>
+    </section>
+
+    <!-- 3. Ramos -->
+    <section class="step" data-step="ramos" aria-labelledby="s3">
+      <h1 id="s3">Agrega tus ramos</h1>
+      <p class="lead">El nombre y cuántas horas a la semana le dedicas fuera de clases.</p>
+      <div class="list" id="ramos"></div>
+      <button class="btn btn--secondary add" type="button" id="add-ramo">Agregar otro ramo</button>
+      <p class="ob-err" data-err></p>
+    </section>
+
+    <!-- 4. Pruebas -->
+    <section class="step" data-step="pruebas" aria-labelledby="s4">
+      <h1 id="s4">¿Cuándo son tus próximas evaluaciones?</h1>
+      <p class="lead">Con esto ajustamos tu rutina en semana de pruebas. Puedes saltarte este paso y agregarlas después.</p>
+      <div class="list" id="pruebas"></div>
+      <button class="btn btn--secondary add" type="button" id="add-prueba">Agregar evaluación</button>
+      <p class="ob-err" data-err></p>
+    </section>
+
+    <!-- 5. Entrenamiento -->
+    <section class="step" data-step="entreno" aria-labelledby="s5">
+      <h1 id="s5">Tu entrenamiento</h1>
+      <p class="lead">Experiencia, dónde entrenas y cuánto tiempo quieres.</p>
+      <p class="t-label">Experiencia</p>
+      <ul class="opts opts--2" data-pick="exp">
+        <li><button class="opt" type="button" data-v="0">Nunca he entrenado</button></li>
+        <li><button class="opt" type="button" data-v="1">Principiante</button></li>
+        <li><button class="opt" type="button" data-v="2">Intermedio</button></li>
+        <li><button class="opt" type="button" data-v="3">Avanzado</button></li>
+      </ul>
+      <p class="t-label">Dónde entrenas</p>
+      <ul class="opts opts--2" data-pick="lugar">
+        <li><button class="opt" type="button" data-v="casa">En casa</button></li>
+        <li><button class="opt" type="button" data-v="u">Gimnasio de la U</button></li>
+        <li><button class="opt" type="button" data-v="comercial">Gimnasio comercial</button></li>
+        <li><button class="opt" type="button" data-v="calistenia">Calistenia</button></li>
+      </ul>
+      <p class="t-label">Días por semana que quieres entrenar</p>
+      <ul class="opts opts--days" data-pick="dias">
+        <li><button class="opt" type="button" data-v="1">1</button></li><li><button class="opt" type="button" data-v="2">2</button></li><li><button class="opt" type="button" data-v="3">3</button></li><li><button class="opt" type="button" data-v="4">4</button></li><li><button class="opt" type="button" data-v="5">5</button></li><li><button class="opt" type="button" data-v="6">6</button></li><li><button class="opt" type="button" data-v="7">7</button></li>
+      </ul>
+      <p class="t-label">Minutos por sesión</p>
+      <ul class="opts opts--2" data-pick="min">
+        <li><button class="opt" type="button" data-v="30">30 min</button></li>
+        <li><button class="opt" type="button" data-v="45">45 min</button></li>
+        <li><button class="opt" type="button" data-v="60">60 min</button></li>
+        <li><button class="opt" type="button" data-v="90">90 min</button></li>
+      </ul>
+      <p class="ob-err" data-err></p>
+    </section>
+
+    <!-- 6. Resultado -->
+    <section class="step" data-step="plan" aria-labelledby="s6">
+      <h1 id="s6">Tu semana, ajustada a tu carrera</h1>
+      <div class="panel-card">
+        <p class="t-label">Carga de tu semestre</p>
+        <div class="load"><div class="load__meter"><i id="load-k"></i></div><b id="load-txt"></b></div>
+        <p id="load-why" style="margin:0"></p>
+      </div>
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><p class="t-label" style="margin:0">Semana normal</p><span class="tag" id="plan-tag"></span></div>
+        <ul class="week" id="week"></ul>
+      </div>
+      <div class="panel-card" id="exam-card" hidden>
+        <p class="t-label">Semana de pruebas</p>
+        <p id="exam-txt" style="margin:0"></p>
+      </div>
+      <p class="ob-note">Esta es una primera estimación. Con Pro, la IA ajusta tu rutina cada semana según tus pruebas y tu progreso.</p>
+    </section>
+
+    <!-- 7. Listo -->
+    <section class="step" data-step="listo" aria-labelledby="s7">
+      <h1 id="s7">Tu cuenta quedó creada</h1>
+      <p class="lead" id="done-txt"></p>
+      <div class="panel-card">
+        <p class="t-label">Lo que guardamos</p>
+        <ul class="week" id="summary"></ul>
+      </div>
+      <p class="ob-note" id="save-note"></p>
+      <div class="ob-foot"><a class="btn btn--secondary" href="../">Volver al inicio</a><button class="btn btn--secondary" type="button" id="logout">Cerrar sesión</button></div>
+    </section>
+
+    <div class="ob-foot" id="nav-foot" hidden>
+      <button class="btn btn--primary" type="button" id="next">Continuar</button>
+      <button class="link" type="button" id="skip" hidden style="background:none;border:0;cursor:pointer;font:inherit">Saltar este paso</button>
+    </div>
+  </div>
+</main>
+
+<datalist id="unis">
+  <option value="Pontificia Universidad Católica de Chile"><option value="Universidad de Chile"><option value="Universidad de Santiago de Chile"><option value="Universidad Técnica Federico Santa María"><option value="Universidad de Concepción"><option value="Pontificia Universidad Católica de Valparaíso"><option value="Universidad Adolfo Ibáñez"><option value="Universidad de los Andes"><option value="Universidad del Desarrollo"><option value="Universidad Diego Portales"><option value="Universidad Andrés Bello"><option value="Universidad Alberto Hurtado"><option value="Universidad Mayor"><option value="Universidad San Sebastián"><option value="Universidad Finis Terrae"><option value="Universidad Central de Chile"><option value="Universidad Autónoma de Chile"><option value="Universidad Austral de Chile"><option value="Universidad de Valparaíso"><option value="Universidad de Talca"><option value="Universidad de La Frontera"><option value="Universidad Católica del Norte"><option value="Universidad Católica de la Santísima Concepción"><option value="Universidad Católica de Temuco"><option value="Universidad Católica del Maule"><option value="Universidad del Bío-Bío"><option value="Universidad de Antofagasta"><option value="Universidad de La Serena"><option value="Universidad de Atacama"><option value="Universidad de Tarapacá"><option value="Universidad Arturo Prat"><option value="Universidad de Los Lagos"><option value="Universidad de Magallanes"><option value="Universidad de Aysén"><option value="Universidad de O'Higgins"><option value="Universidad Tecnológica Metropolitana"><option value="Universidad Metropolitana de Ciencias de la Educación"><option value="Universidad Católica Silva Henríquez"><option value="Universidad de Las Américas"><option value="Universidad Santo Tomás"><option value="Universidad Bernardo O'Higgins"><option value="Universidad Gabriela Mistral"><option value="Universidad de Viña del Mar"><option value="Duoc UC"><option value="INACAP">
+</datalist>
+<datalist id="carreras">
+  <option value="Medicina"><option value="Ingeniería Civil"><option value="Ingeniería Comercial"><option value="Derecho"><option value="Arquitectura"><option value="Odontología"><option value="Enfermería"><option value="Kinesiología"><option value="Nutrición y Dietética"><option value="Química y Farmacia"><option value="Psicología"><option value="Diseño"><option value="Periodismo"><option value="Pedagogía"><option value="Licenciatura en Ciencias"><option value="College"><option value="Biología"><option value="Bioquímica"><option value="Física"><option value="Matemática"><option value="Ingeniería en Computación"><option value="Agronomía"><option value="Medicina Veterinaria"><option value="Contador Auditor"><option value="Sociología"><option value="Trabajo Social"><option value="Música"><option value="Actuación">
+</datalist>
+
+<script>
+(() => {
+  const CFG = window.GG_CONFIG || {};
+  const KEY = "gg_perfil_v1", SES = "gg_ses_v1";
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const params = new URLSearchParams(location.search);
+  const ORDER = ["google", "objetivo", "u", "ramos", "pruebas", "entreno", "plan", "listo"];
+  const load = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let ses = load(SES);
+  if (ses && ses.exp && ses.exp < Date.now()) ses = null;
+  const st = Object.assign({ modo: "", uni: "", carrera: "", anio: "1", ramos: [], pruebas: [], exp: "", lugar: "", dias: "", min: "", interesPro: false }, load(KEY) || {});
+  if (params.get("plan") === "pro") st.interesPro = true;
+  let cur = 0;
+
+  // ---------- pasos
+  function show(i) {
+    cur = Math.max(0, Math.min(ORDER.length - 1, i));
+    const name = ORDER[cur];
+    $$(".step").forEach(s => s.classList.toggle("is-on", s.dataset.step === name));
+    const k = Math.round((cur / (ORDER.length - 1)) * 100);
+    $(".ob-progress i").style.setProperty("--k", k + "%"); $(".ob-progress").setAttribute("aria-valuenow", k);
+    $(".ob-back").hidden = cur <= 1 || name === "listo";
+    $("#nav-foot").hidden = name === "google" || name === "listo";
+    $("#skip").hidden = name !== "pruebas";
+    $("#next").textContent = name === "plan" ? "Guardar mi plan" : "Continuar";
+    if (name === "ramos" && !st.ramos.length) { addRamo(); addRamo(); }
+    if (name === "pruebas") renderPruebas();
+    if (name === "plan") renderPlan();
+    $$(".step.is-on [data-err]").forEach(e => e.textContent = "");
+    window.scrollTo(0, 0);
+    const h = $(".step.is-on h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+  }
+  const err = (msg) => { const e = $(".step.is-on [data-err]"); if (e) e.textContent = msg; return false; };
+
+  // ---------- opciones (una por grupo)
+  $$("[data-pick]").forEach(ul => {
+    const key = ul.dataset.pick;
+    ul.addEventListener("click", ev => {
+      const b = ev.target.closest(".opt"); if (!b) return;
+      st[key] = b.dataset.v; paintPicks(); save(KEY, st);
+      if (key === "modo") setTimeout(() => next(), 180);
+    });
+  });
+  function paintPicks() { $$("[data-pick]").forEach(ul => $$(".opt", ul).forEach(b => b.setAttribute("aria-pressed", String(st[ul.dataset.pick] === b.dataset.v)))); }
+
+  // ---------- ramos
+  const HORAS = [["2", "1 a 2 h"], ["4", "3 a 4 h"], ["6", "5 a 6 h"], ["9", "7 h o más"]];
+  function addRamo(r = { nombre: "", horas: "4" }) { st.ramos.push(r); renderRamos(); }
+  function renderRamos() {
+    const box = $("#ramos"); box.innerHTML = "";
+    st.ramos.forEach((r, i) => {
+      const row = document.createElement("div"); row.className = "item";
+      row.innerHTML = `<div class="field"><label for="r-n${i}">Ramo ${i + 1}</label><input id="r-n${i}" value="${esc(r.nombre)}" placeholder="Ej.: Cálculo II"></div>
+        <div class="field"><label for="r-h${i}">Horas extra</label><select id="r-h${i}">${HORAS.map(([v, t]) => `<option value="${v}"${r.horas === v ? " selected" : ""}>${t}</option>`).join("")}</select></div>
+        <button class="rm" type="button" aria-label="Quitar ramo ${i + 1}">×</button>`;
+      $("input", row).addEventListener("input", e => { r.nombre = e.target.value; save(KEY, st); });
+      $("select", row).addEventListener("change", e => { r.horas = e.target.value; save(KEY, st); });
+      $(".rm", row).addEventListener("click", () => { st.ramos.splice(i, 1); renderRamos(); save(KEY, st); });
+      box.appendChild(row);
+    });
+  }
+  $("#add-ramo").addEventListener("click", () => { addRamo(); const ins = $$("#ramos input"); ins[ins.length - 1].focus(); });
+
+  // ---------- pruebas
+  const TIPOS = ["Prueba", "Control", "Examen", "Entrega"];
+  function renderPruebas() {
+    const box = $("#pruebas"); box.innerHTML = "";
+    const nombres = st.ramos.map(r => r.nombre.trim()).filter(Boolean);
+    st.pruebas.forEach((p, i) => {
+      const row = document.createElement("div"); row.className = "item item--ev";
+      row.innerHTML = `<div class="field"><label for="p-r${i}">Ramo</label><select id="p-r${i}">${nombres.map(n => `<option${p.ramo === n ? " selected" : ""}>${esc(n)}</option>`).join("") || "<option>Sin ramos</option>"}</select></div>
+        <div class="field"><label for="p-t${i}">Tipo</label><select id="p-t${i}">${TIPOS.map(t => `<option${p.tipo === t ? " selected" : ""}>${t}</option>`).join("")}</select></div>
+        <div class="field"><label for="p-f${i}">Fecha</label><input id="p-f${i}" type="date" value="${esc(p.fecha)}"></div>
+        <button class="rm" type="button" aria-label="Quitar evaluación ${i + 1}">×</button>`;
+      const [sr, stp] = $$("select", row);
+      if (!p.ramo) p.ramo = sr.value;
+      sr.addEventListener("change", e => { p.ramo = e.target.value; save(KEY, st); });
+      stp.addEventListener("change", e => { p.tipo = e.target.value; save(KEY, st); });
+      $("input", row).addEventListener("change", e => { p.fecha = e.target.value; save(KEY, st); });
+      $(".rm", row).addEventListener("click", () => { st.pruebas.splice(i, 1); renderPruebas(); save(KEY, st); });
+      box.appendChild(row);
+    });
+  }
+  $("#add-prueba").addEventListener("click", () => { st.pruebas.push({ ramo: "", tipo: "Prueba", fecha: "" }); renderPruebas(); });
+
+  // ---------- validación y avance
+  function valid(name) {
+    if (name === "objetivo" && !st.modo) return err("Elige un modo para seguir.");
+    if (name === "u") {
+      st.uni = $("#f-uni").value.trim(); st.carrera = $("#f-carrera").value.trim(); st.anio = $("#f-anio").value; save(KEY, st);
+      if (!st.uni) return err("Escribe tu universidad.");
+      if (!st.carrera) return err("Escribe tu carrera.");
+    }
+    if (name === "ramos") {
+      st.ramos = st.ramos.filter(r => r.nombre.trim()); save(KEY, st); renderRamos();
+      if (!st.ramos.length) { addRamo(); return err("Agrega al menos un ramo."); }
+    }
+    if (name === "pruebas") { st.pruebas = st.pruebas.filter(p => p.fecha); save(KEY, st); }
+    if (name === "entreno") {
+      if (st.exp === "") return err("Elige tu experiencia.");
+      if (!st.lugar) return err("Elige dónde entrenas.");
+      if (!st.dias) return err("Elige cuántos días quieres entrenar.");
+      if (!st.min) return err("Elige los minutos por sesión.");
+    }
+    return true;
+  }
+  function next() { const name = ORDER[cur]; if (!valid(name)) return; if (name === "plan") return finish(); show(cur + 1); }
+  $("#next").addEventListener("click", next);
+  $("#skip").addEventListener("click", () => { st.pruebas = []; save(KEY, st); show(cur + 1); });
+  $(".ob-back").addEventListener("click", () => show(cur - 1));
+
+  // ---------- carga y plan (primera estimación; la IA completa llega con Pro)
+  const PESADAS = /medicina|odontolog|ingenier[ií]a civil|arquitectura|qu[ií]mica y farmacia|enfermer|derecho|veterinaria|bioqu[ií]mica|f[ií]sica|matem[aá]tica/i;
+  const MEDIAS = /ingenier|kinesiolog|nutrici|biolog|college|licenciatura|psicolog|dise[nñ]o|agronom|contador|computaci/i;
+  function carga() {
+    const base = PESADAS.test(st.carrera) ? 3 : MEDIAS.test(st.carrera) ? 2 : 1.5;
+    const horas = st.ramos.reduce((a, r) => a + Number(r.horas || 0), 0);
+    const score = base + st.ramos.length * 0.35 + horas / 10;   // 6 ramos con 4 h en Ingeniería Civil: 3 + 2.1 + 2.4 = 7.5
+    const nivel = score >= 7 ? 3 : score >= 5.5 ? 2 : score >= 4 ? 1 : 0;
+    return { score, horas, nivel, txt: ["Baja", "Media", "Alta", "Muy alta"][nivel], cap: [6, 5, 4, 3][nivel], capMin: [90, 75, 60, 50][nivel] };
+  }
+  const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+  const PATRON = { 1: [2], 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 4, 5], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
+  const SPLITS = {
+    salud: n => Array.from({ length: n }, (_, i) => ["Cuerpo completo A", "Cuerpo completo B", "Cardio y movilidad"][i % 3]),
+    serio: n => ({ 1: ["Cuerpo completo"], 2: ["Cuerpo completo A", "Cuerpo completo B"], 3: ["Cuerpo completo A", "Cuerpo completo B", "Cuerpo completo C"], 4: ["Torso", "Pierna", "Torso", "Pierna"], 5: ["Torso", "Pierna", "Empuje", "Tirón", "Pierna"], 6: ["Empuje", "Tirón", "Pierna", "Empuje", "Tirón", "Pierna"] })[Math.min(n, 6)],
+    competir: n => ({ 1: ["Sentadilla, banca y peso muerto"], 2: ["Sentadilla y banca", "Peso muerto y banca"], 3: ["Sentadilla", "Banca", "Peso muerto"], 4: ["Sentadilla", "Banca", "Peso muerto", "Banca, volumen"], 5: ["Sentadilla", "Banca", "Peso muerto", "Sentadilla, técnica", "Banca, volumen"], 6: ["Sentadilla", "Banca", "Peso muerto", "Sentadilla, técnica", "Banca, volumen", "Accesorios"] })[Math.min(n, 6)]
+  };
+  function plan() {
+    const c = carga();
+    const quiere = Number(st.dias), dias = Math.min(quiere, c.cap), min = Math.min(Number(st.min), c.capMin);
+    const nombres = (SPLITS[st.modo] || SPLITS.salud)(dias);
+    const idx = PATRON[dias], semana = DIAS.map((d, i) => { const k = idx.indexOf(i); return k >= 0 ? { d, w: nombres[k] || nombres[nombres.length - 1], m: min } : { d, w: "Descanso", m: 0 }; });
+    const examDias = Math.max(1, dias - 1), examMin = Math.max(30, Math.round(min * 0.75 / 5) * 5);
+    return { c, quiere, dias, min, semana, examDias, examMin };
+  }
+  function renderPlan() {
+    const p = plan();
+    $("#load-k").style.setProperty("--k", Math.min(100, Math.round(p.c.score / 9 * 100)) + "%");
+    $("#load-txt").textContent = p.c.txt;
+    const recorte = p.dias < p.quiere ? ` Pediste ${p.quiere} días; te proponemos ${p.dias} para que no se te junte con el estudio.` : "";
+    $("#load-why").textContent = `${st.carrera}, ${st.ramos.length} ramo${st.ramos.length === 1 ? "" : "s"} y unas ${p.c.horas} horas de estudio fuera de clases a la semana.${recorte}`;
+    $("#plan-tag").textContent = `${p.dias} entrenos de ${p.min} min`;
+    $("#week").innerHTML = p.semana.map(x => `<li class="${x.m ? "" : "rest"}"><span class="d">${x.d}</span><span class="w">${x.w}</span><span class="m">${x.m ? x.m + " min" : ""}</span></li>`).join("");
+    const prox = st.pruebas.filter(x => x.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+    $("#exam-card").hidden = false;
+    $("#exam-txt").textContent = (prox ? `Tu próxima evaluación es ${prox.tipo.toLowerCase()} de ${prox.ramo} el ${fecha(prox.fecha)}. ` : "") + `En semana de pruebas bajamos a ${p.examDias} entreno${p.examDias === 1 ? "" : "s"} de ${p.examMin} min y no entrenas el día de la evaluación.`;
+  }
+  const fecha = (iso) => { const d = new Date(iso + "T12:00:00"); return isNaN(d) ? iso : d.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" }); };
+
+  // ---------- guardar
+  async function finish() {
+    const p = plan();
+    st.plan = { dias: p.dias, min: p.min, carga: p.c.txt, semana: p.semana };
+    st.creado = st.creado || new Date().toISOString();
+    save(KEY, st);
+    let nota = "Tu perfil quedó guardado en este navegador.";
+    if (CFG.endpoint && ses && ses.t) {
+      try {
+        const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "registro", credential: ses.t, perfil: st }) });
+        const j = await r.json(); nota = j && j.ok ? "Tu perfil quedó guardado en tu cuenta." : nota;
+      } catch (e) { /* queda en el navegador */ }
+    }
+    $("#save-note").textContent = nota + (st.interesPro ? " Te avisaremos por correo cuando salga Pro." : " Te avisaremos por correo cuando salga la app.");
+    $("#done-txt").textContent = `Listo${ses && ses.n ? ", " + ses.n : ""}. Ya tienes tu semana armada para ${st.carrera}.`;
+    const fila = (a, b) => `<li><span class="d">${a}</span><span class="w">${esc(b)}</span><span></span></li>`;
+    $("#summary").innerHTML = fila("Modo", { salud: "Por salud", serio: "En serio", competir: "Para competir" }[st.modo]) + fila("Universidad", st.uni) + fila("Carrera", `${st.carrera}, año ${st.anio}`) + fila("Ramos", st.ramos.map(r => r.nombre).join(", ")) + fila("Evaluaciones", st.pruebas.length ? String(st.pruebas.length) : "Ninguna por ahora") + fila("Plan", `${p.dias} × ${p.min} min, carga ${p.c.txt.toLowerCase()}`);
+    show(ORDER.indexOf("listo"));
+  }
+
+  // ---------- Google
+  const jwt = (t) => { try { const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return {}; } };
+  function alEntrar(resp) {
+    const c = jwt(resp.credential);
+    ses = { t: resp.credential, e: String(c.email || "").toLowerCase(), n: c.given_name || c.name || "", f: c.picture || "", exp: (c.exp || 0) * 1000 };
+    save(SES, ses); saludo(); show(st.plan ? ORDER.indexOf("plan") : 1);
+  }
+  function saludo() { if (!ses) return; $("#hello").innerHTML = (ses.f ? `<img src="${esc(ses.f)}" alt="" referrerpolicy="no-referrer">` : "") + `<span>Hola, ${esc(ses.n || ses.e)}</span>`; }
+  function cargarGIS() {
+    if (!CFG.clientId) { $("#gerr").textContent = "Falta configurar el ID de Google en config.js."; return; }
+    const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+    sc.onload = () => {
+      google.accounts.id.initialize({ client_id: CFG.clientId, callback: alEntrar, ux_mode: "popup", auto_select: false, cancel_on_tap_outside: true });
+      google.accounts.id.renderButton($("#gbtn"), { theme: "filled_black", size: "large", text: "continue_with", shape: "pill", locale: "es", width: 300 });
+    };
+    sc.onerror = () => { $("#gerr").textContent = "No pudimos cargar el botón de Google. Revisa tu conexión y recarga la página."; };
+    document.head.appendChild(sc);
+  }
+  $("#logout").addEventListener("click", () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} ses = null; localStorage.removeItem(SES); show(0); });
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+
+  // ---------- inicio
+  $("#f-uni").value = st.uni; $("#f-carrera").value = st.carrera; $("#f-anio").value = st.anio || "1";
+  paintPicks(); renderRamos(); cargarGIS();
+  if (ses) { saludo(); show(st.plan ? ORDER.indexOf("plan") : 1); } else show(0);
+})();
+</script>
+</body>
+</html>

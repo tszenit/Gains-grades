@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es" data-type="software" data-radius="round" data-ground="sky" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gains &amp; Grades: app de gimnasio para universitarios en Chile</title>
+<meta name="description" content="Ordena tus ramos, tus pruebas y tus entrenamientos en un calendario. La rutina se acorta sola en semana de pruebas. Gratis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gains &amp; Grades: app de gimnasio para universitarios en Chile">
+<meta property="og:description" content="Tus ramos, tus pruebas y tu rutina en un calendario que se ajusta a tu semestre.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f0eb">
+<!-- <link rel="canonical" href="https://tszenit.cl/gains-grades/"> until the app has its own domain -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f6f0eb; --p-surface: #ebe0d9; --p-ink: #2c2325; --p-muted: #6a5d5e;
+  --p-accent: #9a3c4c; --p-accent-ink: #ffffff; --p-action: #9a3c4c; --p-action-ink: #ffffff;
+  --p-inv-bg: #2c2325; --p-inv-surface: #382f31; --p-inv-ink: #f6f0eb; --p-inv-muted: #a39b99;
+  --p-inv-accent: #f6f0eb; --p-inv-accent-ink: #2c2325; --p-inv-action: #f6f0eb; --p-inv-action-ink: #2c2325;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/calendar/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/slider/fragment.css">
+<link rel="stylesheet" href="assets/moments/liquid-type/moment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<!-- page CSS: only what sits inside a visual, and one --p-h per card group -->
+<style>
+  /* the hero's lit ground: the page's sky with one soft light */
+  .hero__art { background:
+      radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+      radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+      var(--ground-bg); }
+  .hero__art .ui-win__main { padding-right: var(--ly-cut-room); }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+  .gg-note { background: #fff; color: #2c2325; border-radius: 12px; padding: 14px 16px; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 14px 32px -18px rgb(0 0 0 / .35); font-size: 13px; }
+  .gg-note__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .gg-note__head b { font-size: 14px; font-weight: 500; }
+  .gg-note__chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #f3e4e7; color: #7d2f3d; }
+  .gg-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid rgb(0 0 0 / .06); color: #4a3f41; }
+  .gg-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #f1ebe6; color: #2c2325; font-style: normal; font-size: 12px; font-weight: 500; }
+  .gg-note__line b { font-weight: 500; color: #2c2325; }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+
+  /* app-frame (sections-library.md, app-frame): the whole recipe */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  .app > .app__pane--open { display: grid; place-items: start center; padding-top: var(--s-6); }
+  .app > .app__pane--open > .ui-calendar { width: min(440px, 100% - 48px); border: 1px solid var(--u-line); border-radius: 12px; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+    .app > .app__pane--open { padding-top: var(--s-4); }
+    .app > .app__pane--open > .ui-calendar { width: calc(100% - 32px); }
+  }
+
+  /* close-word: the name hand-set per breakpoint so it runs line to line (sections-library.md, close-word) */
+  .close__word { font-size: min(188px, 13vw); white-space: nowrap; }
+  @media (max-width: 1279px) { .close__word { font-size: 12.4vw; } }
+  @media (max-width: 1023px) { .close__word { font-size: 12.8vw; } }
+  #ritmo .hero__facts { margin-top: var(--s-9); }
+  @media (min-width: 640px) and (max-width: 1023px) { #ritmo .hero__facts { margin-top: var(--s-10); } #ritmo .hero__facts > div { grid-column: auto / span 6; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #amigos .frame--split { --ratio: 125%; } }
+  #amigos .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  #ritmo .hero__facts { border-top: 0; }
+  .close__word { line-height: 1; }
+  .footer__legal > span + span { margin-left: auto; }
+  @media (max-width: 639px) { .footer__legal > span + span { margin-left: 0; } }
+  @media (max-width: 639px) { .close__word { line-height: 1; } #modos .ui-stat__range, #modos .ui-chat__input { display: none; } }
+  #precios .panel { --p-h: 240px; }
+  @media (min-width: 640px) and (max-width: 1023px) { #precios { --h: 2 } }
+  #modos .panel { --p-h: 300px; }
+  @media (max-width: 639px) { #modos .panel { --p-h: 180px; } #modos .ui-chat__day { display: none; } #modos .stage { --fade-h: 40px; } }
+</style>
+</head>
+<body>
+<!-- type: software (an app for university students in Chile: training plus the semester calendar)
+     deal: hero collage, nav nav-mega, close close-word, footer footer-columns, rhythm space, buttons arrow, mark dots,
+           ground sky, palette plaster-rose, type schibsted, radius round (consumer app)
+     moments: liquid-type in #ritmo (counter-rolls was dealt first: it needs proof figures the brief does not have, so it was dealt again)
+     The page is a stack of screens: hero 1, semana 1, modos 2, ritmo 1, amigos 1, precios 1, preguntas 1, closing 1. -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Ir al contenido</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Gains &amp; Grades</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#semana">Semana</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#modos">Modos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Entrenamiento</p>
+              <a href="#modo-salud">Salud<span>Rutinas cortas para estar bien</span></a>
+              <a href="#modo-serio">En serio<span>Sube de peso cada semana</span></a>
+              <a href="#modo-competir">Competir<span>Bloques hacia tu competencia</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Semestre</p>
+              <a href="#ia-carga">Carga de tu carrera<span>La IA lee tus ramos</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#amigos">Amigos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#precios">Precios</a></div>
+      <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="empezar/#entrar">Entrar</a>
+      <a class="btn btn--primary" href="empezar/">Crea tu cuenta gratis</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">App de gimnasio para universitarios en Chile</h1>
+        <p class="hero__lead">Gains &amp; Grades junta tus clases, tus pruebas y tus entrenos en un calendario. Cuando viene una prueba, la IA acorta tu rutina esa semana.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="empezar/">Crea tu cuenta gratis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#semana">Ver cómo funciona</a></div>
+        <p class="hero__proof">$0 para empezar. Primero en la web; la app para iPhone y Android viene después.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="La semana de entrenos de Gains &amp; Grades ajustándose a la I2 de Cálculo II del jueves">
+        <div class="ly-piece ly-piece--main" aria-hidden="true">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Por ajustar" data-work="Ajustando" data-done="Listo">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Gains &amp; Grades <i>/</i> <b>Mi semana</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Buscar</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Semana<em>6</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 3.5h10v9H3z"/><path d="M6 3.5v9"/></svg>Ramos<em>5</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Pruebas<em>3</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2 8h2M12 8h2M4 5.5v5M12 5.5v5M4 8h8"/></svg>Entrenos</span>
+                <span class="ui-win__label">Modo</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>En serio</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Día</span><span>Entreno</span><span>Estado</span><span>Min</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LU</span><span class="ui-win__who">Pierna</span><span class="ui-win__sub">75 → 50 min</span><span class="ui-win__st" data-st>Por ajustar</span><span class="ui-win__age">50</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">MI</span><span class="ui-win__who">Torso</span><span class="ui-win__sub">−1 serie</span><span class="ui-win__st" data-st>Por ajustar</span><span class="ui-win__age">45</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">JU</span><span class="ui-win__who">I2 Cálculo II</span><span class="ui-win__sub">Sin entreno</span><span class="ui-win__st" data-st>Por ajustar</span><span class="ui-win__age">0</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">VI</span><span class="ui-win__who">Espalda</span><span class="ui-win__sub">Al sábado</span><span class="ui-win__st is-done" data-st>Listo</span><span class="ui-win__age">60</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">DO</span><span class="ui-win__who">Descanso</span><span class="ui-win__sub">Caminata</span><span class="ui-win__st is-done" data-st>Listo</span><span class="ui-win__age">30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LU</span><span class="ui-win__who">Pierna</span><span class="ui-win__sub">Completa</span><span class="ui-win__st is-done" data-st>Listo</span><span class="ui-win__age">75</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note gg-note" aria-hidden="true" data-ly-steps="700">
+          <div class="gg-note__head"><b>Semana de pruebas</b><span class="gg-note__chip" data-step data-step-at="4">Ajustada</span></div>
+          <div class="gg-note__line" data-step><i>!</i><span><b>I2 de Cálculo II</b> el jueves</span></div>
+          <div class="gg-note__line" data-step><i>✓</i><span>De <b>4 a 3 entrenos</b> esta semana</span></div>
+          <div class="gg-note__line" data-step><i>✓</i><span>Rutina completa desde el <b>lunes 26</b></span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="semana" aria-labelledby="semana-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="semana-h" class="span-5">Ramos, pruebas y entrenos en un calendario</h2>
+        <p class="span-6 start-7">Agregas tus ramos y la fecha de cada evaluación. Gains &amp; Grades marca tus semanas de pruebas y mueve tus entrenos para que no choquen con ellas. <a class="link" href="#modos">Ver los modos de entrenamiento</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="La lista de evaluaciones del semestre junto al calendario de abril con la semana de pruebas marcada" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Por ajustar" data-work="Ajustando" data-done="Ajustada">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Gains &amp; Grades <i>/</i> <b>Pruebas</b></span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Pruebas<em>11</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 3.5h10v9H3z"/><path d="M6 3.5v9"/></svg>Ramos<em>5</em></span>
+                <span class="ui-win__label">Semestre</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Primero</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Ramo</span><span>Evaluación</span><span>Estado</span><span>Peso</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">QG</span><span class="ui-win__who">Química General</span><span class="ui-win__sub">Control 3 · martes 20 abr</span><span class="ui-win__st" data-st>Por ajustar</span><span class="ui-win__age">10%</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">C2</span><span class="ui-win__who">Cálculo II</span><span class="ui-win__sub">I2 · jueves 22 abr</span><span class="ui-win__st" data-st>Por ajustar</span><span class="ui-win__age">25%</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">FC</span><span class="ui-win__who">Física Clásica</span><span class="ui-win__sub">Tarea 4 · viernes 23 abr</span><span class="ui-win__st" data-st>Por ajustar</span><span class="ui-win__age">5%</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">BC</span><span class="ui-win__who">Biología Celular</span><span class="ui-win__sub">Informe de laboratorio · 28 abr</span><span class="ui-win__st is-done" data-st>Ajustada</span><span class="ui-win__age">15%</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">FI</span><span class="ui-win__who">Filosofía</span><span class="ui-win__sub">Ensayo · 30 abr</span><span class="ui-win__st is-done" data-st>Ajustada</span><span class="ui-win__age">30%</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">QG</span><span class="ui-win__who">Química General</span><span class="ui-win__sub">I2 · 6 may</span><span class="ui-win__st is-done" data-st>Ajustada</span><span class="ui-win__age">25%</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">C2</span><span class="ui-win__who">Cálculo II</span><span class="ui-win__sub">Control 4 · 12 may</span><span class="ui-win__st is-done" data-st>Ajustada</span><span class="ui-win__age">5%</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">FC</span><span class="ui-win__who">Física Clásica</span><span class="ui-win__sub">I2 · 19 may</span><span class="ui-win__st is-done" data-st>Ajustada</span><span class="ui-win__age">25%</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">BC</span><span class="ui-win__who">Biología Celular</span><span class="ui-win__sub">I2 · 27 may</span><span class="ui-win__st is-done" data-st>Ajustada</span><span class="ui-win__age">30%</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">FI</span><span class="ui-win__who">Filosofía</span><span class="ui-win__sub">Presentación · 3 jun</span><span class="ui-win__st is-done" data-st>Ajustada</span><span class="ui-win__age">20%</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-calendar" data-ui="calendar" data-start="19" data-end="23" data-month="abr">
+            <div class="ui-cal__head">
+              <div class="ui-cal__month">Abril <span>2027</span></div>
+              <span class="ui-spacer"></span>
+              <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>19 – 23 abr</span>
+              <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M10 4 6 8l4 4"/></svg></span>
+              <span class="ui-cal__nav" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></span>
+            </div>
+            <div class="ui-cal__dow" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
+            <div class="ui-cal__days">
+              <span class="ui-cal__d is-out"><b>29</b></span><span class="ui-cal__d is-out"><b>30</b></span><span class="ui-cal__d is-out"><b>31</b></span><span class="ui-cal__d" data-d="1"><b>1</b></span><span class="ui-cal__d" data-d="2"><b>2</b></span><span class="ui-cal__d" data-d="3"><b>3</b></span><span class="ui-cal__d" data-d="4"><b>4</b></span>
+              <span class="ui-cal__d" data-d="5"><b>5</b></span><span class="ui-cal__d" data-d="6"><b>6</b></span><span class="ui-cal__d" data-d="7"><b>7</b></span><span class="ui-cal__d" data-d="8"><b>8</b></span><span class="ui-cal__d" data-d="9"><b>9</b></span><span class="ui-cal__d" data-d="10"><b>10</b></span><span class="ui-cal__d" data-d="11"><b>11</b></span>
+              <span class="ui-cal__d" data-d="12"><b>12</b></span><span class="ui-cal__d" data-d="13"><b>13</b></span><span class="ui-cal__d" data-d="14"><b>14</b></span><span class="ui-cal__d" data-d="15"><b>15</b></span><span class="ui-cal__d" data-d="16"><b>16</b></span><span class="ui-cal__d" data-d="17"><b>17</b></span><span class="ui-cal__d" data-d="18"><b>18</b></span>
+              <span class="ui-cal__d is-start" data-d="19"><b>19</b></span><span class="ui-cal__d is-in" data-d="20"><b>20</b></span><span class="ui-cal__d is-in" data-d="21"><b>21</b></span><span class="ui-cal__d is-in is-mark" data-d="22"><b>22</b></span><span class="ui-cal__d is-end" data-d="23"><b>23</b></span><span class="ui-cal__d" data-d="24"><b>24</b></span><span class="ui-cal__d" data-d="25"><b>25</b></span>
+              <span class="ui-cal__d" data-d="26"><b>26</b></span><span class="ui-cal__d" data-d="27"><b>27</b></span><span class="ui-cal__d" data-d="28"><b>28</b></span><span class="ui-cal__d" data-d="29"><b>29</b></span><span class="ui-cal__d" data-d="30"><b>30</b></span><span class="ui-cal__d is-out"><b>1</b></span><span class="ui-cal__d is-out"><b>2</b></span>
+            </div>
+            <div class="ui-cal__events">
+              <div class="ui-cal__ev" data-ev="19">
+                <span class="ui-cal__date"><b>19</b><i>abr</i></span>
+                <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Empieza la semana de pruebas</span><span class="ui-cal__evsub">3 entrenos de 50 min en vez de 4</span></span>
+              </div>
+              <div class="ui-cal__ev" data-ev="22">
+                <span class="ui-cal__date"><b>22</b><i>abr</i></span>
+                <span class="ui-cal__evtext"><span class="ui-cal__evtitle">I2 de Cálculo II</span><span class="ui-cal__evsub">Ese día no hay entreno</span></span>
+              </div>
+              <div class="ui-cal__ev" data-ev="26">
+                <span class="ui-cal__date"><b>26</b><i>abr</i></span>
+                <span class="ui-cal__evtext"><span class="ui-cal__evtitle">Vuelve la rutina completa</span><span class="ui-cal__evsub">Pierna, 75 min</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="modos" aria-labelledby="modos-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="modos-h">Tres formas de entrenar. <span class="muted">Eliges una y la IA arma tu rutina.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift" id="ia-carga">
+            <h3>Lee la carga de tu carrera</h3>
+            <p>Le dices tu carrera y tus ramos, y te dice cuántos días te deja para entrenar.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:56px;--ay-sm:56px" data-ui-loop>
+                <div class="ui ui-panel ui-chat" data-ui="chat">
+                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Gains &amp; Grades</div><span class="ui-chat__online">En línea</span><span class="ui-spacer"></span></div>
+                  <div class="ui-chat__body">
+                    <div class="ui-chat__day">Hoy, 9:41</div>
+                    <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Estudio Ingeniería Civil y tengo 6 ramos. ¿Me da para entrenar?</span></div>
+                    <div class="ui-msg ui-msg--bot" data-chat-a>
+                      <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                      <span class="ui-msg__col">
+                        <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="ui-chat__answer">Tu carga es alta. Te propongo <b>3 entrenos de 50 min</b> y uno más fuera de semanas de pruebas.</span>
+                        <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Tu horario</span></span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="ui-chat__input"><span class="ui-chat__ph">Escribe un mensaje</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift" id="modo-salud">
+            <h3>Entrena por salud</h3>
+            <p>Rutinas de 30 a 45 minutos para moverte, dormir mejor y no lesionarte.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:24px">
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head"><div class="ui-title">Rutina de hoy · Salud</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 de 5</div></div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Caminata rápida, 10 min</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Sentadilla goblet, 3 × 12</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Remo con mancuerna, 3 × 12</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Plancha, 3 × 30 s</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Estiramiento, 5 min</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift" id="modo-serio">
+          <h3>Entrena en serio</h3>
+          <p>Registra cada serie y la app te dice cuándo subir el peso de cada ejercicio.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-corner to-edge" style="--ax:32px;--ay:40px">
+              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="80" data-to="85" data-suffix=" kg" data-ui-opts='{"fill":true}' data-values="70,70,72,72,72,75,75,75,77,77,80,80,82,85" data-prev="65,65,67,67,67,70,70,70,72,72,72,75,75,80">
+                <div class="ui-stat__head">
+                  <div class="ui-stat__top"><span class="ui-stat__label">Press banca · peso máximo</span><span class="ui-stat__range">14 sesiones<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span></div>
+                  <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>85 kg</span><span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>5 kg</span><span class="ui-stat__sub">desde marzo</span></div>
+                </div>
+                <div class="ui-stat__chart">
+                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/><path class="ui-stat__cover" fill-rule="evenodd" d=""/><g class="ui-stat__bars"></g></svg>
+                  <div class="ui-stat__axis" aria-hidden="true"><span>Marzo</span><span>Abril</span><span>Hoy</span></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift" id="modo-competir">
+          <h3>Compite de verdad</h3>
+          <p>Bloques de fuerza hacia tu fecha de competencia, con descarga en semanas de pruebas.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-right" style="--ax:32px;--ay:56px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h2M12 8h2M4 5.5v5M12 5.5v5M4 8h8"/></svg>
+                  <div class="ui-title">Bloque de competencia</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-tg-count>4 de 5 activas</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Bloque de 8 semanas</span><span class="ui-tg__sub">Hasta el sábado 12 de junio</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Bloque de 8 semanas"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">RPE en cada serie</span><span class="ui-tg__sub">Ajusta el peso del día</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="RPE en cada serie"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Descarga en semana de pruebas</span><span class="ui-tg__sub">Baja el volumen al 60 %</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Descarga en semana de pruebas"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Intentos de prueba</span><span class="ui-tg__sub">Dos semanas antes</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Intentos de prueba"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Aviso a tu entrenador</span><span class="ui-tg__sub">Resumen cada domingo</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Aviso a tu entrenador"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ritmo" aria-labelledby="ritmo-h">
+    <div class="wrap">
+      <div data-moment="liquid-type" class="section-head" style="max-width:none">
+        <h2 id="ritmo-h" class="mo-lt__type">Semana de pruebas, rutina corta</h2>
+        <p>Gains &amp; Grades baja el volumen cuando tienes evaluaciones y lo vuelve a subir cuando terminan.</p>
+      </div>
+      <dl class="hero__facts">
+        <div><dt>Semana normal</dt><dd>4 entrenos completos</dd></div>
+        <div><dt>Semana de pruebas</dt><dd>3 entrenos más cortos</dd></div>
+        <div><dt>Día de la prueba</dt><dd>Sin entreno</dd></div>
+        <div><dt>Después</dt><dd>Vuelve la rutina completa</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="amigos" aria-labelledby="amigos-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="amigos-h">Entrena con tu carrera</h2>
+          <p class="t-lead">Sigue a tus compañeros, comparte tu racha y compite por constancia en rankings de tu carrera y tu universidad.</p>
+          <ul class="stack-3">
+            <li>Racha semanal con tus amigos</li>
+            <li>Ranking por carrera y por universidad</li>
+            <li>Retos de 4 semanas entre amigos</li>
+          </ul>
+          <a class="link" href="#precios">Ver los planes</a>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="stage stage--fade-br">
+            <div class="at-corner fit to-edge" style="--fit-max:520px;--ax:56px;--ay:56px">
+              <div class="ui ui-panel ui-win" data-ui="window" data-open="Hoy" data-work="Entrenando" data-done="Entrenó">
+                <div class="ui-win__bar">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-win__crumb">Amigos <i>/</i> <b>Ranking de Ingeniería</b></span>
+                  <span class="ui-spacer"></span>
+                </div>
+                <div class="ui-win__body">
+                  <div class="ui-win__main">
+                    <div class="ui-win__cols" aria-hidden="true"><span>Amigo</span><span>Semana</span><span>Estado</span><span>Racha</span></div>
+                    <ul class="ui-win__rows">
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">MV</span><span class="ui-win__who">Martina V.</span><span class="ui-win__sub">5 de 5 entrenos</span><span class="ui-win__st is-done" data-st>Entrenó</span><span class="ui-win__age">12</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">DR</span><span class="ui-win__who">Diego R.</span><span class="ui-win__sub">4 de 4 entrenos</span><span class="ui-win__st" data-st>Hoy</span><span class="ui-win__age">9</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">TÚ</span><span class="ui-win__who">Tú</span><span class="ui-win__sub">3 de 4 entrenos</span><span class="ui-win__st" data-st>Hoy</span><span class="ui-win__age">6</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">CF</span><span class="ui-win__who">Catalina F.</span><span class="ui-win__sub">3 de 3 entrenos</span><span class="ui-win__st is-done" data-st>Entrenó</span><span class="ui-win__age">5</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">BS</span><span class="ui-win__who">Benjamín S.</span><span class="ui-win__sub">2 de 4 entrenos</span><span class="ui-win__st" data-st>Hoy</span><span class="ui-win__age">3</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">JP</span><span class="ui-win__who">Javiera P.</span><span class="ui-win__sub">2 de 3 entrenos</span><span class="ui-win__st is-done" data-st>Entrenó</span><span class="ui-win__age">2</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="at-over" style="--bx:56px;--by:-40px" data-ui-loop>
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">MV</span><span class="ui-note__text"><span class="ui-note__title">Martina completó Torso<time>ahora</time></span><span class="ui-note__body">Racha de 12 semanas seguidas</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Felicitar</span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Subiste al 3.er lugar<time>3 h</time></span><span class="ui-note__body">Ranking semanal de Ingeniería</span></span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="4">DR</span><span class="ui-note__text"><span class="ui-note__title">Diego te invitó a un reto<time>1 d</time></span><span class="ui-note__body">4 entrenos por semana hasta junio</span></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="precios" style="--hm: 2" aria-labelledby="precios-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-4 stack-5">
+          <h2 id="precios-h">Precios</h2>
+          <p class="t-lead">La cuenta es gratis. Pro suma la IA que adapta tu semana a tus pruebas.</p>
+          <p>Los dos planes traen el calendario de ramos y pruebas, el registro de series y la racha.</p>
+          <div class="panel" role="img" aria-label="El ajuste de Pro: volumen de entrenamiento al 60 % en semana de pruebas">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:288px;--ax:max(24px, 50% - 144px);--ay:32px;--ay-sm:32px" data-ui-loop>
+              <div class="ui ui-panel ui-slider" data-ui="slider" aria-hidden="true">
+                <div class="ui-slider__head">
+                  <span class="ui-slider__ico" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="1" y="6" width="2" height="4" rx=".5"/><rect x="3.5" y="4.5" width="2" height="7" rx=".5"/><rect x="5.5" y="7.25" width="5" height="1.5"/><rect x="10.5" y="4.5" width="2" height="7" rx=".5"/><rect x="13" y="6" width="2" height="4" rx=".5"/></svg></span>
+                  <span class="ui-slider__name"><span class="ui-title">Semana de pruebas</span><span class="ui-meta">Ajuste de Pro</span></span>
+                  <span class="ui-spacer"></span>
+                </div>
+                <div class="ui-slider__row">
+                  <div class="ui-slider__top"><span>Volumen</span><output data-slider-val>60 %</output></div>
+                  <div class="ui-slider__track" data-slider-track style="--v:0.6"><i class="ui-slider__fill"></i><i class="ui-slider__thumb"></i></div>
+                </div>
+                <div class="ui-slider__row">
+                  <div class="ui-slider__top"><span>Minutos por sesión</span><output>45 min</output></div>
+                  <div class="ui-slider__track" style="--v:0.5"><i class="ui-slider__fill"></i><i class="ui-slider__thumb"></i></div>
+                </div>
+                <div class="ui-slider__seg" role="group" aria-label="Día de la prueba">
+                  <span>Entrenar</span><span class="is-on">Descansar</span><span>Movilidad</span>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <article class="card card--plan span-4 start-5 m-nolift">
+          <h3>Gratis</h3>
+          <p class="t-small muted">Para ordenar tu semestre</p>
+          <div class="price"><span class="t-stat">$0</span><span class="t-small muted">al mes</span></div>
+          <a class="btn btn--secondary" href="empezar/?plan=gratis">Empieza con Gratis</a>
+          <ul class="checks">
+            <li>Calendario de ramos, pruebas y entrenos</li>
+            <li>Rutinas para los 3 modos</li>
+            <li>Registro de series y peso máximo</li>
+            <li>Amigos, racha y rankings</li>
+            <li>Rutinas para casa, gimnasio o calistenia</li>
+          </ul>
+        </article>
+        <article class="card card--plan span-4 start-9 is-featured m-nolift">
+          <h3>Pro</h3>
+          <p class="t-small muted">Para entrenar sin descuidar tus notas</p>
+          <div class="price"><span class="t-stat">Pronto</span><span class="t-small muted">precio al lanzar la app</span></div>
+          <a class="btn btn--secondary" href="empezar/?plan=pro">Avísame cuando salga Pro</a>
+          <ul class="checks">
+            <li>Todo lo de Gratis</li>
+            <li>IA que ajusta tu rutina a tus pruebas</li>
+            <li>Lectura de carga de tu carrera</li>
+            <li>Bloques de competencia con descarga</li>
+            <li>Estadísticas por ejercicio y por ramo</li>
+            <li>Plan semanal según tus horas libres</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <h2 id="preguntas-h">Preguntas</h2>
+          <p class="t-lead">Lo que más nos preguntan antes de crear una cuenta.</p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>¿Sirve para cualquier universidad de Chile?</h3><p>Sí. Eliges tu universidad y tu carrera, y agregas tus ramos con sus pruebas.</p></div>
+          <div class="faq__item"><h3>¿Tengo que saber entrenar?</h3><p>No. En el modo Salud la rutina viene armada y empieza con ejercicios simples.</p></div>
+          <div class="faq__item"><h3>¿Cómo se ajusta la rutina a mis pruebas?</h3><p>Cuando registras una evaluación, la IA baja el volumen de esa semana y saca el entreno del día de la prueba.</p></div>
+          <div class="faq__item"><h3>¿Cuándo sale la app?</h3><p>Primero abre la web. La app para iPhone y Android viene después, con la misma cuenta.</p></div>
+          <div class="faq__item"><h3>¿Qué hacen con mi cuenta de Google?</h3><p>Solo usamos tu nombre y tu correo para crear tu cuenta. No vendemos tus datos.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Arma tu semestre y tu rutina</h2><p class="t-lead">Gratis, con tu cuenta de Google, en menos de dos minutos.</p></div>
+        <a class="btn btn--primary" href="empezar/">Crea tu cuenta gratis<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Gains &amp; Grades</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Gains &amp; Grades</a>
+          <p class="footer__lede">Gimnasio y semestre en un calendario.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Producto</h3><ul><li><a href="#semana">Semana</a></li><li><a href="#modos">Modos</a></li><li><a href="#amigos">Amigos</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Cuenta</h3><ul><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="empezar/#entrar">Entrar</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Gains &amp; Grades</span>
+        <span><a href="privacidad.html">Privacidad</a> &nbsp; <a href="terminos.html">Términos</a></span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Acciones rápidas">
+  <a class="btn btn--primary" href="empezar/">Crea tu cuenta gratis</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
