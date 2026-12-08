@@ -259,6 +259,14 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .coach-p{display:flex;gap:12px;align-items:center}
 .coach-p .av{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
 .coach-p b{display:block;font-weight:500;color:var(--ink)}
+.kl{display:grid;gap:8px}
+.kc{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--card2);border-radius:16px;padding:12px;color:var(--ink);font:inherit;cursor:pointer;width:100%}
+.kc[aria-pressed=true]{border-color:var(--accent)}
+.kc .av{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
+.kc b{display:block;font-weight:500;font-size:15.5px}.kc small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.kc .ver{color:#9be3b6;font-size:12.5px;font-weight:500}.kc .pr{color:var(--muted);font-size:13px;white-space:nowrap}
+.kl.uno .kc{cursor:default;border-color:var(--line)}
+.kine-link{color:var(--muted);font-size:14px;font-weight:500;text-decoration:none}
 .pasos{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:p}
 .pasos li{display:grid;grid-template-columns:28px 1fr;gap:2px 12px;counter-increment:p}
 .pasos li::before{content:counter(p);grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line2);font-size:13px;font-weight:600;color:var(--ink)}
@@ -394,7 +402,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
       <h1>Crea tu cuenta gratis</h1>
       <p class="sub">Entra con Google y armamos tu semestre y tu rutina en dos minutos. Si ya tienes cuenta, es el mismo botón.</p>
       <div class="g-v"><img src="../img/estudio.webp" alt=""></div>
-      <div class="gwrap"><div id="gbtn"></div><p class="err" id="gerr" role="status"></p></div>
+      <div class="gwrap"><div id="gbtn"></div><button class="btn" type="button" id="sin-cuenta" hidden>Continuar</button><p class="err" id="gerr" role="status"></p></div>
       <p class="note">Solo usamos tu nombre y tu correo. Al seguir aceptas los <a href="../terminos.html">Términos</a> y la <a href="../privacidad.html">Privacidad</a>.</p>
     </section>
 
@@ -718,7 +726,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         <div class="panel"><h2>Tus entrenos <span class="chip" id="h-chip"></span></h2><ul class="week" id="hist"></ul></div>
         <div class="panel coach" id="coach">
           <h2>Evaluación con kinesiólogo <span class="chip">WhatsApp</span></h2>
-          <div class="coach-p"><span class="av">🩺</span><div><b>Evaluación presencial y coaching online</b><small>Estudiante de 5.º año de Kinesiología, Universidad de los Andes</small></div></div>
+          <div class="kl" id="coach-k"></div>
           <ol class="pasos">
             <li><b>Evaluación presencial</b><small>Una sesión: movilidad, técnica, molestias y fuerza. En tu gimnasio si lo permite, o en un lugar que coordinen.</small></li>
             <li><b>Tu plan por escrito</b><small>Rutina y recomendaciones según tu evaluación, con videos de los ejercicios.</small></li>
@@ -741,6 +749,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
           <a class="btn" id="coach-go" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
           <p class="tip">Se abre WhatsApp con tu perfil, tu rutina y tus horarios ya escritos. Él te responde con su disponibilidad para agendar la evaluación.</p>
           <details><summary>Ver el mensaje</summary><pre id="coach-pre"></pre></details>
+          <a class="kine-link" href="../kine/">¿Eres kinesiólogo? Súmate a Gains &amp; Grades →</a>
         </div>
       </div>
       <div class="view" data-view="log">
@@ -1165,7 +1174,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     $("#r-list").innerHTML = st.ramos.map(r => `<li><span class="w" style="grid-column:1/3">${esc(r.nombre)}</span><span class="m">${(HORAS.find(h => h[0] === r.horas) || ["", ""])[1]}</span></li>`).join("");
     const fila = (a, b) => `<li><span class="d">${a}</span><span class="w">${esc(b)}</span><span></span></li>`;
     const mol = (st.molestias || []).filter(x => x !== "ninguna");
-    $("#perfil").innerHTML = fila("Nombre", ses ? ses.n || ses.e : "Sin sesión") + fila("Correo", ses ? ses.e : "—") + fila("Universidad", st.uni) + fila("Carrera", `${st.carrera}, año ${st.anio}`)
+    $("#perfil").innerHTML = fila("Nombre", ses ? ses.n || ses.e || "Sin cuenta" : "Sin sesión") + fila("Correo", ses && ses.e ? ses.e : ses && ses.local ? "Datos guardados en este teléfono" : "—") + fila("Universidad", st.uni) + fila("Carrera", `${st.carrera}, año ${st.anio}`)
       + fila("Rutina", f.tipo === "propia" ? "Mis rutinas" : "La que arma la app") + fila("Plan", `${p.dias} × ${p.min} min · carga ${p.c.txt.toLowerCase()}`) + fila("Nivel", NIVEL[g.nivel]) + fila("Prioridad", g.prioridad.map(m => G.M[m].n).join(", ") || "Equilibrado") + fila("Molestias", mol.length ? mol.map(x => ({ hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Muñeca", codo: "Codo" })[x] || x).join(", ") : "Ninguna");
     $("#save-note").textContent = st.nota || "";
     if (!$("#eqg2").children.length) renderEquipo($("#eqg2"));
@@ -1297,7 +1306,19 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     $("#empezar").textContent = draft ? "Continuar entreno" : "Empezar entreno";
   }
   // ---------------------------------------------------------------- profesional por WhatsApp
-  const WA = "56999019210";
+  // kinesiólogos: la lista activa viene del panel de creador; si no hay conexión, se usa la guardada o la base
+  const KINE_BASE = [{ id: "k0", nombre: "", titulo: "Estudiante de 5.º año de Kinesiología", univ: "Universidad de los Andes", telefono: "56999019210", servicios: "Evaluación presencial, Coaching online", comunas: "", precio: "", verificado: false }];
+  let kines = load("gg_kines_v1") || KINE_BASE, kineSel = 0;
+  const kine = () => kines[kineSel] || kines[0];
+  async function cargarKines() {
+    if (!CFG.endpoint) return;
+    try { const r = await fetch(CFG.endpoint + "?tipo=kines"); const j = await r.json();
+      if (j && j.ok && Array.isArray(j.kines)) { const prev = kine().id; kines = j.kines.length ? j.kines : KINE_BASE; save("gg_kines_v1", kines); kineSel = Math.max(0, kines.findIndex(k => k.id === prev)); renderCoach(); } } catch (e) {}
+  }
+  function renderKines() {
+    const box = $("#coach-k"); box.classList.toggle("uno", kines.length === 1);
+    box.innerHTML = kines.map((k, i) => `<button class="kc" type="button" data-k="${i}" aria-pressed="${i === kineSel}"><span class="av">🩺</span><span><b>${esc(k.nombre || "Evaluación presencial y coaching online")}</b><small>${esc([k.titulo, k.univ].filter(Boolean).join(", "))}</small>${k.bio ? `<small>${esc(k.bio)}</small>` : ""}${k.comunas ? `<small>📍 ${esc(k.comunas)}</small>` : ""}${k.verificado ? `<span class="ver">✔ Título verificado</span>` : ""}</span>${k.precio ? `<span class="pr">${esc(k.precio)}</span>` : "<span></span>"}</button>`).join("");
+  }
   const OBJ = { definir: "Perder peso y definir", fuerza: "Ser más fuerte", masa: "Ganar masa muscular", atletico: "Ser más atlético", salud: "Cuidar mi salud" };
   const EXPN = ["Nunca he entrenado", "Principiante", "Intermedio", "Avanzado"];
   const LUG = { casa: "en casa", u: "en el gimnasio de la U", calistenia: "calistenia", comercial: "en un gimnasio comercial" };
@@ -1305,7 +1326,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   function mensajeCoach() {
     const p = plan(), g = p.g, sel = $$("#coach-s [aria-pressed=true]").map(b => b.dataset.c), mol = (st.molestias || []).filter(x => x !== "ninguna");
     const hs = $$("#coach-h [aria-pressed=true]").map(b => b.dataset.h), lugar = $("#coach-lugar").value.trim();
-    const L = [`Hola! Te escribo desde Gains & Grades. Me interesa: ${sel.join(", ") || "la evaluación presencial"}.`,
+    const kn = kine().nombre ? " " + String(kine().nombre).split(" ")[0] : "";
+    const L = [`Hola${kn}! Te escribo desde Gains & Grades. Me interesa: ${sel.join(", ") || "la evaluación presencial"}.`,
       `- Dónde entreno: ${lugar || (LUG[st.lugar] ? LUG[st.lugar].replace(/^en /, "") : "por definir")}`,
       `- Me acomoda: ${hs.length ? hs.join(", ").toLowerCase() : "a coordinar"}`,
       "¿Qué horarios tienes disponibles para la evaluación?", "", "*Sobre mí*"];
@@ -1327,7 +1349,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     const extra = $("#coach-msg").value.trim(); if (extra) L.push("", extra);
     return L.join("\n");
   }
-  function renderCoach() { const m = mensajeCoach(); $("#coach-pre").textContent = m; $("#coach-go").href = `https://wa.me/${WA}?text=${encodeURIComponent(m)}`; }
+  function renderCoach() { renderKines(); const m = mensajeCoach(); $("#coach-pre").textContent = m; $("#coach-go").href = `https://wa.me/${String(kine().telefono).replace(/\D/g, "")}?text=${encodeURIComponent(m)}`; }
+  $("#coach-k").onclick = (e) => { const b = e.target.closest("[data-k]"); if (!b) return; kineSel = Number(b.dataset.k); renderCoach(); };
+  setTimeout(cargarKines, 800);
   $("#coach-s").onclick = (e) => { const b = e.target.closest("[data-c]"); if (!b) return; $$("#coach-s [data-c]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderCoach(); };
   $("#coach-h").onclick = (e) => { const b = e.target.closest("[data-h]"); if (!b) return; b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); renderCoach(); };
   $("#coach-lugar").addEventListener("input", renderCoach);
@@ -1542,7 +1566,11 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     ses = { t: resp.credential, e: String(c.email || "").toLowerCase(), n: c.given_name || c.name || "", exp: (c.exp || 0) * 1000 };
     save(SES, ses); saludo(); go(st.plan ? "home" : "objetivo");
   }
+  // dentro de la app (Capacitor) Google no permite su botón web: se continúa sin cuenta y los datos quedan en el teléfono
+  const NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  $("#sin-cuenta").onclick = () => { ses = { t: "", e: "", n: "", local: true, exp: 0 }; save(SES, ses); saludo(); go(st.plan ? "home" : "objetivo"); };
   function cargarGIS() {
+    if (NATIVO) { const g = $(".step[data-step=google]"); $("h1", g).textContent = "Crea tu perfil"; $(".sub", g).textContent = "Armamos tu semestre y tu rutina en dos minutos."; $(".note", g).innerHTML = 'Al seguir aceptas los <a href="../terminos.html">Términos</a> y la <a href="../privacidad.html">Privacidad</a>.'; $("#sin-cuenta").hidden = false; $("#gerr").style.color = "var(--muted)"; $("#gerr").textContent = "El inicio con Google llega pronto a la app. Por ahora tus datos quedan guardados en este teléfono."; return; }
     if (!CFG.clientId) { $("#gerr").textContent = "Falta el ID de Google en config.js."; return; }
     const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
     s.onload = () => { google.accounts.id.initialize({ client_id: CFG.clientId, callback: alEntrar, ux_mode: "popup", auto_select: false }); google.accounts.id.renderButton($("#gbtn"), { theme: "filled_black", size: "large", text: "continue_with", shape: "pill", locale: "es", width: 300 }); };

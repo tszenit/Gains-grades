@@ -27,3 +27,18 @@ Usa el mismo ID de cliente que TS Zenit. En Google Cloud Console > Credenciales,
 ## Guardar los registros
 
 Mientras `endpoint` en `config.js` esté vacío, cada perfil se guarda solo en el navegador del usuario. Para recibirlos en una planilla, sigue las instrucciones al inicio de `apps-script/Registro.gs` y pega la URL `/exec` en `config.js`.
+
+## App (Capacitor)
+
+La misma web empaquetada como app para Android e iOS.
+
+- `npm install` y `npm run build:app`: copia la app a `www/`.
+- `npx cap sync`: actualiza los proyectos `android/` e `ios/`.
+- **APK de Android:** GitHub Actions lo compila solo en cada cambio (pestaña Actions > "App Android" > Artifacts).
+- **iOS:** requiere compilar en un Mac con Xcode o con xtool.
+- Íconos y splash: `resources/` y `npx @capacitor/assets generate --assetPath resources`.
+
+## Panel de creador y kinesiólogos
+
+- `kine/`: formulario para que kinesiólogos postulen.
+- `creador/`: panel privado. La clave se guarda en el Apps Script como propiedad `CLAVE_ADMIN`; nunca en este repositorio.

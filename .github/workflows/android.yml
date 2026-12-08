@@ -1,0 +1,45 @@
+# Compila la app Android (APK de prueba) en cada cambio de la app.
+# Descárgalo en GitHub: pestaña Actions > "App Android" > la última ejecución > Artifacts.
+name: App Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "empezar/**"
+      - "kine/**"
+      - "img/**"
+      - "fonts/**"
+      - "config.js"
+      - "android/**"
+      - "resources/**"
+      - "capacitor.config.json"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/**"
+      - ".github/workflows/android.yml"
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run build:app && npx cap sync android
+      - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gains-grades-android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

@@ -1,0 +1,20 @@
+{
+  "name": "gains-grades",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gains & Grades: gimnasio y universidad en una app",
+  "scripts": {
+    "build:app": "node scripts/build-app.mjs",
+    "sync": "npm run build:app && npx cap sync",
+    "android": "npm run sync && npx cap open android",
+    "ios": "npm run sync && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  }
+}

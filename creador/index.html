@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel de creador · Gains &amp; Grades</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0e11">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box} html,body{margin:0}
+:root{--bg:#0d0e11;--card:#1a1c21;--card2:#202329;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--ink:#f4f1ec;--muted:#a1a0a6;--dim:#6f6f77;--accent:#e06b7f;--accent-soft:rgba(224,107,127,.14);--r:20px;--font:"Schibsted Grotesk",system-ui,sans-serif}
+html{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+body{min-height:100svh;background:radial-gradient(120% 60% at 50% -10%,#2a3142 0%,rgba(42,49,66,.35) 35%,transparent 65%),var(--bg);background-attachment:fixed}
+a{color:inherit} button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 80px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:18px}
+.logo small{color:var(--muted);font-weight:400;font-size:14px}
+h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1}
+.panel{border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:18px;display:grid;gap:12px}
+.panel h2{margin:0;font-size:15px;font-weight:500;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:99px;background:var(--accent-soft);color:#ffb3c0;font-size:13px;font-weight:500;white-space:nowrap}
+.chip.v{background:rgba(111,211,154,.15);color:#9be3b6}.chip.g{background:rgba(255,255,255,.08);color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:14px}
+.stat b{display:block;font-size:28px;font-weight:500;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:13px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{height:38px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:none;color:var(--muted);font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#121316;border-color:var(--ink)}
+.f{display:grid;gap:6px}.f label{font-size:13.5px;color:var(--muted);font-weight:500}
+.f input,.f select,.f textarea{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:0 14px;font-size:16px}
+.f textarea{height:auto;min-height:80px;padding:10px 14px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--accent)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--accent)}
+.btn{height:52px;border-radius:99px;border:0;background:var(--ink);color:#121316;font-weight:500;font-size:16px;cursor:pointer;padding:0 22px}
+.btn:disabled{opacity:.5}
+.ghost{height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line2);background:none;cursor:pointer;font-weight:500;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.del{color:#ff8a9b;border-color:rgba(255,107,127,.35)}
+.err{min-height:20px;margin:0;color:#ff8a9b;font-size:14px}
+.tip{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.list{display:grid;gap:10px}
+.it{border-radius:16px;background:var(--card2);border:1px solid var(--line);padding:14px;display:grid;gap:8px}
+.it .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.it b{font-weight:500;font-size:16px}.it small{color:var(--muted);font-size:13.5px;display:block;line-height:1.45}
+.it .acts{display:flex;gap:6px;flex-wrap:wrap}
+.login{max-width:380px;margin:12vh auto 0;width:100%}
+@media (max-width:560px){.g2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#f4f1ec" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><circle cx="17.5" cy="6.5" r="4.5"/><circle cx="6.5" cy="17.5" r="4.5"/><rect x="13" y="13" width="9" height="9" rx="1.5" fill="#e06b7f"/></svg>Gains &amp; Grades <small>· Creador</small></span>
+    <button class="ghost" type="button" id="salir" hidden>Salir</button>
+  </header>
+
+  <form class="panel login" id="login">
+    <h1>Panel de creador</h1>
+    <div class="f"><label for="clave">Clave</label><input id="clave" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit" id="entrar">Entrar</button>
+    <p class="err" id="l-err" role="alert"></p>
+  </form>
+
+  <main id="app" hidden style="display:flex;flex-direction:column;gap:18px">
+    <div class="stats">
+      <div class="stat"><b id="n-usu">0</b><span>Usuarios</span></div>
+      <div class="stat"><b id="n-kin">0</b><span>Kinesiólogos activos</span></div>
+      <div class="stat"><b id="n-sol">0</b><span>Solicitudes nuevas</span></div>
+    </div>
+    <div class="seg" id="tabs"><button type="button" data-t="sol" aria-pressed="true">Solicitudes</button><button type="button" data-t="kin" aria-pressed="false">Kinesiólogos</button><button type="button" data-t="form" aria-pressed="false">＋ Registrar</button><button type="button" id="recargar">↻ Actualizar</button></div>
+
+    <section class="panel" data-v="sol"><h2>Solicitudes <span class="chip g" id="c-sol"></span></h2><div class="list" id="l-sol"></div></section>
+    <section class="panel" data-v="kin" hidden><h2>Kinesiólogos <span class="chip g" id="c-kin"></span></h2><div class="list" id="l-kin"></div></section>
+
+    <section class="panel" data-v="form" hidden>
+      <h2 id="f-tit">Registrar kinesiólogo</h2>
+      <form id="kf" class="g2">
+        <input type="hidden" id="k-id"><input type="hidden" id="k-sol">
+        <div class="f"><label for="k-nombre">Nombre</label><input id="k-nombre" required maxlength="80"></div>
+        <div class="f"><label for="k-telefono">WhatsApp (con 56)</label><input id="k-telefono" inputmode="tel" required placeholder="56912345678"></div>
+        <div class="f"><label for="k-titulo">Título</label><select id="k-titulo"><option>Kinesiólogo/a titulado/a</option><option>Estudiante de Kinesiología de último año</option></select></div>
+        <div class="f"><label for="k-univ">Universidad</label><input id="k-univ" maxlength="120"></div>
+        <div class="f"><label for="k-registro">Registro Superintendencia de Salud</label><input id="k-registro" maxlength="40"></div>
+        <div class="f"><label for="k-comunas">Comunas</label><input id="k-comunas" maxlength="200"></div>
+        <div class="f full"><label for="k-servicios">Servicios</label><input id="k-servicios" maxlength="300" value="Evaluación presencial, Coaching online"></div>
+        <div class="f full"><label for="k-bio">Descripción corta (se ve en la app)</label><textarea id="k-bio" maxlength="240" placeholder="Ej.: Kinesiología deportiva, lesiones de rodilla y hombro."></textarea></div>
+        <div class="f"><label for="k-precio">Precio evaluación (opcional)</label><input id="k-precio" maxlength="40" placeholder="Ej.: $25.000"></div>
+        <div class="f"><label for="k-plan">Plan</label><select id="k-plan"><option value="Fundador">Fundador · 3 meses gratis, luego $9.990</option><option value="Profesional">Profesional · $14.990/mes</option><option value="Cortesía">Cortesía</option></select></div>
+        <div class="f"><label for="k-vence">Pagado hasta</label><input id="k-vence" type="date"></div>
+        <div class="f" style="align-content:end;gap:10px"><label class="chk"><input type="checkbox" id="k-activo" checked>Activo (aparece en la app)</label><label class="chk"><input type="checkbox" id="k-verificado">Título verificado</label></div>
+        <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" id="k-ok">Guardar</button><button class="ghost" type="button" id="k-limpiar">Limpiar</button></div>
+        <p class="err full" id="k-err" role="alert"></p>
+      </form>
+    </section>
+  </main>
+</div>
+<script src="../config.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const CFG = window.GG_CONFIG || {}, esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  let clave = sessionStorage.getItem("gg_creador") || "", data = { solicitudes: [], kines: [], usuarios: 0 };
+  const ERR = { clave: "Clave incorrecta.", bloqueado: "Demasiados intentos. Espera 15 minutos.", sin_clave: "Falta configurar CLAVE_ADMIN en el Apps Script (Configuración del proyecto > Propiedades).", red: "No hay conexión con el servidor." };
+  async function api(accion, extra) {
+    if (!CFG.endpoint) throw new Error("red");
+    let r; try { r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ tipo: "admin", clave, accion }, extra || {})) }); } catch (e) { throw new Error("red"); }
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || "red"); return j;
+  }
+  const wa = (tel, txt) => `https://wa.me/${String(tel).replace(/\D/g, "")}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
+  const fechaTxt = (f) => { const d = new Date(f); return isNaN(d) ? String(f || "") : d.toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }); };
+  async function cargar() {
+    data = await api("listar");
+    const activos = data.kines.filter(k => k.activo === true || k.activo === "TRUE");
+    $("#n-usu").textContent = data.usuarios; $("#n-kin").textContent = activos.length; $("#n-sol").textContent = data.solicitudes.filter(s => s.estado === "Nueva").length;
+    $("#c-sol").textContent = data.solicitudes.length; $("#c-kin").textContent = data.kines.length;
+    $("#l-sol").innerHTML = data.solicitudes.map(s => `<div class="it"><div class="h"><div><b>${esc(s.nombre)}</b><small>${esc(s.titulo)}${s.univ ? " · " + esc(s.univ) : ""}</small></div><span class="chip ${s.estado === "Nueva" ? "" : "g"}">${esc(s.estado)}</span></div>
+      <small>📱 +${esc(s.telefono)}${s.correo ? " · ✉️ " + esc(s.correo) : ""}${s.instagram ? " · " + esc(s.instagram) : ""}</small>
+      <small>${s.registro ? "Registro SIS: " + esc(s.registro) + " · " : ""}${esc(s.comunas || "Sin comunas")} · ${esc(s.servicios || "")}</small>${s.mensaje ? `<small>“${esc(s.mensaje)}”</small>` : ""}<small>${fechaTxt(s.fecha)}</small>
+      <div class="acts"><button class="ghost" type="button" data-reg="${esc(s.id)}">Registrar</button><a class="ghost" target="_blank" rel="noopener" href="${wa(s.telefono, `Hola ${String(s.nombre).split(" ")[0]}! Te escribo de Gains & Grades por tu postulación como kinesiólogo.`)}">WhatsApp</a>${s.estado === "Nueva" ? `<button class="ghost" type="button" data-rev="${esc(s.id)}">Marcar revisada</button>` : ""}</div></div>`).join("") || `<p class="tip">Aún no hay solicitudes. Comparte tszenit.cl/Gains-grades/kine/ con kinesiólogos.</p>`;
+    $("#l-kin").innerHTML = data.kines.map(k => { const on = k.activo === true || k.activo === "TRUE", ver = k.verificado === true || k.verificado === "TRUE", vencido = k.vence && new Date(k.vence + "T23:59:59") < new Date();
+      return `<div class="it"><div class="h"><div><b>${esc(k.nombre)}</b><small>${esc(k.titulo)}${k.univ ? " · " + esc(k.univ) : ""}</small></div><span class="chip ${on ? "v" : "g"}">${on ? "Activo" : "Oculto"}</span></div>
+      <small>📱 +${esc(k.telefono)} · ${esc(k.comunas || "")} · ${esc(k.servicios || "")}</small>
+      <small>Plan ${esc(k.plan || "—")}${k.vence ? ` · pagado hasta ${fechaTxt(k.vence + "T12:00:00")}` : ""}${vencido ? " · ⚠️ vencido" : ""}${ver ? " · ✔ verificado" : ""}</small>
+      <div class="acts"><button class="ghost" type="button" data-ed="${esc(k.id)}">Editar</button><button class="ghost" type="button" data-tog="${esc(k.id)}">${on ? "Ocultar" : "Activar"}</button><a class="ghost" target="_blank" rel="noopener" href="${wa(k.telefono)}">WhatsApp</a><button class="ghost del" type="button" data-del="${esc(k.id)}">Eliminar</button></div></div>`; }).join("") || `<p class="tip">Todavía no registras kinesiólogos.</p>`;
+  }
+  function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); }
+  const campos = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence"];
+  function llenar(k, sol) {
+    campos.forEach(c => { const el = $("#k-" + c); if (el) el.value = k[c] ?? (c === "plan" ? "Fundador" : ""); });
+    $("#k-activo").checked = k.activo === undefined ? true : (k.activo === true || k.activo === "TRUE");
+    $("#k-verificado").checked = k.verificado === true || k.verificado === "TRUE";
+    $("#k-sol").value = sol || ""; $("#f-tit").textContent = k.id ? "Editar kinesiólogo" : "Registrar kinesiólogo"; $("#k-err").textContent = "";
+    if (!k.id && !k.vence) { const d = new Date(); d.setMonth(d.getMonth() + 3); $("#k-vence").value = d.toLocaleDateString("en-CA"); }
+    vista("form"); window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  async function entrar() {
+    $("#l-err").textContent = ""; $("#entrar").disabled = true;
+    try { await cargar(); sessionStorage.setItem("gg_creador", clave); $("#login").hidden = true; $("#app").hidden = false; $("#salir").hidden = false; }
+    catch (e) { $("#l-err").textContent = ERR[e.message] || "Error: " + e.message; clave = ""; sessionStorage.removeItem("gg_creador"); }
+    $("#entrar").disabled = false;
+  }
+  $("#login").addEventListener("submit", (e) => { e.preventDefault(); clave = $("#clave").value; $("#clave").value = ""; entrar(); });
+  $("#salir").onclick = () => { sessionStorage.removeItem("gg_creador"); location.reload(); };
+  $("#tabs").onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; if (b.dataset.t === "form" && !$("#k-id").value) llenar({}); vista(b.dataset.t); };
+  $("#recargar").onclick = () => cargar().catch(e => alertar(e));
+  const alertar = (e) => { $("#k-err").textContent = ERR[e.message] || "Error: " + e.message; };
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-reg],[data-rev],[data-ed],[data-tog],[data-del]"); if (!b) return;
+    if (b.dataset.reg) { const s = data.solicitudes.find(x => String(x.id) === b.dataset.reg); llenar({ nombre: s.nombre, telefono: s.telefono, titulo: s.titulo, univ: s.univ, registro: s.registro, comunas: s.comunas, servicios: s.servicios, bio: "" }, s.id); return; }
+    if (b.dataset.ed) { llenar(data.kines.find(x => String(x.id) === b.dataset.ed)); return; }
+    b.disabled = true;
+    try {
+      if (b.dataset.rev) await api("marcar_solicitud", { id: b.dataset.rev, estado: "Revisada" });
+      if (b.dataset.tog) { const k = Object.assign({}, data.kines.find(x => String(x.id) === b.dataset.tog)); k.activo = !(k.activo === true || k.activo === "TRUE"); k.verificado = k.verificado === true || k.verificado === "TRUE"; await api("guardar_kine", { kine: k }); }
+      if (b.dataset.del) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "¿Seguro?"; b.disabled = false; return; } await api("borrar_kine", { id: b.dataset.del }); }
+      await cargar();
+    } catch (x) { alertar(x); b.disabled = false; }
+  });
+  $("#k-limpiar").onclick = () => llenar({});
+  $("#kf").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const k = {}; campos.forEach(c => k[c] = $("#k-" + c).value.trim()); k.activo = $("#k-activo").checked; k.verificado = $("#k-verificado").checked;
+    k.telefono = k.telefono.replace(/\D/g, ""); if (/^9\d{8}$/.test(k.telefono)) k.telefono = "56" + k.telefono;
+    if (!k.nombre || !/^569\d{8}$/.test(k.telefono)) { $("#k-err").textContent = "Revisa el nombre y el WhatsApp (56 9 XXXX XXXX)."; return; }
+    if (!k.id) delete k.id;
+    $("#k-ok").disabled = true;
+    try { await api("guardar_kine", { kine: k, solicitud: $("#k-sol").value || undefined }); await cargar(); llenar({}); vista("kin"); }
+    catch (x) { alertar(x); }
+    $("#k-ok").disabled = false;
+  });
+  if (clave) entrar();
+})();
+</script>
+</body>
+</html>
