@@ -11,7 +11,7 @@
  */
 const CLIENT_ID = "646234191968-dfi7md4dmfiqgrqmksd7i0lh22t2o4mv.apps.googleusercontent.com";
 const HOJA = "Registros";
-const COLS = ["Fecha", "Correo", "Nombre", "Modo", "Universidad", "Carrera", "Año", "Ramos", "Evaluaciones", "Experiencia", "Lugar", "Días", "Minutos", "Carga", "Interés Pro", "Perfil (JSON)"];
+const COLS = ["Fecha", "Correo", "Nombre", "Objetivo", "Universidad", "Carrera", "Año", "Ramos", "Evaluaciones", "Experiencia", "Lugar", "Días", "Minutos", "Carga", "Interés Pro", "Perfil (JSON)"];
 
 function doPost(e) {
   try {
@@ -22,7 +22,7 @@ function doPost(e) {
     const p = body.perfil || {};
     const hoja = obtenerHoja();
     const fila = [
-      new Date(), user.email, user.name || "", p.modo || "", p.uni || "", p.carrera || "", p.anio || "",
+      new Date(), user.email, user.name || "", p.objetivo || "", p.uni || "", p.carrera || "", p.anio || "",
       (p.ramos || []).map(r => r.nombre).join(", "),
       (p.pruebas || []).map(x => `${x.tipo} ${x.ramo} ${x.fecha}`).join("; "),
       p.exp || "", p.lugar || "", p.dias || "", p.min || "", (p.plan && p.plan.carga) || "",

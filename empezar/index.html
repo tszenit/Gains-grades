@@ -193,9 +193,37 @@ h1:focus{outline:none}
 .tabs button[aria-selected=true]{color:var(--ink)} .tabs svg{width:24px;height:24px}
 .tabs[hidden]{display:none}
 .view{display:none;flex-direction:column;gap:18px}.view.on{display:flex}
+.eqg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eqg .opt{min-height:58px;padding:10px 14px;font-size:15px;gap:10px;line-height:1.2}
+.eqg .opt .em{font-size:20px;width:24px}
+.panel .eqg{gap:8px}.panel .eqg .opt{font-size:14px;padding:10px 12px;gap:8px;min-height:54px}.panel .eqg .opt .em{font-size:17px;width:20px}
+.opts.compact .opt{min-height:56px;padding:12px 16px;font-size:16px}
+.exd li{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:baseline}
+.panel>*{min-width:0}.exd .n{font-weight:500;white-space:normal!important;color:var(--ink)!important}.exd .s{color:var(--ink)!important;font-weight:500}
+.exd small{grid-column:1/-1;color:var(--muted);font-size:13px;line-height:1.4}
+.exd li.pw .n{color:#ffd28a}
+.vol{display:grid;gap:11px}
+.vol .r{display:grid;grid-template-columns:104px 1fr 40px;gap:10px;align-items:center;font-size:14px}
+.vol .r>span:last-child{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.vol .b{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.06)}
+.vol .z{position:absolute;top:0;bottom:0;border-radius:99px;background:rgba(111,211,154,.22)}
+.vol .f{position:absolute;left:0;top:2px;bottom:2px;border-radius:99px;background:var(--ink)}
+.vol .r.pr .f{background:var(--accent)}
+.vol .mk{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:#ff6b7f;opacity:.8}
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.seg button{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line2);background:none;color:var(--muted);font-weight:500;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#121316;border-color:var(--ink)}
+.week li[data-k]{cursor:pointer}.week li.sel .w{color:#ffb3c0}
+.refs{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.refs li{padding-top:10px;border-top:1px solid var(--line)}.refs li:first-child{border-top:0;padding-top:0}
+.refs small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+details.panel summary{cursor:pointer;font-size:15px;font-weight:500;color:var(--muted);list-style:none;display:flex;justify-content:space-between}
+details.panel summary::after{content:"+";font-size:20px;line-height:1}details.panel[open] summary::after{content:"−"}
+.tip{margin:0;color:var(--muted);font-size:14px;line-height:1.5}.tip b{color:var(--ink);font-weight:500}
 @media (prefers-reduced-motion:reduce){.step,.orbit .sat{animation:none}.bar i{transition:none}}
 </style>
 <script src="../config.js"></script>
+<script src="motor.js"></script>
 </head>
 <body>
 <div class="app">
@@ -269,6 +297,17 @@ h1:focus{outline:none}
         <li><button class="opt" type="button" data-v="masa"><span class="em">🏋️</span>Ganar masa muscular</button></li>
         <li><button class="opt" type="button" data-v="atletico"><span class="em">👟</span>Ser más atlético</button></li>
         <li><button class="opt" type="button" data-v="salud"><span class="em">🌿</span>Solo cuidar mi salud</button></li>
+      </ul>
+    </section>
+
+    <section class="step" data-step="nivel" data-cta="Continuar" data-need="nivel">
+      <h1>¿Qué tan en serio quieres entrenar?</h1>
+      <p class="sub">Define cuántas series haces y qué tan cerca del fallo llegas.</p>
+      <ul class="opts" data-pick="nivel">
+        <li><button class="opt" type="button" data-v="casual"><span class="em">🌱</span><span>Casual<small>Lo mínimo que da resultados. Sesiones cortas y sin llegar al límite</small></span></button></li>
+        <li><button class="opt" type="button" data-v="constante"><span class="em">📈</span><span>Constante<small>Progreso estable sin que el gimnasio te coma el semestre</small></span></button></li>
+        <li><button class="opt" type="button" data-v="serio"><span class="em">🔥</span><span>Serio<small>Más series, más cerca del fallo y progresión cada semana</small></span></button></li>
+        <li><button class="opt" type="button" data-v="competitivo"><span class="em">🏆</span><span>Competitivo<small>Volumen alto y bloques con descarga. Para competir o buscar el máximo</small></span></button></li>
       </ul>
     </section>
 
@@ -405,6 +444,13 @@ h1:focus{outline:none}
       </ul>
     </section>
 
+    <section class="step" data-step="equipo" data-cta="Continuar">
+      <h1>Marca lo que tienes para entrenar</h1>
+      <p class="sub">Partimos con lo típico de <span id="eq-lugar"></span>. Agrega o quita lo que corresponda.</p>
+      <ul class="eqg" id="eqg"></ul>
+      <p class="note" id="eq-n" style="margin:0"></p>
+    </section>
+
     <section class="step" data-step="dias" data-cta="Continuar" data-need="dias">
       <h1>¿Cuántos días a la semana quieres entrenar?</h1>
       <ul class="opts" data-pick="dias" style="gap:10px">
@@ -426,6 +472,36 @@ h1:focus{outline:none}
         <li><button class="opt" type="button" data-v="45">45 minutos<span class="tag">En serio</span></button></li>
         <li><button class="opt" type="button" data-v="60">60 minutos<span class="tag">Intenso</span></button></li>
         <li><button class="opt" type="button" data-v="90">90 minutos o más<span class="tag">Obsesivo</span></button></li>
+      </ul>
+    </section>
+
+    <section class="step" data-step="prioridad" data-cta="Continuar" data-skip="1">
+      <h1>¿Qué músculos quieres priorizar?</h1>
+      <p class="sub">Hasta 3. Reciben más series y van primero en la sesión, cuando estás más fresco.</p>
+      <ul class="opts grid2 compact" data-multi="prioridad" data-max="3">
+        <li><button class="opt" type="button" data-v="pecho">Pecho</button></li>
+        <li><button class="opt" type="button" data-v="espalda">Espalda</button></li>
+        <li><button class="opt" type="button" data-v="deltoides">Hombros</button></li>
+        <li><button class="opt" type="button" data-v="biceps">Bíceps</button></li>
+        <li><button class="opt" type="button" data-v="triceps">Tríceps</button></li>
+        <li><button class="opt" type="button" data-v="cuadriceps">Cuádriceps</button></li>
+        <li><button class="opt" type="button" data-v="isquios">Isquiotibiales</button></li>
+        <li><button class="opt" type="button" data-v="gluteos">Glúteos</button></li>
+        <li><button class="opt" type="button" data-v="gemelos">Gemelos</button></li>
+        <li><button class="opt" type="button" data-v="core">Core</button></li>
+      </ul>
+    </section>
+
+    <section class="step" data-step="molestias" data-cta="Continuar" data-need="molestias">
+      <h1>¿Tienes alguna molestia?</h1>
+      <p class="sub">Dejamos fuera los ejercicios que más cargan esa zona. Si es una lesión, consulta a un kinesiólogo.</p>
+      <ul class="opts compact" data-multi="molestias" data-max="5">
+        <li><button class="opt" type="button" data-v="ninguna"><span class="em">✅</span>Ninguna</button></li>
+        <li><button class="opt" type="button" data-v="hombro"><span class="em">🫱</span>Hombro</button></li>
+        <li><button class="opt" type="button" data-v="rodilla"><span class="em">🦵</span>Rodilla</button></li>
+        <li><button class="opt" type="button" data-v="espalda"><span class="em">🔙</span>Espalda baja</button></li>
+        <li><button class="opt" type="button" data-v="muneca"><span class="em">✋</span>Muñeca</button></li>
+        <li><button class="opt" type="button" data-v="codo"><span class="em">💪</span>Codo</button></li>
       </ul>
     </section>
 
@@ -452,7 +528,7 @@ h1:focus{outline:none}
       <div class="pct" id="pct">0%</div>
       <h1 style="font-size:30px;margin:0">Generando tu plan…</h1>
       <div class="pb"><i id="pb"></i></div>
-      <ul id="genl"><li>Leyendo tu carrera y tus ramos…</li><li>Ajustando a tus pruebas…</li><li>Armando tu semana…</li></ul>
+      <ul id="genl"><li>Leyendo tu carrera y tus ramos…</li><li>Calculando series por músculo…</li><li>Eligiendo ejercicios con tu equipamiento…</li><li>Ajustando a tus pruebas…</li></ul>
     </section>
 
     <section class="step" data-step="plan" data-cta="Continuar">
@@ -474,7 +550,19 @@ h1:focus{outline:none}
         <h2>Tu semana normal <span class="chip" id="plan-chip"></span></h2>
         <ul class="week" id="week"></ul>
       </div>
+      <div class="panel">
+        <h2>Series semanales por músculo <span class="chip" id="vol-chip"></span></h2>
+        <div class="vol" id="vol"></div>
+        <div class="legend" style="flex-wrap:wrap"><span><i style="background:var(--ink)"></i>Tus series</span><span><i style="background:rgba(111,211,154,.5)"></i>Rango útil (MEV a MAV)</span><span><i style="background:#ff6b7f"></i>Máximo recuperable</span></div>
+        <p class="tip">Una serie directa cuenta 1. Si el músculo solo ayuda, como el tríceps en el press banca, cuenta 0,5.</p>
+      </div>
+      <div class="panel">
+        <h2>Tu bloque <span class="chip" id="meso-chip"></span></h2>
+        <ul class="week" id="meso"></ul>
+        <p class="tip" id="prog-txt"></p>
+      </div>
       <div class="panel"><h2>En semana de pruebas</h2><p style="margin:0" id="exam-txt"></p></div>
+      <details class="panel"><summary>Cómo armamos tu rutina</summary><ul class="refs" id="refs"></ul></details>
     </section>
 
     <section class="step sign" data-step="firma" data-cta="">
@@ -514,8 +602,8 @@ h1:focus{outline:none}
           <p id="t-meta"></p>
           <button class="btn" type="button" id="ver-entreno">Ver entreno</button>
         </div>
-        <div class="panel" id="entreno" hidden><h2>Ejercicios <span class="chip" id="e-chip"></span></h2><ul class="ex" id="e-list"></ul></div>
-        <div class="panel"><h2>Tu semana</h2><ul class="week" id="week2"></ul></div>
+        <div class="panel" id="entreno" hidden><h2>Ejercicios <span class="chip" id="e-chip"></span></h2><div class="seg" id="wk"></div><ul class="ex exd" id="e-list"></ul><p class="tip" id="e-tip"></p></div>
+        <div class="panel"><h2>Tu semana <span class="chip">Toca un día</span></h2><ul class="week" id="week2"></ul></div>
       </div>
       <div class="view" data-view="semestre">
         <div class="panel"><h2>Próximas evaluaciones</h2><ul class="week" id="ev-list"></ul></div>
@@ -533,6 +621,7 @@ h1:focus{outline:none}
       </div>
       <div class="view" data-view="perfil">
         <div class="panel"><h2>Tu cuenta</h2><ul class="week" id="perfil"></ul></div>
+        <details class="panel"><summary>Tu equipamiento</summary><ul class="eqg" id="eqg2"></ul><p class="tip">Cada cambio rearma tu rutina al tiro.</p></details>
         <p class="note" id="save-note"></p>
         <button class="ghost" type="button" id="rehacer">Rehacer mi plan</button>
         <button class="ghost" type="button" id="logout">Cerrar sesión</button>
@@ -569,8 +658,10 @@ h1:focus{outline:none}
   const ORDER = $$(".step").map(s => s.dataset.step);
   const Q0 = ORDER.indexOf("objetivo"), QN = ORDER.indexOf("firma");
   let ses = load(SES); if (ses && ses.exp && ses.exp < Date.now()) ses = null;
-  const st = Object.assign({ objetivo: "", impide: "", uso: [], conocio: "", exp: "", edad: "", frase1: "", frase2: "", uni: "", carrera: "", anio: "1", ramos: [], pruebas: [], lugar: "", dias: "", min: "", interesPro: params.get("plan") === "pro", firmado: false }, load(KEY) || {});
+  const st = Object.assign({ objetivo: "", impide: "", uso: [], conocio: "", exp: "", edad: "", frase1: "", frase2: "", uni: "", carrera: "", anio: "1", ramos: [], pruebas: [], lugar: "", equipo: null, equipoDe: "", nivel: "", prioridad: [], molestias: [], dias: "", min: "", interesPro: params.get("plan") === "pro", firmado: false }, load(KEY) || {});
   const keep = () => save(KEY, st);
+  const G = window.GGMotor;
+  ["prioridad", "molestias", "uso", "ramos", "pruebas"].forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
   let cur = 0;
 
   function show(i) {
@@ -592,8 +683,9 @@ h1:focus{outline:none}
     enable();
     if (name === "ramos" && !st.ramos.length) { st.ramos.push({ nombre: "", horas: "4" }, { nombre: "", horas: "4" }); renderRamos(); }
     if (name === "pruebas") renderPruebas();
+    if (name === "equipo") renderEquipo($("#eqg"));
     if (name === "valor") renderValor();
-    if (name === "notif") { const p = plan(), d = p.semana.find(x => x.m); $("#notif-txt").textContent = `${d ? d.w : "Entreno"}: ${p.min} min`; }
+    if (name === "notif") { const p = plan(), d = p.semana.find(x => x.m); $("#notif-txt").textContent = `${d ? d.w : "Entreno"}: ${d ? d.m : p.min} min`; }
     if (name === "gen") generar();
     if (name === "plan") renderPlan();
     if (name === "firma") { const n = plan().dias; $("#firma-n").textContent = `${n} ${n === 1 ? "vez" : "veces"} a la semana`; }
@@ -627,7 +719,7 @@ h1:focus{outline:none}
   }
   $("#next").addEventListener("click", next);
   $("#alt").addEventListener("click", () => show(cur + 1));
-  $(".skip").addEventListener("click", () => { st.pruebas = []; keep(); show(cur + 1); });
+  $(".skip").addEventListener("click", () => { const n = ORDER[cur]; if (n === "pruebas") st.pruebas = []; if (n === "prioridad") st.prioridad = []; keep(); paint(); show(cur + 1); });
   $(".back").addEventListener("click", () => { let i = cur - 1; while (i > 0 && ["gen", "google"].includes(ORDER[i])) i--; show(i); });
 
   function paint() {
@@ -638,6 +730,7 @@ h1:focus{outline:none}
   $$("[data-multi]").forEach(ul => ul.addEventListener("click", e => {
     const b = e.target.closest(".opt"); if (!b) return; const a = st[ul.dataset.multi], max = +ul.dataset.max, v = b.dataset.v, i = a.indexOf(v);
     if (i >= 0) a.splice(i, 1); else { if (a.length >= max) a.shift(); a.push(v); }
+    if (ul.dataset.multi === "molestias") { if (v === "ninguna" && i < 0) a.splice(0, a.length, "ninguna"); else if (v !== "ninguna") { const j = a.indexOf("ninguna"); if (j >= 0) a.splice(j, 1); } }
     keep(); paint(); enable();
   }));
   $$("[data-yn]").forEach(d => d.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st[d.dataset.yn] = b.dataset.v; keep(); show(cur + 1); }));
@@ -671,7 +764,7 @@ h1:focus{outline:none}
   }
   $("#add-prueba").onclick = () => { st.pruebas.push({ ramo: "", tipo: "Prueba", fecha: "" }); renderPruebas(); };
 
-  // plan: primera estimación; la IA completa llega con Pro
+  // carga de la carrera: limita días y minutos para no chocar con el estudio
   const PESADAS = /medicina|odontolog|ingenier[ií]a civil|arquitectura|qu[ií]mica y farmacia|enfermer|derecho|veterinaria|bioqu[ií]mica|f[ií]sica|matem[aá]tica/i;
   const MEDIAS = /ingenier|kinesiolog|nutrici|biolog|college|licenciatura|psicolog|dise[nñ]o|agronom|contador|computaci/i;
   function carga() {
@@ -681,67 +774,95 @@ h1:focus{outline:none}
     const n = score >= 7 ? 3 : score >= 5.5 ? 2 : score >= 4 ? 1 : 0;
     return { score, horas, n, txt: ["Baja", "Media", "Alta", "Muy alta"][n], cap: [6, 5, 4, 3][n], capMin: [90, 75, 60, 50][n] };
   }
-  const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
-  const PATRON = { 1: [2], 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 4, 5], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
-  const modo = () => st.objetivo === "salud" ? "salud" : (st.objetivo === "fuerza" && st.exp === "3") ? "competir" : (st.objetivo === "atletico" || st.objetivo === "definir") ? "atletico" : "serio";
-  const SPLIT = {
-    salud: n => Array.from({ length: n }, (_, i) => ["Cuerpo completo A", "Cuerpo completo B", "Cardio y movilidad"][i % 3]),
-    atletico: n => Array.from({ length: n }, (_, i) => ["Fuerza y potencia", "Condición física", "Cuerpo completo", "Intervalos y core"][i % 4]),
-    serio: n => ({ 1: ["Cuerpo completo"], 2: ["Cuerpo completo A", "Cuerpo completo B"], 3: ["Cuerpo completo A", "Cuerpo completo B", "Cuerpo completo C"], 4: ["Torso", "Pierna", "Torso", "Pierna"], 5: ["Torso", "Pierna", "Empuje", "Tirón", "Pierna"], 6: ["Empuje", "Tirón", "Pierna", "Empuje", "Tirón", "Pierna"] })[Math.min(n, 6)],
-    competir: n => ({ 1: ["Sentadilla, banca y peso muerto"], 2: ["Sentadilla y banca", "Peso muerto y banca"], 3: ["Sentadilla", "Banca", "Peso muerto"], 4: ["Sentadilla", "Banca", "Peso muerto", "Banca, volumen"], 5: ["Sentadilla", "Banca", "Peso muerto", "Sentadilla, técnica", "Banca, volumen"], 6: ["Sentadilla", "Banca", "Peso muerto", "Sentadilla, técnica", "Banca, volumen", "Accesorios"] })[Math.min(n, 6)]
-  };
-  const EJ = {
-    gym: { Torso: ["Press banca", "Remo con barra", "Press militar", "Jalón al pecho", "Curl de bíceps", "Extensión de tríceps"], Pierna: ["Sentadilla", "Peso muerto rumano", "Prensa", "Curl femoral", "Elevación de talones"], Empuje: ["Press banca inclinado", "Press militar", "Aperturas", "Elevaciones laterales", "Fondos"], "Tirón": ["Dominadas", "Remo en T", "Remo unilateral", "Curl martillo", "Face pull"], cc: ["Sentadilla", "Press banca", "Remo con barra", "Peso muerto rumano", "Plancha"], at: ["Sentadilla con salto", "Kettlebell swing", "Dominadas", "Remo con mancuerna", "Farmer walk"] },
-    casa: { Torso: ["Flexiones", "Remo con mochila", "Pike push-up", "Fondos en silla", "Curl con mochila"], Pierna: ["Sentadilla búlgara", "Hip thrust", "Zancadas", "Puente a una pierna", "Elevación de talones"], cc: ["Flexiones", "Sentadilla búlgara", "Remo con mochila", "Hip thrust", "Plancha"], at: ["Burpees", "Zancadas con salto", "Flexiones", "Mountain climbers", "Plancha lateral"] },
-    calistenia: { Torso: ["Dominadas", "Fondos en paralelas", "Flexiones arqueras", "Remo invertido", "L-sit"], Pierna: ["Sentadilla pistol asistida", "Zancadas con salto", "Nordic curl asistido", "Puente glúteo", "Elevación de talones"], cc: ["Dominadas", "Fondos", "Sentadilla pistol asistida", "Remo invertido", "Hollow hold"], at: ["Burpees", "Dominadas", "Sentadilla con salto", "Fondos", "Hollow hold"] }
-  };
-  function ejercicios(nombre) {
-    const eq = st.lugar === "casa" ? EJ.casa : st.lugar === "calistenia" ? EJ.calistenia : EJ.gym, m = modo();
-    const sr = m === "salud" ? "3 × 12" : m === "competir" ? "5 × 3" : m === "atletico" ? "3 × 10" : "4 × 8";
-    if (/cardio/i.test(nombre)) return [["Caminata rápida o bici", "20 min"], ["Movilidad de cadera", "5 min"], ["Plancha", "3 × 30 s"], ["Estiramientos", "5 min"]];
-    if (/intervalos/i.test(nombre)) return [["Intervalos 30/30", "10 rondas"], ["Plancha", "3 × 40 s"], ["Rueda abdominal", "3 × 10"], ["Movilidad", "5 min"]];
-    if (m === "competir" && !/accesorios/i.test(nombre)) { const main = nombre.split(",")[0].split(" y ")[0]; return [[main, "5 × 3"], [main + " pausada", "3 × 5"], ["Remo con barra", "4 × 8"], ["Rueda abdominal", "3 × 10"]]; }
-    const key = /empuje/i.test(nombre) && eq.Empuje ? "Empuje" : /torso/i.test(nombre) ? "Torso" : /pierna/i.test(nombre) ? "Pierna" : /tir[oó]n/i.test(nombre) && eq["Tirón"] ? "Tirón" : m === "atletico" ? "at" : "cc";
-    return (eq[key] || eq.cc).map((e, i) => [e, i < 2 ? sr : (m === "salud" ? "3 × 12" : "3 × 12")]);
+  const LUGAR = { casa: "un equipamiento en casa", u: "un gimnasio de universidad", calistenia: "un parque de calistenia", comercial: "un gimnasio comercial" };
+  function equipo() { if (!Array.isArray(st.equipo) || st.equipoDe !== st.lugar) { st.equipo = (G.PRESETS[st.lugar] || []).slice(); st.equipoDe = st.lugar; keep(); } return st.equipo; }
+  function renderEquipo(box) {
+    const eq = equipo();
+    if ($("#eq-lugar")) $("#eq-lugar").textContent = LUGAR[st.lugar] || "tu lugar";
+    box.innerHTML = G.EQUIPOS.map(([id, n, em]) => `<li><button class="opt" type="button" data-eq="${id}" aria-pressed="${eq.includes(id)}"><span class="em">${em}</span>${esc(n)}</button></li>`).join("");
+    const nota = () => { const t = eq.length ? `${eq.length} elemento${eq.length === 1 ? "" : "s"} marcado${eq.length === 1 ? "" : "s"}.` : "Sin equipo: armamos tu rutina con peso corporal."; $$("#eq-n").forEach(e => e.textContent = t); };
+    box.onclick = (e) => {
+      const b = e.target.closest("[data-eq]"); if (!b) return; const id = b.dataset.eq, i = eq.indexOf(id);
+      if (i >= 0) eq.splice(i, 1); else eq.push(id);
+      b.setAttribute("aria-pressed", String(i < 0)); keep(); nota();
+      if (box.id === "eqg2") { st.plan = resumen(plan()); keep(); renderHome(); }
+    };
+    nota();
   }
+  const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
   function plan() {
-    const c = carga(), quiere = Number(st.dias || 3), dias = Math.min(quiere, c.cap), min = Math.min(Number(st.min || 45), c.capMin);
-    const names = (SPLIT[modo()] || SPLIT.serio)(dias), idx = PATRON[dias];
-    const semana = DIAS.map((d, i) => { const k = idx.indexOf(i); return k >= 0 ? { d, w: names[k] || names[names.length - 1], m: min } : { d, w: "Descanso", m: 0 }; });
-    return { c, quiere, dias, min, semana, examDias: Math.max(1, dias - 1), examMin: Math.max(15, Math.round(min * .75 / 5) * 5) };
+    const c = carga(), quiere = Number(st.dias || 3), dias = Math.min(quiere, c.cap, 6), min = Math.min(Number(st.min || 45), c.capMin);
+    const perfil = { objetivo: st.objetivo || "masa", nivel: st.nivel || "constante", exp: st.exp || "1", lugar: st.lugar, equipo: equipo(), dias, min, prioridad: st.prioridad || [], molestias: (st.molestias || []).filter(x => x !== "ninguna") };
+    const g = G.generar(perfil);
+    const semana = g.semana.map(x => x.sesion >= 0 ? { d: x.d, w: g.sesiones[x.sesion].nombre, m: g.sesiones[x.sesion].min, k: x.sesion } : { d: x.d, w: x.extra, m: 0, k: -1 });
+    return { c, quiere: Math.min(quiere, 7), dias, min, semana, g, perfil, examDias: Math.max(1, dias - 1) };
+  }
+  const coma = (x) => String(x).replace(".", ",");
+  const rango = (a) => a[0] === a[1] ? coma(a[0]) : `${coma(a[0])}-${coma(a[1])}`;
+  const repsTxt = (e) => e.seg ? `${rango(e.reps)} s` : rango(e.reps);
+  function filaEj(e, larga) {
+    const extra = [G.M[e.m].n, e.rir ? `RIR ${rango(e.rir)}` : "", `descanso ${rango(e.descanso)} min`, e.ss ? "en superserie" : "", e.s ? "músculo estirado" : ""].filter(Boolean).join(" · ");
+    return `<li><span class="n">${esc(e.n)}</span><span class="s">${e.series} × ${repsTxt(e)}</span>${larga ? `<small>${extra}</small>` : ""}</li>`;
+  }
+  // semana del bloque según la fecha de creación; semana de pruebas si hay evaluación esa semana
+  function lunesDe(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+  function semanaHoy(p) {
+    const ini = lunesDe(st.creado ? new Date(st.creado) : new Date()), hoy = lunesDe(new Date());
+    const n = Math.max(0, Math.round((hoy - ini) / 6048e5)), k = (n % p.g.meso) + 1;
+    const fin = new Date(hoy); fin.setDate(fin.getDate() + 7);
+    const examen = st.pruebas.some(x => { const d = new Date(x.fecha + "T12:00:00"); return d >= hoy && d < fin; });
+    return { k, examen };
   }
   function renderValor() {
-    const p = plan(), first = p.semana.find(x => x.m);
+    const p = plan(), first = p.semana.find(x => x.m), s = G.semanaDe(p.g, p.perfil, 1, false)[first.k];
     $("#val-dia").textContent = `${first.d.toUpperCase()} · SEMANA 1`; $("#val-tit").textContent = first.w;
-    const ex = ejercicios(first.w);
-    $("#val-ex").innerHTML = ex.slice(0, 5).map(([a, b]) => `<li>${esc(a)}<span>${b}</span></li>`).join("");
-    $("#val-meta").textContent = `🕐 ${first.m} min · ${ex.length} ejercicios`;
+    $("#val-ex").innerHTML = s.ejs.slice(0, 5).map(e => `<li>${esc(e.n)}<span>${e.series} × ${repsTxt(e)}</span></li>`).join("");
+    $("#val-meta").textContent = `🕐 ${first.m} min · ${s.ejs.length} ejercicios`;
   }
   const fecha = (d) => d.toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" });
   const fechaCorta = (iso) => { const d = new Date(iso + "T12:00:00"); return isNaN(d) ? iso : d.toLocaleDateString("es-CL", { weekday: "short", day: "numeric", month: "short" }); };
 
   function generar() {
-    const steps = $$("#genl li"), t0 = performance.now(), D = 3000;
+    const steps = $$("#genl li"), t0 = performance.now(), D = 3200, n = steps.length;
     const tick = (t) => {
       const k = Math.min(1, (t - t0) / D), pct = Math.round(k * 100);
       $("#pct").textContent = pct + "%"; $("#pb").style.width = pct + "%";
-      steps.forEach((s, i) => s.className = k >= (i + 1) / 3 ? "done" : k >= i / 3 ? "on" : "");
+      steps.forEach((s, i) => s.className = k >= (i + 1) / n ? "done" : k >= i / n ? "on" : "");
       if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { if (ORDER[cur] === "gen") go("plan"); }, 350);
     };
     requestAnimationFrame(tick);
   }
+  const NIVEL = { casual: "Casual", constante: "Constante", serio: "Serio", competitivo: "Competitivo" };
   function renderPlan() {
-    const p = plan(), fin = new Date(); fin.setDate(fin.getDate() + 56);
+    const p = plan(), g = p.g, fin = new Date(); fin.setDate(fin.getDate() + 7 * g.meso);
     $("#fecha").textContent = fecha(fin);
-    $("#ben1").innerHTML = { salud: "Cuidarás tu salud <b>con rutinas cortas</b>", atletico: "Ganarás <b>fuerza y condición física</b>", competir: "Llegarás <b>más fuerte a tu competencia</b>", serio: st.objetivo === "masa" ? "Maximizarás la <b>ganancia de músculo</b>" : "Serás <b>más fuerte cada semana</b>" }[modo()];
+    $(".step[data-step=plan] .sub").textContent = `Tu primer bloque de ${g.meso} semanas termina el`;
+    $("#ben1").innerHTML = { salud: "Cuidarás tu salud <b>con lo mínimo que funciona</b>", definir: "Bajarás de peso <b>sin perder músculo</b>", fuerza: "Serás <b>más fuerte cada bloque</b>", atletico: "Ganarás <b>fuerza, potencia y condición</b>", masa: "Maximizarás la <b>ganancia de músculo</b>" }[st.objetivo] || "Serás <b>más fuerte cada semana</b>";
     $("#carga-chip").textContent = "Carga " + p.c.txt.toLowerCase();
     const recorte = p.dias < p.quiere ? ` Pediste ${p.quiere} días; te proponemos ${p.dias} para que no choque con el estudio.` : "";
     $("#carga-why").textContent = `${st.carrera}, ${st.ramos.length} ramo${st.ramos.length === 1 ? "" : "s"} y unas ${p.c.horas} h de estudio extra por semana.${recorte}`;
     $("#plan-chip").textContent = `${p.dias} × ${p.min} min`;
-    $("#week").innerHTML = p.semana.map(x => `<li class="${x.m ? "" : "rest"}"><span class="d">${x.d}</span><span class="w">${esc(x.w)}</span><span class="m">${x.m ? x.m + " min" : ""}</span></li>`).join("");
+    $("#week").innerHTML = p.semana.map(x => `<li class="${x.m ? "" : "rest"}"><span class="d">${x.d}</span><span class="w">${esc(x.w)}</span><span class="m">${x.m ? "~" + x.m + " min" : ""}</span></li>`).join("");
+    // volumen por músculo frente a los hitos de la tabla
+    $("#vol-chip").textContent = NIVEL[g.nivel];
+    $("#vol").innerHTML = G.ORDEN.map(m => {
+      const L = G.M[m], top = Math.max(L.mrv * 1.12, g.vol[m] + 1), pc = (x) => Math.min(100, x / top * 100).toFixed(1);
+      return `<div class="r${g.prioridad.includes(m) ? " pr" : ""}"><span>${L.n.replace(" y sóleo", "")}</span><span class="b"><i class="z" style="left:${pc(L.mev[0])}%;width:${(pc(L.mav[1]) - pc(L.mev[0])).toFixed(1)}%"></i><i class="f" style="width:${pc(g.vol[m])}%"></i><i class="mk" style="left:${pc(L.mrv)}%"></i></span><span>${coma(g.vol[m])}</span></div>`;
+    }).join("");
+    // bloque: series totales y RIR por semana
+    const filas = [];
+    for (let k = 1; k <= g.meso; k++) {
+      const w = G.semanaDe(g, p.perfil, k, false), tot = w.reduce((a, s) => a + s.ejs.reduce((b, e) => b + e.series, 0), 0);
+      const e0 = w[0].ejs[0], desc = g.meso === 5 && k === 5;
+      filas.push(`<li class="${desc ? "rest" : ""}"><span class="d">Semana ${k}</span><span class="w">${desc ? "Descarga" : k === 1 ? "Base" : g.meso === 5 ? "Más series" : "Más peso"}</span><span class="m" style="white-space:nowrap">${tot} series · RIR ${rango(e0.rir)}</span></li>`);
+    }
+    $("#meso").innerHTML = filas.join("");
+    $("#meso-chip").textContent = `${g.meso} semanas`;
+    $("#prog-txt").innerHTML = (g.meso === 5 ? "Cada semana sumas algunas series y te acercas un poco más al fallo. La semana 5 baja a la mitad para recuperarte y volver más fuerte. " : "Mismas series todo el bloque, a 2 o 3 repeticiones del fallo. ") + "<b>Doble progresión:</b> cuando completas el tope de repeticiones en todas las series, sube el peso entre 2,5 y 5 %.";
     const prox = st.pruebas.slice().sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
-    $("#exam-txt").textContent = (prox ? `Tu próxima evaluación es ${prox.tipo.toLowerCase()} de ${prox.ramo}, el ${fechaCorta(prox.fecha)}. ` : "") + `Esa semana bajas a ${p.examDias} entreno${p.examDias === 1 ? "" : "s"} de ${p.examMin} min y no entrenas el día de la evaluación.`;
-    const hoy = new Date(); hoy.setHours(0, 0, 0, 0); const lunes = new Date(hoy); lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+    $("#exam-txt").textContent = (prox ? `Tu próxima evaluación es ${prox.tipo.toLowerCase()} de ${prox.ramo}, el ${fechaCorta(prox.fecha)}. ` : "") + `Esa semana haces la mitad de las series, te quedas a 2 o 3 repeticiones del fallo y mantienes los pesos. Así conservas lo ganado con mucho menos tiempo, y no entrenas pesado el día antes de la evaluación.`;
+    $("#refs").innerHTML = G.REFS.map(([a, b]) => `<li>${esc(a)}<small>${esc(b)}</small></li>`).join("");
+    const lunes = lunesDe(new Date());
     const N = 16, exam = new Array(N).fill(false);
     const fechas = st.pruebas.map(x => new Date(x.fecha + "T12:00:00")).filter(d => !isNaN(d)).sort((a, b) => a - b);
     if (fechas.length) { const ini = new Date(fechas[0]); ini.setDate(ini.getDate() - 42 - ((ini.getDay() + 6) % 7)); if (ini > lunes) lunes.setTime(ini.getTime()); }
@@ -750,10 +871,10 @@ h1:focus{outline:none}
     const W = 400, H = 170, bw = W / N;
     let svg = `<path d="M0 ${H - 0.5}H${W}" stroke="rgba(255,255,255,.12)"/>`;
     for (let w = 0; w < N; w++) {
-      const base = .55 + .35 * Math.min(1, w / 10) + (w % 4 === 3 ? -.12 : 0), v = exam[w] ? base * .62 : base, h = Math.round((H - 26) * v);
+      const k = w % g.meso, base = g.meso === 5 ? (k === 4 ? .45 : .62 + k * .1) : .7, v = exam[w] ? base * .55 : base, h = Math.round((H - 26) * v);
       svg += `<rect x="${(w * bw + 3).toFixed(1)}" y="${H - h}" width="${(bw - 6).toFixed(1)}" height="${h - 1}" rx="4" fill="${exam[w] ? "#e06b7f" : "#d6dbe8"}"><animate attributeName="height" from="0" to="${h - 1}" dur=".7s" begin="${(w * .04).toFixed(2)}s" fill="freeze"/><animate attributeName="y" from="${H}" to="${H - h}" dur=".7s" begin="${(w * .04).toFixed(2)}s" fill="freeze"/></rect>`;
     }
-    svg += `<text x="2" y="12" fill="#a1a0a6" font-size="11" font-family="Schibsted Grotesk">Volumen semanal</text><text x="${W - 2}" y="12" fill="#a1a0a6" font-size="11" text-anchor="end" font-family="Schibsted Grotesk">16 semanas desde el ${lunes.toLocaleDateString("es-CL", { day: "numeric", month: "short" })}</text>`;
+    svg += `<text x="2" y="12" fill="#a1a0a6" font-size="11" font-family="Schibsted Grotesk">Series por semana</text><text x="${W - 2}" y="12" fill="#a1a0a6" font-size="11" text-anchor="end" font-family="Schibsted Grotesk">16 semanas desde el ${lunes.toLocaleDateString("es-CL", { day: "numeric", month: "short" })}</text>`;
     $("#semchart").innerHTML = svg;
   }
 
@@ -768,8 +889,12 @@ h1:focus{outline:none}
     fp.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") up(); });
   })();
 
+  function resumen(p) {
+    return { dias: p.dias, min: p.min, carga: p.c.txt, nivel: p.g.nivel, meso: p.g.meso, semana: p.semana.map(x => ({ d: x.d, w: x.w, m: x.m })),
+      sesiones: p.g.sesiones.map(s => ({ nombre: s.nombre, min: s.min, ejercicios: s.ejs.map(e => `${e.series}x${repsTxt(e)} ${e.n}`) })), volumen: p.g.vol };
+  }
   async function guardar() {
-    const p = plan(); st.plan = { dias: p.dias, min: p.min, carga: p.c.txt, modo: modo(), semana: p.semana }; st.creado = st.creado || new Date().toISOString(); keep();
+    st.plan = resumen(plan()); st.creado = st.creado || new Date().toISOString(); keep();
     let nota = "Tu perfil está guardado en este navegador.";
     if (CFG.endpoint && ses && ses.t) {
       try { const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "registro", credential: ses.t, perfil: st }) }); const j = await r.json(); if (j && j.ok) nota = "Tu perfil está guardado en tu cuenta."; } catch (e) {}
@@ -777,21 +902,37 @@ h1:focus{outline:none}
     st.nota = nota + (st.interesPro ? " Te avisaremos cuando salga Pro." : " Te avisaremos cuando salga la app."); keep();
   }
 
+  let wkSel = null, sesSel = null;
   function renderHome() {
-    const p = plan(); if (st.plan && st.plan.semana) p.semana = st.plan.semana;
-    const hoyIdx = (new Date().getDay() + 6) % 7, rot = p.semana.slice(hoyIdx).concat(p.semana.slice(0, hoyIdx)), prox = rot.find(x => x.m) || p.semana[0];
-    const ex = ejercicios(prox.w);
-    $("#t-tit").textContent = prox.w; $("#t-meta").textContent = `${prox.d} · ${prox.m} min · ${ex.length} ejercicios`;
-    $("#e-chip").textContent = prox.w; $("#e-list").innerHTML = ex.map(([a, b]) => `<li>${esc(a)}<span>${b}</span></li>`).join("");
-    $("#week2").innerHTML = p.semana.map((x, i) => `<li class="${x.m ? "" : "rest"}"><span class="d">${i === hoyIdx ? "Hoy" : x.d}</span><span class="w">${esc(x.w)}</span><span class="m">${x.m ? x.m + " min" : ""}</span></li>`).join("");
+    const p = plan(), g = p.g, hoy = semanaHoy(p);
+    if (wkSel === null) wkSel = hoy.examen ? "x" : hoy.k;
+    const hoyIdx = (new Date().getDay() + 6) % 7, rot = p.semana.slice(hoyIdx).concat(p.semana.slice(0, hoyIdx)), prox = rot.find(x => x.m) || p.semana.find(x => x.m);
+    if (sesSel === null || !p.semana.some(x => x.k === sesSel)) sesSel = prox.k;
+    const dia = p.semana.find(x => x.k === sesSel);
+    const semana = G.semanaDe(g, p.perfil, wkSel === "x" ? hoy.k : wkSel, wkSel === "x"), s = semana[sesSel];
+    $(".today .k").textContent = hoy.examen ? "SEMANA DE PRUEBAS" : `SEMANA ${hoy.k} DE ${g.meso}`;
+    $("#t-tit").textContent = prox.w;
+    const sp = semana[prox.k] || s;
+    $("#t-meta").textContent = `${prox.d === DIAS[hoyIdx] ? "Hoy" : prox.d} · ~${sp.min} min · ${sp.ejs.length} ejercicios`;
+    $("#e-chip").textContent = `${dia.d} · ${s.nombre}`;
+    const opts = Array.from({ length: g.meso }, (_, i) => [i + 1, g.meso === 5 && i === 4 ? "S5 · Descarga" : `Semana ${i + 1}`]).concat([["x", "Pruebas"]]);
+    $("#wk").innerHTML = opts.map(([v, t]) => `<button type="button" data-wk="${v}" aria-pressed="${String(v) === String(wkSel)}">${t}</button>`).join("");
+    $("#e-list").innerHTML = s.ejs.map(e => filaEj(e, true)).join("") + (s.potencia ? s.potencia.map(x => `<li class="pw"><span class="n">${esc(x.n)}</span><span class="s">${x.series} × ${rango(x.reps)}</span><small>Potencia · al inicio, antes de las pesas · ${esc(x.nota)}</small></li>`).join("") : "");
+    $("#e-tip").innerHTML = wkSel === "x" ? "<b>Semana de pruebas:</b> mitad de series y mismos pesos. Mantienes lo ganado y te queda tiempo para estudiar." : "<b>RIR</b> = repeticiones que te quedan en reserva. RIR 2 significa que podrías hacer 2 más. Cuando completes el tope de repeticiones en todas las series, sube el peso.";
+    $("#week2").innerHTML = p.semana.map((x, i) => `<li class="${x.m ? "" : "rest"}${x.k === sesSel ? " sel" : ""}"${x.k >= 0 ? ` data-k="${x.k}"` : ""}><span class="d">${i === hoyIdx ? "Hoy" : x.d}</span><span class="w">${esc(x.w)}</span><span class="m">${x.m ? "~" + x.m + " min" : ""}</span></li>`).join("");
     const evs = st.pruebas.slice().sort((a, b) => a.fecha.localeCompare(b.fecha));
     $("#ev-list").innerHTML = evs.length ? evs.map(x => `<li><span class="d">${fechaCorta(x.fecha)}</span><span class="w">${esc(x.tipo)} · ${esc(x.ramo)}</span><span class="m"></span></li>`).join("") : `<li class="rest"><span class="d">—</span><span class="w">Sin evaluaciones todavía</span><span></span></li>`;
     $("#r-chip").textContent = st.ramos.length;
     $("#r-list").innerHTML = st.ramos.map(r => `<li><span class="w" style="grid-column:1/3">${esc(r.nombre)}</span><span class="m">${(HORAS.find(h => h[0] === r.horas) || ["", ""])[1]}</span></li>`).join("");
     const fila = (a, b) => `<li><span class="d">${a}</span><span class="w">${esc(b)}</span><span></span></li>`;
-    $("#perfil").innerHTML = fila("Nombre", ses ? ses.n || ses.e : "Sin sesión") + fila("Correo", ses ? ses.e : "—") + fila("Universidad", st.uni) + fila("Carrera", `${st.carrera}, año ${st.anio}`) + fila("Plan", `${p.dias} × ${p.min} min · carga ${p.c.txt.toLowerCase()}`);
+    const mol = (st.molestias || []).filter(x => x !== "ninguna");
+    $("#perfil").innerHTML = fila("Nombre", ses ? ses.n || ses.e : "Sin sesión") + fila("Correo", ses ? ses.e : "—") + fila("Universidad", st.uni) + fila("Carrera", `${st.carrera}, año ${st.anio}`)
+      + fila("Plan", `${p.dias} × ${p.min} min · carga ${p.c.txt.toLowerCase()}`) + fila("Nivel", NIVEL[g.nivel]) + fila("Prioridad", g.prioridad.map(m => G.M[m].n).join(", ") || "Equilibrado") + fila("Molestias", mol.length ? mol.map(x => ({ hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Muñeca", codo: "Codo" })[x] || x).join(", ") : "Ninguna");
     $("#save-note").textContent = st.nota || "";
+    if (!$("#eqg2").children.length) renderEquipo($("#eqg2"));
   }
+  $("#wk").onclick = (e) => { const b = e.target.closest("[data-wk]"); if (!b) return; wkSel = b.dataset.wk === "x" ? "x" : Number(b.dataset.wk); renderHome(); };
+  $("#week2").onclick = (e) => { const li = e.target.closest("[data-k]"); if (!li) return; sesSel = Number(li.dataset.k); renderHome(); const en = $("#entreno"); en.hidden = false; $("#ver-entreno").textContent = "Ocultar entreno"; en.scrollIntoView({ behavior: "smooth", block: "start" }); };
   $("#ver-entreno").onclick = () => { const e = $("#entreno"); e.hidden = !e.hidden; $("#ver-entreno").textContent = e.hidden ? "Ver entreno" : "Ocultar entreno"; };
   $$("#tabs [data-tab]").forEach(b => b.onclick = () => { $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); window.scrollTo(0, 0); });
   $$("[data-goto]").forEach(b => b.onclick = () => go(b.dataset.goto));
