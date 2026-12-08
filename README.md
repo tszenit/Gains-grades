@@ -42,3 +42,12 @@ La misma web empaquetada como app para Android e iOS.
 
 - `kine/`: formulario para que kinesiólogos postulen.
 - `creador/`: panel privado. La clave se guarda en el Apps Script como propiedad `CLAVE_ADMIN`; nunca en este repositorio.
+
+
+## Integraciones del teléfono (app nativa)
+
+- **Calendario** (pestaña Semestre): agrega los entrenos de la semana (repetidos por 16 semanas) y las pruebas al calendario del teléfono. En Android queda en Google Calendar; en iPhone en Calendario (o Google si está agregado). En la web descarga un `.ics`. Plugin: `@capacitor/calendar`.
+- **Salud** (Perfil): guarda cada entreno como *Entrenamiento de fuerza* con duración y calorías estimadas (~5 kcal/min). iPhone: Apple Salud (HealthKit, suma a los anillos del Apple Watch). Android: Health Connect.
+- **Widget de inicio**: próximo entreno, racha y prueba de la semana. iPhone: extensión `GGWidget` (WidgetKit). Android: `GGWidgetProvider`.
+- Código nativo propio: `GGNativoPlugin` (`ios/App/App/GGNativoPlugin.swift` y `android/.../GGNativoPlugin.kt`). La app y el widget comparten datos por el App Group `group.<bundle id>`.
+- iOS en GitHub Actions: el `.ipa` sale con firma ad hoc que lleva los permisos (Salud y App Group); xtool los lee y firma con tu Apple ID al instalar.
