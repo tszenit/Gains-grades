@@ -54,6 +54,7 @@ function doPost(e) {
     if (body.tipo === "restablecer_clave") return restablecerClave(body);
     if (body.tipo === "entrar") return entrar(body);
     if (body.tipo === "cambiar_clave") return cambiarClave(body);
+    if (body.tipo === "borrar_cuenta") return borrarCuenta(body);
     return json({ ok: false, error: "tipo" });
   } catch (err) {
     return json({ ok: false, error: String(err) });
@@ -275,6 +276,29 @@ function cambiarClave(body) {
   hoja.getRange(cta.fila, 3).setValue(guardarClave(body.nueva)); hoja.getRange(cta.fila, 6).setValue(new Date());
   cerrarSesiones(u.email, hash(body.token));
   return json({ ok: true, tieneClave: true });
+}
+// Elimina la cuenta y todo lo guardado de esa persona (lo exige Apple y Google Play).
+// Si la cuenta tiene contraseña, se pide; si es solo de Google, basta con escribir ELIMINAR en la app.
+function borrarCuenta(body) {
+  const u = usuarioDe(body.token, true);
+  if (!u) return json({ ok: false, error: "sesion" });
+  const cta = cuentaDe(u.email);
+  if (cta && cta.clave && !claveOk(body.clave, cta.clave)) return json({ ok: false, error: "clave_actual" });
+  if (!(cta && cta.clave) && String(body.confirmar || "").trim().toUpperCase() !== "ELIMINAR") return json({ ok: false, error: "confirmar" });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    borrarFilas(HOJA_CTA, COLS_CTA, 1, u.email);
+    borrarFilas(HOJA_DAT, COLS_DAT, 1, u.email);
+    borrarFilas(HOJA, COLS, 2, u.email);
+    cerrarSesiones(u.email, null);
+  } finally { lock.releaseLock(); }
+  return json({ ok: true });
+}
+function borrarFilas(nombre, cols, col, email) {
+  const h = obtenerHoja(nombre, cols), n = h.getLastRow() - 1;
+  if (n < 1) return;
+  const v = h.getRange(2, col, n, 1).getValues();
+  for (let i = v.length - 1; i >= 0; i--) if (String(v[i][0]).toLowerCase() === email) h.deleteRow(i + 2);
 }
 function usuarioDe(token, fresco) {
   if (!token) return null;

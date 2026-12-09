@@ -39,33 +39,39 @@ p{margin:0;color:var(--muted)}
 <script src="../config.js"></script>
 <script>
 (() => {
+  // Flujo por redirección (sin ventanas emergentes): funciona dentro de la hoja de inicio de sesión de iPhone y en Custom Tabs de Android.
   const $ = (s) => document.querySelector(s), CFG = window.GG_CONFIG || {};
-  const q = new URLSearchParams(location.search), challenge = q.get("c") || "", metodo = q.get("m") === "plain" ? "plain" : "S256";
-  const ESQUEMA = "cl.tszenit.gainsgrades://login";
+  const ESQUEMA = "cl.tszenit.gainsgrades://login", K = "gg_app_login";
   const err = (t) => { $("#err").textContent = t; };
-  if (challenge.length < 32) { err("Abre esta página desde la app Gains & Grades."); return; }
-  async function alEntrar(resp) {
-    err(""); $("#gbtn").hidden = true;
-    try {
-      const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "app_codigo", credential: resp.credential, challenge, metodo }) });
-      const j = await r.json();
-      if (!j.ok) throw new Error(j.error || "error");
-      const url = ESQUEMA + "?code=" + encodeURIComponent(j.code);
-      $("#paso1").hidden = true; $("#paso2").hidden = false; $("#volver").href = url;
-      try { const c = JSON.parse(decodeURIComponent(escape(atob(resp.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); $("#hola").textContent = "Entraste como " + (c.email || "") + "."; } catch (e) {}
-      location.href = url; // si el navegador no vuelve solo, queda el botón
-    } catch (e) {
-      $("#gbtn").hidden = false;
-      err(String(e.message) === "tipo" ? "El servidor todavía no tiene la versión con cuentas." : "No pudimos entrar. Inténtalo de nuevo.");
-    }
+  const rnd = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+  const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  const volverBtn = (url) => { $("#paso1").hidden = true; $("#paso2").hidden = false; $("#volver").href = url; };
+  function irAGoogle(e) {
+    const g = JSON.parse(sessionStorage.getItem(K) || "null"); if (!g) return;
+    const p = new URLSearchParams({ client_id: CFG.clientId, redirect_uri: location.origin + location.pathname, response_type: "id_token", scope: "openid email profile", nonce: g.nonce, state: g.state, prompt: "select_account" });
+    location.replace("https://accounts.google.com/o/oauth2/v2/auth?" + p.toString());
   }
-  const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
-  s.onload = () => {
-    google.accounts.id.initialize({ client_id: CFG.clientId, callback: alEntrar, ux_mode: "popup", auto_select: false });
-    google.accounts.id.renderButton($("#gbtn"), { theme: "filled_black", size: "large", text: "continue_with", shape: "pill", width: 300 });
-  };
-  s.onerror = () => err("No pudimos cargar el botón de Google. Revisa tu conexión.");
-  document.head.appendChild(s);
+  $("#gbtn").innerHTML = '<a class="btn" href="#" id="ir">Continuar con Google</a>';
+  $("#ir").onclick = (e) => { e.preventDefault(); irAGoogle(); };
+  if (h.get("id_token")) {
+    history.replaceState(null, "", location.pathname);
+    const g = JSON.parse(sessionStorage.getItem(K) || "null");
+    if (!g || h.get("state") !== g.state) { err("La sesión de inicio expiró. Vuelve a la app e inténtalo de nuevo."); $("#gbtn").hidden = true; return; }
+    sessionStorage.removeItem(K); $("#gbtn").hidden = true; $("#hola").textContent = "Entrando…";
+    fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "app_codigo", credential: h.get("id_token"), challenge: g.c, metodo: g.m }) })
+      .then(r => r.json()).then(j => {
+        if (!j.ok) throw new Error(j.error || "error");
+        const url = ESQUEMA + "?code=" + encodeURIComponent(j.code);
+        volverBtn(url); $("#hola").textContent = "Volviendo a la app…";
+        location.href = url;
+      }).catch(e => err(String(e.message) === "tipo" ? "El servidor todavía no tiene la versión con cuentas." : "No pudimos entrar. Vuelve a la app e inténtalo de nuevo."));
+    return;
+  }
+  if (h.get("error")) { err("No se completó el inicio con Google. Puedes intentarlo de nuevo."); return; }
+  const c = q.get("c") || "", m = q.get("m") === "plain" ? "plain" : "S256";
+  if (c.length < 32) { err("Abre esta página desde la app Gains & Grades."); $("#gbtn").hidden = true; return; }
+  sessionStorage.setItem(K, JSON.stringify({ c, m, state: rnd(), nonce: rnd() }));
+  irAGoogle(); // va directo a elegir la cuenta de Google
 })();
 </script>
 </body>

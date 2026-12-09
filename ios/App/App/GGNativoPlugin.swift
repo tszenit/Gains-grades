@@ -2,6 +2,7 @@ import Foundation
 import Capacitor
 import HealthKit
 import WidgetKit
+import AuthenticationServices
 
 /// Grupo compartido con el widget. Se deriva del bundle id para que funcione también
 /// cuando xtool cambia los identificadores (cuentas gratis de Apple).
@@ -22,10 +23,12 @@ public class GGNativoPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "saludEstado", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "pedirSalud", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "guardarEntreno", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "widget", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "widget", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "autenticar", returnType: CAPPluginReturnPromise)
     ]
 
     private let store = HKHealthStore()
+    var sesionAuth: ASWebAuthenticationSession?
     private var tipos: Set<HKSampleType> { [HKObjectType.workoutType(), HKQuantityType(.activeEnergyBurned)] }
 
     @objc func saludEstado(_ call: CAPPluginCall) {
@@ -84,6 +87,29 @@ public class GGNativoPlugin: CAPPlugin, CAPBridgedPlugin {
             WidgetCenter.shared.reloadAllTimelines()
         }
         call.resolve()
+    }
+}
+
+/// Inicio de sesión dentro de la app (hoja de Safari de Apple). Devuelve la URL de vuelta con el código.
+extension GGNativoPlugin: ASWebAuthenticationPresentationContextProviding {
+    @objc func autenticar(_ call: CAPPluginCall) {
+        guard let s = call.getString("url"), let url = URL(string: s) else { call.reject("Falta url"); return }
+        let esquema = call.getString("esquema") ?? "cl.tszenit.gainsgrades"
+        DispatchQueue.main.async {
+            let sesion = ASWebAuthenticationSession(url: url, callbackURLScheme: esquema) { [weak self] vuelta, error in
+                self?.sesionAuth = nil
+                if let vuelta = vuelta { call.resolve(["url": vuelta.absoluteString]); return }
+                if let e = error as? ASWebAuthenticationSessionError, e.code == .canceledLogin { call.reject("Cancelado", "cancelado"); return }
+                call.reject(error?.localizedDescription ?? "No se pudo iniciar sesión", "error")
+            }
+            sesion.presentationContextProvider = self
+            sesion.prefersEphemeralWebBrowserSession = false
+            self.sesionAuth = sesion
+            if !sesion.start() { self.sesionAuth = nil; call.reject("No se pudo abrir el inicio de sesión", "error") }
+        }
+    }
+    public func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+        return bridge?.webView?.window ?? ASPresentationAnchor()
     }
 }
 

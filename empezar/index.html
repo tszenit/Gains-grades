@@ -913,6 +913,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         <p class="note" id="save-note"></p>
         <button class="ghost" type="button" id="rehacer">Rehacer mi plan</button>
         <button class="ghost" type="button" id="logout">Cerrar sesión</button>
+        <button class="btn btn--text" type="button" id="del-go" hidden style="color:#ff8d9c">Eliminar mi cuenta</button>
       </div>
     </section>
   </main>
@@ -922,6 +923,17 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   <div class="vid-h"><b id="vid-t"></b><button class="ghost" type="button" id="vid-x">Cerrar</button></div>
   <div class="vid-box" id="vid-box"></div>
   <p class="tip">Grabado por nuestro kinesiólogo.</p>
+</div></div>
+<div class="dlg" id="del-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="del-t">
+  <h2 id="del-t">Eliminar tu cuenta</h2>
+  <p class="tip">Se borran para siempre tu cuenta, tu perfil, tus rutinas y todos tus entrenos, en todos tus dispositivos. No se puede deshacer.</p>
+  <form id="del-form" class="kf" novalidate>
+    <div class="field" id="del-f-clave"><label for="del-clave">Escribe tu contraseña para confirmar</label><input id="del-clave" type="password" autocomplete="current-password" maxlength="128"></div>
+    <div class="field" id="del-f-conf"><label for="del-conf">Escribe ELIMINAR para confirmar</label><input id="del-conf" autocapitalize="characters" autocomplete="off" maxlength="12"></div>
+    <button class="btn" type="submit" id="del-ok" style="background:#ff6b7f;color:#121316">Eliminar definitivamente</button>
+    <button class="ghost" type="button" id="del-no" style="align-self:stretch">Cancelar</button>
+    <p class="err" id="del-err" role="alert"></p>
+  </form>
 </div></div>
 <div class="dlg" id="sync-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
   <h2 id="dlg-t">Tu cuenta ya tiene datos</h2>
@@ -1444,13 +1456,22 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     let challenge = verifier, metodo = "plain";
     try { if (crypto.subtle) { challenge = b64u(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)))); metodo = "S256"; } } catch (e) {}
     save(PKCE, { verifier, t: Date.now() });
-    window.open(`${LOGIN_URL}?c=${encodeURIComponent(challenge)}&m=${metodo}`, "_blank");
+    const url = `${LOGIN_URL}?c=${encodeURIComponent(challenge)}&m=${metodo}`;
+    $("#gerr").textContent = "";
+    if (plat() === "ios") { // hoja de inicio de sesión de Apple, sin salir de la app
+      try { const r = await nat("GGNativo", "autenticar", { url, esquema: "cl.tszenit.gainsgrades" }); if (r && r.url) volvioDeLogin(r.url); }
+      catch (e) { if (!(e && e.code === "cancelado")) $("#gerr").textContent = "No pudimos abrir el inicio con Google. Inténtalo de nuevo."; }
+      return;
+    }
+    if (plat() === "android") { try { await nat("Browser", "open", { url }); return; } catch (e) {} } // Custom Tabs dentro de la app
+    window.open(url, "_blank");
   }
   async function volvioDeLogin(url) {
     if (!url || url.indexOf("cl.tszenit.gainsgrades://login") !== 0) return;
     const code = new URLSearchParams(url.split("?")[1] || "").get("code"), p = load(PKCE);
     if (!code || !p) return;
     localStorage.removeItem(PKCE);
+    if (plat() === "android") nat("Browser", "close").catch(() => {});
     $("#gerr").textContent = "Entrando…"; $("#sync-msg").textContent = "Entrando…";
     try {
       const j = await api("app_token", { code, verifier: p.verifier, dispositivo: plat() });
@@ -1464,7 +1485,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     $("#sync-txt").textContent = m && m.token ? `Conectada como ${m.email}. Tus rutinas y entrenos se guardan solos y aparecen en cualquier teléfono donde entres con esta cuenta.`
       : "Entra con Google para guardar tus rutinas y entrenos en tu cuenta y verlos en cualquier teléfono.";
     $("#sync-go").textContent = m && m.token ? "Sincronizar ahora" : "Entrar o crear cuenta";
-    $("#pw-p").hidden = !(m && m.token);
+    $("#pw-p").hidden = !(m && m.token); $("#del-go").hidden = !(m && m.token);
     if (m && m.token) { $("#pw-tit").textContent = m.tieneClave ? "Cambiar contraseña" : "Crear contraseña (para entrar también con tu correo)"; $("#pw-f-act").hidden = !m.tieneClave; }
   }
   // ---------------------------------------------------------------- cuenta con correo y contraseña
@@ -1541,6 +1562,29 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     renderCuenta(); $("#pw-err").style.color = "#9be3b6"; $("#pw-err").textContent = "Contraseña guardada.";
   });
   cfVer("entrar");
+  // ---------------------------------------------------------------- eliminar cuenta
+  $("#del-go").onclick = () => {
+    const m = load(SYNC) || {};
+    $("#del-f-clave").hidden = !m.tieneClave; $("#del-f-conf").hidden = !!m.tieneClave;
+    $("#del-clave").value = ""; $("#del-conf").value = ""; $("#del-err").textContent = ""; $("#del-dlg").hidden = false;
+  };
+  $("#del-no").onclick = () => { $("#del-dlg").hidden = true; };
+  $("#del-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const m = load(SYNC), err = (t) => { $("#del-err").textContent = t; };
+    if (!m || !m.token) return err(ERRC.sesion);
+    const clave = $("#del-clave").value, confirmar = $("#del-conf").value.trim().toUpperCase();
+    if (m.tieneClave && !clave) return err("Escribe tu contraseña.");
+    if (!m.tieneClave && confirmar !== "ELIMINAR") return err("Escribe ELIMINAR para confirmar.");
+    const b = $("#del-ok"); b.disabled = true; err("");
+    let j; try { j = await api("borrar_cuenta", { token: m.token, clave, confirmar }); } catch (x) { j = { ok: false, error: "red" }; }
+    b.disabled = false;
+    if (!j || !j.ok) return err(j && j.error === "confirmar" ? "Escribe ELIMINAR para confirmar." : errTxt(j && j.error));
+    // borra también todo lo guardado en este teléfono
+    Object.keys(localStorage).filter(k => k.indexOf("gg_") === 0).forEach(k => localStorage.removeItem(k));
+    try { google.accounts.id.disableAutoSelect(); } catch (x) {}
+    location.replace(location.pathname + "?cuenta=eliminada");
+  });
   $("#sync-go").onclick = async () => {
     const m = load(SYNC);
     if (m && m.token) { $("#sync-msg").textContent = "Sincronizando…"; await bajarAlAbrir(); await subir(); $("#sync-msg").textContent = "Listo, todo al día."; return; }
