@@ -1960,28 +1960,31 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     sel.value = vistas[prev] ? prev : ""; KF.comuna = sel.value;
   }
   function visibles() {
-    const L = kines.filter(k => (!KF.comuna || comunasDe(k).some(c => nrm(c) === KF.comuna)) && (!KF.esp || espDe(k).some(e => nrm(e) === nrm(KF.esp)))
-      && (KF.tipo === "todos" || (KF.tipo === "est") === esEstK(k)) && (!KF.ver || k.verificado) && (!KF.online || esOnline(k)));
-    const C = {}; L.forEach(k => C[k.id] = calce(k));
+    // los filtros no esconden a nadie: los que calzan van arriba y el resto sigue disponible abajo
+    const pasa = (k) => (!KF.comuna || comunasDe(k).some(c => nrm(c) === KF.comuna)) && (!KF.esp || espDe(k).some(e => nrm(e) === nrm(KF.esp)))
+      && (KF.tipo === "todos" || (KF.tipo === "est") === esEstK(k)) && (!KF.ver || k.verificado) && (!KF.online || esOnline(k));
+    const L = kines.slice(), C = {}; L.forEach(k => { C[k.id] = calce(k); C[k.id].ok = pasa(k); });
     const rec = (k) => Number(k.rec) || 0, azar = (a, b) => rnd(a.id) - rnd(b.id);
-    L.sort(KF.orden === "rec" ? (a, b) => (rec(b) - rec(a)) || (!!b.verificado - !!a.verificado) || azar(a, b)
-      : (a, b) => (C[b.id].p - C[a.id].p) || (!!b.verificado - !!a.verificado) || (rec(b) - rec(a)) || azar(a, b));
+    const ord = KF.orden === "rec" ? (a, b) => (rec(b) - rec(a)) || (!!b.verificado - !!a.verificado) || azar(a, b)
+      : (a, b) => (C[b.id].p - C[a.id].p) || (!!b.verificado - !!a.verificado) || (rec(b) - rec(a)) || azar(a, b);
+    L.sort((a, b) => (C[b.id].ok - C[a.id].ok) || ord(a, b));
     return { L, C };
   }
   const consultasTxt = (n) => n >= 50 ? "+50 consultas" : n >= 20 ? "+20 consultas" : n >= 10 ? "+10 consultas" : "";
   function renderKines() {
     const box = $("#coach-k"), varios = kines.length > 1, { L, C } = varios ? visibles() : { L: kines, C: { [kines[0].id]: calce(kines[0]) } };
     $("#kfil").hidden = !varios; box.classList.toggle("uno", !varios);
-    if (varios) $("#kf-n").textContent = L.length === kines.length ? `${kines.length} kinesiólogos · toca uno para elegirlo` : `${L.length} de ${kines.length} kinesiólogos`;
-    if (kineId && !L.some(k => k.id === kineId)) kineId = null;
-    box.innerHTML = L.map(k => { const c = C[k.id], esp = espDe(k), el = (k.elogios || []).slice(0, 3), cons = consultasTxt(Number(k.consultas) || 0);
+    const filtrando = varios && !!(KF.comuna || KF.esp || KF.tipo !== "todos" || KF.ver || KF.online), nOk = L.filter(k => C[k.id].ok).length;
+    if (varios) $("#kf-n").textContent = !filtrando ? `${kines.length} kinesiólogos · toca uno para elegirlo` : nOk ? `${nOk} de ${kines.length} calzan con tus filtros · los demás siguen abajo` : "Ninguno calza con tus filtros: igual puedes elegir cualquiera";
+    box.innerHTML = L.map((k, i) => { const sep = filtrando && nOk && !C[k.id].ok && C[L[i - 1].id].ok ? `<p class="label" style="margin:6px 0 0">Otros kinesiólogos</p>` : "";
+      return sep + kc(k); }).join("") + (filtrando ? `<button class="btn btn--text" type="button" id="kf-limpiar">Quitar filtros</button>` : "");
+    renderCal();
+    function kc(k) { const c = C[k.id], esp = espDe(k), el = (k.elogios || []).slice(0, 3), cons = consultasTxt(Number(k.consultas) || 0);
       return `<button class="kc" type="button" data-k="${esc(k.id)}" aria-pressed="${kine() === k}"><span class="av">🩺</span><span><b>${esc(nomK(k))}</b><small>${esc([k.titulo, k.univ].filter(Boolean).join(", "))}</small>`
         + (k.rec ? `<span class="rec">👍 ${k.rec} ${k.rec === 1 ? "alumno lo recomienda" : "alumnos lo recomiendan"}</span>` : `<span class="rec nuevo">Nuevo en Gains &amp; Grades</span>`)
         + `${esp.length ? `<small>Especialidades: ${esc(esp.join(", "))}</small>` : ""}${k.bio ? `<small>${esc(k.bio)}</small>` : ""}${k.comunas ? `<small>📍 ${esc(k.comunas)}</small>` : ""}`
         + `<span>${c && c.p > 0 && varios ? `<span class="nv para">✨ Para ti: ${esc(c.por.join(", "))}</span>` : ""}${el.map(e => `<span class="nv el">${esc(e.t)} · ${e.n}</span>`).join("")}${cons ? `<span class="nv">${cons}</span>` : ""}</span>`
-        + `${k.verificado ? `<span class="ver">${esEstK(k) ? "✔ Estudiante verificado" : "✔ Kinesiólogo verificado"}</span>` : ""}</span>${k.precio ? `<span class="pr">${esc(k.precio)}</span>` : "<span></span>"}</button>`; }).join("")
-      || `<p class="tip">Ningún kinesiólogo coincide con estos filtros. <button class="btn btn--text" type="button" id="kf-limpiar">Quitar filtros</button></p>`;
-    renderCal();
+        + `${k.verificado ? `<span class="ver">${esEstK(k) ? "✔ Estudiante verificado" : "✔ Kinesiólogo verificado"}</span>` : ""}</span>${k.precio ? `<span class="pr">${esc(k.precio)}</span>` : "<span></span>"}</button>`; }
   }
   // estilo Uber: después de escribirle a alguien, la app te pregunta si lo recomendarías
   function renderCal() {
