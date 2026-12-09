@@ -746,13 +746,14 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         <div class="panel"><h2>Tu semana <span class="chip">Toca un día</span></h2><ul class="week" id="week2"></ul></div>
         <div class="panel"><h2>Tus entrenos <span class="chip" id="h-chip"></span></h2><ul class="week" id="hist"></ul></div>
         <div class="panel coach" id="coach">
-          <h2>Evaluación con kinesiólogo <span class="chip">WhatsApp</span></h2>
+          <h2><span id="coach-t">Evaluación con kinesiólogo</span> <span class="chip">WhatsApp</span></h2>
           <div class="kl" id="coach-k"></div>
           <ol class="pasos">
-            <li><b>Evaluación presencial</b><small>Una sesión: movilidad, técnica, molestias y fuerza. En tu gimnasio si lo permite, o en un lugar que coordinen.</small></li>
-            <li><b>Tu plan por escrito</b><small>Rutina y recomendaciones según tu evaluación, con videos de los ejercicios.</small></li>
+            <li><b id="paso1-b">Evaluación presencial</b><small id="paso1-s">Una sesión: movilidad, técnica, molestias y fuerza. En tu gimnasio si lo permite, o en un lugar que coordinen.</small></li>
+            <li><b>Tu plan por escrito</b><small id="paso2-s">Rutina y recomendaciones según tu evaluación, con videos de los ejercicios.</small></li>
             <li><b>Seguimiento online</b><small>Le mandas videos de tus series y te corrige la técnica y ajusta el plan.</small></li>
           </ol>
+          <p class="tip" id="coach-est" hidden>Es estudiante de último año: te ayuda con técnica y entrenamiento. <b>Si tienes dolor o una lesión, consulta a un kinesiólogo titulado.</b></p>
           <p class="label" style="margin:0">¿Qué te interesa?</p>
           <div class="seg wrap" id="coach-s" data-uno="1">
             <button type="button" data-c="Evaluación presencial + plan escrito y seguimiento online" aria-pressed="true">Evaluación + coaching online</button>
@@ -869,6 +870,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
           <div class="field"><label for="kn-correo">Correo</label><input id="kn-correo" type="email" autocomplete="email" maxlength="120"></div>
           <div class="field"><label for="kn-titulo">Título</label><select id="kn-titulo"><option>Kinesiólogo/a titulado/a</option><option>Estudiante de Kinesiología de último año</option></select></div>
           <div class="field"><label for="kn-univ">Universidad</label><input id="kn-univ" maxlength="120" placeholder="Ej.: Universidad de los Andes"></div>
+          <p class="tip" id="kn-f-cert" hidden>Te pediremos por WhatsApp tu <b>certificado de alumno regular</b> vigente (con código de verificación). Los titulados se verifican en el registro de la Superintendencia de Salud.</p>
           <div class="field" id="kn-f-reg"><label for="kn-reg">N.º de registro en la Superintendencia de Salud</label><input id="kn-reg" maxlength="40" placeholder="Para verificar tu título"></div>
           <div class="field"><label for="kn-comunas">Comunas donde atiendes</label><input id="kn-comunas" maxlength="200" placeholder="Ej.: Las Condes, Providencia, Ñuñoa"></div>
           <div class="field"><label>Servicios</label><div class="chks" id="kn-serv">
@@ -1737,7 +1739,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   document.addEventListener("click", e => { if (e.target.closest("[data-kine]")) abrirKine(); });
   $("#kn-back").onclick = () => verVista("perfil");
-  const knReg = () => { $("#kn-f-reg").hidden = !/titulado/.test($("#kn-titulo").value); };
+  const knReg = () => { const t = /titulado/.test($("#kn-titulo").value); $("#kn-f-reg").hidden = !t; $("#kn-f-cert").hidden = t; };
   $("#kn-titulo").onchange = knReg; knReg();
   $("#kn-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1858,9 +1860,22 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   // ---------------------------------------------------------------- profesional por WhatsApp
   // kinesiólogos: la lista activa viene del panel de creador; si no hay conexión, se usa la guardada o la base
-  const KINE_BASE = [{ id: "k0", nombre: "", titulo: "Estudiante de 5.º año de Kinesiología", univ: "Universidad de los Andes", telefono: "56999019210", servicios: "Evaluación presencial, Coaching online", comunas: "", precio: "", verificado: false }];
+  const KINE_BASE = [{ id: "k0", nombre: "", titulo: "Estudiante de 5.º año de Kinesiología", univ: "Universidad de los Andes", telefono: "56999019210", servicios: "Revisión de técnica presencial, Coaching online", comunas: "", precio: "", verificado: false, estudiante: true }];
   let kines = load("gg_kines_v1") || KINE_BASE, kineSel = 0;
   const kine = () => kines[kineSel] || kines[0];
+  const esEstK = (k) => !!(k && (k.estudiante === true || /estudiante/i.test(String(k.titulo || ""))));
+  // un estudiante no está habilitado para evaluar ni tratar: ofrece revisión de técnica y entrenamiento
+  function textosCoach() {
+    const est = esEstK(kine());
+    $("#coach-t").textContent = est ? "Revisa tu técnica con un estudiante de kinesiología" : "Evaluación con kinesiólogo";
+    $("#paso1-b").textContent = est ? "Revisión de técnica presencial" : "Evaluación presencial";
+    $("#paso1-s").textContent = est ? "Una sesión: técnica, movilidad y cómo se sienten los ejercicios. En tu gimnasio si lo permite, o en un lugar que coordinen." : "Una sesión: movilidad, técnica, molestias y fuerza. En tu gimnasio si lo permite, o en un lugar que coordinen.";
+    $("#paso2-s").textContent = est ? "Rutina y correcciones de técnica, con videos de los ejercicios." : "Rutina y recomendaciones según tu evaluación, con videos de los ejercicios.";
+    const [a, b] = $$("#coach-s [data-c]");
+    a.dataset.c = est ? "Revisión de técnica presencial + plan escrito y seguimiento online" : "Evaluación presencial + plan escrito y seguimiento online"; a.textContent = est ? "Técnica + coaching online" : "Evaluación + coaching online";
+    b.dataset.c = est ? "Solo la revisión de técnica presencial" : "Solo la evaluación presencial"; b.textContent = est ? "Solo revisión de técnica" : "Solo evaluación";
+    $("#coach-est").hidden = !est;
+  }
   async function cargarKines() {
     if (!CFG.endpoint) return;
     try { const r = await fetch(CFG.endpoint + "?tipo=kines"); const j = await r.json();
@@ -1868,7 +1883,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   function renderKines() {
     const box = $("#coach-k"); box.classList.toggle("uno", kines.length === 1);
-    box.innerHTML = kines.map((k, i) => `<button class="kc" type="button" data-k="${i}" aria-pressed="${i === kineSel}"><span class="av">🩺</span><span><b>${esc(k.nombre || "Evaluación presencial y coaching online")}</b><small>${esc([k.titulo, k.univ].filter(Boolean).join(", "))}</small>${k.bio ? `<small>${esc(k.bio)}</small>` : ""}${k.comunas ? `<small>📍 ${esc(k.comunas)}</small>` : ""}${k.verificado ? `<span class="ver">✔ Título verificado</span>` : ""}</span>${k.precio ? `<span class="pr">${esc(k.precio)}</span>` : "<span></span>"}</button>`).join("");
+    box.innerHTML = kines.map((k, i) => `<button class="kc" type="button" data-k="${i}" aria-pressed="${i === kineSel}"><span class="av">🩺</span><span><b>${esc(k.nombre || (esEstK(k) ? "Revisión de técnica y coaching online" : "Evaluación presencial y coaching online"))}</b><small>${esc([k.titulo, k.univ].filter(Boolean).join(", "))}</small>${k.bio ? `<small>${esc(k.bio)}</small>` : ""}${k.comunas ? `<small>📍 ${esc(k.comunas)}</small>` : ""}${k.verificado ? `<span class="ver">${esEstK(k) ? "✔ Estudiante verificado" : "✔ Kinesiólogo verificado"}</span>` : ""}</span>${k.precio ? `<span class="pr">${esc(k.precio)}</span>` : "<span></span>"}</button>`).join("");
   }
   const OBJ = { definir: "Perder peso y definir", fuerza: "Ser más fuerte", masa: "Ganar masa muscular", atletico: "Ser más atlético", salud: "Cuidar mi salud" };
   const EXPN = ["Nunca he entrenado", "Principiante", "Intermedio", "Avanzado"];
@@ -1878,10 +1893,10 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     const p = plan(), g = p.g, sel = $$("#coach-s [aria-pressed=true]").map(b => b.dataset.c), mol = (st.molestias || []).filter(x => x !== "ninguna");
     const hs = $$("#coach-h [aria-pressed=true]").map(b => b.dataset.h), lugar = $("#coach-lugar").value.trim();
     const kn = kine().nombre ? " " + String(kine().nombre).split(" ")[0] : "";
-    const L = [`Hola${kn}! Te escribo desde Gains & Grades. Me interesa: ${sel.join(", ") || "la evaluación presencial"}.`,
+    const L = [`Hola${kn}! Te escribo desde Gains & Grades. Me interesa: ${sel.join(", ") || (esEstK(kine()) ? "la revisión de técnica" : "la evaluación presencial")}.`,
       `- Dónde entreno: ${lugar || (LUG[st.lugar] ? LUG[st.lugar].replace(/^en /, "") : "por definir")}`,
       `- Me acomoda: ${hs.length ? hs.join(", ").toLowerCase() : "a coordinar"}`,
-      "¿Qué horarios tienes disponibles para la evaluación?", "", "*Sobre mí*"];
+      `¿Qué horarios tienes disponibles para la ${esEstK(kine()) ? "sesión" : "evaluación"}?`, "", "*Sobre mí*"];
     if (ses && (ses.n || ses.e)) L.push(`- Nombre: ${ses.n || ses.e}`);
     L.push(`- Objetivo: ${OBJ[st.objetivo] || "—"} · Nivel: ${NIVEL[g.nivel]}`, `- Experiencia: ${EXPN[Number(st.exp || 0)]}`);
     if (st.carrera) L.push(`- Estudio: ${st.carrera}${st.uni ? `, ${st.uni}` : ""} (carga ${p.c.txt.toLowerCase()})`);
@@ -1900,7 +1915,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     const extra = $("#coach-msg").value.trim(); if (extra) L.push("", extra);
     return L.join("\n");
   }
-  function renderCoach() { renderKines(); const m = mensajeCoach(); $("#coach-pre").textContent = m; $("#coach-go").href = `https://wa.me/${String(kine().telefono).replace(/\D/g, "")}?text=${encodeURIComponent(m)}`; }
+  function renderCoach() { renderKines(); textosCoach(); const m = mensajeCoach(); $("#coach-pre").textContent = m; $("#coach-go").href = `https://wa.me/${String(kine().telefono).replace(/\D/g, "")}?text=${encodeURIComponent(m)}`; }
   $("#coach-k").onclick = (e) => { const b = e.target.closest("[data-k]"); if (!b) return; kineSel = Number(b.dataset.k); renderCoach(); };
   setTimeout(cargarKines, 800);
   $("#coach-s").onclick = (e) => { const b = e.target.closest("[data-c]"); if (!b) return; $$("#coach-s [data-c]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderCoach(); };

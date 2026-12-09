@@ -103,6 +103,7 @@ form{display:grid;gap:14px}
       <div class="f"><label for="titulo">Título</label>
         <select id="titulo"><option>Kinesiólogo/a titulado/a</option><option>Estudiante de Kinesiología de último año</option></select></div>
       <div class="f"><label for="univ">Universidad</label><input id="univ" maxlength="120" placeholder="Ej.: Universidad de los Andes"></div>
+      <p class="tip" id="f-cert" hidden style="margin:0">Te pediremos por WhatsApp tu <b>certificado de alumno regular</b> vigente (con código de verificación). Los kinesiólogos titulados se verifican en el registro de la Superintendencia de Salud.</p>
       <div class="f" id="f-reg"><label for="registro-sis">N.º de registro en la Superintendencia de Salud</label><input id="registro-sis" maxlength="40" placeholder="Lo usamos para verificar tu título"></div>
       <div class="f"><label for="comunas">Comunas donde atiendes</label><input id="comunas" maxlength="200" placeholder="Ej.: Las Condes, Providencia, Ñuñoa"></div>
       <div class="f"><span class="lbl">Servicios</span>
@@ -132,7 +133,7 @@ form{display:grid;gap:14px}
 (() => {
   const $ = (s) => document.querySelector(s), CFG = window.GG_CONFIG || {};
   const tit = $("#titulo");
-  const verReg = () => { $("#f-reg").hidden = !/titulado/.test(tit.value); };
+  const verReg = () => { $("#f-reg").hidden = !/titulado/.test(tit.value); $("#f-cert").hidden = /titulado/.test(tit.value); };
   tit.addEventListener("change", verReg); verReg();
   $("#form").addEventListener("submit", async (e) => {
     e.preventDefault();

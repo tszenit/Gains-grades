@@ -92,14 +92,15 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
         <div class="f"><label for="k-telefono">WhatsApp (con 56)</label><input id="k-telefono" inputmode="tel" required placeholder="56912345678"></div>
         <div class="f"><label for="k-titulo">Título</label><select id="k-titulo"><option>Kinesiólogo/a titulado/a</option><option>Estudiante de Kinesiología de último año</option></select></div>
         <div class="f"><label for="k-univ">Universidad</label><input id="k-univ" maxlength="120"></div>
-        <div class="f"><label for="k-registro">Registro Superintendencia de Salud</label><input id="k-registro" maxlength="40"></div>
+        <div class="f" id="k-f-registro"><label for="k-registro">N.º registro Superintendencia de Salud</label><input id="k-registro" maxlength="40"><a class="ghost" href="https://rnpi.superdesalud.gob.cl/" target="_blank" rel="noopener" style="justify-self:start">Buscar en el registro oficial ↗</a><small class="tip">Busca por nombre o RUT. Si aparece como kinesiólogo, marca "Verificado".</small></div>
+        <div class="f" id="k-f-cert" hidden><label for="k-certVence">Certificado de alumno regular vigente hasta</label><input id="k-certVence" type="date"><small class="tip">Pídelo cada semestre (UC y UAndes traen código de verificación). Al vencer, deja de aparecer como verificado.</small></div>
         <div class="f"><label for="k-comunas">Comunas</label><input id="k-comunas" maxlength="200"></div>
         <div class="f full"><label for="k-servicios">Servicios</label><input id="k-servicios" maxlength="300" value="Evaluación presencial, Coaching online"></div>
         <div class="f full"><label for="k-bio">Descripción corta (se ve en la app)</label><textarea id="k-bio" maxlength="240" placeholder="Ej.: Kinesiología deportiva, lesiones de rodilla y hombro."></textarea></div>
         <div class="f"><label for="k-precio">Precio evaluación (opcional)</label><input id="k-precio" maxlength="40" placeholder="Ej.: $25.000"></div>
         <div class="f"><label for="k-plan">Plan</label><select id="k-plan"><option value="Fundador">Fundador · 3 meses gratis, luego $9.990</option><option value="Profesional">Profesional · $14.990/mes</option><option value="Cortesía">Cortesía</option></select></div>
         <div class="f"><label for="k-vence">Pagado hasta</label><input id="k-vence" type="date"></div>
-        <div class="f" style="align-content:end;gap:10px"><label class="chk"><input type="checkbox" id="k-activo" checked>Activo (aparece en la app)</label><label class="chk"><input type="checkbox" id="k-verificado">Título verificado</label></div>
+        <div class="f" style="align-content:end;gap:10px"><label class="chk"><input type="checkbox" id="k-activo" checked>Activo (aparece en la app)</label><label class="chk"><input type="checkbox" id="k-verificado"><span id="k-ver-txt">Verificado en el registro</span></label></div>
         <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" id="k-ok">Guardar</button><button class="ghost" type="button" id="k-limpiar">Limpiar</button></div>
         <p class="err full" id="k-err" role="alert"></p>
       </form>
@@ -134,8 +135,9 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
     $("#l-kin").innerHTML = data.kines.map(k => { const on = k.activo === true || k.activo === "TRUE", ver = k.verificado === true || k.verificado === "TRUE", vencido = k.vence && new Date(k.vence + "T23:59:59") < new Date();
       return `<div class="it"><div class="h"><div><b>${esc(k.nombre)}</b><small>${esc(k.titulo)}${k.univ ? " · " + esc(k.univ) : ""}</small></div><span class="chip ${on ? "v" : "g"}">${on ? "Activo" : "Oculto"}</span></div>
       <small>📱 +${esc(k.telefono)} · ${esc(k.comunas || "")} · ${esc(k.servicios || "")}</small>
-      <small>Plan ${esc(k.plan || "—")}${k.vence ? ` · pagado hasta ${fechaTxt(k.vence + "T12:00:00")}` : ""}${vencido ? " · ⚠️ vencido" : ""}${ver ? " · ✔ verificado" : ""}</small>
-      <div class="acts"><button class="ghost" type="button" data-ed="${esc(k.id)}">Editar</button><button class="ghost" type="button" data-tog="${esc(k.id)}">${on ? "Ocultar" : "Activar"}</button><a class="ghost" target="_blank" rel="noopener" href="${wa(k.telefono)}">WhatsApp</a><button class="ghost del" type="button" data-del="${esc(k.id)}">Eliminar</button></div></div>`; }).join("") || `<p class="tip">Todavía no registras kinesiólogos.</p>`;
+      <small>Plan ${esc(k.plan || "—")}${k.vence ? ` · pagado hasta ${fechaTxt(k.vence + "T12:00:00")}` : ""}${vencido ? " · ⚠️ vencido" : ""}${ver ? (esEst(k) ? " · ✔ estudiante verificado" : " · ✔ título verificado") : " · sin verificar"}</small>
+      ${esEst(k) ? `<small>${k.certVence ? (new Date(k.certVence + "T23:59:59") < new Date() ? "⚠️ Certificado de alumno regular vencido el " : "Certificado de alumno regular vigente hasta ") + fechaTxt(k.certVence + "T12:00:00") : "⚠️ Falta el certificado de alumno regular"}</small>` : ""}
+      <div class="acts"><button class="ghost" type="button" data-ed="${esc(k.id)}">Editar</button><button class="ghost" type="button" data-tog="${esc(k.id)}">${on ? "Ocultar" : "Activar"}</button><a class="ghost" target="_blank" rel="noopener" href="${wa(k.telefono)}">WhatsApp</a>${esEst(k) ? "" : `<a class="ghost" target="_blank" rel="noopener" href="https://rnpi.superdesalud.gob.cl/">Verificar ↗</a>`}<button class="ghost del" type="button" data-del="${esc(k.id)}">Eliminar</button></div></div>`; }).join("") || `<p class="tip">Todavía no registras kinesiólogos.</p>`;
   }
   // ---------------- videos por ejercicio
   const LIBV = (window.GGLib ? window.GGLib.todos() : []).slice().sort((a, b) => a.n.localeCompare(b.n, "es"));
@@ -174,11 +176,14 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
     } catch (x) { $("#v-err").textContent = ERR[x.message] || (x.message === "video_link" ? "El link no es válido." : "Error: " + x.message); b.disabled = false; }
   });
   function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); if (t === "vid") renderVideos(); }
-  const campos = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence"];
+  const campos = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "certVence"];
+  const esEst = (k) => /estudiante/i.test(String(k.titulo || ""));
+  function tipoForm() { const est = esEst({ titulo: $("#k-titulo").value }); $("#k-f-registro").hidden = est; $("#k-f-cert").hidden = !est; $("#k-ver-txt").textContent = est ? "Verificado (certificado de alumno regular)" : "Verificado en el registro"; }
+  $("#k-titulo").addEventListener("change", tipoForm);
   function llenar(k, sol) {
     campos.forEach(c => { const el = $("#k-" + c); if (el) el.value = k[c] ?? (c === "plan" ? "Fundador" : ""); });
     $("#k-activo").checked = k.activo === undefined ? true : (k.activo === true || k.activo === "TRUE");
-    $("#k-verificado").checked = k.verificado === true || k.verificado === "TRUE";
+    $("#k-verificado").checked = k.verificado === true || k.verificado === "TRUE"; tipoForm();
     $("#k-sol").value = sol || ""; $("#f-tit").textContent = k.id ? "Editar kinesiólogo" : "Registrar kinesiólogo"; $("#k-err").textContent = "";
     if (!k.id && !k.vence) { const d = new Date(); d.setMonth(d.getMonth() + 3); $("#k-vence").value = d.toLocaleDateString("en-CA"); }
     vista("form"); window.scrollTo({ top: 0, behavior: "smooth" });

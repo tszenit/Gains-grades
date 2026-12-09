@@ -24,7 +24,7 @@ const COLS = ["Fecha", "Correo", "Nombre", "Objetivo", "Universidad", "Carrera",
 const HOJA_SOL = "Solicitudes kine";
 const COLS_SOL = ["ID", "Fecha", "Nombre", "Teléfono", "Correo", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Instagram", "Mensaje", "Estado"];
 const HOJA_KINE = "Kinesiólogos";
-const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado"];
+const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado", "Certificado vence"];
 const HOJA_SES = "Sesiones";
 const COLS_SES = ["Token (hash)", "Correo", "Nombre", "Creada", "Último uso", "Dispositivo"];
 const HOJA_CTA = "Cuentas";
@@ -35,7 +35,7 @@ const COLS_VID = ["Ejercicio (id)", "Nombre", "Video (link)", "Actualizado"];
 const HOJA_DAT = "Datos usuarios";
 const COLS_DAT = ["Correo", "Versión", "Actualizado", "Entrenos", "Partes"]; // desde la columna F van los datos en trozos
 const TROZO = 45000, MAX_TROZOS = 60; // ~2,7 MB por usuario
-const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado"];
+const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado", "certVence"];
 
 function doPost(e) {
   try {
@@ -68,7 +68,9 @@ function doGet(e) {
   if (tipo === "kines") {
     const lista = leerKines().filter(k => k.activo === true || k.activo === "TRUE" || k.activo === "Sí")
       .map(k => ({ id: k.id, nombre: k.nombre, telefono: soloNumeros(k.telefono), titulo: k.titulo, univ: k.univ, comunas: k.comunas,
-        servicios: k.servicios, bio: k.bio, precio: k.precio, verificado: k.verificado === true || k.verificado === "TRUE" || k.verificado === "Sí" }));
+        servicios: k.servicios, bio: k.bio, precio: k.precio, estudiante: esEstudiante(k),
+        // estudiantes: la verificación vale mientras el certificado de alumno regular esté vigente
+        verificado: (k.verificado === true || k.verificado === "TRUE" || k.verificado === "Sí") && (!esEstudiante(k) || (!!k.certVence && String(k.certVence) >= hoyTxt())) }));
     return json({ ok: true, kines: lista });
   }
   if (tipo === "videos") return json({ ok: true, videos: leerVideos() });
@@ -411,6 +413,7 @@ function admin(body) {
   }
   if (a === "guardar_kine") {
     const k = body.kine || {}, h = obtenerHoja(HOJA_KINE, COLS_KINE);
+    if (h.getRange(1, COLS_KINE.length).getValue() === "") h.getRange(1, COLS_KINE.length).setValue(COLS_KINE[COLS_KINE.length - 1]); // columna nueva en hojas antiguas
     if (!k.id) { k.id = "k" + Date.now().toString(36); k.creado = new Date(); }
     const fila = CAMPOS_KINE.map(c => c === "telefono" ? soloNumeros(k[c]) : c === "activo" || c === "verificado" ? !!k[c] : k[c] === undefined ? "" : k[c]);
     const ids = h.getLastRow() > 1 ? h.getRange(2, 1, h.getLastRow() - 1, 1).getValues().map(r => String(r[0])) : [];
@@ -467,6 +470,8 @@ function obtenerHoja(nombre, cols) {
   if (!h) { h = ss.insertSheet(nombre); h.appendRow(cols); h.setFrozenRows(1); }
   return h;
 }
+const esEstudiante = (k) => /estudiante/i.test(String(k.titulo || ""));
+const hoyTxt = () => Utilities.formatDate(new Date(), "America/Santiago", "yyyy-MM-dd");
 const soloNumeros = (t) => String(t || "").replace(/\D/g, "");
 const corto = (t, n) => String(t || "").slice(0, n);
 function json(o) {
