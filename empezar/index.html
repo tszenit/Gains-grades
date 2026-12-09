@@ -285,6 +285,17 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 #coach-go.off{opacity:.45}
 .calp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;border:1px dashed var(--line2);border-radius:14px;padding:10px 12px;font-size:14.5px}
 img.am-av{object-fit:cover;padding:0}
+.rg{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:99px;font-size:13px;font-weight:600;border:0;cursor:pointer;color:#121316;vertical-align:middle;white-space:nowrap}
+.rg-pollo{background:linear-gradient(135deg,#fff3b0,#f7c948)}.rg-estetico{background:linear-gradient(135deg,#b8fff0,#3ad1c4)}.rg-veterano{background:linear-gradient(135deg,#e7d3b4,#a8794f)}.rg-bestia{background:linear-gradient(135deg,#ffb199,#e04a3f);color:#fff}.rg-elite{background:linear-gradient(135deg,#f9e27d,#b06df3);color:#fff;box-shadow:0 0 14px rgba(176,109,243,.5)}
+.rg-sin{background:rgba(255,255,255,.08);color:var(--muted)}
+.ruta{display:grid;grid-template-columns:44px 1fr;gap:0 14px;position:relative;margin:6px 0}
+.ruta .via{grid-row:1/6;grid-column:1;justify-self:center;width:10px;border-radius:99px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}.ruta .via i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#f7c948,#3ad1c4,#a8794f,#e04a3f,#b06df3);border-radius:99px}
+.ruta .tier{grid-column:2;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;margin:4px 0;background:var(--card2);opacity:.55}
+.ruta .tier.on{opacity:1;outline:2px solid var(--accent)}.ruta .tier.ok{opacity:.9}
+.ruta .em{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px}
+.ruta .tier b{display:block;font-weight:600}.ruta .tier small{color:var(--muted);font-size:12.5px}
+.rgs{display:grid;gap:8px}.rgs .it2{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.rgs .it2:first-child{border-top:0}.rgs b{font-weight:500}.rgs small{color:var(--muted);font-size:13px;display:block}
+.lx-acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.lx-acc button{height:30px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line2);background:none;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
 .yo-h{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}.yo-h .ft{width:76px;height:76px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.07);color:var(--ink);font-size:28px;cursor:pointer;overflow:hidden;display:grid;place-items:center}.yo-h .ft img{width:100%;height:100%;object-fit:cover}
 .yo-h b{display:block;font-size:19px;font-weight:500}.yo-h small{display:block;color:var(--muted);font-size:13.5px}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stats3 div{background:var(--card2);border-radius:14px;padding:10px 4px}.stats3 b{display:block;font-size:19px;font-weight:500}.stats3 span{color:var(--muted);font-size:12px}
@@ -820,6 +831,11 @@ img.am-av{object-fit:cover;padding:0}
         <div class="panel" id="entreno" hidden><h2>Ejercicios <span class="chip" id="e-chip"></span></h2><div class="seg" id="wk"></div><ul class="ex exd" id="e-list"></ul><p class="tip" id="e-tip"></p></div>
         <div class="panel"><h2>Tu semana <span class="chip">Toca un día</span></h2><ul class="week" id="week2"></ul></div>
         <div class="panel"><h2>Tus entrenos <span class="chip" id="h-chip"></span></h2><ul class="week" id="hist"></ul></div>
+        <div class="panel"><h2>Tus rangos <span class="chip" id="rg-chip"></span></h2>
+          <p class="tip" style="margin:0" id="rg-tip">Comparamos tu mejor marca con la de otras personas que entrenan, según tu peso y sexo.</p>
+          <div class="pl-ed" id="rg-datos" hidden><div class="field"><label for="rg-peso">Tu peso (kg)</label><input id="rg-peso" inputmode="decimal" maxlength="6"></div><div class="field"><label for="rg-sexo">Sexo</label><select id="rg-sexo"><option value="">Elegir</option><option value="h">Hombre</option><option value="m">Mujer</option></select></div></div>
+          <div class="rgs" id="rg-l"></div>
+        </div>
         <div class="panel"><h2>Tu progreso <span class="chip pro-ch">Pro</span></h2>
           <div class="lock" id="st-box">
             <select class="am-sel" id="st-ej" aria-label="Ejercicio"></select>
@@ -1156,6 +1172,13 @@ img.am-av{object-fit:cover;padding:0}
   <button class="btn" type="button" id="cal-ok">Enviar</button>
   <button class="ghost" type="button" id="cal-no" style="align-self:stretch">Ahora no</button>
   <p class="err" id="cal-err" role="alert"></p>
+</div></div>
+<div class="dlg" id="rg-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="rg-t">
+  <h2 id="rg-t">Tu rango</h2>
+  <p class="tip" id="rg-sub" style="margin:0"></p>
+  <div class="ruta" id="rg-ruta"></div>
+  <p class="tip" id="rg-falta" style="margin:0"></p>
+  <button class="ghost" type="button" id="rg-x" style="align-self:stretch">Cerrar</button>
 </div></div>
 <div class="dlg" id="us-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="us-t">
   <h2 id="us-t">Elige tu nombre de usuario</h2>
@@ -1610,7 +1633,7 @@ img.am-av{object-fit:cover;padding:0}
       + fila("Rutina", f.tipo === "propia" ? "Mis rutinas" : "La que arma la app") + fila("Plan", `${p.dias} × ${p.min} min · carga ${p.c.txt.toLowerCase()}`) + fila("Nivel", NIVEL[g.nivel]) + fila("Prioridad", g.prioridad.map(m => G.M[m].n).join(", ") || "Equilibrado") + fila("Molestias", mol.length ? mol.map(x => ({ hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Muñeca", codo: "Codo" })[x] || x).join(", ") : "Ninguna");
     $("#save-note").textContent = st.nota || "";
     if (!$("#eqg2").children.length) renderEquipo($("#eqg2"));
-    renderHist(); renderCoach(); renderRutinas(); renderCuerpo(); renderMetas(); try { renderPlanEd(); renderYo(); } catch (e) {}
+    renderHist(); renderCoach(); renderRutinas(); renderCuerpo(); renderMetas(); try { renderRangos(); } catch (e) {} try { renderPlanEd(); renderYo(); } catch (e) {}
     if ($("#cal-hora") && st.calHora) $("#cal-hora").value = st.calHora;
     if (load(CALK)) $("#cal-go").textContent = "Actualizar mi calendario";
     if (esNat() && plat() === "ios") $("#cal-chip").textContent = "Calendario";
@@ -1621,6 +1644,12 @@ img.am-av{object-fit:cover;padding:0}
   let log = load(LOG) || [], draft = load(DRAFT), reloj = null;
   const num = (v) => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) ? n : 0; };
   const diaLocal = () => new Date().toLocaleDateString("en-CA");
+  // el peso de la vez anterior queda anotado; si completaste el tope del rango en todas las series, ya viene con el aumento
+  function kgInicial(e, j) {
+    const prev = previo(e.id); if (!prev) return ""; const pv = prev.sets[j] || prev.sets[prev.sets.length - 1]; if (!pv || !num(pv.kg)) return "";
+    const top = (e.reps || [])[1]; const sube = top && prev.sets.length && prev.sets.every(x => num(x.reps) >= top);
+    return String(coma(sube ? num(pv.kg) + G.incremento(e.id, num(pv.kg)) : num(pv.kg)));
+  }
   function previo(id) {
     for (let i = log.length - 1; i >= 0; i--) { const e = log[i].ejs.find(x => x.id === id); if (e && e.sets.length) return { dia: log[i].dia, sets: e.sets }; }
     return null;
@@ -1646,7 +1675,7 @@ img.am-av{object-fit:cover;padding:0}
     if (!ses || !ses.ejs.length) { $("#t-meta").textContent = "Esta rutina no tiene ejercicios. Agrégalos en Rutinas."; return; }
     draft = { inicio: Date.now(), k: sesSel, wk: wkSel, nombre: ses.nombre, ejs: ses.ejs.map(e => { const sc = e.sc === "rir" || !e.sc ? "rir" : "rpe", r0 = e.rir ? e.rir[0] : 2;
       return { id: e.id, n: e.n, m: e.m, t: e.t, reps: e.reps, rir: e.rir, sc, scP: e.sc, descanso: e.descanso, seg: !!e.seg, u: e.u || (e.seg ? "seg" : "reps"), series: e.series, nota: e.nota || "",
-        sets: Array.from({ length: e.series }, () => ({ kg: "", reps: "", rir: String(sc === "rpe" ? 10 - r0 : r0), ok: false })) }; }) };
+        sets: Array.from({ length: e.series }, (_, j) => ({ kg: kgInicial(e, j), reps: "", rir: String(sc === "rpe" ? 10 - r0 : r0), ok: false })) }; }) };
     save(DRAFT, draft); abrirLog();
   }
   function verVista(v) { $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === v)); window.scrollTo(0, 0); }
@@ -2103,12 +2132,14 @@ img.am-av{object-fit:cover;padding:0}
           + `<select data-f="rir" aria-label="${esc(e.n)}, ${e.sc === "rpe" ? "RPE" : "RIR"} serie ${j + 1}">${(e.sc === "rpe" ? [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10] : [0, 1, 2, 3, 4, 5]).map(r => `<option value="${r}"${String(s.rir) === String(r) ? " selected" : ""}>${coma(r)}</option>`).join("")}</select>`
           + `<button class="ck" type="button" data-ok aria-pressed="${s.ok}" aria-label="Serie ${j + 1} lista">✓</button></div>`; }).join("");
       const it = intTxt({ rir: e.rir, sc: e.scP || e.sc });
-      return `<section class="lx"><div class="lx-h"><b>${esc(e.n)}${btnVideo(e)}</b><span>${e.series} × ${repsTxt(e)}${it ? " · " + it : ""}</span></div><p class="lx-m">${meta(e, prev)}${e.nota ? `<br>📝 ${esc(e.nota)}` : ""}</p>`
+      return `<section class="lx"><div class="lx-h"><b>${esc(e.n)}</b><span>${e.series} × ${repsTxt(e)}${it ? " · " + it : ""}</span></div><div class="lx-acc">${btnVideo(e).trim()}<button type="button" data-cambiar="${i}">⇄ Cambiar</button>${chipRango(e.id)}</div><p class="lx-m">${meta(e, prev)}${e.nota ? `<br>📝 ${esc(e.nota)}` : ""}</p>`
         + `<div class="lg"><div class="lh"><span>#</span><span>Anterior</span><span>kg</span><span>${e.u === "min" ? "Min" : e.u === "seg" || e.seg ? "Seg" : "Reps"}</span><span>${e.sc === "rpe" ? "RPE" : "RIR"}</span><span></span></div>${rows}</div>`
         + `<button class="lx-add" type="button" data-add="${i}">＋ Agregar serie</button></section>`;
     }).join("");
   }
   $("#lg-list").addEventListener("input", (ev) => { const r = ev.target.closest(".lr"), f = ev.target.dataset.f; if (!r || !f) return; draft.ejs[r.dataset.i].sets[r.dataset.j][f] = ev.target.value; save(DRAFT, draft); });
+  $("#lg-list").addEventListener("click", (ev) => { const cb = ev.target.closest("[data-cambiar]"); if (cb) { const i = Number(cb.dataset.cambiar); const app = fuente().tipo === "app" && draft.wk !== "n", ru = !app ? st.rutinas[draft.k] : null;
+    abrirCambioEn({ id: draft.ejs[i].id, log: i, tipo: app ? "app" : "propia", rutina: ru && ru.id, idx: ru ? ru.ejs.findIndex(x => x.id === draft.ejs[i].id) : -1 }); return; } });
   $("#lg-list").addEventListener("click", (ev) => {
     const add = ev.target.closest("[data-add]");
     if (add) { const e = draft.ejs[add.dataset.add], u = e.sets[e.sets.length - 1] || {}; e.sets.push({ kg: u.kg || "", reps: "", rir: u.rir || String(e.rir[0]), ok: false }); save(DRAFT, draft); renderLog(); return; }
@@ -2633,6 +2664,7 @@ img.am-av{object-fit:cover;padding:0}
     const ex = G.BY[swId]; st.excluir = [...new Set((st.excluir || []).concat([swId]))];
     if (nuevo) { st.preferir = [...new Set((st.preferir || []).concat([nuevo]))]; st.excluir = st.excluir.filter(x => x !== nuevo); }
     st.plan = resumen(plan()); keep(); $("#sw-dlg").hidden = true; renderHome();
+    if (nuevo && cambioCtx && cambioCtx.log !== undefined && draft && draft.ejs[cambioCtx.log]) { const d = draft.ejs[cambioCtx.log]; d.id = nuevo; d.n = G.BY[nuevo].n; d.sets.forEach(x => { x.kg = ""; x.ok = false; }); save(DRAFT, draft); renderLog(); } cambioCtx = null;
     $("#e-tip").innerHTML = nuevo ? `<b>Listo:</b> cambiamos ${esc(ex.n)} por ${esc(G.BY[nuevo].n)} en toda tu rutina.` : `<b>Listo:</b> sacamos ${esc(ex.n)} y la app eligió otro ejercicio para ese músculo. Lo puedes recuperar en Rutinas.`;
   }
   $("#sw-alt").onclick = (e) => { const b = e.target.closest("[data-usar]"); if (b) aplicarCambio(b.dataset.usar); };
@@ -2646,6 +2678,76 @@ img.am-av{object-fit:cover;padding:0}
   }
   $("#qx-l").onclick = (e) => { const b = e.target.closest("[data-volver]"); if (!b) return; const id = b.dataset.volver; st.excluir = (st.excluir || []).filter(x => x !== id);
     const alt = new Set(G.E.filter(x => x.m[Object.keys(G.BY[id].m).find(k => G.BY[id].m[k] === 1)] === 1).map(x => x.id)); st.preferir = (st.preferir || []).filter(x => !alt.has(x)); st.plan = resumen(plan()); keep(); renderHome(); renderQuitados(); };
+  // ---------------------------------------------------------------- rangos de fuerza
+  // Mejor marca estimada a 1 rep ÷ peso corporal frente a estándares de levantadores (posiciones 5, 20, 50, 80 y 95 de cada 100;
+  // referencia: estándares comunitarios de Strength Level). Pollo < 50 · Estético 50-75 · Veterano 75-90 · Bestia 90-99 · Élite top 1.
+  const STD = {
+    bp: { h: [0.5, 0.75, 1.25, 1.75, 2.0], m: [0.25, 0.5, 0.75, 1.0, 1.5] }, sq: { h: [0.75, 1.25, 1.5, 2.25, 2.75], m: [0.5, 0.75, 1.25, 1.5, 2.0] },
+    dl: { h: [1.0, 1.5, 2.0, 2.5, 3.0], m: [0.5, 1.0, 1.25, 1.75, 2.5] }, ohp: { h: [0.4, 0.55, 0.8, 1.05, 1.35], m: [0.2, 0.35, 0.5, 0.75, 1.0] },
+    remob: { h: [0.5, 0.75, 1.0, 1.5, 1.75], m: [0.25, 0.4, 0.65, 0.9, 1.2] }, ht: { h: [0.5, 1.0, 1.5, 2.25, 3.0], m: [0.5, 0.9, 1.25, 2.0, 2.6] },
+    x_bpinc: { ref: "bp", f: 0.85 }, x_ohpsent: { ref: "ohp", f: 0.95 }, sqsm: { ref: "sq", f: 1.1 }, rdl: { ref: "dl", f: 0.85 }
+  };
+  const RANGOS = [["pollo", "Pollo", "🐣", 0], ["estetico", "Estético", "✨", 50], ["veterano", "Veterano", "🎖️", 75], ["bestia", "Bestia", "🦍", 90], ["elite", "Élite", "👑", 99]];
+  const pesoCorp = () => { const P = pesos(); return P.length ? P[P.length - 1].kg : num(st.pesoRango) || 0; };
+  function stdDe(id) { const x = STD[id]; if (!x) return null; const sexo = st.sexo === "m" ? "m" : "h"; return x.ref ? STD[x.ref][sexo].map(v => v * x.f) : x[sexo]; }
+  function posicion(id, e1) { // 0-100 por interpolación entre los puntos de referencia
+    const A = stdDe(id), bw = pesoCorp(); if (!A || !bw || !e1 || !st.sexo) return null;
+    const ra = e1 / bw, pts = [[0, 0], [A[0], 5], [A[1], 20], [A[2], 50], [A[3], 80], [A[4], 95], [A[4] * 1.15, 99], [A[4] * 1.35, 100]];
+    for (let i = 1; i < pts.length; i++) if (ra <= pts[i][0]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return y0 + (ra - x0) / (x1 - x0) * (y1 - y0); }
+    return 100;
+  }
+  const rangoDe = (p) => RANGOS.slice().reverse().find(x => p >= x[3]) || RANGOS[0];
+  const kgPara = (id, pos) => { const A = stdDe(id), bw = pesoCorp(); if (!A || !bw) return 0; const pts = [[0, 0], [A[0], 5], [A[1], 20], [A[2], 50], [A[3], 80], [A[4], 95], [A[4] * 1.15, 99], [A[4] * 1.35, 100]];
+    for (let i = 1; i < pts.length; i++) if (pos <= pts[i][1]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return (x0 + (pos - y0) / (y1 - y0) * (x1 - x0)) * bw; } return 0; };
+  function chipRango(id) {
+    if (!STD[id]) return "";
+    const b = mejorDe(id), p = posicion(id, b.e1); if (p === null) return b.e1 ? `<button class="rg rg-sin" type="button" data-rg="${esc(id)}">🏆 Ver rango</button>` : "";
+    const R = rangoDe(p); return `<button class="rg rg-${R[0]}" type="button" data-rg="${esc(id)}">${R[2]} ${R[1]}</button>`;
+  }
+  function abrirRango(id) {
+    const b = mejorDe(id), p = posicion(id, b.e1), ex = exDe(id) || {};
+    $("#rg-t").textContent = ex.n || "Tu rango";
+    if (p === null) { $("#rg-sub").textContent = "Para darte tu rango necesitamos tu peso y tu sexo: complétalos en «Tus rangos» (Entrenar)."; $("#rg-ruta").innerHTML = ""; $("#rg-falta").textContent = ""; $("#rg-dlg").hidden = false; return; }
+    const R = rangoDe(p), i = RANGOS.indexOf(R), sig = RANGOS[i + 1];
+    $("#rg-sub").innerHTML = `Tu mejor serie: <b>${coma(b.kg)} kg × ${b.reps}</b> (~${coma(Math.round(b.e1))} kg a 1 rep).`;
+    const lleno = Math.min(100, (i + (sig ? (p - R[3]) / (sig[3] - R[3]) : 1)) / RANGOS.length * 100 + 100 / RANGOS.length / 2);
+    $("#rg-ruta").innerHTML = `<span class="via"><i style="height:${lleno.toFixed(1)}%"></i></span>` + RANGOS.slice().reverse().map((x, k) => { const j = RANGOS.length - 1 - k, kg = Math.round(kgPara(id, x[3]) / 2.5) * 2.5;
+      return `<div class="tier${j === i ? " on" : j < i ? " ok" : ""}"><span class="em rg-${x[0]}">${x[2]}</span><span><b>${x[1]}${j === i ? " · estás acá" : ""}</b><small>${j === 0 ? "Donde parte todo el mundo" : `Desde ~${coma(kg)} kg a 1 rep`}</small></span></div>`; }).join("");
+    $("#rg-falta").textContent = sig ? `Te faltan ~${coma(Math.max(2.5, Math.round((kgPara(id, sig[3]) - b.e1) / 2.5) * 2.5))} kg a 1 rep para ${sig[1]}.` : "Estás en lo más alto. 👑";
+    $("#rg-dlg").hidden = false;
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-rg]"); if (b) abrirRango(b.dataset.rg); });
+  $("#rg-x").onclick = () => { $("#rg-dlg").hidden = true; };
+  $("#rg-dlg").addEventListener("click", (e) => { if (e.target.id === "rg-dlg") $("#rg-dlg").hidden = true; });
+  function renderRangos() {
+    const falta = !pesoCorp() || !st.sexo; $("#rg-datos").hidden = !falta;
+    if (falta) { $("#rg-peso").value = pesoCorp() ? coma(pesoCorp()) : ""; $("#rg-sexo").value = st.sexo || ""; }
+    const L = Object.keys(STD).map(id => ({ id, b: mejorDe(id) })).filter(x => x.b.e1 > 0);
+    $("#rg-chip").textContent = L.length ? `${L.length} ${L.length === 1 ? "ejercicio" : "ejercicios"}` : "";
+    $("#rg-l").innerHTML = L.map(x => `<div class="it2"><span><b>${esc((exDe(x.id) || {}).n || x.id)}</b><small>${coma(x.b.kg)} kg × ${x.b.reps} · ~${coma(Math.round(x.b.e1))} kg a 1 rep</small></span>${chipRango(x.id) || ""}</div>`).join("")
+      || `<p class="tip" style="margin:0">Anota press banca, sentadilla, peso muerto, press militar, remo con barra o hip thrust para ver tu rango.</p>`;
+  }
+  $("#rg-datos").addEventListener("change", () => { const kg = num($("#rg-peso").value); if (kg >= 30 && kg <= 300) st.pesoRango = kg; st.sexo = $("#rg-sexo").value; keep(); renderRangos(); });
+  // cambiar un ejercicio durante el entreno o en el editor de rutinas
+  function altLib(id, usados) {
+    const ex = exDe(id); if (!ex) return []; const pr = LB.principal(ex), eq = equipo(), U = new Set(usados || []);
+    const motor = G.BY[id] ? alternativas(G.BY[id], "gusto").filter(e => !U.has(e.id)) : [];
+    const lib = Object.values(LB.LIB).filter(x => x.id !== id && !U.has(x.id) && LB.principal(x) === pr && x.t === ex.t && x.u === ex.u && !motor.some(m => m.id === x.id) && !(G.BY[x.id] && !G.BY[x.id].eq.some(alt => alt.every(k => eq.includes(k)))));
+    return motor.map(e => ({ id: e.id, n: e.n })).concat(lib.slice(0, 6 - motor.length).map(x => ({ id: x.id, n: x.n })));
+  }
+  let cambioCtx = null;
+  function abrirCambioEn(ctx) { cambioCtx = ctx; const id = ctx.id, ex = exDe(id); if (!ex) return;
+    if (G.BY[id] && ctx.tipo === "app") { abrirCambio(id); return; }
+    swId = id; $("#sw-t").textContent = ex.n; $("#sw-por").innerHTML = G.BY[id] ? `<b>Por qué es bueno:</b> ${esc(porQue(G.BY[id]))}` : "";
+    $$("#sw-mot [data-mo]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#sw-resp").hidden = true; $("#sw-quitar").hidden = true;
+    const usados = ctx.log !== undefined && draft ? draft.ejs.map(x => x.id) : ((st.rutinas.find(x => x.id === ctx.rutina) || {}).ejs || []).map(x => x.id);
+    $("#sw-alt").innerHTML = altLib(id, usados).map(e => `<div class="alt"><span><b>${esc(e.n)}</b></span><button type="button" data-usar2="${esc(e.id)}">Usar</button></div>`).join("") || `<p class="tip" style="margin:0">No encontramos reemplazos para este ejercicio.</p>`;
+    $("#sw-alt-box").hidden = false; $("#sw-dlg").hidden = false;
+  }
+  $("#sw-alt").addEventListener("click", (e) => { const b = e.target.closest("[data-usar2]"); if (!b || !cambioCtx) return; const nuevo = b.dataset.usar2, nx = exDe(nuevo);
+    if (cambioCtx.tipo === "propia") { const r = st.rutinas.find(x => x.id === cambioCtx.rutina); if (r && r.ejs[cambioCtx.idx]) { r.ejs[cambioCtx.idx].id = nuevo; keep(); } }
+    if (cambioCtx.log !== undefined && draft && draft.ejs[cambioCtx.log]) { const d = draft.ejs[cambioCtx.log]; d.id = nuevo; d.n = nx.n; d.sets.forEach(x => { x.kg = ""; x.ok = false; }); save(DRAFT, draft); renderLog(); }
+    const enLog = cambioCtx.log !== undefined; $("#sw-dlg").hidden = true; cambioCtx = null; if (!enLog) { try { renderEditor(); } catch (x) {} } });
   // ---------------------------------------------------------------- perfil público: usuario, foto, destacado
   const avatar = (o, cls) => o && o.foto ? `<img class="${cls || "am-av"}" src="${esc(o.foto)}" alt="">` : `<span class="${cls || "am-av"}">${ini(o && o.alias)}</span>`;
   const US_ERR = { usuario_formato: "Usa entre 3 y 20 letras, números, punto o guion bajo (sin empezar ni terminar con punto).", usuario_reservado: "Ese nombre está reservado. Prueba otro.", usuario_ocupado: "Ese nombre ya existe. Prueba otro:", foto: "La foto no se pudo guardar. Prueba con otra." };
@@ -3001,7 +3103,7 @@ img.am-av{object-fit:cover;padding:0}
     const ex = exDe(x.id) || { n: "Ejercicio eliminado", t: "a", m: {} }, sx = sesionPropia({ nombre: "", ejs: [x] }, false).ejs[0] || {};
     const it = sx.rir ? intTxt(sx) : "";
     return `<span class="num">${i + 1}</span><div><b>${esc(ex.n)}</b><small><span class="tp tp-${ex.t}">${LB.TIPO[ex.t]}</span>${x.series} × ${repsTxt(x)}${it ? " · " + it : ""}${x.desc ? ` · ${coma(x.desc)} min` : ""}${x.ss ? " · superserie" : ""}</small></div>`
-      + `<div class="rx-o"><button type="button" data-mv="-1" aria-label="Subir"${i === 0 ? " disabled" : ""}>↑</button><button type="button" data-mv="1" aria-label="Bajar"${i === n - 1 ? " disabled" : ""}>↓</button><button type="button" data-ed aria-expanded="${abiertos.has(x)}" aria-label="Editar">✎</button></div>`;
+      + `<div class="rx-o"><button type="button" data-mv="-1" aria-label="Subir"${i === 0 ? " disabled" : ""}>↑</button><button type="button" data-mv="1" aria-label="Bajar"${i === n - 1 ? " disabled" : ""}>↓</button><button type="button" data-ed aria-expanded="${abiertos.has(x)}" aria-label="Editar">✎</button><button type="button" data-cambiar-ed="${i}" aria-label="Cambiar ejercicio">⇄</button></div>`;
   }
   function cuerpo(x) {
     const ints = x.int.t === "-" ? "" : opcInt(x.int.t).map(([v, t]) => `<option value="${v}"${Number(x.int.v) === v ? " selected" : ""}>${t}</option>`).join("");
@@ -3030,6 +3132,7 @@ img.am-av{object-fit:cover;padding:0}
   $("#re-dias").onclick = (e) => { const b = e.target.closest("[data-d]"); if (!b) return; const i = Number(b.dataset.d), r = rutina(); st.diasPropios[i] = st.diasPropios[i] === r.id ? null : r.id; keep(); renderEditor(); };
   $("#re-sc").onclick = (e) => { const b = e.target.closest("[data-sc]"); if (!b) return; const r = rutina(), sc = b.dataset.sc; if ((r.sc || "rir") === sc) return;
     r.sc = sc; r.ejs.forEach(x => { if (x.int.t === "-" || x.int.t === sc) return; x.int = sc === "rpe" ? { t: "rpe", v: Math.min(10, Math.max(6, 10 - x.int.v)) } : { t: "rir", v: Math.min(5, Math.max(0, Math.round(10 - x.int.v))) }; }); keep(); renderEditor(); };
+  $("#re-list").addEventListener("click", (e) => { const c = e.target.closest("[data-cambiar-ed]"); if (!c) return; const r = st.rutinas.find(x => x.id === edId), i = Number(c.dataset.cambiarEd); if (r && r.ejs[i]) abrirCambioEn({ id: r.ejs[i].id, tipo: "propia", rutina: r.id, idx: i }); });
   $("#re-list").addEventListener("click", (e) => {
     const li = e.target.closest(".rx"); if (!li) return; const r = rutina(), i = Number(li.dataset.i), x = r.ejs[i];
     const mv = e.target.closest("[data-mv]"), ed = e.target.closest("[data-ed]"), stp = e.target.closest("[data-st]"), del = e.target.closest("[data-del]");
