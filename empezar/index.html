@@ -248,7 +248,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .lg .lh,.lg .lr{display:grid;grid-template-columns:26px minmax(0,1fr) 62px 52px 50px 40px;gap:6px;align-items:center}
 .lg .lh span{font-size:12px;color:var(--dim);font-weight:500;text-align:center}.lg .lh span:nth-child(2){text-align:left}
 .lg .sn{text-align:center;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
-.lg .pv{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg .pv{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}.lg .pv small{display:block;font-size:11.5px;color:var(--dim)}
 .lg input,.lg select{width:100%;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);text-align:center;font:500 16px var(--font);padding:0;appearance:none;font-variant-numeric:tabular-nums}
 .lg input::placeholder{color:var(--dim);font-weight:400}
 .lg input:focus,.lg select:focus{outline:none;border-color:var(--accent)}
@@ -1673,10 +1673,12 @@ img.am-av{object-fit:cover;padding:0}
     const top = (e.reps || [])[1]; const sube = top && prev.sets.length && prev.sets.every(x => num(x.reps) >= top);
     return String(coma(sube ? num(pv.kg) + G.incremento(e.id, num(pv.kg)) : num(pv.kg)));
   }
-  function previo(id) {
-    for (let i = log.length - 1; i >= 0; i--) { const e = log[i].ejs.find(x => x.id === id); if (e && e.sets.length) return { dia: log[i].dia, sets: e.sets }; }
-    return null;
+  function previos(id, n) {
+    const out = [], salta = draft && draft.editIdx !== undefined ? draft.editIdx : -1;
+    for (let i = log.length - 1; i >= 0 && out.length < (n || 1); i--) { if (i === salta) continue; const e = log[i].ejs.find(x => x.id === id); if (e && e.sets.length) out.push({ dia: log[i].dia, sets: e.sets }); }
+    return out;
   }
+  function previo(id) { return previos(id, 1)[0] || null; }
   const kgTxt = (s) => s.kg ? `${coma(s.kg)}×${s.reps}` : `${s.reps}`;
   // meta de la sesión: doble progresión sobre la vez anterior
   function meta(e, prev) {
@@ -1693,9 +1695,19 @@ img.am-av{object-fit:cover;padding:0}
     if (faseAct() === "definicion") return `<b>Mantén tu marca:</b> la vez pasada ${prev.sets.map(kgTxt).join(", ")}. En definición, sostener los pesos ya es ganar: si sale 1 rep más, mejor, ${rir}.`;
     return `<b>Supera tu marca:</b> la vez pasada ${prev.sets.map(kgTxt).join(", ")}. Mismo peso y al menos 1 rep más en alguna serie, ${rir}.`;
   }
+  // si esa sesión ya se hizo hoy, se edita en vez de crear otra
+  const hechoHoy = () => { try { const ses = fuente().sesiones(1, false)[sesSel]; return log.findIndex(l => l.dia === diaLocal() && (l.k === sesSel || (ses && l.nombre === ses.nombre))); } catch (e) { return -1; } };
+  function editarLog(idx) {
+    const l = log[idx]; if (!l) return; let ses = null; try { ses = fuente().sesiones(1, false)[l.k]; } catch (e) {}
+    draft = { inicio: Date.parse(l.fecha) || Date.now(), k: l.k, wk: l.wk, nombre: l.nombre, editIdx: idx, ejs: l.ejs.map(e => { const p = ses && ses.ejs.find(x => x.id === e.id) || {}, rpe = (e.sets[0] || {}).rpe !== undefined;
+      return { id: e.id, n: e.n, m: e.m || p.m, t: p.t, reps: p.reps || [e.sets[0] ? e.sets[0].reps : 8, e.sets[0] ? e.sets[0].reps : 12], rir: p.rir || null, sc: rpe ? "rpe" : "rir", scP: p.sc, descanso: p.descanso || [2, 2], seg: !!e.seg, u: e.u || (e.seg ? "seg" : "reps"), series: e.sets.length, nota: p.nota || "",
+        sets: e.sets.map(x => ({ kg: x.kg ? String(coma(x.kg)) : "", reps: String(x.reps), rir: String(rpe ? x.rpe : x.rir), ok: true })) }; }) };
+    save(DRAFT, draft); abrirLog();
+  }
   function empezar() {
     const f = fuente(), ses = f.sesiones(wkNum(f), wkSel === "x")[sesSel];
     if (!ses || !ses.ejs.length) { $("#t-meta").textContent = "Esta rutina no tiene ejercicios. Agrégalos en Rutinas."; return; }
+    const ya = hechoHoy(); if (ya >= 0) return editarLog(ya);
     draft = { inicio: Date.now(), k: sesSel, wk: wkSel, nombre: ses.nombre, ejs: ses.ejs.map(e => { const sc = e.sc === "rir" || !e.sc ? "rir" : "rpe", r0 = e.rir ? e.rir[0] : 2;
       return { id: e.id, n: e.n, m: e.m, t: e.t, reps: e.reps, rir: e.rir, sc, scP: e.sc, descanso: e.descanso, seg: !!e.seg, u: e.u || (e.seg ? "seg" : "reps"), series: e.series, nota: e.nota || "",
         sets: Array.from({ length: e.series }, (_, j) => ({ kg: kgInicial(e, j), reps: "", rir: String(sc === "rpe" ? 10 - r0 : r0), ok: false })) }; }) };
@@ -1745,7 +1757,7 @@ img.am-av{object-fit:cover;padding:0}
   const b64u = (bytes) => btoa(String.fromCharCode.apply(null, Array.from(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   let subiendo = null, aplicando = false;
   function perfilParaSubir() { const p = JSON.parse(JSON.stringify(st)); LOCALES.forEach(k => delete p[k]); return p; }
-  function juntarLog(a, b) { const m = {}; a.concat(b || []).forEach(l => { if (l && l.fecha) m[l.fecha] = l; }); return Object.keys(m).sort().map(k => m[k]); }
+  function juntarLog(a, b) { const m = {}, fuera = new Set(st.logBorrados || []); a.concat(b || []).forEach(l => { if (l && l.fecha && !fuera.has(l.fecha)) { const x = m[l.fecha]; if (!x || String(l.editado || "") >= String(x.editado || "")) m[l.fecha] = l; } }); return Object.keys(m).sort().map(k => m[k]); }
   function aplicarCuenta(datos, version, usarPerfil) {
     aplicando = true;
     if (usarPerfil && datos.perfil) {
@@ -1770,7 +1782,7 @@ img.am-av{object-fit:cover;padding:0}
     const m = load(SYNC); if (!m || !m.token || !st.plan) return;
     try {
       const j = await api("sync_subir", { token: m.token, datos: { perfil: perfilParaSubir(), log } });
-      if (j && j.ok) { m.version = j.version; m.subido = Date.now(); save(SYNC, m); if (j.log) { log = j.log; save(LOG, log); } renderCuenta(); }
+      if (j && j.ok) { m.version = j.version; m.subido = Date.now(); save(SYNC, m); if (j.log) { log = juntarLog(log, j.log); save(LOG, log); } renderCuenta(); }
       else if (j && j.error === "sesion") cuentaCaducada();
     } catch (e) {}
   }
@@ -2145,18 +2157,18 @@ img.am-av{object-fit:cover;padding:0}
   function renderLog() {
     const wkt = draft.wk === "x" ? "SEMANA DE PRUEBAS" : draft.wk === "n" ? "MI RUTINA" : `SEMANA ${draft.wk}`;
     $("#lg-sub").textContent = `${wkt} · ${new Date(draft.inicio).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })}`;
-    $("#lg-tit").textContent = draft.nombre; $("#lg-err").textContent = "";
+    $("#lg-tit").textContent = draft.nombre + (draft.editIdx !== undefined ? " · editando" : ""); $("#lg-err").textContent = ""; $("#lg-des").textContent = draft.editIdx !== undefined ? "Eliminar este entreno" : "Descartar entreno"; $("#lg-fin").textContent = draft.editIdx !== undefined ? "Guardar cambios" : "Terminar y guardar";
     $("#lg-list").innerHTML = draft.ejs.map((e, i) => {
-      const prev = previo(e.id);
-      const rows = e.sets.map((s, j) => { const pv = prev && prev.sets[j];
-        return `<div class="lr${s.ok ? " ok" : ""}" data-i="${i}" data-j="${j}"><span class="sn">${j + 1}</span><span class="pv">${pv ? kgTxt(pv) : "—"}</span>`
+      const P2 = previos(e.id, 2), prev = P2[0] || null, prev2 = P2[1];
+      const rows = e.sets.map((s, j) => { const pv = prev && prev.sets[j], pv2 = prev2 && prev2.sets[j];
+        return `<div class="lr${s.ok ? " ok" : ""}" data-i="${i}" data-j="${j}"><span class="sn">${j + 1}</span><span class="pv">${pv ? kgTxt(pv) : "—"}${pv2 ? `<small>${kgTxt(pv2)}</small>` : ""}</span>`
           + `<input data-f="kg" inputmode="decimal" value="${esc(s.kg)}" placeholder="${pv && pv.kg ? coma(pv.kg) : "kg"}" aria-label="${esc(e.n)}, kilos serie ${j + 1}">`
           + `<input data-f="reps" inputmode="numeric" value="${esc(s.reps)}" placeholder="${pv ? pv.reps : e.seg ? "seg" : "reps"}" aria-label="${esc(e.n)}, ${e.seg ? "segundos" : "repeticiones"} serie ${j + 1}">`
           + `<select data-f="rir" aria-label="${esc(e.n)}, ${e.sc === "rpe" ? "RPE" : "RIR"} serie ${j + 1}">${(e.sc === "rpe" ? [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10] : [0, 1, 2, 3, 4, 5]).map(r => `<option value="${r}"${String(s.rir) === String(r) ? " selected" : ""}>${coma(r)}</option>`).join("")}</select>`
           + `<button class="ck" type="button" data-ok aria-pressed="${s.ok}" aria-label="Serie ${j + 1} lista">✓</button></div>`; }).join("");
       const it = intTxt({ rir: e.rir, sc: e.scP || e.sc });
       return `<section class="lx"><div class="lx-h"><b>${esc(e.n)}</b><span>${e.series} × ${repsTxt(e)}${it ? " · " + it : ""}</span></div><div class="lx-acc">${btnVideo(e).trim()}<button type="button" data-cambiar="${i}">⇄ Cambiar</button>${chipRango(e.id)}</div><p class="lx-m">${meta(e, prev)}${e.nota ? `<br>📝 ${esc(e.nota)}` : ""}</p>`
-        + `<div class="lg"><div class="lh"><span>#</span><span>Anterior</span><span>kg</span><span>${e.u === "min" ? "Min" : e.u === "seg" || e.seg ? "Seg" : "Reps"}</span><span>${e.sc === "rpe" ? "RPE" : "RIR"}</span><span></span></div>${rows}</div>`
+        + `<div class="lg"><div class="lh"><span>#</span><span>${prev2 ? "Últimas 2" : "Anterior"}</span><span>kg</span><span>${e.u === "min" ? "Min" : e.u === "seg" || e.seg ? "Seg" : "Reps"}</span><span>${e.sc === "rpe" ? "RPE" : "RIR"}</span><span></span></div>${rows}</div>`
         + `<button class="lx-add" type="button" data-add="${i}">＋ Agregar serie</button></section>`;
     }).join("");
   }
@@ -2200,7 +2212,9 @@ img.am-av{object-fit:cover;padding:0}
     const series = ejs.reduce((a, e) => a + e.sets.length, 0), vol = ejs.reduce((a, e) => a + e.sets.reduce((b, s) => b + s.kg * s.reps, 0), 0);
     const dur = Math.max(1, Math.round((Date.now() - draft.inicio) / 60000));
     guardarEnSalud(draft.inicio, Date.now(), draft.nombre);
-    log.push({ dia: diaLocal(), fecha: new Date().toISOString(), nombre: draft.nombre, k: draft.k, wk: draft.wk, dur, ejs });
+    const editado = draft.editIdx !== undefined && log[draft.editIdx];
+    if (editado) { const o = log[draft.editIdx]; log[draft.editIdx] = { dia: o.dia, fecha: o.fecha, nombre: o.nombre, k: o.k, wk: o.wk, dur: o.dur, ejs, editado: new Date().toISOString() }; }
+    else log.push({ dia: diaLocal(), fecha: new Date().toISOString(), nombre: draft.nombre, k: draft.k, wk: draft.wk, dur, ejs });
     if (log.length > 400) log = log.slice(-400);
     save(LOG, log); programarSubida(); subirResumen(); draft = null; localStorage.removeItem(DRAFT); clearInterval(reloj); $("#rest").hidden = true;
     $("#done").hidden = false;
@@ -2218,7 +2232,11 @@ img.am-av{object-fit:cover;padding:0}
   $("#empezar").onclick = () => draft ? abrirLog() : empezar();
   $("#lg-back").onclick = () => { clearInterval(reloj); verVista("entrenar"); renderHome(); };
   $("#lg-fin").onclick = terminar;
-  $("#lg-des").onclick = () => { const b = $("#lg-des"); if (b.dataset.sure) { draft = null; localStorage.removeItem(DRAFT); delete b.dataset.sure; b.textContent = "Descartar entreno"; clearInterval(reloj); $("#rest").hidden = true; verVista("entrenar"); renderHome(); } else { b.dataset.sure = "1"; b.textContent = "Toca otra vez para descartar"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Descartar entreno"; }, 3000); } };
+  $("#lg-des").onclick = () => { const b = $("#lg-des"), ed = draft && draft.editIdx !== undefined;
+    if (ed && b.dataset.sure) { const l = log[draft.editIdx]; if (l) { st.logBorrados = [...new Set((st.logBorrados || []).concat([l.fecha]))].slice(-300); log.splice(draft.editIdx, 1); save(LOG, log); keep(); programarSubida(); }
+      draft = null; localStorage.removeItem(DRAFT); delete b.dataset.sure; clearInterval(reloj); $("#rest").hidden = true; verVista("entrenar"); renderHome(); return; }
+    if (ed) { b.dataset.sure = "1"; b.textContent = "Toca otra vez para eliminar este entreno"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Eliminar este entreno"; }, 3000); return; }
+    if (b.dataset.sure) { draft = null; localStorage.removeItem(DRAFT); delete b.dataset.sure; b.textContent = "Descartar entreno"; clearInterval(reloj); $("#rest").hidden = true; verVista("entrenar"); renderHome(); } else { b.dataset.sure = "1"; b.textContent = "Toca otra vez para descartar"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Descartar entreno"; }, 3000); } };
   function racha() {
     // semanas seguidas con al menos un entreno (la semana actual cuenta si ya entrenaste)
     const sem = new Set(log.map(l => lunesDe(new Date(l.dia + "T12:00:00")).getTime()));
@@ -2226,13 +2244,14 @@ img.am-av{object-fit:cover;padding:0}
     let n = 0; while (sem.has(w.getTime())) { n++; w.setDate(w.getDate() - 7); }
     return n;
   }
+  document.addEventListener("click", (e) => { const li = e.target.closest("#hist [data-li]"); if (li && !draft) editarLog(Number(li.dataset.li)); });
   function renderHist() {
     $(".streak span").textContent = racha();
     $("#h-chip").textContent = log.length ? `${log.length} en total` : "Aún ninguno";
     $("#hist").innerHTML = log.length ? log.slice(-6).reverse().map(l => { const se = l.ejs.reduce((a, e) => a + e.sets.length, 0), v = l.ejs.reduce((a, e) => a + e.sets.reduce((b, s) => b + s.kg * s.reps, 0), 0);
-      return `<li><span class="d">${fechaCorta(l.dia)}</span><span class="w">${esc(l.nombre)}</span><span class="m">${se} series${v ? ` · ${Math.round(v).toLocaleString("es-CL")} kg` : ""}</span></li>`; }).join("")
+      return `<li data-li="${log.indexOf(l)}" style="cursor:pointer"><span class="d">${fechaCorta(l.dia)}</span><span class="w">${esc(l.nombre)} <small style="color:var(--dim)">✎</small></span><span class="m">${se} series${v ? ` · ${Math.round(v).toLocaleString("es-CL")} kg` : ""}</span></li>`; }).join("")
       : `<li class="vacio">Toca «Empezar entreno» cuando llegues al gimnasio y anota cada serie.</li>`;
-    $("#empezar").textContent = draft ? "Continuar entreno" : "Empezar entreno";
+    $("#empezar").textContent = draft ? (draft.editIdx !== undefined ? "Seguir editando" : "Continuar entreno") : hechoHoy() >= 0 ? "Editar el entreno de hoy ✓" : "Empezar entreno";
   }
   // ---------------------------------------------------------------- profesional por WhatsApp
   // kinesiólogos: la lista activa viene del panel de creador; si no hay conexión, se usa la guardada o la base
@@ -2712,7 +2731,30 @@ img.am-av{object-fit:cover;padding:0}
   };
   const RANGOS = [["mechon", "Mechón", "🎒", 0], ["ayudante", "Ayudante", "📝", 50], ["profesor", "Profesor", "🎓", 75], ["decano", "Decano", "🏛️", 90], ["rector", "Rector", "👑", 99]];
   const pesoCorp = () => { const P = pesos(); return P.length ? P[P.length - 1].kg : num(st.pesoRango) || 0; };
-  function stdDe(id) { const x = STD[id]; if (!x) return null; const sexo = st.sexo === "m" ? "m" : "h"; return x.ref ? STD[x.ref][sexo].map(v => v * x.f) : x[sexo]; }
+  // Para el resto de los ejercicios: estimación por músculo, tipo e implemento (peso por mancuerna cuando son dos).
+  // Mediana masculina de 1 rep ÷ peso corporal, con la misma forma de curva que los básicos; mujeres: ×0,55 tren superior, ×0,75 inferior.
+  const MED = {
+    pecho: { c: { barra: 1.05, smith: 1.0, mancuerna: .42, maquina: 1.0, polea: .5, corporal: 0 }, a: { mancuerna: .25, polea: .3, maquina: .75 } },
+    espalda: { c: { barra: 1.0, mancuerna: .45, maquina: .95, polea: .9, smith: .9 }, a: { polea: .5, mancuerna: .3, maquina: .6, barra: .6 } },
+    deltoides: { c: { barra: .65, mancuerna: .28, maquina: .65, smith: .65, kettlebell: .25 }, a: { mancuerna: .15, polea: .12, maquina: .4, banda: .1 } },
+    biceps: { a: { barra: .5, mancuerna: .22, polea: .45, maquina: .45 }, c: { barra: .5 } },
+    triceps: { a: { barra: .45, mancuerna: .25, polea: .45, maquina: .6 }, c: { barra: 1.0, maquina: 1.0 } },
+    cuadriceps: { c: { barra: 1.5, smith: 1.4, mancuerna: .45, maquina: 2.6, kettlebell: .45 }, a: { maquina: .9 } },
+    isquios: { c: { barra: 1.4, mancuerna: .55, smith: 1.3 }, a: { maquina: .6, polea: .3 } },
+    gluteos: { c: { barra: 1.5, maquina: 1.5, mancuerna: .6, smith: 1.4 }, a: { polea: .3, maquina: 1.0, banda: .2 } },
+    gemelos: { a: { maquina: 1.4, mancuerna: .5, smith: 1.4, barra: 1.2 } },
+    trapecio: { a: { barra: 1.5, mancuerna: .6, maquina: 1.4 }, c: { barra: 1.5, mancuerna: .6 } },
+    core: { a: { polea: .6, maquina: .6, mancuerna: .3 }, c: { polea: .6 } },
+    antebrazo: { a: { barra: .35, mancuerna: .2, polea: .3 } }
+  };
+  const FORMA = [.45, .8, 1, 1.3, 1.65], INF = ["cuadriceps", "isquios", "gluteos", "gemelos"];
+  function stdEstimado(id) {
+    const ex = LB.LIB[id] || {}, pr = ex.m ? LB.principal(ex) : "", t = ex.t === "c" ? "c" : "a", imp = ex.imp === "kettlebell" ? "kettlebell" : ex.imp;
+    if (ex.u === "seg" || ex.u === "min" || ex.t === "k" || ex.t === "p") return null;
+    const M = MED[pr]; const med = M && ((M[t] || {})[imp] || (M[t === "c" ? "a" : "c"] || {})[imp]); if (!med) return null;
+    const f = st.sexo === "m" ? (INF.includes(pr) ? .75 : .55) : 1; return FORMA.map(v => v * med * f);
+  }
+  function stdDe(id) { const x = STD[id]; if (!x) return stdEstimado(id); const sexo = st.sexo === "m" ? "m" : "h"; return x.ref ? STD[x.ref][sexo].map(v => v * x.f) : x[sexo]; }
   function posicion(id, e1) { // 0-100 por interpolación entre los puntos de referencia
     const A = stdDe(id), bw = pesoCorp(); if (!A || !bw || !e1 || !st.sexo) return null;
     const ra = e1 / bw, pts = [[0, 0], [A[0], 5], [A[1], 20], [A[2], 50], [A[3], 80], [A[4], 95], [A[4] * 1.15, 99], [A[4] * 1.35, 100]];
@@ -2723,7 +2765,7 @@ img.am-av{object-fit:cover;padding:0}
   const kgPara = (id, pos) => { const A = stdDe(id), bw = pesoCorp(); if (!A || !bw) return 0; const pts = [[0, 0], [A[0], 5], [A[1], 20], [A[2], 50], [A[3], 80], [A[4], 95], [A[4] * 1.15, 99], [A[4] * 1.35, 100]];
     for (let i = 1; i < pts.length; i++) if (pos <= pts[i][1]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return (x0 + (pos - y0) / (y1 - y0) * (x1 - x0)) * bw; } return 0; };
   function chipRango(id) {
-    if (!STD[id]) return "";
+    if (!stdDe(id) && !STD[id]) return "";
     const b = mejorDe(id), p = posicion(id, b.e1); if (p === null) return b.e1 ? `<button class="rg rg-sin" type="button" data-rg="${esc(id)}">🏆 Ver rango</button>` : "";
     const R = rangoDe(p); return `<button class="rg rg-${R[0]}" type="button" data-rg="${esc(id)}">${R[2]} ${R[1]}</button>`;
   }
@@ -2732,7 +2774,7 @@ img.am-av{object-fit:cover;padding:0}
     $("#rg-t").textContent = ex.n || "Tu rango";
     if (p === null) { $("#rg-sub").textContent = "Para darte tu rango necesitamos tu peso y tu sexo: complétalos en «Tus rangos» (Entrenar)."; $("#rg-ruta").innerHTML = ""; $("#rg-falta").textContent = ""; $("#rg-dlg").hidden = false; return; }
     const R = rangoDe(p), i = RANGOS.indexOf(R), sig = RANGOS[i + 1];
-    $("#rg-sub").innerHTML = `Tu mejor serie: <b>${coma(b.kg)} kg × ${b.reps}</b> (~${coma(Math.round(b.e1))} kg a 1 rep).`;
+    $("#rg-sub").innerHTML = `Tu mejor serie: <b>${coma(b.kg)} kg × ${b.reps}</b> (~${coma(Math.round(b.e1))} kg a 1 rep).${STD[id] ? "" : " <small>Rango estimado según el tipo de ejercicio.</small>"}`;
     const lleno = Math.min(100, (i + (sig ? (p - R[3]) / (sig[3] - R[3]) : 1)) / RANGOS.length * 100 + 100 / RANGOS.length / 2);
     $("#rg-ruta").innerHTML = `<span class="via"><i style="height:${lleno.toFixed(1)}%"></i></span>` + RANGOS.slice().reverse().map((x, k) => { const j = RANGOS.length - 1 - k, kg = Math.round(kgPara(id, x[3]) / 2.5) * 2.5;
       return `<div class="tier${j === i ? " on" : j < i ? " ok" : ""}"><span class="em rg-${x[0]}">${x[2]}</span><span><b>${x[1]}${j === i ? " · estás acá" : ""}</b><small>${j === 0 ? "Donde parte todo el mundo" : `Desde ~${coma(kg)} kg a 1 rep`}</small></span></div>`; }).join("");
@@ -2745,10 +2787,11 @@ img.am-av{object-fit:cover;padding:0}
   function renderRangos() {
     const falta = !pesoCorp() || !st.sexo; $("#rg-datos").hidden = !falta;
     if (falta) { $("#rg-peso").value = pesoCorp() ? coma(pesoCorp()) : ""; $("#rg-sexo").value = st.sexo || ""; }
-    const L = Object.keys(STD).map(id => ({ id, b: mejorDe(id) })).filter(x => x.b.e1 > 0);
+    const ids = [...new Set(log.flatMap(l => (l.ejs || []).map(e => e.id)))].filter(id => STD[id] || stdEstimado(id));
+    const L = ids.map(id => ({ id, b: mejorDe(id) })).filter(x => x.b.e1 > 0).sort((a, b) => (!!STD[b.id] - !!STD[a.id]) || ((exDe(a.id) || {}).n || "").localeCompare((exDe(b.id) || {}).n || "", "es"));
     $("#rg-chip").textContent = L.length ? `${L.length} ${L.length === 1 ? "ejercicio" : "ejercicios"}` : "";
     $("#rg-l").innerHTML = L.map(x => `<div class="it2"><span><b>${esc((exDe(x.id) || {}).n || x.id)}</b><small>${coma(x.b.kg)} kg × ${x.b.reps} · ~${coma(Math.round(x.b.e1))} kg a 1 rep</small></span>${chipRango(x.id) || ""}</div>`).join("")
-      || `<p class="tip" style="margin:0">Anota press banca, sentadilla, peso muerto, press militar, remo con barra o hip thrust para ver tu rango.</p>`;
+      || `<p class="tip" style="margin:0">Anota un entreno con peso para ver tus rangos. Toca cada rango para ver tu ruta.</p>`;
   }
   $("#rg-datos").addEventListener("change", () => { const kg = num($("#rg-peso").value); if (kg >= 30 && kg <= 300) st.pesoRango = kg; st.sexo = $("#rg-sexo").value; keep(); renderRangos(); });
   // cambiar un ejercicio durante el entreno o en el editor de rutinas
