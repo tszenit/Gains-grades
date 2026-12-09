@@ -1546,7 +1546,11 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   $("#coach-h").onclick = (e) => { const b = e.target.closest("[data-h]"); if (!b) return; b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); renderCoach(); };
   $("#coach-lugar").addEventListener("input", renderCoach);
   $("#coach-msg").addEventListener("input", renderCoach);
-  $("#coach-go").addEventListener("click", renderCoach);
+  $("#coach-go").addEventListener("click", (e) => {
+    renderCoach();
+    // en Android abre WhatsApp normal aunque WhatsApp Business sea la app predeterminada
+    if (esNat() && plat() === "android") { e.preventDefault(); const url = $("#coach-go").href; nat("GGNativo", "abrirWhatsApp", { url }).catch(() => window.open(url, "_blank")); }
+  });
 
   $("#wk").onclick = (e) => { const b = e.target.closest("[data-wk]"); if (!b) return; wkSel = b.dataset.wk === "x" ? "x" : Number(b.dataset.wk); renderHome(); };
   $("#week2").onclick = (e) => { const li = e.target.closest("[data-k]"); if (!li) return; sesSel = Number(li.dataset.k); renderHome(); const en = $("#entreno"); en.hidden = false; $("#ver-entreno").textContent = "Ocultar ejercicios"; en.scrollIntoView({ behavior: "smooth", block: "start" }); };

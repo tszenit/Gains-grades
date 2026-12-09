@@ -3,6 +3,9 @@ package cl.tszenit.gainsgrades
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import androidx.activity.result.ActivityResult
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
@@ -103,6 +106,31 @@ class GGNativoPlugin : Plugin() {
             }
         }
     }
+
+    /** Abre el chat en WhatsApp normal (no Business) si está instalado, aunque Business sea la app predeterminada. */
+    @PluginMethod
+    fun abrirWhatsApp(call: PluginCall) {
+        val url = call.getString("url") ?: run { call.reject("Falta url"); return }
+        val pm = context.packageManager
+        val paquete = listOf("com.whatsapp", "com.whatsapp.w4b").firstOrNull { instalado(pm, it) }
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (paquete != null) intent.setPackage(paquete)
+        try {
+            context.startActivity(intent)
+            call.resolve(JSObject().put("app", paquete ?: "navegador"))
+        } catch (e: Exception) {
+            try {
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                call.resolve(JSObject().put("app", "predeterminada"))
+            } catch (e2: Exception) {
+                call.reject("No se pudo abrir WhatsApp", "error")
+            }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun instalado(pm: PackageManager, paquete: String): Boolean =
+        try { pm.getPackageInfo(paquete, 0); true } catch (e: PackageManager.NameNotFoundException) { false }
 
     @PluginMethod
     fun widget(call: PluginCall) {
