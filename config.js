@@ -5,5 +5,8 @@ window.GG_CONFIG = {
   clientId: "646234191968-dfi7md4dmfiqgrqmksd7i0lh22t2o4mv.apps.googleusercontent.com",
   // URL de la aplicación web de Apps Script que guarda cada registro en una Google Sheet (termina en /exec).
   // Mientras esté vacía, el perfil se guarda solo en el navegador del usuario. Código en apps-script/Registro.gs
+  // ID de cliente de Google para iPhone (Google Cloud > Credenciales > Crear ID de cliente > iOS, bundle cl.tszenit.gainsgrades).
+  // Mientras esté vacío, en iPhone se entra con correo y contraseña.
+  iosClientId: "",
   endpoint: "https://script.google.com/macros/s/AKfycbyxFwfTV17afJwuHdMyktGXpknBP9a36jYvAf1n-gNj5rCnJApqQPXCIFsXmI5GICYn/exec"
 };

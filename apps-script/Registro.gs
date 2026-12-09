@@ -101,7 +101,9 @@ function verificar(token) {
   const r = UrlFetchApp.fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(token), { muteHttpExceptions: true });
   if (r.getResponseCode() !== 200) return null;
   const info = JSON.parse(r.getContentText());
-  if (info.aud !== CLIENT_ID || info.email_verified !== "true") return null;
+  // web/Android usan el ID web; iPhone usa su propio ID (propiedad IOS_CLIENT_ID del proyecto, opcional)
+  const ids = [CLIENT_ID, PropertiesService.getScriptProperties().getProperty("IOS_CLIENT_ID") || ""].filter(Boolean);
+  if (ids.indexOf(info.aud) < 0 || String(info.email_verified) !== "true") return null;
   return { email: String(info.email).toLowerCase(), name: info.name };
 }
 
@@ -133,7 +135,7 @@ function sesionWeb(body) {
   const user = verificar(body.credential);
   if (!user) return json({ ok: false, error: "token" });
   cuentaGoogle(user.email, user.name || "");
-  return json(Object.assign({ ok: true }, nuevaSesion(user.email, user.name || "", "web")));
+  return json(Object.assign({ ok: true }, nuevaSesion(user.email, user.name || "", corto(body.dispositivo || "web", 20))));
 }
 function nuevaSesion(email, nombre, dispositivo) {
   const token = aleatorio(32), cta = cuentaDe(email);

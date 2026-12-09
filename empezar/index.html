@@ -1435,6 +1435,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   function seguir() {
     renderCuenta();
+    if (volverA && st.plan) return volverInicio(); // vino desde Perfil: vuelve ahí
     const paso = ORDER[cur];
     if (paso === "google" || paso === "home" || paso === "u" || cur < ORDER.indexOf("u")) go(st.plan ? "home" : "u");
     else if (st.plan) renderHome();
@@ -1451,27 +1452,35 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     } catch (e) {}
   }
   // app: abre la página de Google en el navegador y vuelve con un código de un solo uso (PKCE)
+  // app: Google nativo, dentro de la app (hoja de cuentas de Google en Android; pantalla de Google en iPhone), sin navegador
+  let socialListo = false;
   async function entrarApp() {
-    const bytes = crypto.getRandomValues(new Uint8Array(32)), verifier = b64u(bytes);
-    let challenge = verifier, metodo = "plain";
-    try { if (crypto.subtle) { challenge = b64u(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)))); metodo = "S256"; } } catch (e) {}
-    save(PKCE, { verifier, t: Date.now() });
-    const url = `${LOGIN_URL}?c=${encodeURIComponent(challenge)}&m=${metodo}`;
-    $("#gerr").textContent = "";
-    if (plat() === "ios") { // hoja de inicio de sesión de Apple, sin salir de la app
-      try { const r = await nat("GGNativo", "autenticar", { url, esquema: "cl.tszenit.gainsgrades" }); if (r && r.url) volvioDeLogin(r.url); }
-      catch (e) { if (!(e && e.code === "cancelado")) $("#gerr").textContent = "No pudimos abrir el inicio con Google. Inténtalo de nuevo."; }
-      return;
+    const msg = (t) => { $("#gerr").textContent = t; $("#sync-msg").textContent = t; };
+    msg("");
+    if (plat() === "ios" && !CFG.iosClientId) return msg("En iPhone, por ahora entra con tu correo y contraseña.");
+    try {
+      if (!socialListo) {
+        await nat("SocialLogin", "initialize", { google: Object.assign({ webClientId: CFG.clientId, mode: "online", skipAuthOnlyAuthorizationAfterSignIn: true }, CFG.iosClientId ? { iOSClientId: CFG.iosClientId, iOSServerClientId: CFG.clientId } : {}) });
+        socialListo = true;
+      }
+      const r = await nat("SocialLogin", "login", { provider: "google", options: {} });
+      const idToken = r && r.result && r.result.idToken;
+      if (!idToken) throw new Error("sin_token");
+      msg("Entrando…");
+      const j = await api("sesion_web", { credential: idToken, dispositivo: plat() });
+      if (j && j.ok) { msg(""); return conectar(j); }
+      throw new Error((j && j.error) || "error");
+    } catch (e) {
+      const t = String((e && (e.message || e.code)) || "");
+      if (/cancel/i.test(t)) return msg("");
+      msg(t === "tipo" ? ERRC.tipo : t === "token" ? "Google no aceptó el inicio de sesión. Revisa la configuración del servidor." : /28444|developer console|10:/i.test(t) ? "Falta registrar la app de Android en Google Cloud (huella SHA-1)." : "No pudimos entrar con Google. Inténtalo de nuevo o usa tu correo.");
     }
-    if (plat() === "android") { try { await nat("Browser", "open", { url }); return; } catch (e) {} } // Custom Tabs dentro de la app
-    window.open(url, "_blank");
   }
   async function volvioDeLogin(url) {
     if (!url || url.indexOf("cl.tszenit.gainsgrades://login") !== 0) return;
     const code = new URLSearchParams(url.split("?")[1] || "").get("code"), p = load(PKCE);
     if (!code || !p) return;
     localStorage.removeItem(PKCE);
-    if (plat() === "android") nat("Browser", "close").catch(() => {});
     $("#gerr").textContent = "Entrando…"; $("#sync-msg").textContent = "Entrando…";
     try {
       const j = await api("app_token", { code, verifier: p.verifier, dispositivo: plat() });
@@ -1588,6 +1597,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   $("#sync-go").onclick = async () => {
     const m = load(SYNC);
     if (m && m.token) { $("#sync-msg").textContent = "Sincronizando…"; await bajarAlAbrir(); await subir(); $("#sync-msg").textContent = "Listo, todo al día."; return; }
+    if (st.plan) volverA = "perfil"; // al volver o seguir sin cuenta, regresa a Perfil (no al cuestionario)
     go("google");
   };
   $("#g-app").onclick = entrarApp;
@@ -2101,7 +2111,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") renderRutinas(); window.scrollTo(0, 0); });
   $$("[data-goto]").forEach(b => b.onclick = () => { if (st.plan) volverA = "semestre"; go(b.dataset.goto); });
   $("#invitar").onclick = async () => { const url = location.href.replace(/empezar\/?.*$/, ""); try { if (navigator.share) await navigator.share({ title: "Gains & Grades", text: "Entrenemos sin descuidar la U:", url }); else { await navigator.clipboard.writeText(url); $("#inv-msg").textContent = "Link copiado. Pégalo en el grupo de tu carrera."; } } catch (e) {} };
-  $("#rehacer").onclick = () => go("u");
+  $("#rehacer").onclick = () => { volverA = null; go("u"); };
   $("#logout").onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} const m = load(SYNC); if (m && m.token) api("salir", { token: m.token }).catch(() => {}); localStorage.removeItem(SYNC); ses = null; localStorage.removeItem(SES); go("google"); };
 
   const jwt = (t) => { try { const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return {}; } };
@@ -2114,9 +2124,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   // dentro de la app (Capacitor) Google no permite su botón web: se continúa sin cuenta y los datos quedan en el teléfono
   const NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-  $("#sin-cuenta").onclick = () => { ses = { t: "", e: "", n: "", local: true, exp: 0 }; save(SES, ses); saludo(); go(st.plan ? "home" : "u"); };
+  $("#sin-cuenta").onclick = () => { if (volverA && st.plan) return volverInicio(); ses = { t: "", e: "", n: "", local: true, exp: 0 }; save(SES, ses); saludo(); go(st.plan ? "home" : "u"); };
   function cargarGIS() {
-    if (NATIVO) { const g = $(".step[data-step=google]"); $("h1", g).textContent = "Crea tu perfil"; $(".sub", g).textContent = "Armamos tu semestre y tu rutina en dos minutos."; $(".note", g).innerHTML = 'Al seguir aceptas los <a href="../terminos.html">Términos</a> y la <a href="../privacidad.html">Privacidad</a>.'; $("#g-app").hidden = false; $("#sin-cuenta").hidden = false; $("#sin-cuenta").className = "btn btn--text"; $("#sin-cuenta").textContent = "Seguir sin cuenta"; $("#gerr").style.color = "var(--muted)"; $("#gerr").textContent = "Con Google tus rutinas y entrenos quedan guardados y los ves en cualquier teléfono."; return; }
+    if (NATIVO) { const g = $(".step[data-step=google]"); $("h1", g).textContent = "Crea tu perfil"; $(".sub", g).textContent = "Armamos tu semestre y tu rutina en dos minutos."; $(".note", g).innerHTML = 'Al seguir aceptas los <a href="../terminos.html">Términos</a> y la <a href="../privacidad.html">Privacidad</a>.'; $("#g-app").hidden = plat() === "ios" && !CFG.iosClientId; $("#sin-cuenta").hidden = false; $("#sin-cuenta").className = "btn btn--text"; $("#sin-cuenta").textContent = "Seguir sin cuenta"; $("#gerr").style.color = "var(--muted)"; $("#gerr").textContent = "Con Google tus rutinas y entrenos quedan guardados y los ves en cualquier teléfono."; return; }
     if (!CFG.clientId) { $("#gerr").textContent = "Falta el ID de Google en config.js."; return; }
     const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
     s.onload = () => { google.accounts.id.initialize({ client_id: CFG.clientId, callback: alEntrar, ux_mode: "popup", auto_select: false }); google.accounts.id.renderButton($("#gbtn"), { theme: "filled_black", size: "large", text: "continue_with", shape: "pill", locale: "es", width: 300 }); };
