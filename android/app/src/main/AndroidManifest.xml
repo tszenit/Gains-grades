@@ -29,7 +29,10 @@
         </receiver>
 
         <!-- Health Connect: explica para qué usamos los datos (Android 13 o menos) -->
-        <activity android:name=".PermisosSaludActivity" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+        <activity
+            android:name=".PermisosSaludActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
                 <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
             </intent-filter>
