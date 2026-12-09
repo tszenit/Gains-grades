@@ -7,6 +7,6 @@ window.GG_CONFIG = {
   // Mientras esté vacía, el perfil se guarda solo en el navegador del usuario. Código en apps-script/Registro.gs
   // ID de cliente de Google para iPhone (Google Cloud > Credenciales > Crear ID de cliente > iOS, bundle cl.tszenit.gainsgrades).
   // Mientras esté vacío, en iPhone se entra con correo y contraseña.
-  iosClientId: "",
+  iosClientId: "646234191968-q6cijqoepstamih4nu5gp5odff2acvjt.apps.googleusercontent.com",
   endpoint: "https://script.google.com/macros/s/AKfycbyxFwfTV17afJwuHdMyktGXpknBP9a36jYvAf1n-gNj5rCnJApqQPXCIFsXmI5GICYn/exec"
 };

@@ -68,6 +68,18 @@
 				<string>cl.tszenit.gainsgrades</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>google</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.646234191968-q6cijqoepstamih4nu5gp5odff2acvjt</string>
+			</array>
+		</dict>
 	</array>
+	<key>GIDClientID</key>
+	<string>646234191968-q6cijqoepstamih4nu5gp5odff2acvjt.apps.googleusercontent.com</string>
+	<key>GIDServerClientID</key>
+	<string>646234191968-dfi7md4dmfiqgrqmksd7i0lh22t2o4mv.apps.googleusercontent.com</string>
 </dict>
 </plist>

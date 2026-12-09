@@ -18,6 +18,7 @@
  *    Google te pide permiso para enviar correos (los códigos para crear cuenta y recuperar contraseña).
  */
 const CLIENT_ID = "646234191968-dfi7md4dmfiqgrqmksd7i0lh22t2o4mv.apps.googleusercontent.com";
+const IOS_CLIENT_ID = "646234191968-q6cijqoepstamih4nu5gp5odff2acvjt.apps.googleusercontent.com"; // inicio con Google en la app de iPhone
 const HOJA = "Registros";
 const COLS = ["Fecha", "Correo", "Nombre", "Objetivo", "Universidad", "Carrera", "Año", "Ramos", "Evaluaciones", "Experiencia", "Lugar", "Días", "Minutos", "Carga", "Interés Pro", "Perfil (JSON)"];
 const HOJA_SOL = "Solicitudes kine";
@@ -102,7 +103,7 @@ function verificar(token) {
   if (r.getResponseCode() !== 200) return null;
   const info = JSON.parse(r.getContentText());
   // web/Android usan el ID web; iPhone usa su propio ID (propiedad IOS_CLIENT_ID del proyecto, opcional)
-  const ids = [CLIENT_ID, PropertiesService.getScriptProperties().getProperty("IOS_CLIENT_ID") || ""].filter(Boolean);
+  const ids = [CLIENT_ID, IOS_CLIENT_ID, PropertiesService.getScriptProperties().getProperty("IOS_CLIENT_ID") || ""].filter(Boolean);
   if (ids.indexOf(info.aud) < 0 || String(info.email_verified) !== "true") return null;
   return { email: String(info.email).toLowerCase(), name: info.name };
 }
