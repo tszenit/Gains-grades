@@ -71,11 +71,19 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       <div class="stat"><b id="n-kin">0</b><span>Kinesiólogos activos</span></div>
       <div class="stat"><b id="n-sol">0</b><span>Solicitudes nuevas</span></div>
     </div>
-    <div class="seg" id="tabs"><button type="button" data-t="sol" aria-pressed="true">Solicitudes</button><button type="button" data-t="kin" aria-pressed="false">Kinesiólogos</button><button type="button" data-t="form" aria-pressed="false">＋ Registrar</button><button type="button" data-t="vid" aria-pressed="false">Videos</button><button type="button" id="recargar">↻ Actualizar</button></div>
+    <div class="seg" id="tabs"><button type="button" data-t="sol" aria-pressed="true">Solicitudes</button><button type="button" data-t="kin" aria-pressed="false">Kinesiólogos</button><button type="button" data-t="form" aria-pressed="false">＋ Registrar</button><button type="button" data-t="vid" aria-pressed="false">Videos</button><button type="button" data-t="cal" aria-pressed="false">★ Ranking</button><button type="button" id="recargar">↻ Actualizar</button></div>
 
     <section class="panel" data-v="sol"><h2>Solicitudes <span class="chip g" id="c-sol"></span></h2><div class="list" id="l-sol"></div></section>
     <section class="panel" data-v="kin" hidden><h2>Kinesiólogos <span class="chip g" id="c-kin"></span></h2><div class="list" id="l-kin"></div></section>
 
+    <section class="panel" data-v="cal" hidden>
+      <h2>Ranking <span class="chip g" id="c-cal"></span></h2>
+      <p class="tip">Orden por puntaje: el promedio de estrellas ajustado por cantidad (con menos de 3 calificaciones no entran al ranking). Niveles: 👍 Recomendado (3+ calificaciones, 4,3★), 🏅 Destacado (10+, 4,6★), 💎 Élite (25+, 4,8★).</p>
+      <div class="list" id="l-rank"></div>
+      <h2 style="margin-top:8px">Últimas calificaciones</h2>
+      <p class="tip">Los comentarios solo los ves tú. Si una calificación es falsa u ofensiva, ocúltala y deja de contar en el promedio.</p>
+      <div class="list" id="l-cal"></div>
+    </section>
     <section class="panel" data-v="vid" hidden>
       <h2>Videos de técnica <span class="chip g" id="c-vid"></span></h2>
       <p class="tip">Un video por ejercicio. Sube el video a <b>YouTube como "No listado"</b> (o a Google Drive con "Cualquier persona con el enlace") y pega el link. Aparece en la app al tiro, con el botón ▶ Técnica.</p>
@@ -136,9 +144,25 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       return `<div class="it"><div class="h"><div><b>${esc(k.nombre)}</b><small>${esc(k.titulo)}${k.univ ? " · " + esc(k.univ) : ""}</small></div><span class="chip ${on ? "v" : "g"}">${on ? "Activo" : "Oculto"}</span></div>
       <small>📱 +${esc(k.telefono)} · ${esc(k.comunas || "")} · ${esc(k.servicios || "")}</small>
       <small>Plan ${esc(k.plan || "—")}${k.vence ? ` · pagado hasta ${fechaTxt(k.vence + "T12:00:00")}` : ""}${vencido ? " · ⚠️ vencido" : ""}${ver ? (esEst(k) ? " · ✔ estudiante verificado" : " · ✔ título verificado") : " · sin verificar"}</small>
+      <small>${k.n ? `★ ${String(Number(k.prom).toFixed(1)).replace(".", ",")} (${k.n})` : "Sin calificaciones"}${k.nivel ? " · " + esc(k.nivel) : ""}${k.rank ? ` · #${k.rank} del ranking` : ""} · ${k.contactos || 0} ${k.contactos === 1 ? "contacto" : "contactos"} con cuenta</small>
       ${esEst(k) ? `<small>${k.certVence ? (new Date(k.certVence + "T23:59:59") < new Date() ? "⚠️ Certificado de alumno regular vencido el " : "Certificado de alumno regular vigente hasta ") + fechaTxt(k.certVence + "T12:00:00") : "⚠️ Falta el certificado de alumno regular"}</small>` : ""}
       <div class="acts"><button class="ghost" type="button" data-ed="${esc(k.id)}">Editar</button><button class="ghost" type="button" data-tog="${esc(k.id)}">${on ? "Ocultar" : "Activar"}</button><a class="ghost" target="_blank" rel="noopener" href="${wa(k.telefono)}">WhatsApp</a>${esEst(k) ? "" : `<a class="ghost" target="_blank" rel="noopener" href="https://rnpi.superdesalud.gob.cl/">Verificar ↗</a>`}<button class="ghost del" type="button" data-del="${esc(k.id)}">Eliminar</button></div></div>`; }).join("") || `<p class="tip">Todavía no registras kinesiólogos.</p>`;
+    if (!document.querySelector('[data-v="cal"]').hidden) renderCal();
   }
+  // ---------------- ranking y calificaciones
+  function renderCal() {
+    const cal = data.calificaciones || [], nom = (id) => { const k = data.kines.find(x => String(x.id) === String(id)); return k ? k.nombre : "(eliminado)"; };
+    $("#c-cal").textContent = `${cal.length} calificaciones`;
+    const rk = data.kines.slice().sort((a, b) => ((b.n > 0) - (a.n > 0)) || (Number(b.puntaje) - Number(a.puntaje)) || (b.n - a.n));
+    $("#l-rank").innerHTML = rk.map((k, i) => `<div class="it"><div class="h"><div><b>${k.rank ? "#" + k.rank + " · " : ""}${esc(k.nombre)}</b><small>${esc(k.titulo || "")}</small></div><span class="chip ${k.n ? "v" : "g"}">${k.n ? "★ " + String(Number(k.prom).toFixed(1)).replace(".", ",") : "—"}</span></div>
+      <small>${k.n || 0} calificaciones · ${esc(k.nivel || "Sin nivel")} · puntaje ${String(Number(k.puntaje || 4).toFixed(2)).replace(".", ",")} · ${k.contactos || 0} contactos</small></div>`).join("") || `<p class="tip">Aún no hay kinesiólogos.</p>`;
+    $("#l-cal").innerHTML = cal.map(c => `<div class="it"${c.oculta ? ' style="opacity:.5"' : ""}><div class="h"><div><b>${"★".repeat(c.estrellas)}${"☆".repeat(5 - c.estrellas)} · ${esc(nom(c.kine))}</b><small>${esc(c.correo)} · ${fechaTxt(c.fecha)}</small></div>${c.oculta ? '<span class="chip g">Oculta</span>' : ""}</div>
+      ${c.comentario ? `<small>“${esc(c.comentario)}”</small>` : ""}<div class="acts"><button class="ghost" type="button" data-ocal="${esc(c.id)}" data-oc="${c.oculta ? "" : "1"}">${c.oculta ? "Volver a mostrar" : "Ocultar"}</button></div></div>`).join("") || `<p class="tip">Todavía nadie califica. Los usuarios pueden calificar después de escribirle a un kinesiólogo por WhatsApp.</p>`;
+  }
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-ocal]"); if (!b) return; b.disabled = true;
+    try { await api("ocultar_calif", { id: b.dataset.ocal, oculta: !!b.dataset.oc }); await cargar(); renderCal(); } catch (x) { alertar(x); b.disabled = false; }
+  });
   // ---------------- videos por ejercicio
   const LIBV = (window.GGLib ? window.GGLib.todos() : []).slice().sort((a, b) => a.n.localeCompare(b.n, "es"));
   const MUSN = (m) => { try { return Object.keys(m || {}).map(k => (window.GGMotor.M[k] || {}).n || k).slice(0, 2).join(", "); } catch (e) { return ""; } };
@@ -175,7 +199,7 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       renderVideos();
     } catch (x) { $("#v-err").textContent = ERR[x.message] || (x.message === "video_link" ? "El link no es válido." : "Error: " + x.message); b.disabled = false; }
   });
-  function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); if (t === "vid") renderVideos(); }
+  function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); if (t === "vid") renderVideos(); if (t === "cal") renderCal(); }
   const campos = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "certVence"];
   const esEst = (k) => /estudiante/i.test(String(k.titulo || ""));
   function tipoForm() { const est = esEst({ titulo: $("#k-titulo").value }); $("#k-f-registro").hidden = est; $("#k-f-cert").hidden = !est; $("#k-ver-txt").textContent = est ? "Verificado (certificado de alumno regular)" : "Verificado en el registro"; }
