@@ -71,11 +71,19 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       <div class="stat"><b id="n-kin">0</b><span>Kinesiólogos activos</span></div>
       <div class="stat"><b id="n-sol">0</b><span>Solicitudes nuevas</span></div>
     </div>
-    <div class="seg" id="tabs"><button type="button" data-t="sol" aria-pressed="true">Solicitudes</button><button type="button" data-t="kin" aria-pressed="false">Kinesiólogos</button><button type="button" data-t="form" aria-pressed="false">＋ Registrar</button><button type="button" id="recargar">↻ Actualizar</button></div>
+    <div class="seg" id="tabs"><button type="button" data-t="sol" aria-pressed="true">Solicitudes</button><button type="button" data-t="kin" aria-pressed="false">Kinesiólogos</button><button type="button" data-t="form" aria-pressed="false">＋ Registrar</button><button type="button" data-t="vid" aria-pressed="false">Videos</button><button type="button" id="recargar">↻ Actualizar</button></div>
 
     <section class="panel" data-v="sol"><h2>Solicitudes <span class="chip g" id="c-sol"></span></h2><div class="list" id="l-sol"></div></section>
     <section class="panel" data-v="kin" hidden><h2>Kinesiólogos <span class="chip g" id="c-kin"></span></h2><div class="list" id="l-kin"></div></section>
 
+    <section class="panel" data-v="vid" hidden>
+      <h2>Videos de técnica <span class="chip g" id="c-vid"></span></h2>
+      <p class="tip">Un video por ejercicio. Sube el video a <b>YouTube como "No listado"</b> (o a Google Drive con "Cualquier persona con el enlace") y pega el link. Aparece en la app al tiro, con el botón ▶ Técnica.</p>
+      <div class="f"><label for="v-q">Buscar ejercicio</label><input id="v-q" type="search" placeholder="Ej.: remo gironda, sentadilla, hip thrust" autocomplete="off"></div>
+      <div class="seg" id="v-fil"><button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="con" aria-pressed="false">Con video</button><button type="button" data-f="sin" aria-pressed="false">Sin video</button></div>
+      <div class="list" id="l-vid"></div>
+      <p class="err" id="v-err" role="alert"></p>
+    </section>
     <section class="panel" data-v="form" hidden>
       <h2 id="f-tit">Registrar kinesiólogo</h2>
       <form id="kf" class="g2">
@@ -99,11 +107,13 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
   </main>
 </div>
 <script src="../config.js"></script>
+<script src="../empezar/motor.js"></script>
+<script src="../empezar/biblioteca.js"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const CFG = window.GG_CONFIG || {}, esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  let clave = sessionStorage.getItem("gg_creador") || "", data = { solicitudes: [], kines: [], usuarios: 0 };
+  let clave = sessionStorage.getItem("gg_creador") || "", data = { solicitudes: [], kines: [], usuarios: 0, videos: {} };
   const ERR = { clave: "Clave incorrecta.", bloqueado: "Demasiados intentos. Espera 15 minutos.", sin_clave: "Falta configurar CLAVE_ADMIN en el Apps Script (Configuración del proyecto > Propiedades).", red: "No hay conexión con el servidor." };
   async function api(accion, extra) {
     if (!CFG.endpoint) throw new Error("red");
@@ -113,7 +123,7 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
   const wa = (tel, txt) => `https://wa.me/${String(tel).replace(/\D/g, "")}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
   const fechaTxt = (f) => { const d = new Date(f); return isNaN(d) ? String(f || "") : d.toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }); };
   async function cargar() {
-    data = await api("listar");
+    data = await api("listar"); data.videos = data.videos || {};
     const activos = data.kines.filter(k => k.activo === true || k.activo === "TRUE");
     $("#n-usu").textContent = data.usuarios; $("#n-kin").textContent = activos.length; $("#n-sol").textContent = data.solicitudes.filter(s => s.estado === "Nueva").length;
     $("#c-sol").textContent = data.solicitudes.length; $("#c-kin").textContent = data.kines.length;
@@ -127,7 +137,43 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       <small>Plan ${esc(k.plan || "—")}${k.vence ? ` · pagado hasta ${fechaTxt(k.vence + "T12:00:00")}` : ""}${vencido ? " · ⚠️ vencido" : ""}${ver ? " · ✔ verificado" : ""}</small>
       <div class="acts"><button class="ghost" type="button" data-ed="${esc(k.id)}">Editar</button><button class="ghost" type="button" data-tog="${esc(k.id)}">${on ? "Ocultar" : "Activar"}</button><a class="ghost" target="_blank" rel="noopener" href="${wa(k.telefono)}">WhatsApp</a><button class="ghost del" type="button" data-del="${esc(k.id)}">Eliminar</button></div></div>`; }).join("") || `<p class="tip">Todavía no registras kinesiólogos.</p>`;
   }
-  function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); }
+  // ---------------- videos por ejercicio
+  const LIBV = (window.GGLib ? window.GGLib.todos() : []).slice().sort((a, b) => a.n.localeCompare(b.n, "es"));
+  const MUSN = (m) => { try { return Object.keys(m || {}).map(k => (window.GGMotor.M[k] || {}).n || k).slice(0, 2).join(", "); } catch (e) { return ""; } };
+  let vFil = "todos", vEdit = null;
+  const normv = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  function renderVideos() {
+    const V = data.videos || {}, q = normv($("#v-q").value);
+    $("#c-vid").textContent = `${Object.keys(V).length} de ${LIBV.length}`;
+    const lista = LIBV.filter(e => (!q || normv(e.n).includes(q)) && (vFil === "todos" || (vFil === "con") === !!V[e.id])).slice(0, 60);
+    $("#l-vid").innerHTML = lista.length ? lista.map(e => {
+      const url = V[e.id], ed = vEdit === e.id;
+      return `<div class="it"><div class="h"><div><b>${esc(e.n)}</b><small>${esc(MUSN(e.m))}</small></div><span class="chip ${url ? "v" : "g"}">${url ? "Con video" : "Sin video"}</span></div>`
+        + (url && !ed ? `<small style="word-break:break-all">${esc(url)}</small>` : "")
+        + (ed ? `<div class="f"><input data-vurl="${esc(e.id)}" type="url" inputmode="url" placeholder="https://youtu.be/…" value="${esc(url || "")}"></div><div class="acts"><button class="btn" style="height:42px" type="button" data-vsave="${esc(e.id)}">Guardar video</button><button class="ghost" type="button" data-vcancel>Cancelar</button></div>`
+          : `<div class="acts"><button class="ghost" type="button" data-vedit="${esc(e.id)}">${url ? "Cambiar video" : "Agregar video"}</button>${url ? `<a class="ghost" href="${esc(url)}" target="_blank" rel="noopener">Ver</a><button class="ghost del" type="button" data-vdel="${esc(e.id)}">Quitar</button>` : ""}</div>`)
+        + `</div>`;
+    }).join("") + (LIBV.filter(e => (!q || normv(e.n).includes(q))).length > 60 ? `<p class="tip">Mostrando 60. Escribe para buscar el resto.</p>` : "") : `<p class="tip">No hay ejercicios con ese nombre.</p>`;
+  }
+  $("#v-q").addEventListener("input", renderVideos);
+  $("#v-fil").onclick = (e) => { const b = e.target.closest("[data-f]"); if (!b) return; vFil = b.dataset.f; $$("#v-fil [data-f]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderVideos(); };
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-vedit],[data-vsave],[data-vdel],[data-vcancel]"); if (!b) return;
+    $("#v-err").textContent = "";
+    if (b.dataset.vedit) { vEdit = b.dataset.vedit; renderVideos(); const i = $(`[data-vurl="${b.dataset.vedit}"]`); if (i) i.focus(); return; }
+    if (b.hasAttribute("data-vcancel")) { vEdit = null; renderVideos(); return; }
+    try {
+      b.disabled = true;
+      if (b.dataset.vsave) {
+        const id = b.dataset.vsave, url = $(`[data-vurl="${id}"]`).value.trim(), ej = LIBV.find(x => x.id === id);
+        if (!/^https:\/\//.test(url)) { $("#v-err").textContent = "Pega un link que empiece con https://"; b.disabled = false; return; }
+        const j = await api("guardar_video", { id, nombre: ej ? ej.n : id, url }); data.videos = j.videos; vEdit = null;
+      }
+      if (b.dataset.vdel) { if (!confirm("¿Quitar el video de este ejercicio?")) { b.disabled = false; return; } const j = await api("borrar_video", { id: b.dataset.vdel }); data.videos = j.videos; }
+      renderVideos();
+    } catch (x) { $("#v-err").textContent = ERR[x.message] || (x.message === "video_link" ? "El link no es válido." : "Error: " + x.message); b.disabled = false; }
+  });
+  function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); if (t === "vid") renderVideos(); }
   const campos = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence"];
   function llenar(k, sol) {
     campos.forEach(c => { const el = $("#k-" + c); if (el) el.value = k[c] ?? (c === "plan" ? "Fundador" : ""); });

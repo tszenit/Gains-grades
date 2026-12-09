@@ -4,7 +4,8 @@
  * - Solicitudes de kinesiólogos que quieren sumarse
  * - Lista pública de kinesiólogos activos (la app la lee)
  * - Panel de creador protegido por clave
- * - Cuentas: entrar con Google (web y app) y sincronizar perfil, rutinas y entrenos entre dispositivos
+ * - Cuentas: entrar con Google o con correo y contraseña (web y app) y sincronizar perfil, rutinas y entrenos
+ *   Las sesiones no vencen: duran hasta que la persona cierra sesión o cambia su contraseña.
  *
  * Cómo instalarlo o actualizarlo:
  * 1. En tu Google Sheet: Extensiones > Apps Script. Borra todo y pega este archivo.
@@ -13,6 +14,8 @@
  *    La clave NO va en este archivo: el repositorio es público.
  * 3. Implementar > Administrar implementaciones > lápiz > Versión: Nueva versión > Implementar.
  *    Así la URL /exec sigue siendo la misma.
+ * 4. Solo la primera vez con esta versión: arriba elige la función "autorizarCorreo" y aprieta Ejecutar.
+ *    Google te pide permiso para enviar correos (los códigos para crear cuenta y recuperar contraseña).
  */
 const CLIENT_ID = "646234191968-dfi7md4dmfiqgrqmksd7i0lh22t2o4mv.apps.googleusercontent.com";
 const HOJA = "Registros";
@@ -23,6 +26,11 @@ const HOJA_KINE = "Kinesiólogos";
 const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado"];
 const HOJA_SES = "Sesiones";
 const COLS_SES = ["Token (hash)", "Correo", "Nombre", "Creada", "Último uso", "Dispositivo"];
+const HOJA_CTA = "Cuentas";
+const COLS_CTA = ["Correo", "Nombre", "Clave (hash)", "Con Google", "Creada", "Actualizada"];
+const ITER_CLAVE = 3000;
+const HOJA_VID = "Videos";
+const COLS_VID = ["Ejercicio (id)", "Nombre", "Video (link)", "Actualizado"];
 const HOJA_DAT = "Datos usuarios";
 const COLS_DAT = ["Correo", "Versión", "Actualizado", "Entrenos", "Partes"]; // desde la columna F van los datos en trozos
 const TROZO = 45000, MAX_TROZOS = 60; // ~2,7 MB por usuario
@@ -40,6 +48,12 @@ function doPost(e) {
     if (body.tipo === "sync_bajar") return syncBajar(body);
     if (body.tipo === "sync_subir") return syncSubir(body);
     if (body.tipo === "salir") return salir(body);
+    if (body.tipo === "crear_cuenta") return crearCuenta(body);
+    if (body.tipo === "confirmar_cuenta") return confirmarCuenta(body);
+    if (body.tipo === "olvide_clave") return olvideClave(body);
+    if (body.tipo === "restablecer_clave") return restablecerClave(body);
+    if (body.tipo === "entrar") return entrar(body);
+    if (body.tipo === "cambiar_clave") return cambiarClave(body);
     return json({ ok: false, error: "tipo" });
   } catch (err) {
     return json({ ok: false, error: String(err) });
@@ -55,6 +69,7 @@ function doGet(e) {
         servicios: k.servicios, bio: k.bio, precio: k.precio, verificado: k.verificado === true || k.verificado === "TRUE" || k.verificado === "Sí" }));
     return json({ ok: true, kines: lista });
   }
+  if (tipo === "videos") return json({ ok: true, videos: leerVideos() });
   return json({ ok: true });
 }
 
@@ -109,18 +124,157 @@ function appToken(body) {
   const c = JSON.parse(raw), v = String(body.verifier || "");
   const calc = c.metodo === "plain" ? v : b64url(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, v, Utilities.Charset.UTF_8));
   if (!v || calc !== c.challenge) return json({ ok: false, error: "verifier" });
+  cuentaGoogle(c.email, c.nombre);
   return json(Object.assign({ ok: true }, nuevaSesion(c.email, c.nombre, body.dispositivo || "app")));
 }
 // Web: ya tiene el credential de Google; lo cambia por un token de sesión que dura más que la hora del credential.
 function sesionWeb(body) {
   const user = verificar(body.credential);
   if (!user) return json({ ok: false, error: "token" });
+  cuentaGoogle(user.email, user.name || "");
   return json(Object.assign({ ok: true }, nuevaSesion(user.email, user.name || "", "web")));
 }
 function nuevaSesion(email, nombre, dispositivo) {
-  const token = aleatorio(32);
+  const token = aleatorio(32), cta = cuentaDe(email);
   obtenerHoja(HOJA_SES, COLS_SES).appendRow([hash(token), email, nombre, new Date(), new Date(), corto(dispositivo, 40)]);
-  return { token, email, nombre };
+  return { token, email, nombre, tieneClave: !!(cta && cta.clave) };
+}
+
+// ---------------------------------------------------------------- correo y contraseña
+const normCorreo = (c) => String(c || "").trim().toLowerCase();
+const correoValido = (c) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c) && c.length <= 120;
+// mínimo 8 caracteres, con al menos una letra y un número
+function errorClave(c) {
+  c = String(c || "");
+  if (c.length < 8) return "clave_corta";
+  if (c.length > 128) return "clave_larga";
+  if (!/[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(c) || !/[0-9]/.test(c)) return "clave_debil";
+  return "";
+}
+function hashClave(clave, sal) {
+  const k = Utilities.newBlob(String(clave)).getBytes();
+  let h = Utilities.computeHmacSha256Signature(Utilities.newBlob(sal).getBytes(), k);
+  for (let i = 1; i < ITER_CLAVE; i++) h = Utilities.computeHmacSha256Signature(h, k);
+  return b64url(h);
+}
+function guardarClave(clave) { const sal = aleatorio(24); return ["v1", ITER_CLAVE, sal, hashClave(clave, sal)].join("$"); }
+function claveOk(clave, guardada) {
+  const p = String(guardada || "").split("$");
+  if (p.length !== 4) return false;
+  const calc = hashClave(clave, p[2]);
+  let dif = calc.length ^ p[3].length; // comparación sin cortar al primer carácter distinto
+  for (let i = 0; i < Math.min(calc.length, p[3].length); i++) dif |= calc.charCodeAt(i) ^ p[3].charCodeAt(i);
+  return dif === 0;
+}
+function cuentaDe(email) {
+  const hoja = obtenerHoja(HOJA_CTA, COLS_CTA), n = hoja.getLastRow() - 1;
+  if (n < 1) return null;
+  const filas = hoja.getRange(2, 1, n, 4).getValues();
+  for (let i = 0; i < filas.length; i++) if (filas[i][0] === email) return { fila: i + 2, correo: filas[i][0], nombre: filas[i][1], clave: filas[i][2], google: filas[i][3] === true || filas[i][3] === "Sí" };
+  return null;
+}
+function cuentaGoogle(email, nombre) {
+  const cta = cuentaDe(email), hoja = obtenerHoja(HOJA_CTA, COLS_CTA);
+  if (!cta) hoja.appendRow([email, nombre, "", "Sí", new Date(), new Date()]);
+  else if (!cta.google) hoja.getRange(cta.fila, 4, 1, 3).setValues([["Sí", hoja.getRange(cta.fila, 5).getValue(), new Date()]]);
+}
+function crearCuenta(body) {
+  const email = normCorreo(body.correo), nombre = corto(String(body.nombre || "").trim(), 80);
+  if (!correoValido(email)) return json({ ok: false, error: "correo_invalido" });
+  if (nombre.length < 2) return json({ ok: false, error: "nombre" });
+  const e = errorClave(body.clave); if (e) return json({ ok: false, error: e });
+  if (cuentaDe(email)) return json({ ok: false, error: "existe" });
+  // se confirma con un código de 6 dígitos que llega al correo (así nadie crea cuentas con correos ajenos)
+  const codigo = codigo6(), cache = CacheService.getScriptCache();
+  cache.put("pend_" + email, JSON.stringify({ nombre, clave: guardarClave(body.clave), codigo, intentos: 0 }), 900);
+  if (!enviarCodigo(email, codigo, "Confirma tu cuenta", "Tu código para crear tu cuenta en Gains & Grades es:")) return json({ ok: false, error: "correo_envio" });
+  return json({ ok: true, verificar: true });
+}
+function confirmarCuenta(body) {
+  const email = normCorreo(body.correo), cache = CacheService.getScriptCache(), k = "pend_" + email, raw = cache.get(k);
+  if (!raw) return json({ ok: false, error: "codigo_vencido" });
+  const p = JSON.parse(raw);
+  if (String(body.codigo || "").trim() !== p.codigo) {
+    p.intentos++; if (p.intentos >= 5) { cache.remove(k); return json({ ok: false, error: "codigo_vencido" }); }
+    cache.put(k, JSON.stringify(p), 900); return json({ ok: false, error: "codigo" });
+  }
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    if (cuentaDe(email)) { cache.remove(k); return json({ ok: false, error: "existe" }); }
+    obtenerHoja(HOJA_CTA, COLS_CTA).appendRow([email, p.nombre, p.clave, "No", new Date(), new Date()]);
+  } finally { lock.releaseLock(); }
+  cache.remove(k);
+  return json(Object.assign({ ok: true }, nuevaSesion(email, p.nombre, body.dispositivo || "correo")));
+}
+// Olvidé mi contraseña: código al correo y luego una clave nueva
+function olvideClave(body) {
+  const email = normCorreo(body.correo);
+  if (!correoValido(email) || !cuentaDe(email)) return json({ ok: false, error: "no_existe" });
+  const cache = CacheService.getScriptCache(), k = "rec_" + email;
+  const prev = cache.get(k); if (prev && Date.now() - JSON.parse(prev).t < 60000) return json({ ok: false, error: "espera" });
+  const codigo = codigo6();
+  cache.put(k, JSON.stringify({ codigo, intentos: 0, t: Date.now() }), 900);
+  if (!enviarCodigo(email, codigo, "Recupera tu contraseña", "Tu código para crear una contraseña nueva en Gains & Grades es:")) return json({ ok: false, error: "correo_envio" });
+  return json({ ok: true });
+}
+function restablecerClave(body) {
+  const email = normCorreo(body.correo), cache = CacheService.getScriptCache(), k = "rec_" + email, raw = cache.get(k);
+  if (!raw) return json({ ok: false, error: "codigo_vencido" });
+  const r = JSON.parse(raw);
+  if (String(body.codigo || "").trim() !== r.codigo) {
+    r.intentos++; if (r.intentos >= 5) { cache.remove(k); return json({ ok: false, error: "codigo_vencido" }); }
+    cache.put(k, JSON.stringify(r), 900); return json({ ok: false, error: "codigo" });
+  }
+  const e = errorClave(body.nueva); if (e) return json({ ok: false, error: e });
+  const cta = cuentaDe(email); if (!cta) return json({ ok: false, error: "no_existe" });
+  const hoja = obtenerHoja(HOJA_CTA, COLS_CTA);
+  hoja.getRange(cta.fila, 3).setValue(guardarClave(body.nueva)); hoja.getRange(cta.fila, 6).setValue(new Date());
+  cerrarSesiones(email, null);
+  cache.remove(k); cache.remove("fallos_" + email);
+  return json(Object.assign({ ok: true }, nuevaSesion(email, cta.nombre, body.dispositivo || "correo")));
+}
+function cerrarSesiones(email, salvo) {
+  const ses = obtenerHoja(HOJA_SES, COLS_SES), cache = CacheService.getScriptCache();
+  const n = ses.getLastRow() - 1, filas = n > 0 ? ses.getRange(2, 1, n, 2).getValues() : [];
+  for (let i = filas.length - 1; i >= 0; i--) if (filas[i][1] === email && filas[i][0] !== salvo) { cache.remove("ses_" + filas[i][0]); ses.deleteRow(i + 2); }
+}
+function codigo6() { return String(100000 + parseInt(Utilities.getUuid().replace(/-/g, "").slice(0, 8), 16) % 900000); }
+function enviarCodigo(email, codigo, asunto, texto) {
+  try {
+    MailApp.sendEmail({ to: email, subject: asunto + " · Gains & Grades", name: "Gains & Grades",
+      htmlBody: `<div style="font-family:Arial,sans-serif;font-size:16px;color:#121316"><p>${texto}</p><p style="font-size:32px;font-weight:bold;letter-spacing:6px">${codigo}</p><p style="color:#666">Vence en 15 minutos. Si no fuiste tú, ignora este correo.</p></div>`,
+      body: `${texto} ${codigo}\nVence en 15 minutos. Si no fuiste tú, ignora este correo.` });
+    return true;
+  } catch (e) { return false; }
+}
+// Ejecútala una vez desde el editor para dar permiso de enviar correos.
+function autorizarCorreo() {
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), "Gains & Grades: correos activados", "Listo: la app ya puede enviar códigos de verificación.");
+}
+function entrar(body) {
+  const email = normCorreo(body.correo), cache = CacheService.getScriptCache(), kf = "fallos_" + email;
+  const fallos = Number(cache.get(kf) || 0);
+  if (fallos >= 8) return json({ ok: false, error: "bloqueado" }); // 8 intentos fallidos: 15 minutos de espera
+  const cta = correoValido(email) ? cuentaDe(email) : null;
+  if (!cta) return json({ ok: false, error: "no_existe" });
+  if (!cta.clave) return json({ ok: false, error: "solo_google" });
+  if (!claveOk(body.clave, cta.clave)) { cache.put(kf, String(fallos + 1), 900); return json({ ok: false, error: "clave", quedan: Math.max(0, 7 - fallos) }); }
+  cache.remove(kf);
+  return json(Object.assign({ ok: true }, nuevaSesion(email, cta.nombre, body.dispositivo || "correo")));
+}
+// Cambia (o crea, si la cuenta era solo de Google) la contraseña. Cierra las demás sesiones de esa cuenta.
+function cambiarClave(body) {
+  const u = usuarioDe(body.token, true);
+  if (!u) return json({ ok: false, error: "sesion" });
+  let cta = cuentaDe(u.email);
+  if (!cta) { cuentaGoogle(u.email, u.nombre); cta = cuentaDe(u.email); }
+  if (cta.clave && !claveOk(body.actual, cta.clave)) return json({ ok: false, error: "clave_actual" });
+  const e = errorClave(body.nueva); if (e) return json({ ok: false, error: e });
+  if (cta.clave && claveOk(body.nueva, cta.clave)) return json({ ok: false, error: "clave_igual" });
+  const hoja = obtenerHoja(HOJA_CTA, COLS_CTA);
+  hoja.getRange(cta.fila, 3).setValue(guardarClave(body.nueva)); hoja.getRange(cta.fila, 6).setValue(new Date());
+  cerrarSesiones(u.email, hash(body.token));
+  return json({ ok: true, tieneClave: true });
 }
 function usuarioDe(token, fresco) {
   if (!token) return null;
@@ -132,7 +286,7 @@ function usuarioDe(token, fresco) {
   for (let i = filas.length - 1; i >= 0; i--) if (filas[i][0] === h) {
     hoja.getRange(i + 2, 5).setValue(new Date());
     const u = { email: filas[i][1], nombre: filas[i][2], fila: i + 2 }; // fila solo sirve sin caché (salir)
-    cache.put("ses_" + h, JSON.stringify(u), 3600);
+    cache.put("ses_" + h, JSON.stringify(u), 600);
     return u;
   }
   return null;
@@ -159,9 +313,10 @@ function syncBajar(body) {
   const u = usuarioDe(body.token);
   if (!u) return json({ ok: false, error: "sesion" });
   const hoja = obtenerHoja(HOJA_DAT, COLS_DAT), fila = filaDatos(hoja, u.email);
-  if (fila < 0) return json({ ok: true, email: u.email, nombre: u.nombre, version: 0, datos: null });
+  const cta = cuentaDe(u.email), tieneClave = !!(cta && cta.clave);
+  if (fila < 0) return json({ ok: true, email: u.email, nombre: u.nombre, tieneClave, version: 0, datos: null });
   const d = leerDatos(hoja, fila);
-  return json({ ok: true, email: u.email, nombre: u.nombre, version: d.version, datos: d.datos });
+  return json({ ok: true, email: u.email, nombre: u.nombre, tieneClave, version: d.version, datos: d.datos });
 }
 // Sube perfil y entrenos. Los entrenos se juntan con los que ya están (no se pierde ninguno); el perfil queda el que llega.
 function syncSubir(body) {
@@ -224,8 +379,8 @@ function admin(body) {
   const a = body.accion;
   if (a === "listar") {
     const sol = leerTabla(HOJA_SOL, COLS_SOL).map(r => ({ id: r[0], fecha: r[1], nombre: r[2], telefono: r[3], correo: r[4], titulo: r[5], univ: r[6], registro: r[7], comunas: r[8], servicios: r[9], instagram: r[10], mensaje: r[11], estado: r[12] }));
-    const usuarios = Math.max(0, obtenerHoja(HOJA, COLS).getLastRow() - 1);
-    return json({ ok: true, solicitudes: sol.reverse(), kines: leerKines(), usuarios });
+    const usuarios = Math.max(Math.max(0, obtenerHoja(HOJA, COLS).getLastRow() - 1), Math.max(0, obtenerHoja(HOJA_CTA, COLS_CTA).getLastRow() - 1));
+    return json({ ok: true, solicitudes: sol.reverse(), kines: leerKines(), usuarios, videos: leerVideos() });
   }
   if (a === "guardar_kine") {
     const k = body.kine || {}, h = obtenerHoja(HOJA_KINE, COLS_KINE);
@@ -244,9 +399,27 @@ function admin(body) {
     return json({ ok: true });
   }
   if (a === "marcar_solicitud") { marcar(body.id, body.estado || "Revisada"); return json({ ok: true }); }
+  if (a === "guardar_video") {
+    const id = String(body.id || "").trim(), url = String(body.url || "").trim();
+    if (!id || !/^https:\/\//.test(url)) return json({ ok: false, error: "video_link" });
+    const h = obtenerHoja(HOJA_VID, COLS_VID), n = h.getLastRow() - 1, ids = n > 0 ? h.getRange(2, 1, n, 1).getValues().map(r => String(r[0])) : [];
+    const i = ids.indexOf(id), fila = [id, corto(body.nombre, 80), corto(url, 500), new Date()];
+    if (i >= 0) h.getRange(i + 2, 1, 1, 4).setValues([fila]); else h.appendRow(fila);
+    return json({ ok: true, videos: leerVideos() });
+  }
+  if (a === "borrar_video") {
+    const h = obtenerHoja(HOJA_VID, COLS_VID), n = h.getLastRow() - 1, ids = n > 0 ? h.getRange(2, 1, n, 1).getValues().map(r => String(r[0])) : [];
+    const i = ids.indexOf(String(body.id)); if (i >= 0) h.deleteRow(i + 2);
+    return json({ ok: true, videos: leerVideos() });
+  }
   return json({ ok: true });
 }
 
+function leerVideos() {
+  const h = obtenerHoja(HOJA_VID, COLS_VID), n = h.getLastRow() - 1, out = {};
+  if (n > 0) h.getRange(2, 1, n, 3).getValues().forEach(r => { if (r[0] && r[2]) out[String(r[0])] = String(r[2]); });
+  return out;
+}
 function marcar(id, estado) {
   const h = obtenerHoja(HOJA_SOL, COLS_SOL); if (h.getLastRow() < 2) return;
   const ids = h.getRange(2, 1, h.getLastRow() - 1, 1).getValues().map(r => String(r[0]));

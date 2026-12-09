@@ -175,7 +175,7 @@ h1:focus{outline:none}
 .sw input{appearance:none;width:52px;height:32px;border-radius:99px;background:#3a3c42;position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
 .sw input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
 .sw input:checked{background:var(--accent)} .sw input:checked::after{transform:translateX(20px)}
-.g-v{position:relative;margin:0 -20px;height:min(34svh,270px);overflow:hidden;display:grid;place-items:center}
+.g-v{position:relative;margin:0 -20px;height:min(24svh,200px);overflow:hidden;display:grid;place-items:center}
 .g-v img{width:118%;max-width:none;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
 .gwrap{display:grid;justify-items:center;gap:12px;margin-top:8px;min-height:56px}
 .note{font-size:14px;color:var(--muted);text-align:center;margin:0}
@@ -270,6 +270,17 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .kc b{display:block;font-weight:500;font-size:15.5px}.kc small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
 .kc .ver{color:#9be3b6;font-size:12.5px;font-weight:500}.kc .pr{color:var(--muted);font-size:13px;white-space:nowrap}
 .kl.uno .kc{cursor:default;border-color:var(--line)}
+.sep{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:14px;margin:6px 0 2px;width:100%}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--line2)}
+.cta-f{width:100%;max-width:440px;margin:0 auto;display:grid;gap:12px;text-align:left}
+.cta-f form{display:grid;gap:12px}.cta-f .field{margin:0}
+.cta-f .seg{justify-content:center}
+.pw{position:relative}.pw input{padding-right:70px!important}
+.ojo{position:absolute;right:8px;top:50%;transform:translateY(-50%);height:36px;padding:0 12px;border-radius:99px;border:0;background:rgba(255,255,255,.08);color:var(--muted);font-size:13px;cursor:pointer}
+.vbtn{display:inline-flex;align-items:center;gap:4px;margin-left:8px;height:24px;padding:0 9px;border-radius:99px;border:0;background:var(--accent-soft);color:#ffb3c0;font-size:12px;font-weight:500;cursor:pointer;vertical-align:middle;white-space:nowrap}
+.vid{place-self:center;max-width:520px}.vid-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.vid-h b{font-weight:500;font-size:17px}
+.vid-box{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}.vid-box.alto{aspect-ratio:9/16;max-height:70svh;margin:0 auto;width:auto}
+.vid-box iframe,.vid-box video{width:100%;height:100%;border:0;display:block}
 .dlg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.65);display:grid;place-items:end center;padding:16px}
 .dlg-in{width:100%;max-width:480px;border-radius:26px;background:var(--card);border:1px solid var(--line);padding:22px;display:grid;gap:12px}
 .dlg-in h2{margin:0;font-size:22px;font-weight:500}
@@ -416,9 +427,28 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 
     <section class="step center" data-step="google" data-cta="">
       <h1>Crea tu cuenta gratis</h1>
-      <p class="sub">Entra con Google y armamos tu semestre y tu rutina en dos minutos. Si ya tienes cuenta, es el mismo botón.</p>
+      <p class="sub">Entra con Google o con tu correo y armamos tu semestre y tu rutina en dos minutos.</p>
       <div class="g-v"><img src="../img/estudio.webp" alt=""></div>
       <div class="gwrap"><div id="gbtn"></div><button class="btn" type="button" id="g-app" hidden>Continuar con Google</button><button class="btn" type="button" id="sin-cuenta" hidden>Continuar</button><p class="err" id="gerr" role="status"></p></div>
+      <div class="sep"><span>o con tu correo</span></div>
+      <div class="cta-f" id="cf">
+        <div class="seg" id="cf-modo"><button type="button" data-m="entrar" aria-pressed="true">Entrar</button><button type="button" data-m="crear" aria-pressed="false">Crear cuenta</button></div>
+        <form id="cf-form" novalidate>
+          <div class="field" data-en="crear"><label for="cf-nombre">Nombre</label><input id="cf-nombre" autocomplete="name" maxlength="80"></div>
+          <div class="field" data-en="entrar crear olvide"><label for="cf-correo">Correo</label><input id="cf-correo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" maxlength="120"></div>
+          <div class="field" data-en="entrar crear"><label for="cf-clave">Contraseña</label><div class="pw"><input id="cf-clave" type="password" autocomplete="current-password" maxlength="128"><button type="button" class="ojo" data-ojo="cf-clave">Ver</button></div></div>
+          <div class="field" data-en="crear"><label for="cf-clave2">Confirma la contraseña</label><input id="cf-clave2" type="password" autocomplete="new-password" maxlength="128"></div>
+          <p class="tip" data-en="crear">Mínimo 8 caracteres, con al menos una letra y un número.</p>
+          <div class="field" data-en="codigo codigo-olvide"><label for="cf-codigo">Código de 6 dígitos</label><input id="cf-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+          <div class="field" data-en="codigo-olvide"><label for="cf-nueva">Contraseña nueva</label><input id="cf-nueva" type="password" autocomplete="new-password" maxlength="128"></div>
+          <div class="field" data-en="codigo-olvide"><label for="cf-nueva2">Confirma la contraseña nueva</label><input id="cf-nueva2" type="password" autocomplete="new-password" maxlength="128"></div>
+          <p class="tip" id="cf-info" role="status"></p>
+          <button class="btn" type="submit" id="cf-ok">Entrar</button>
+          <p class="err" id="cf-err" role="alert"></p>
+          <button class="btn btn--text" type="button" id="cf-olvide" data-en="entrar">¿Olvidaste tu contraseña?</button>
+          <button class="btn btn--text" type="button" id="cf-volver" data-en="olvide codigo codigo-olvide">Volver</button>
+        </form>
+      </div>
       <p class="note">Solo usamos tu nombre y tu correo. Al seguir aceptas los <a href="../terminos.html">Términos</a> y la <a href="../privacidad.html">Privacidad</a>.</p>
     </section>
 
@@ -862,6 +892,15 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
           <p class="tip" id="sync-txt">Entra con Google para guardar tus rutinas y entrenos en tu cuenta y verlos en cualquier teléfono.</p>
           <button class="btn" type="button" id="sync-go">Entrar con Google</button>
           <p class="tip" id="sync-msg" role="status"></p>
+          <details id="pw-p" hidden><summary id="pw-tit">Cambiar contraseña</summary>
+            <form id="pw-form" class="kf" style="margin-top:12px" novalidate>
+              <div class="field" id="pw-f-act"><label for="pw-act">Contraseña actual</label><input id="pw-act" type="password" autocomplete="current-password" maxlength="128"></div>
+              <div class="field"><label for="pw-new">Contraseña nueva</label><div class="pw"><input id="pw-new" type="password" autocomplete="new-password" maxlength="128"><button type="button" class="ojo" data-ojo="pw-new">Ver</button></div></div>
+              <div class="field"><label for="pw-new2">Confirma la contraseña nueva</label><input id="pw-new2" type="password" autocomplete="new-password" maxlength="128"></div>
+              <p class="tip">Mínimo 8 caracteres, con al menos una letra y un número. Se cierra la sesión en tus otros dispositivos.</p>
+              <button class="btn" type="submit" id="pw-ok">Guardar contraseña</button>
+              <p class="err" id="pw-err" role="alert"></p>
+            </form></details>
           <ul class="week" id="perfil"></ul></div>
         <details class="panel"><summary>Tu equipamiento</summary><ul class="eqg" id="eqg2"></ul><p class="tip">Cada cambio rearma tu rutina al tiro.</p></details>
         <div class="panel" id="salud-p" hidden><h2><span id="salud-tit">Salud</span> <span class="chip" id="salud-chip">Desconectado</span></h2>
@@ -878,6 +917,11 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   </main>
 </div>
 
+<div class="dlg" id="vid-dlg" hidden><div class="dlg-in vid" role="dialog" aria-modal="true" aria-labelledby="vid-t">
+  <div class="vid-h"><b id="vid-t"></b><button class="ghost" type="button" id="vid-x">Cerrar</button></div>
+  <div class="vid-box" id="vid-box"></div>
+  <p class="tip">Grabado por nuestro kinesiólogo.</p>
+</div></div>
 <div class="dlg" id="sync-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
   <h2 id="dlg-t">Tu cuenta ya tiene datos</h2>
   <p class="tip" id="dlg-txt"></p>
@@ -914,7 +958,10 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   const params = new URLSearchParams(location.search);
   const ORDER = $$(".step").map(s => s.dataset.step);
   const Q0 = ORDER.indexOf("u"), QN = ORDER.indexOf("firma");
-  let ses = load(SES); if (ses && ses.exp && ses.exp < Date.now()) ses = null;
+  let ses = load(SES);
+  // con cuenta propia (token de Gains & Grades) la sesión no vence; solo la de Google sin cuenta duraba una hora
+  { const m = load("gg_sync_v1"); if (m && m.token) { ses = Object.assign({ t: "", local: true }, ses || {}, { e: m.email, n: (ses && ses.n) || (m.nombre || "").split(" ")[0], exp: 0, cuenta: true }); save(SES, ses); }
+    else if (ses && ses.exp && ses.exp < Date.now()) ses = null; }
   const st = Object.assign({ objetivo: "", impide: "", enPruebas: "", uso: [], conocio: "", exp: "", edad: "", frase1: "", frase2: "", uni: "", carrera: "", anio: "1", ramos: [], pruebas: [], lugar: "", equipo: null, equipoDe: "", nivel: "", prioridad: [], molestias: [], dias: "", min: "", interesPro: params.get("plan") === "pro", firmado: false }, load(KEY) || {});
   const keep = () => { save(KEY, st); programarSubida(); };
   const G = window.GGMotor;
@@ -1076,7 +1123,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   function filaEj(e, larga) {
     const it = intTxt(e);
     const extra = [e.sc && e.t ? `<span class="tp tp-${e.t}">${LB.TIPO[e.t]}</span>${musN(e.m)}` : musN(e.m), it ? (e.rir[0] === 0 ? `<span class="fallo">${it}</span>` : it) : "", e.descanso[0] ? `descanso ${rango(e.descanso)} min` : "", e.ss ? "superserie con el siguiente" : "", e.s ? "músculo estirado" : "", e.nota ? esc(e.nota) : ""].filter(Boolean).join(" · ");
-    return `<li><span class="n">${esc(e.n)}</span><span class="s">${e.series} × ${repsTxt(e)}</span>${larga ? `<small>${extra}</small>` : ""}</li>`;
+    return `<li><span class="n">${esc(e.n)}${btnVideo(e)}</span><span class="s">${e.series} × ${repsTxt(e)}</span>${larga ? `<small>${extra}</small>` : ""}</li>`;
   }
   // semana del bloque según la fecha de creación; semana de pruebas si hay evaluación esa semana
   function lunesDe(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
@@ -1281,6 +1328,38 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   function verVista(v) { $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === v)); window.scrollTo(0, 0); }
 
+  // ---------------------------------------------------------------- videos de técnica (los agrega el creador desde su panel)
+  const VIDK = "gg_videos_v1";
+  let videos = (() => { try { return JSON.parse(localStorage.getItem(VIDK) || "{}") || {}; } catch (e) { return {}; } })();
+  function btnVideo(e) { try { return e && videos[e.id] ? ` <button class="vbtn" type="button" data-video="${esc(e.id)}" data-vn="${esc(e.n)}">▶ Técnica</button>` : ""; } catch (x) { return ""; } }
+  function embedVideo(url) {
+    const u = String(url || ""); let m;
+    if ((m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/))) return { tipo: "iframe", src: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1&modestbranding=1`, alto: /shorts\//.test(u) };
+    if ((m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/))) return { tipo: "iframe", src: `https://drive.google.com/file/d/${m[1]}/preview`, alto: false };
+    if (/\.(mp4|mov|webm|m4v)(\?|$)/i.test(u)) return { tipo: "video", src: u, alto: false };
+    return { tipo: "link", src: u };
+  }
+  function abrirVideo(id, nombre) {
+    const v = embedVideo(videos[id]); if (!v.src) return;
+    if (v.tipo === "link") { window.open(v.src, "_blank"); return; }
+    $("#vid-t").textContent = nombre || "Técnica";
+    $("#vid-box").className = "vid-box" + (v.alto ? " alto" : "");
+    $("#vid-box").innerHTML = v.tipo === "iframe" ? `<iframe src="${esc(v.src)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(nombre || "Video")}"></iframe>`
+      : `<video src="${esc(v.src)}" controls playsinline autoplay></video>`;
+    $("#vid-dlg").hidden = false;
+  }
+  const cerrarVideo = () => { $("#vid-dlg").hidden = true; $("#vid-box").innerHTML = ""; };
+  $("#vid-x").onclick = cerrarVideo;
+  $("#vid-dlg").addEventListener("click", (e) => { if (e.target.id === "vid-dlg") cerrarVideo(); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-video]"); if (!b) return; e.preventDefault(); e.stopPropagation(); abrirVideo(b.dataset.video, b.dataset.vn); }, true);
+  async function cargarVideos() {
+    if (!CFG.endpoint) return;
+    try {
+      const j = await (await fetch(`${CFG.endpoint}?tipo=videos`)).json();
+      if (j && j.ok && j.videos) { const nuevo = JSON.stringify(j.videos); if (nuevo !== JSON.stringify(videos)) { videos = j.videos; localStorage.setItem(VIDK, nuevo); if (ORDER[cur] === "home") renderHome(); } }
+    } catch (e) {}
+  }
+
   // ---------------------------------------------------------------- cuenta de Google y sincronización entre dispositivos
   const esNat = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   const plat = () => (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()) || "web";
@@ -1323,8 +1402,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   function cuentaCaducada() { localStorage.removeItem(SYNC); renderCuenta(); $("#sync-msg").textContent = "Tu sesión venció. Vuelve a entrar con Google."; }
   // al tener un token: baja lo de la cuenta y decide qué hacer con lo que ya hay en el teléfono
   async function conectar(j) {
-    save(SYNC, { token: j.token, email: j.email, nombre: j.nombre, version: 0 });
-    ses = Object.assign({}, ses || {}, { e: j.email, n: (j.nombre || "").split(" ")[0] || (ses && ses.n) || "", cuenta: true, t: (ses && ses.t) || "", exp: (ses && ses.exp) || 0 });
+    save(SYNC, { token: j.token, email: j.email, nombre: j.nombre, version: 0, tieneClave: !!j.tieneClave });
+    ses = Object.assign({}, ses || {}, { e: j.email, n: (j.nombre || "").split(" ")[0] || (ses && ses.n) || "", cuenta: true, t: (ses && ses.t) || "", exp: 0 });
     if (esNat()) ses.local = true;
     save(SES, ses); saludo(); renderCuenta();
     let r;
@@ -1352,6 +1431,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     try {
       const r = await api("sync_bajar", { token: m.token });
       if (r && r.error === "sesion") return cuentaCaducada();
+      if (r && r.ok && r.tieneClave !== undefined) { const mm = load(SYNC); if (mm) { mm.tieneClave = !!r.tieneClave; save(SYNC, mm); renderCuenta(); } }
       if (r && r.ok && r.datos && r.version > (m.version || 0)) { aplicarCuenta(r.datos, r.version, true); if (ORDER[cur] === "home") renderHome(); }
       else if (r && r.ok && !r.datos && st.plan) subir();
     } catch (e) {}
@@ -1381,12 +1461,88 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     $("#sync-chip").textContent = m && m.token ? "Sincronizada" : "Solo en este " + (esNat() ? "teléfono" : "navegador");
     $("#sync-txt").textContent = m && m.token ? `Conectada como ${m.email}. Tus rutinas y entrenos se guardan solos y aparecen en cualquier teléfono donde entres con esta cuenta.`
       : "Entra con Google para guardar tus rutinas y entrenos en tu cuenta y verlos en cualquier teléfono.";
-    $("#sync-go").textContent = m && m.token ? "Sincronizar ahora" : "Entrar con Google";
+    $("#sync-go").textContent = m && m.token ? "Sincronizar ahora" : "Entrar o crear cuenta";
+    $("#pw-p").hidden = !(m && m.token);
+    if (m && m.token) { $("#pw-tit").textContent = m.tieneClave ? "Cambiar contraseña" : "Crear contraseña (para entrar también con tu correo)"; $("#pw-f-act").hidden = !m.tieneClave; }
   }
+  // ---------------------------------------------------------------- cuenta con correo y contraseña
+  const ERRC = {
+    no_existe: "No existe una cuenta con ese correo. Revisa que esté bien escrito o crea una cuenta.",
+    clave: "La contraseña es incorrecta.",
+    solo_google: "Esa cuenta se creó con Google. Entra con el botón de Google (después puedes crear una contraseña en Perfil).",
+    existe: "Ya existe una cuenta con ese correo. Entra con tu contraseña o con Google.",
+    correo_invalido: "Escribe un correo válido.", nombre: "Escribe tu nombre.",
+    clave_corta: "La contraseña debe tener al menos 8 caracteres.", clave_larga: "La contraseña es demasiado larga.",
+    clave_debil: "La contraseña debe tener al menos una letra y un número.", clave_actual: "La contraseña actual es incorrecta.",
+    clave_igual: "La contraseña nueva es igual a la actual.", bloqueado: "Demasiados intentos. Espera 15 minutos y vuelve a intentar.",
+    codigo: "El código no es correcto.", codigo_vencido: "El código venció o se usó demasiadas veces. Pide uno nuevo.",
+    correo_envio: "No pudimos enviar el correo. Inténtalo más tarde.", espera: "Espera un minuto antes de pedir otro código.",
+    sesion: "Tu sesión venció. Vuelve a entrar.", tipo: "El servidor todavía no tiene la versión con cuentas.", red: "Sin conexión. Revisa tu internet."
+  };
+  const errTxt = (e) => ERRC[e] || "Algo salió mal. Inténtalo de nuevo.";
+  const reglaClave = (c) => c.length < 8 ? "clave_corta" : !/[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(c) || !/[0-9]/.test(c) ? "clave_debil" : "";
+  let cfModo = "entrar";
+  function cfVer(m) {
+    cfModo = m;
+    $$("#cf-modo [data-m]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+    $("#cf-modo").hidden = m !== "entrar" && m !== "crear";
+    $$("#cf-form [data-en]").forEach(el => el.hidden = !el.dataset.en.split(" ").includes(m));
+    $("#cf-ok").textContent = { entrar: "Entrar", crear: "Crear cuenta", olvide: "Enviar código", codigo: "Confirmar", "codigo-olvide": "Guardar contraseña" }[m];
+    $("#cf-clave").autocomplete = m === "crear" ? "new-password" : "current-password";
+    $("#cf-err").textContent = ""; if (m === "entrar" || m === "crear") $("#cf-info").textContent = "";
+  }
+  $("#cf-modo").onclick = (e) => { const b = e.target.closest("[data-m]"); if (b) cfVer(b.dataset.m); };
+  $("#cf-olvide").onclick = () => { cfVer("olvide"); $("#cf-info").textContent = "Te enviamos un código a tu correo para crear una contraseña nueva."; };
+  $("#cf-volver").onclick = () => cfVer("entrar");
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-ojo]"); if (!b) return; const i = $("#" + b.dataset.ojo); const ver = i.type === "password"; i.type = ver ? "text" : "password"; b.textContent = ver ? "Ocultar" : "Ver"; if (b.dataset.ojo === "cf-clave") $("#cf-clave2").type = i.type; if (b.dataset.ojo === "pw-new") $("#pw-new2").type = i.type; });
+  $("#cf-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const correo = $("#cf-correo").value.trim().toLowerCase(), clave = $("#cf-clave").value, err = (t) => { $("#cf-err").textContent = t; return false; };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) return err(ERRC.correo_invalido);
+    let datos;
+    if (cfModo === "entrar") { if (!clave) return err("Escribe tu contraseña."); datos = { tipo: "entrar", correo, clave }; }
+    if (cfModo === "crear") {
+      const nombre = $("#cf-nombre").value.trim(); if (nombre.length < 2) return err(ERRC.nombre);
+      const r = reglaClave(clave); if (r) return err(ERRC[r]);
+      if (clave !== $("#cf-clave2").value) return err("Las contraseñas no coinciden.");
+      datos = { tipo: "crear_cuenta", correo, clave, nombre };
+    }
+    if (cfModo === "olvide") datos = { tipo: "olvide_clave", correo };
+    if (cfModo === "codigo") { const c = $("#cf-codigo").value.trim(); if (!/^\d{6}$/.test(c)) return err("Escribe el código de 6 dígitos."); datos = { tipo: "confirmar_cuenta", correo, codigo: c }; }
+    if (cfModo === "codigo-olvide") {
+      const c = $("#cf-codigo").value.trim(), n = $("#cf-nueva").value; if (!/^\d{6}$/.test(c)) return err("Escribe el código de 6 dígitos.");
+      const r = reglaClave(n); if (r) return err(ERRC[r]); if (n !== $("#cf-nueva2").value) return err("Las contraseñas no coinciden.");
+      datos = { tipo: "restablecer_clave", correo, codigo: c, nueva: n };
+    }
+    datos.dispositivo = esNat() ? plat() : "web";
+    const b = $("#cf-ok"), txt = b.textContent; b.disabled = true; b.textContent = "Un momento…"; err("");
+    let j; try { const { tipo, ...resto } = datos; j = await api(tipo, resto); } catch (x) { j = { ok: false, error: "red" }; }
+    b.disabled = false; b.textContent = txt;
+    if (!j || !j.ok) { if (j && j.error === "clave" && j.quedan !== undefined && j.quedan <= 3) return err(`${ERRC.clave} Te quedan ${j.quedan} intento${j.quedan === 1 ? "" : "s"}.`); return err(errTxt(j && j.error)); }
+    if (j.verificar) { cfVer("codigo"); $("#cf-info").innerHTML = `Te enviamos un código a <b>${esc(correo)}</b>. Revisa también la carpeta de spam.`; $("#cf-codigo").value = ""; $("#cf-codigo").focus(); return; }
+    if (cfModo === "olvide") { cfVer("codigo-olvide"); $("#cf-info").innerHTML = `Te enviamos un código a <b>${esc(correo)}</b>.`; $("#cf-codigo").value = ""; return; }
+    if (j.token) { ["#cf-clave", "#cf-clave2", "#cf-nueva", "#cf-nueva2", "#cf-codigo"].forEach(x => $(x).value = ""); cfVer("entrar"); conectar(j); }
+  });
+  $("#pw-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const m = load(SYNC), err = (t) => { $("#pw-err").style.color = ""; $("#pw-err").textContent = t; return false; };
+    if (!m || !m.token) return err(ERRC.sesion);
+    const actual = $("#pw-act").value, nueva = $("#pw-new").value;
+    if (m.tieneClave && !actual) return err("Escribe tu contraseña actual.");
+    const r = reglaClave(nueva); if (r) return err(ERRC[r]);
+    if (nueva !== $("#pw-new2").value) return err("Las contraseñas no coinciden.");
+    const b = $("#pw-ok"); b.disabled = true; err("");
+    let j; try { j = await api("cambiar_clave", { token: m.token, actual, nueva }); } catch (x) { j = { ok: false, error: "red" }; }
+    b.disabled = false;
+    if (!j || !j.ok) { if (j && j.error === "sesion") cuentaCaducada(); return err(errTxt(j && j.error)); }
+    m.tieneClave = true; save(SYNC, m); ["#pw-act", "#pw-new", "#pw-new2"].forEach(x => $(x).value = "");
+    renderCuenta(); $("#pw-err").style.color = "#9be3b6"; $("#pw-err").textContent = "Contraseña guardada.";
+  });
+  cfVer("entrar");
   $("#sync-go").onclick = async () => {
     const m = load(SYNC);
     if (m && m.token) { $("#sync-msg").textContent = "Sincronizando…"; await bajarAlAbrir(); await subir(); $("#sync-msg").textContent = "Listo, todo al día."; return; }
-    if (esNat()) entrarApp(); else go("google");
+    go("google");
   };
   $("#g-app").onclick = entrarApp;
   if (esNat() && window.Capacitor.addListener) {
@@ -1568,7 +1724,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
           + `<select data-f="rir" aria-label="${esc(e.n)}, ${e.sc === "rpe" ? "RPE" : "RIR"} serie ${j + 1}">${(e.sc === "rpe" ? [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10] : [0, 1, 2, 3, 4, 5]).map(r => `<option value="${r}"${String(s.rir) === String(r) ? " selected" : ""}>${coma(r)}</option>`).join("")}</select>`
           + `<button class="ck" type="button" data-ok aria-pressed="${s.ok}" aria-label="Serie ${j + 1} lista">✓</button></div>`; }).join("");
       const it = intTxt({ rir: e.rir, sc: e.scP || e.sc });
-      return `<section class="lx"><div class="lx-h"><b>${esc(e.n)}</b><span>${e.series} × ${repsTxt(e)}${it ? " · " + it : ""}</span></div><p class="lx-m">${meta(e, prev)}${e.nota ? `<br>📝 ${esc(e.nota)}` : ""}</p>`
+      return `<section class="lx"><div class="lx-h"><b>${esc(e.n)}${btnVideo(e)}</b><span>${e.series} × ${repsTxt(e)}${it ? " · " + it : ""}</span></div><p class="lx-m">${meta(e, prev)}${e.nota ? `<br>📝 ${esc(e.nota)}` : ""}</p>`
         + `<div class="lg"><div class="lh"><span>#</span><span>Anterior</span><span>kg</span><span>${e.u === "min" ? "Min" : e.u === "seg" || e.seg ? "Seg" : "Reps"}</span><span>${e.sc === "rpe" ? "RPE" : "RIR"}</span><span></span></div>${rows}</div>`
         + `<button class="lx-add" type="button" data-add="${i}">＋ Agregar serie</button></section>`;
     }).join("");
@@ -1922,7 +2078,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
 
   $("#f-uni").value = st.uni; $("#f-carrera").value = st.carrera; $("#f-anio").value = st.anio || "1";
-  paint(); renderRamos(); cargarGIS(); saludo(); bajarAlAbrir();
+  paint(); renderRamos(); cargarGIS(); saludo(); bajarAlAbrir(); cargarVideos();
   if (ses && st.plan) go("home"); else if (ses) go("u"); else if (location.hash === "#entrar") go("google"); else show(0);
 })();
 </script>
