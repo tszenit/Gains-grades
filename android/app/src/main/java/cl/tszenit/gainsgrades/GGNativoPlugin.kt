@@ -1,6 +1,15 @@
 package cl.tszenit.gainsgrades
 
+import android.Manifest
 import android.appwidget.AppWidgetManager
+import android.location.Location
+import android.location.LocationManager
+import android.os.Build
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.getcapacitor.PermissionState
+import com.getcapacitor.annotation.Permission
+import com.getcapacitor.annotation.PermissionCallback
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -31,7 +40,10 @@ import java.time.ZoneId
  *  - Salud: guarda cada entreno en Health Connect (Fit, Samsung Health, etc.).
  *  - Widget: guarda el entreno de hoy y la racha para el widget de la pantalla de inicio.
  */
-@CapacitorPlugin(name = "GGNativo")
+@CapacitorPlugin(
+    name = "GGNativo",
+    permissions = [Permission(alias = "ubicacion", strings = [Manifest.permission.ACCESS_COARSE_LOCATION])]
+)
 class GGNativoPlugin : Plugin() {
 
     private val permisos = setOf(
@@ -131,6 +143,69 @@ class GGNativoPlugin : Plugin() {
     @Suppress("DEPRECATION")
     private fun instalado(pm: PackageManager, paquete: String): Boolean =
         try { pm.getPackageInfo(paquete, 0); true } catch (e: PackageManager.NameNotFoundException) { false }
+
+    /** Bordes del sistema que tapan el WebView (barra de estado, cámara, barra de gestos), en px de CSS. */
+    @PluginMethod
+    fun insets(call: PluginCall) {
+        activity.runOnUiThread {
+            val v = bridge.webView
+            val d = context.resources.displayMetrics.density
+            val ins = ViewCompat.getRootWindowInsets(v)?.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            val pos = IntArray(2); v.getLocationOnScreen(pos)
+            val alto = v.rootView.height
+            val arriba = maxOf(0, (ins?.top ?: 0) - pos[1])
+            val abajo = maxOf(0, (ins?.bottom ?: 0) - (alto - (pos[1] + v.height)))
+            call.resolve(JSObject().put("top", (arriba / d).toDouble()).put("bottom", (abajo / d).toDouble()))
+        }
+    }
+
+    /** Copia de la sesión y datos clave fuera del WebView, por si se limpia su almacenamiento. */
+    @PluginMethod
+    fun respaldoGuardar(call: PluginCall) {
+        val datos = call.getObject("datos") ?: JSObject()
+        val ed = context.getSharedPreferences("gg_respaldo", Context.MODE_PRIVATE).edit()
+        datos.keys().forEach { k -> val v = datos.opt(k); if (v is String) ed.putString(k, v) else ed.remove(k) }
+        ed.apply()
+        call.resolve()
+    }
+
+    @PluginMethod
+    fun respaldoLeer(call: PluginCall) {
+        val out = JSObject()
+        context.getSharedPreferences("gg_respaldo", Context.MODE_PRIVATE).all.forEach { (k, v) -> if (v is String) out.put(k, v) }
+        call.resolve(JSObject().put("datos", out))
+    }
+
+    /** Ubicación aproximada (permiso de ubicación aproximada), solo con "Visible cerca" activado. */
+    @PluginMethod
+    fun ubicacion(call: PluginCall) {
+        if (getPermissionState("ubicacion") != PermissionState.GRANTED) { requestPermissionForAlias("ubicacion", call, "permisoUbicacion"); return }
+        leerUbicacion(call)
+    }
+
+    @PermissionCallback
+    private fun permisoUbicacion(call: PluginCall) {
+        if (getPermissionState("ubicacion") == PermissionState.GRANTED) leerUbicacion(call) else call.reject("Sin permiso", "permiso")
+    }
+
+    private fun leerUbicacion(call: PluginCall) {
+        val lm = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        val prov = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER, LocationManager.PASSIVE_PROVIDER)
+            .firstOrNull { try { lm.isProviderEnabled(it) } catch (e: Exception) { false } }
+        if (prov == null) { call.reject("Ubicación apagada", "apagada"); return }
+        val responder = { l: Location? ->
+            if (l != null) call.resolve(JSObject().put("lat", l.latitude).put("lng", l.longitude)) else call.reject("Sin ubicación", "sin_ubicacion")
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= 30) {
+                lm.getCurrentLocation(prov, null, context.mainExecutor) { l -> responder(l ?: try { lm.getLastKnownLocation(prov) } catch (e: SecurityException) { null }) }
+            } else {
+                responder(lm.getLastKnownLocation(prov))
+            }
+        } catch (e: SecurityException) {
+            call.reject("Sin permiso", "permiso")
+        }
+    }
 
     @PluginMethod
     fun widget(call: PluginCall) {

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 *{box-sizing:border-box} html,body{margin:0}
-:root{
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
   --bg:#0d0e11; --card:#1a1c21; --card2:#202329; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
   --ink:#f4f1ec; --muted:#a1a0a6; --dim:#6f6f77; --accent:#e06b7f; --accent-soft:rgba(224,107,127,.14);
   --r:22px; --font:"Schibsted Grotesk",system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1);
@@ -24,8 +24,10 @@ body{min-height:100svh;background:
   background-attachment:fixed}
 button{font:inherit;color:inherit}
 a{color:inherit}
-.app{max-width:520px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:0 20px calc(130px + env(safe-area-inset-bottom))}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;height:72px;background:linear-gradient(var(--bg) 70%,transparent)}
+.app{max-width:520px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:var(--sat) 20px calc(130px + var(--sab))}
+/* franja fija bajo la barra de estado (hora, batería, cámara): el contenido no se ve detrás al hacer scroll */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--sat);background:var(--bg);z-index:60;pointer-events:none}
+.top{position:sticky;top:var(--sat);z-index:5;display:flex;align-items:center;gap:16px;height:72px;background:linear-gradient(var(--bg) 70%,transparent)}
 .top[hidden]{display:none}
 .top.is-intro{background:none}
 .back{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.06);display:grid;place-items:center;cursor:pointer;flex:none;transition:background .2s}
@@ -75,7 +77,7 @@ h1:focus{outline:none}
 .ghost{align-self:flex-start;height:48px;padding:0 20px;border-radius:99px;border:1.5px solid var(--line2);background:transparent;cursor:pointer;font-weight:500}
 .ghost:hover{background:rgba(255,255,255,.05)}
 .err{color:#ff8d9c;font-size:14px;min-height:20px;margin:0}
-.cta{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:20px 20px calc(20px + var(--sab));background:linear-gradient(transparent,var(--bg) 35%)}
 .cta .in{max-width:480px;margin:0 auto;display:grid;gap:6px}
 .btn{height:60px;border-radius:99px;border:0;background:#f7f6f3;color:#121316;font-weight:500;font-size:18px;cursor:pointer;width:100%;transition:transform .15s var(--ease),background .2s}
 .btn:hover{background:#fff} .btn:active{transform:scale(.985)}
@@ -153,6 +155,7 @@ h1:focus{outline:none}
 .week li{display:grid;grid-template-columns:96px 1fr auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
 .week li:first-child{border-top:0}.week .d{color:var(--muted);font-size:15px}.week .w{font-weight:500}.week .m{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .week li.rest .w{color:var(--dim);font-weight:400}
+.week li.vacio{display:block;color:var(--muted);font-size:15px;line-height:1.5}
 .semchart{width:100%;height:170px;display:block}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .sign{min-height:72svh;justify-content:space-between;text-align:center;align-items:center;padding-top:8svh}
@@ -191,7 +194,7 @@ h1:focus{outline:none}
 .ex{list-style:none;margin:0;padding:0}
 .ex li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .ex li:first-child{border-top:0}.ex span{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(13,14,17,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(13,14,17,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 0 calc(8px + var(--sab))}
 .tabs .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .tabs button{border:0;background:none;display:grid;justify-items:center;gap:4px;color:var(--dim);font-size:13px;font-weight:500;cursor:pointer;padding:6px 0}
 .tabs button[aria-selected=true]{color:var(--ink)} .tabs svg{width:24px;height:24px}
@@ -250,7 +253,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .lg .lr.ok .ck{background:#6fd39a;border-color:#6fd39a;color:#0d0e11}
 .lg .lr.ok input,.lg .lr.ok select{background:rgba(111,211,154,.08);border-color:rgba(111,211,154,.3)}
 .lx-add{justify-self:start;border:0;background:none;color:var(--muted);font-weight:500;cursor:pointer;padding:4px 0;font-size:14px}
-.timer{position:fixed;left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom));z-index:7;padding:0 16px}
+.timer{position:fixed;left:0;right:0;bottom:calc(74px + var(--sab));z-index:7;padding:0 16px}
 .timer[hidden]{display:none}
 .timer .in{max-width:488px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-radius:99px;background:#f7f6f3;color:#121316;box-shadow:0 20px 40px -10px rgba(0,0,0,.7)}
 .timer b{font-weight:500;font-variant-numeric:tabular-nums;font-size:17px;margin-right:auto}
@@ -278,6 +281,19 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .kfil select{width:100%;min-width:0;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:0 12px;font:400 14px var(--font);text-overflow:ellipsis}
 #coach-go.off{opacity:.45}
 .calp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;border:1px dashed var(--line2);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.am-r{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.am-r:first-child{border-top:0}
+.am-av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:500;background:rgba(255,255,255,.07);color:var(--ink)}
+.am-r b{display:block;font-weight:500;font-size:15.5px}.am-r small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.am-r .acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.am-r .acc button{height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line2);background:none;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
+.am-r .acc button.pri{background:var(--ink);color:#121316;border-color:var(--ink)}.am-r .acc button.mut{color:var(--muted)}
+.am-r.yo b{color:#ffb3c0}.am-pos{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500;text-align:center}
+.am-cod{font:500 26px var(--font);letter-spacing:.18em;color:var(--ink)}
+.am-add{display:grid;grid-template-columns:1fr auto;gap:8px}.am-add input{height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:0 14px;font:500 17px var(--font);letter-spacing:.12em;text-transform:uppercase;min-width:0}
+.am-add .ghost{height:48px}.am-add input::placeholder{letter-spacing:0;text-transform:none;font-weight:400}
+.ds{display:grid;gap:8px;border:1px solid var(--line);border-radius:16px;padding:14px}.ds h3{margin:0;font-size:16px;font-weight:500}.ds small{color:var(--muted);font-size:13px}
+.ds .fila{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;font-size:14.5px}.ds .fila.yo{color:#ffb3c0}
+.ds .bar2{grid-column:2/4;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.ds .bar2 i{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.am-sel{width:100%;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:0 12px;font:400 14.5px var(--font)}
 .calp .si{display:flex;gap:6px}.calp .si button{height:34px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line2);background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .rec2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rec2 button{height:56px;border-radius:16px;border:1.5px solid var(--line2);background:var(--card2);color:var(--ink);font:500 16px var(--font);cursor:pointer}.rec2 button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
 .calp .ghost{height:34px;padding:0 14px;font-size:13.5px}
@@ -292,7 +308,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .vid{place-self:center;max-width:520px}.vid-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.vid-h b{font-weight:500;font-size:17px}
 .vid-box{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}.vid-box.alto{aspect-ratio:9/16;max-height:70svh;margin:0 auto;width:auto}
 .vid-box iframe,.vid-box video{width:100%;height:100%;border:0;display:block}
-.dlg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.65);display:grid;place-items:end center;padding:16px}
+.dlg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.65);display:grid;place-items:end center;padding:calc(16px + var(--sat)) 16px calc(16px + var(--sab));overflow-y:auto}
 .dlg-in{width:100%;max-width:480px;border-radius:26px;background:var(--card);border:1px solid var(--line);padding:22px;display:grid;gap:12px}
 .dlg-in h2{margin:0;font-size:22px;font-weight:500}
 .kine-link{color:var(--muted);font-size:14px;font-weight:500;text-decoration:none;background:none;border:0;padding:0;text-align:left;cursor:pointer;font-family:inherit}
@@ -365,7 +381,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .bl b{display:block;font-weight:500;font-size:15.5px}.bl small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.4}
 .bl .add{width:42px;height:42px;border-radius:99px;border:1.5px solid var(--line2);background:none;color:var(--ink);font-size:20px;cursor:pointer}
 .bl .add[aria-pressed=true]{background:#6fd39a;border-color:#6fd39a;color:#0d0e11;font-size:17px}
-.bi-done{position:sticky;bottom:calc(86px + env(safe-area-inset-bottom));z-index:3}
+.bi-done{position:sticky;bottom:calc(86px + var(--sab));z-index:3}
 .bi-done .btn{box-shadow:0 18px 40px -12px rgba(0,0,0,.9)}
 .ins{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ins li{display:grid;grid-template-columns:10px 1fr;gap:10px;font-size:14px;line-height:1.45;color:var(--muted)}
@@ -844,6 +860,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         <button class="btn" type="button" id="re-add">＋ Agregar ejercicios</button>
         <div class="panel"><h2>Análisis de esta rutina</h2><ul class="ins" id="re-ins"></ul></div>
         <button class="ghost" type="button" id="re-dup">Duplicar rutina</button>
+        <button class="ghost" type="button" id="re-share" style="align-self:stretch">Compartir con un amigo</button>
         <button class="btn btn--text" type="button" id="re-del">Eliminar rutina</button>
       </div>
       <div class="view" data-view="biblio">
@@ -878,12 +895,44 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         </div>
       </div>
       <div class="view" data-view="amigos">
-        <div class="panel" style="text-align:center;justify-items:center;padding:28px 20px">
+        <div class="panel" id="am-sin" style="text-align:center;justify-items:center;padding:28px 20px">
           <img src="../img/pesa-rusa.webp" alt="" style="width:110px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))">
-          <h2 style="justify-content:center;color:var(--ink);font-size:22px">Invita a tu carrera</h2>
-          <p style="margin:0;color:var(--muted)">El ranking y los retos se abren cuando tengas amigos en Gains &amp; Grades.</p>
-          <button class="btn" type="button" id="invitar" style="margin-top:8px">Invitar amigos</button>
-          <p class="err" id="inv-msg" style="color:var(--muted)"></p>
+          <h2 style="justify-content:center;color:var(--ink);font-size:22px">Entrena con tus amigos</h2>
+          <p style="margin:0;color:var(--muted)">Agrega amigos, compara tus marcas, arma desafíos y compártanse rutinas. Para eso necesitas una cuenta.</p>
+          <button class="btn" type="button" id="am-entrar" style="margin-top:8px">Entrar o crear cuenta</button>
+        </div>
+        <div id="am-con" hidden style="display:flex;flex-direction:column;gap:18px">
+          <div class="panel">
+            <h2>Tu código <span class="chip" id="am-n">0 amigos</span></h2>
+            <div class="am-cod" id="am-cod">······</div>
+            <p class="tip" style="margin:0">Compártelo para que te agreguen. Nadie ve tu correo, solo tu nombre y tu universidad.</p>
+            <button class="btn" type="button" id="am-compartir">Invitar amigos</button>
+            <form class="am-add" id="am-add" novalidate><input id="am-cod-in" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Código de tu amigo" aria-label="Código de tu amigo"><button class="ghost" type="submit">Agregar</button></form>
+            <p class="err" id="am-msg" role="status" style="margin:0"></p>
+            <details><summary style="color:var(--muted);cursor:pointer">Cómo te ven tus amigos</summary>
+              <div class="field" style="margin:10px 0 0"><label for="am-alias">Tu nombre</label><input id="am-alias" maxlength="24"></div>
+              <div class="field" style="margin:10px 0 0"><label for="am-gym">Tu gimnasio (opcional)</label><input id="am-gym" maxlength="80" placeholder="Ej.: Smart Fit Los Dominicos"></div>
+              <button class="ghost" type="button" id="am-guardar" style="margin-top:10px">Guardar</button>
+            </details>
+          </div>
+          <div class="panel" id="am-sol" hidden><h2>Solicitudes</h2><div id="am-sol-l"></div></div>
+          <div class="panel" id="am-rut" hidden><h2>Rutinas que te mandaron</h2><div id="am-rut-l"></div></div>
+          <div class="panel">
+            <h2>Desafíos <span class="chip" id="am-ds-n"></span></h2>
+            <div id="am-ds-l" style="display:grid;gap:10px"></div>
+            <button class="ghost" type="button" id="am-ds-new">＋ Nuevo desafío</button>
+          </div>
+          <div class="panel">
+            <h2>Ranking</h2>
+            <select class="am-sel" id="am-rk-sel" aria-label="Qué comparar"></select>
+            <div id="am-rk-l"></div>
+          </div>
+          <div class="panel"><h2>Tus amigos</h2><div id="am-l"></div></div>
+          <div class="panel">
+            <h2>Cerca de ti</h2>
+            <label class="sw" style="padding:14px 16px"><span><b style="font-weight:500">Aparecer en «Cerca de ti»</b><br><small style="color:var(--muted)" id="am-cerca-txt">Te ven solo quienes también lo activan, con distancia aproximada (nunca tu ubicación exacta). Lo puedes apagar cuando quieras.</small></span><input type="checkbox" id="am-cerca"></label>
+            <div id="am-cerca-l"></div>
+          </div>
         </div>
       </div>
       <div class="view" data-view="kine">
@@ -967,6 +1016,27 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   <button class="ghost" type="button" id="cal-no" style="align-self:stretch">Ahora no</button>
   <p class="err" id="cal-err" role="alert"></p>
 </div></div>
+<div class="dlg" id="ds-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="ds-t">
+  <h2 id="ds-t">Nuevo desafío</h2>
+  <p class="label" style="margin:0">¿Qué gana?</p>
+  <div class="seg wrap" id="ds-tipo"><button type="button" data-v="dias" aria-pressed="true">Más días entrenados</button><button type="button" data-v="kg" aria-pressed="false">Más kilos levantados</button><button type="button" data-v="pr" aria-pressed="false">Mejor marca</button></div>
+  <div class="field" id="ds-f-ej" hidden style="margin:0"><label for="ds-ej">Ejercicio</label><select id="ds-ej"></select></div>
+  <p class="label" style="margin:0">¿Cuánto dura?</p>
+  <div class="seg wrap" id="ds-dur"><button type="button" data-v="7" aria-pressed="true">1 semana</button><button type="button" data-v="14" aria-pressed="false">2 semanas</button><button type="button" data-v="30" aria-pressed="false">1 mes</button></div>
+  <p class="label" style="margin:0">Invita</p>
+  <div id="ds-inv" class="kf" style="display:grid;gap:8px"></div>
+  <button class="btn" type="button" id="ds-ok">Crear desafío</button>
+  <button class="ghost" type="button" id="ds-no" style="align-self:stretch">Cancelar</button>
+  <p class="err" id="ds-err" role="alert"></p>
+</div></div>
+<div class="dlg" id="sh-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <h2 id="sh-t">Compartir rutina</h2>
+  <p class="tip" style="margin:0">Le llega a tu amigo en Amigos y la copia con un toque. Tu rutina no cambia.</p>
+  <div id="sh-l" class="kf" style="display:grid;gap:8px"></div>
+  <button class="btn" type="button" id="sh-ok">Enviar</button>
+  <button class="ghost" type="button" id="sh-no" style="align-self:stretch">Cancelar</button>
+  <p class="err" id="sh-err" role="alert"></p>
+</div></div>
 <div class="dlg" id="del-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="del-t">
   <h2 id="del-t">Eliminar tu cuenta</h2>
   <p class="tip">Se borran para siempre tu cuenta, tu perfil, tus rutinas y todos tus entrenos, en todos tus dispositivos. No se puede deshacer.</p>
@@ -1010,7 +1080,28 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const load = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
-  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  // respaldo nativo (app): si el sistema limpia el almacenamiento del WebView, la sesión y los datos vuelven solos
+  const NATIVA = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  const RESP = ["gg_sync_v1", "gg_ses_v1", "gg_perfil_v2", "gg_log_v1", "gg_amigos_v1"];
+  let tResp = null;
+  function respaldar(ya) {
+    if (!NATIVA) return;
+    const go = () => { const datos = {}; RESP.forEach(k => datos[k] = localStorage.getItem(k)); try { window.Capacitor.nativePromise("GGNativo", "respaldoGuardar", { datos }).catch(() => {}); } catch (e) {} };
+    clearTimeout(tResp); if (ya) go(); else tResp = setTimeout(go, 1200);
+  }
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (RESP.includes(k)) respaldar(); };
+  if (NATIVA && !localStorage.getItem("gg_sync_v1") && !localStorage.getItem("gg_perfil_v2")) {
+    try { window.Capacitor.nativePromise("GGNativo", "respaldoLeer", {}).then(r => { const d = (r && r.datos) || {}; let n = 0;
+      RESP.forEach(k => { if (d[k] && !localStorage.getItem(k)) { localStorage.setItem(k, d[k]); n++; } }); if (n && d.gg_perfil_v2) location.reload(); }).catch(() => {}); } catch (e) {}
+  }
+  // bordes seguros: en iPhone el WebView no informa la zona de la cámara (env() da 0), así que la pide al sistema
+  async function bordes() {
+    if (!NATIVA) return;
+    try { const r = await window.Capacitor.nativePromise("GGNativo", "insets", {}); const R = document.documentElement.style;
+      if (r && r.top >= 0) R.setProperty("--sat", `max(env(safe-area-inset-top, 0px), ${Math.round(r.top)}px)`);
+      if (r && r.bottom >= 0) R.setProperty("--sab", `max(env(safe-area-inset-bottom, 0px), ${Math.round(r.bottom)}px)`); } catch (e) {}
+  }
+  bordes(); window.addEventListener("resize", () => setTimeout(bordes, 150)); setTimeout(bordes, 1200);
   const params = new URLSearchParams(location.search);
   const ORDER = $$(".step").map(s => s.dataset.step);
   const Q0 = ORDER.indexOf("u"), QN = ORDER.indexOf("firma");
@@ -1336,7 +1427,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
       : "<b>RIR</b> = repeticiones en reserva: RIR 2 es que podrías hacer 2 más. <b>Aislados y máquinas van al fallo (RIR 0):</b> son seguros y es donde más estímulo sacas. <b>Básicos con peso libre</b> se quedan a 1-3 del fallo: llegar al límite ahí casi no suma músculo y sí fatiga y riesgo.";
     $("#week2").innerHTML = f.semana.map((x, i) => `<li class="${x.m ? "" : "rest"}${x.k === sesSel ? " sel" : ""}"${x.k >= 0 ? ` data-k="${x.k}"` : ""}><span class="d">${i === hoyIdx ? "Hoy" : x.d}</span><span class="w">${esc(x.w)}</span><span class="m">${x.m ? "~" + x.m + " min" : ""}</span></li>`).join("");
     const evs = st.pruebas.slice().sort((a, b) => a.fecha.localeCompare(b.fecha));
-    $("#ev-list").innerHTML = evs.length ? evs.map(x => `<li><span class="d">${fechaCorta(x.fecha)}</span><span class="w">${esc(x.tipo)} · ${esc(x.ramo)}</span><span class="m"></span></li>`).join("") : `<li class="rest"><span class="d">—</span><span class="w">Sin evaluaciones todavía</span><span></span></li>`;
+    $("#ev-list").innerHTML = evs.length ? evs.map(x => `<li><span class="d">${fechaCorta(x.fecha)}</span><span class="w">${esc(x.tipo)} · ${esc(x.ramo)}</span><span class="m"></span></li>`).join("") : `<li class="vacio">Aún no tienes pruebas. Toca «Agregar evaluación» y tu plan bajará la carga esas semanas.</li>`;
     $("#r-chip").textContent = st.ramos.length;
     $("#r-list").innerHTML = st.ramos.map(r => `<li><span class="w" style="grid-column:1/3">${esc(r.nombre)}</span><span class="m">${(HORAS.find(h => h[0] === r.horas) || ["", ""])[1]}</span></li>`).join("");
     const fila = (a, b) => `<li><span class="d">${a}</span><span class="w">${esc(b)}</span><span></span></li>`;
@@ -1456,7 +1547,13 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
       else if (j && j.error === "sesion") cuentaCaducada();
     } catch (e) {}
   }
-  function cuentaCaducada() { localStorage.removeItem(SYNC); renderCuenta(); $("#sync-msg").textContent = "Tu sesión venció. Vuelve a entrar con Google."; }
+  // el servidor dijo "sesión no existe": se confirma una vez más antes de sacar a la persona (evita cierres por un error pasajero)
+  let caducando = false;
+  async function cuentaCaducada() {
+    const m = load(SYNC); if (!m || !m.token || caducando) return; caducando = true;
+    try { await new Promise(r => setTimeout(r, 4000)); const j = await api("sync_bajar", { token: m.token }); if (!j || j.error !== "sesion") return; } catch (e) { return; } finally { caducando = false; }
+    localStorage.removeItem(SYNC); respaldar(true); renderCuenta(); $("#sync-msg").textContent = "Tu sesión se cerró en el servidor. Vuelve a entrar.";
+  }
   // al tener un token: baja lo de la cuenta y decide qué hacer con lo que ya hay en el teléfono
   async function conectar(j) {
     save(SYNC, { token: j.token, email: j.email, nombre: j.nombre, version: 0, tieneClave: !!j.tieneClave });
@@ -1633,7 +1730,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     b.disabled = false;
     if (!j || !j.ok) return err(j && j.error === "confirmar" ? "Escribe ELIMINAR para confirmar." : errTxt(j && j.error));
     // borra también todo lo guardado en este teléfono
-    Object.keys(localStorage).filter(k => k.indexOf("gg_") === 0).forEach(k => localStorage.removeItem(k));
+    Object.keys(localStorage).filter(k => k.indexOf("gg_") === 0).forEach(k => localStorage.removeItem(k)); respaldar(true);
     try { google.accounts.id.disableAutoSelect(); } catch (x) {}
     location.replace(location.pathname + "?cuenta=eliminada");
   });
@@ -1870,7 +1967,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     guardarEnSalud(draft.inicio, Date.now(), draft.nombre);
     log.push({ dia: diaLocal(), fecha: new Date().toISOString(), nombre: draft.nombre, k: draft.k, wk: draft.wk, dur, ejs });
     if (log.length > 400) log = log.slice(-400);
-    save(LOG, log); programarSubida(); draft = null; localStorage.removeItem(DRAFT); clearInterval(reloj); $("#rest").hidden = true;
+    save(LOG, log); programarSubida(); subirResumen(); draft = null; localStorage.removeItem(DRAFT); clearInterval(reloj); $("#rest").hidden = true;
     $("#done").hidden = false;
     $("#done").innerHTML = `<h2>Entreno guardado <span class="chip">${esc(log[log.length - 1].nombre)}</span></h2><div class="big"><div><b>${series}</b><span>series</span></div><div><b>${Math.round(vol).toLocaleString("es-CL")}</b><span>kg movidos</span></div><div><b>${dur}</b><span>minutos</span></div></div>`
       + `<p class="tip">${records.length ? `<b>Nuevo récord en ${esc(records.join(", "))}.</b> ` : ""}La próxima vez te mostramos estos números para que los superes.</p>`;
@@ -1897,7 +1994,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     $("#h-chip").textContent = log.length ? `${log.length} en total` : "Aún ninguno";
     $("#hist").innerHTML = log.length ? log.slice(-6).reverse().map(l => { const se = l.ejs.reduce((a, e) => a + e.sets.length, 0), v = l.ejs.reduce((a, e) => a + e.sets.reduce((b, s) => b + s.kg * s.reps, 0), 0);
       return `<li><span class="d">${fechaCorta(l.dia)}</span><span class="w">${esc(l.nombre)}</span><span class="m">${se} series${v ? ` · ${Math.round(v).toLocaleString("es-CL")} kg` : ""}</span></li>`; }).join("")
-      : `<li class="rest"><span class="d">—</span><span class="w">Toca «Empezar entreno» cuando llegues al gimnasio y anota cada serie.</span><span></span></li>`;
+      : `<li class="vacio">Toca «Empezar entreno» cuando llegues al gimnasio y anota cada serie.</li>`;
     $("#empezar").textContent = draft ? "Continuar entreno" : "Empezar entreno";
   }
   // ---------------------------------------------------------------- profesional por WhatsApp
@@ -2039,6 +2136,201 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     renderCoach(); };
   function limpiarFiltros() { Object.assign(KF, { comuna: "", esp: "", tipo: "todos", ver: false, online: false }); $("#kf-comuna").value = ""; $("#kf-esp").value = "";
     $$("#kf-chips [data-kt]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.kt === "todos"))); $$("#kf-chips [data-kb]").forEach(x => x.setAttribute("aria-pressed", "false")); renderCoach(); }
+  // ---------------------------------------------------------------- amigos
+  const AMK = "gg_amigos_v1";
+  let am = load(AMK), amCargando = false, rkSel = "racha";
+  const tokenAm = () => { const m = load(SYNC); return m && m.token; };
+  const kgAm = (v) => `${Math.round(v).toLocaleString("es-CL")} kg`;
+  const ini = (t) => esc(String(t || "?").trim().charAt(0).toUpperCase() || "?");
+  // lo que ven tus amigos: racha, días de esta semana, mejores marcas y actividad de los últimos 70 días (para los desafíos)
+  function resumenAmigos() {
+    const desde = new Date(Date.now() - 70 * 864e5).toLocaleDateString("en-CA"), lun = lunesDe(new Date()).toLocaleDateString("en-CA");
+    const act = {}, prs = {}, dias = new Set();
+    log.forEach(l => { if (!l || !l.dia) return; if (l.dia >= lun) dias.add(l.dia);
+      (l.ejs || []).forEach(e => { if (e.seg || e.u === "seg" || e.u === "min") return; const k = e.id || e.n;
+        let best = 0, top = null; (e.sets || []).forEach(x => { const v = G.e1rm(num(x.kg), num(x.reps), num(x.rir)); if (v > best) { best = v; top = x; } });
+        if (best > 0 && (!prs[k] || best > prs[k].e1)) prs[k] = { n: e.n, e1: Math.round(best * 10) / 10, kg: num(top.kg), reps: num(top.reps) };
+        if (l.dia >= desde) { const a = act[l.dia] || (act[l.dia] = { kg: 0, e: {} });
+          (e.sets || []).forEach(x => a.kg += num(x.kg) * num(x.reps)); if (best > 0) a.e[k] = Math.max(a.e[k] || 0, Math.round(best * 10) / 10); } });
+      if (l.dia >= desde && !act[l.dia]) act[l.dia] = { kg: 0, e: {} }; });
+    Object.values(act).forEach(a => a.kg = Math.round(a.kg));
+    return { racha: racha(), semana: dias.size, prs, act };
+  }
+  const edadMenor = () => String(st.edad || "") === "17";
+  async function amApi(tipo, extra) {
+    const t = tokenAm(); if (!t) throw new Error("sesion");
+    const j = await api(tipo, Object.assign({ token: t }, extra || {}));
+    if (!j || !j.ok) throw new Error((j && j.error) || "red");
+    if (j.yo) { am = j; save(AMK, am); }
+    return j;
+  }
+  const AM_ERR = { codigo: "No encontramos ese código. Revisa las letras.", yo: "Ese es tu propio código 😄", sesion: "Tu sesión se cerró. Entra de nuevo desde Perfil.", red: "Sin conexión. Inténtalo de nuevo.",
+    menor: "«Cerca de ti» está disponible desde los 18 años.", sin_amigos: "Elige al menos un amigo.", no_amigo: "Solo puedes mandar rutinas a tus amigos.", grande: "La rutina es demasiado grande para compartir.", tipo: "Falta actualizar el servidor (Apps Script)." };
+  const amErr = (x) => AM_ERR[x && x.message] || "No se pudo. Inténtalo de nuevo.";
+  // sube tu resumen y trae todo (amigos, solicitudes, desafíos, rutinas)
+  async function cargarAmigos(conPerfil) {
+    if (!tokenAm() || amCargando) return; amCargando = true;
+    try { await amApi("amigos", conPerfil === false ? {} : { perfil: { alias: (am && am.yo && am.yo.alias) || (ses && ses.n) || "", uni: st.uni || "", gimnasio: st.gimnasio || "", menor: edadMenor(), resumen: resumenAmigos() } }); renderAmigos(); }
+    catch (x) { if (x.message === "sesion") cuentaCaducada(); else if (x.message === "tipo") $("#am-msg").textContent = AM_ERR.tipo; }
+    amCargando = false;
+  }
+  let cercaBuscada = false;
+  async function abrirAmigos() { renderAmigos(); await cargarAmigos(); if (!cercaBuscada && am && am.yo && am.yo.visible && !am.yo.menor) { cercaBuscada = true; buscarCerca(true); } }
+  let tAm = null; const subirResumen = () => { clearTimeout(tAm); tAm = setTimeout(() => cargarAmigos(), 3000); };
+  function filaPersona(o, acc, sub) {
+    return `<div class="am-r"><span class="am-av">${ini(o.alias)}</span><span><b>${esc(o.alias)}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="acc">${acc || ""}</span></div>`;
+  }
+  function opcionesRanking() {
+    const ex = {}; const yoPr = resumenAmigos().prs;
+    [yoPr].concat(((am && am.amigos) || []).map(a => a.prs || {})).forEach(p => Object.keys(p).forEach(k => { ex[k] = ex[k] || { n: p[k].n, c: 0 }; ex[k].c++; }));
+    const L = Object.keys(ex).sort((a, b) => ex[b].c - ex[a].c || ex[a].n.localeCompare(ex[b].n, "es"));
+    const sel = $("#am-rk-sel"); sel.innerHTML = `<option value="racha">🔥 Racha (semanas seguidas)</option><option value="semana">📅 Días entrenados esta semana</option>` + L.map(k => `<option value="${esc(k)}">🏋️ ${esc(ex[k].n)}${ex[k].c > 1 ? ` · ${ex[k].c} personas` : ""}</option>`).join("");
+    if (![...sel.options].some(o => o.value === rkSel)) rkSel = "racha"; sel.value = rkSel;
+  }
+  function renderAmigos() {
+    const con = !!tokenAm(); $("#am-sin").hidden = con; $("#am-con").hidden = !con; if (!con) return;
+    const A = am || {}, yo = A.yo || {}, amigos = A.amigos || [];
+    $("#am-cod").textContent = yo.codigo || "······"; $("#am-n").textContent = `${amigos.length} ${amigos.length === 1 ? "amigo" : "amigos"}`;
+    if (document.activeElement !== $("#am-alias")) $("#am-alias").value = yo.alias || ""; if (document.activeElement !== $("#am-gym")) $("#am-gym").value = st.gimnasio || "";
+    // solicitudes
+    const rec = A.recibidas || [], env = A.enviadas || [];
+    $("#am-sol").hidden = !rec.length && !env.length;
+    $("#am-sol-l").innerHTML = rec.map(o => filaPersona(o, `<button class="pri" data-acep="${esc(o.codigo)}">Aceptar</button><button class="mut" data-rech="${esc(o.codigo)}">No</button>`, esc(o.uni || "Quiere ser tu amigo"))).join("")
+      + env.map(o => filaPersona(o, `<button class="mut" data-quitar="${esc(o.codigo)}">Cancelar</button>`, "Solicitud enviada")).join("");
+    // rutinas recibidas
+    const rr = A.rutinas || []; $("#am-rut").hidden = !rr.length;
+    $("#am-rut-l").innerHTML = rr.map(x => `<div class="am-r"><span class="am-av">📋</span><span><b>${esc(x.nombre || "Rutina")}</b><small>Te la mandó ${esc(x.de)}</small></span><span class="acc"><button class="pri" data-rcop="${esc(x.id)}">Copiar</button><button class="mut" data-rdes="${esc(x.id)}">Descartar</button></span></div>`).join("");
+    // desafíos
+    const ds = A.desafios || [], hoy = diaLocal(); const nAct = ds.filter(d => d.fin >= hoy).length; $("#am-ds-n").textContent = nAct ? `${nAct} ${nAct === 1 ? "activo" : "activos"}` : "";
+    const fmt = (d, v) => d.tipo === "dias" ? `${v} ${v === 1 ? "día" : "días"}` : d.tipo === "kg" ? kgAm(v) : v ? `${coma(v)} kg` : "—";
+    $("#am-ds-l").innerHTML = ds.map(d => { const max = Math.max(1, ...d.ranking.map(x => x.valor)), fin = d.fin < hoy;
+      return `<div class="ds"><h3>${esc(d.titulo)}${d.tipo === "pr" && d.ejN ? ` · ${esc(d.ejN)}` : ""}</h3><small>${fin ? "Terminó el " + fechaCorta(d.fin) + (d.ranking[0] && d.ranking[0].valor ? ` · ganó ${esc(d.ranking[0].yo ? "tú 🏆" : d.ranking[0].alias + " 🏆")}` : "") : `Del ${fechaCorta(d.inicio)} al ${fechaCorta(d.fin)}`}${d.tipo === "pr" ? " · 1RM estimado" : ""}</small>`
+        + d.ranking.map((x, i) => `<div class="fila${x.yo ? " yo" : ""}"><span class="am-pos">${i + 1}</span><span>${x.yo ? "Tú" : esc(x.alias)}</span><span>${fmt(d, x.valor)}</span><span class="bar2"><i style="width:${(x.valor / max * 100).toFixed(1)}%"></i></span></div>`).join("")
+        + `<button class="btn btn--text" type="button" data-dsal="${esc(d.id)}" style="height:32px;font-size:14px;justify-self:start;padding:0">Salir del desafío</button></div>`; }).join("")
+      || `<p class="tip" style="margin:0">${amigos.length ? "Arma uno: quién entrena más días, quién levanta más kilos o quién llega más lejos en un ejercicio." : "Cuando tengas amigos, arma desafíos: quién entrena más días, quién levanta más kilos o quién llega más lejos en un ejercicio."}</p>`;
+    $("#am-ds-new").hidden = !amigos.length;
+    // ranking
+    opcionesRanking(); renderRanking();
+    // amigos
+    $("#am-l").innerHTML = amigos.map(o => filaPersona(o, `<button class="mut" data-quitar="${esc(o.codigo)}">Quitar</button><button class="mut" data-bloq="${esc(o.codigo)}" aria-label="Bloquear y reportar a ${esc(o.alias)}">Bloquear</button>`, [o.uni, o.racha ? `🔥 ${o.racha} sem.` : "", o.semana ? `${o.semana} ${o.semana === 1 ? "día" : "días"} esta semana` : ""].filter(Boolean).map(esc).join(" · "))).join("")
+      || `<p class="tip" style="margin:0">Todavía no tienes amigos. Comparte tu código o activa «Cerca de ti».</p>`;
+    // cerca
+    const menor = !!yo.menor || edadMenor(); $("#am-cerca").checked = !!yo.visible && !menor; $("#am-cerca").disabled = menor;
+    if (menor) $("#am-cerca-txt").textContent = "Disponible desde los 18 años. Igual puedes agregar amigos con su código.";
+    renderCerca();
+  }
+  function renderRanking() {
+    const A = am || {}, yo = A.yo || {}, R = resumenAmigos();
+    const gente = [{ alias: "Tú", yo: true, racha: R.racha, semana: R.semana, prs: R.prs }].concat((A.amigos || []).map(a => Object.assign({ yo: false }, a)));
+    const val = (g) => rkSel === "racha" ? g.racha || 0 : rkSel === "semana" ? g.semana || 0 : ((g.prs || {})[rkSel] || {}).e1 || 0;
+    const L = gente.filter(g => val(g) > 0).sort((a, b) => val(b) - val(a));
+    const txt = (g) => { const v = val(g); if (rkSel === "racha") return `🔥 ${v} sem.`; if (rkSel === "semana") return `${v} ${v === 1 ? "día" : "días"}`; const p = g.prs[rkSel]; return `${coma(p.kg)} kg × ${p.reps} <small style="display:inline">· ~${coma(Math.round(p.e1))} kg 1RM</small>`; };
+    $("#am-rk-l").innerHTML = L.map((g, i) => `<div class="am-r${g.yo ? " yo" : ""}"><span class="am-pos">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</span><span><b>${g.yo ? "Tú" : esc(g.alias)}</b></span><span>${txt(g)}</span></div>`).join("")
+      || `<p class="tip" style="margin:0">${(A.amigos || []).length ? "Nadie tiene marcas en esto todavía." : "Agrega amigos para compararte."}</p>`;
+  }
+  let cercaL = null;
+  function renderCerca() {
+    const box = $("#am-cerca-l"); if (!$("#am-cerca").checked) { box.innerHTML = ""; return; }
+    if (cercaL === null) { box.innerHTML = `<p class="tip" style="margin:0">Buscando gente cerca…</p>`; return; }
+    box.innerHTML = cercaL.map(o => { const tag = [o.dist, o.mismaU ? "tu U" : "", o.mismoGym ? "tu gimnasio" : ""].filter(Boolean).join(" · ");
+      const acc = o.estado === "amigo" ? `<button class="mut" disabled>Amigos</button>` : o.estado === "enviada" ? `<button class="mut" disabled>Enviada</button>` : o.estado === "recibida" ? `<button class="pri" data-acep="${esc(o.codigo)}">Aceptar</button>` : `<button class="pri" data-agr="${esc(o.codigo)}">Agregar</button>`;
+      return filaPersona(o, acc + `<button class="mut" data-bloq="${esc(o.codigo)}" aria-label="Bloquear y reportar a ${esc(o.alias)}">Bloquear</button>`, esc([o.uni, tag].filter(Boolean).join(" · "))); }).join("")
+      || `<p class="tip" style="margin:0">Todavía no hay nadie visible cerca. Invita a tus compañeros: cuando lo activen, aparecen aquí.</p>`;
+  }
+  async function ubicacionAprox() {
+    if (NATIVA) return nat("GGNativo", "ubicacion");
+    return new Promise((ok, no) => { if (!navigator.geolocation) return no(new Error("apagada")); navigator.geolocation.getCurrentPosition(p => ok({ lat: p.coords.latitude, lng: p.coords.longitude }), e => no(new Error(e.code === 1 ? "permiso" : "sin_ubicacion")), { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 }); });
+  }
+  async function buscarCerca(visible) {
+    const msg = $("#am-msg"); msg.textContent = "";
+    try {
+      let extra = { visible };
+      if (visible) { const u = await ubicacionAprox(); extra.lat = u.lat; extra.lng = u.lng; }
+      const j = await amApi("cerca", extra); cercaL = j.cerca || []; if (am && am.yo) { am.yo.visible = visible; save(AMK, am); }
+    } catch (x) {
+      const c = x && (x.code || x.message); $("#am-cerca").checked = false; cercaL = null;
+      msg.textContent = c === "permiso" ? "Sin permiso de ubicación. Actívalo en Ajustes → Gains & Grades → Ubicación." : c === "apagada" ? "Tu ubicación está apagada." : c === "sin_ubicacion" ? "No pudimos saber dónde estás. Inténtalo de nuevo." : amErr(x);
+    }
+    renderCerca();
+  }
+  $("#am-cerca").onchange = () => { const v = $("#am-cerca").checked; cercaL = null; renderCerca(); buscarCerca(v); };
+  $("#am-entrar").onclick = () => { volverA = "amigos"; go("google"); };
+  $("#am-rk-sel").onchange = () => { rkSel = $("#am-rk-sel").value; renderRanking(); };
+  $("#am-compartir").onclick = async () => {
+    const c = (am && am.yo && am.yo.codigo) || ""; const url = `https://tszenit.cl/Gains-grades/empezar/?amigo=${c}`;
+    const txt = `Entrenemos juntos en Gains & Grades 💪 Agrégame con mi código ${c}`;
+    try { if (navigator.share) await navigator.share({ title: "Gains & Grades", text: txt, url }); else { await navigator.clipboard.writeText(`${txt}: ${url}`); $("#am-msg").textContent = "Copiado. Pégalo en el grupo de tu carrera."; } } catch (e) {}
+  };
+  $("#am-add").addEventListener("submit", async (e) => { e.preventDefault();
+    const c = $("#am-cod-in").value.replace(/[^a-z0-9]/gi, "").toUpperCase(), msg = $("#am-msg");
+    if (c.length !== 6) { msg.textContent = "El código tiene 6 letras y números."; return; }
+    msg.textContent = "Enviando…";
+    try { const antes = ((am && am.amigos) || []).length; await amApi("amigo_agregar", { codigo: c }); $("#am-cod-in").value = "";
+      msg.textContent = (am.amigos || []).length > antes ? "¡Listo, ya son amigos!" : "Solicitud enviada. Cuando la acepte, aparece en tu lista."; renderAmigos(); }
+    catch (x) { msg.textContent = amErr(x); } });
+  $("#am-guardar").onclick = async () => { st.gimnasio = $("#am-gym").value.trim(); keep(); if (am && am.yo) am.yo.alias = $("#am-alias").value.trim() || am.yo.alias; await cargarAmigos(); $("#am-msg").textContent = "Guardado."; };
+  $("#am-con").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-acep],[data-rech],[data-quitar],[data-agr],[data-bloq],[data-rcop],[data-rdes],[data-dsal]"); if (!b) return;
+    const msg = $("#am-msg"); msg.textContent = "";
+    if ((b.dataset.quitar || b.dataset.bloq || b.dataset.dsal) && !b.dataset.sure) { b.dataset.sure = "1"; const t = b.textContent; b.textContent = "¿Seguro?"; setTimeout(() => { delete b.dataset.sure; b.textContent = t; }, 3000); return; }
+    b.disabled = true;
+    try {
+      if (b.dataset.acep) await amApi("amigo_responder", { codigo: b.dataset.acep, aceptar: true });
+      if (b.dataset.rech) await amApi("amigo_responder", { codigo: b.dataset.rech, aceptar: false });
+      if (b.dataset.quitar) await amApi("amigo_quitar", { codigo: b.dataset.quitar });
+      if (b.dataset.agr) { await amApi("amigo_agregar", { codigo: b.dataset.agr }); const o = (cercaL || []).find(x => x.codigo === b.dataset.agr); if (o) o.estado = (am.amigos || []).some(a => a.codigo === o.codigo) ? "amigo" : "enviada"; }
+      if (b.dataset.bloq) { await amApi("amigo_quitar", { codigo: b.dataset.bloq, bloquear: true }); cercaL = (cercaL || []).filter(x => x.codigo !== b.dataset.bloq); msg.textContent = "Bloqueado y reportado: no te verá ni lo verás más."; }
+      if (b.dataset.dsal) await amApi("desafio_salir", { id: b.dataset.dsal });
+      if (b.dataset.rcop || b.dataset.rdes) {
+        const j = await api("rutina_abrir", { token: tokenAm(), id: b.dataset.rcop || b.dataset.rdes, aceptar: !!b.dataset.rcop });
+        if (!j || !j.ok) throw new Error((j && j.error) || "red");
+        if (j.rutina && j.rutina.ejs) { const R = j.rutina; (R.ejPropios || []).forEach(p => { if (p && p.id && !st.ejPropios.some(x => x.id === p.id)) st.ejPropios.push(p); });
+          st.rutinas.push({ id: nid("r"), nombre: String(R.nombre || "Rutina de un amigo").slice(0, 40), sc: R.sc || escala(), ejs: R.ejs }); keep(); msg.textContent = `«${R.nombre}» quedó en Rutinas → Mis rutinas.`; }
+        await cargarAmigos(false);
+      }
+      renderAmigos();
+    } catch (x) { msg.textContent = amErr(x); b.disabled = false; }
+  });
+  // nuevo desafío
+  let dsTipo = "dias", dsDur = 7;
+  $("#am-ds-new").onclick = () => {
+    const amigos = (am && am.amigos) || [];
+    $("#ds-inv").innerHTML = amigos.map(o => `<label class="chk"><input type="checkbox" value="${esc(o.codigo)}" checked>${esc(o.alias)}</label>`).join("");
+    const prs = resumenAmigos().prs, ks = Object.keys(prs).sort((a, b) => prs[a].n.localeCompare(prs[b].n, "es"));
+    $("#ds-ej").innerHTML = ks.map(k => `<option value="${esc(k)}">${esc(prs[k].n)}</option>`).join("") || `<option value="">Anota un entreno primero</option>`;
+    $("#ds-err").textContent = ""; $("#ds-dlg").hidden = false;
+  };
+  $("#ds-tipo").onclick = (e) => { const b = e.target.closest("[data-v]"); if (!b) return; dsTipo = b.dataset.v; $$("#ds-tipo [data-v]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#ds-f-ej").hidden = dsTipo !== "pr"; };
+  $("#ds-dur").onclick = (e) => { const b = e.target.closest("[data-v]"); if (!b) return; dsDur = Number(b.dataset.v); $$("#ds-dur [data-v]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); };
+  $("#ds-no").onclick = () => { $("#ds-dlg").hidden = true; };
+  $("#ds-ok").onclick = async () => {
+    const inv = $$("#ds-inv input:checked").map(i => i.value); if (!inv.length) { $("#ds-err").textContent = "Elige al menos un amigo."; return; }
+    const ej = $("#ds-ej").value; if (dsTipo === "pr" && !ej) { $("#ds-err").textContent = "Elige un ejercicio."; return; }
+    const b = $("#ds-ok"); b.disabled = true;
+    try { await amApi("desafio_crear", { tipoDesafio: dsTipo, dias: dsDur, invitados: inv, ej, ejN: dsTipo === "pr" ? $("#ds-ej").selectedOptions[0].textContent : "" }); $("#ds-dlg").hidden = true; renderAmigos(); }
+    catch (x) { $("#ds-err").textContent = amErr(x); }
+    b.disabled = false;
+  };
+  // compartir una rutina desde el editor
+  $("#re-share").onclick = () => {
+    const amigos = (am && am.amigos) || [];
+    if (!tokenAm()) { $("#sh-l").innerHTML = `<p class="tip" style="margin:0">Para compartir rutinas necesitas una cuenta y amigos agregados.</p>`; }
+    else $("#sh-l").innerHTML = amigos.map((o, i) => `<label class="chk"><input type="radio" name="sh-a" value="${esc(o.codigo)}"${i === 0 ? " checked" : ""}>${esc(o.alias)}</label>`).join("") || `<p class="tip" style="margin:0">Todavía no tienes amigos. Agrégalos en la pestaña Amigos.</p>`;
+    $("#sh-ok").hidden = !amigos.length || !tokenAm(); $("#sh-err").textContent = ""; $("#sh-dlg").hidden = false;
+  };
+  $("#sh-no").onclick = () => { $("#sh-dlg").hidden = true; };
+  $("#sh-ok").onclick = async () => {
+    const r = st.rutinas.find(x => x.id === edId), c = ($("#sh-l input:checked") || {}).value; if (!r || !c) return;
+    const b = $("#sh-ok"); b.disabled = true; $("#sh-err").textContent = "";
+    try { await amApi("rutina_enviar", { codigo: c, rutina: { nombre: r.nombre, sc: r.sc, ejs: r.ejs, ejPropios: st.ejPropios.filter(p => r.ejs.some(x => x.id === p.id)) } });
+      $("#sh-err").style.color = "var(--muted)"; $("#sh-err").textContent = "¡Enviada!"; setTimeout(() => { $("#sh-dlg").hidden = true; $("#sh-err").style.color = ""; }, 1200); }
+    catch (x) { $("#sh-err").textContent = amErr(x); }
+    b.disabled = false;
+  };
+  ["ds-dlg", "sh-dlg"].forEach(id => $("#" + id).addEventListener("click", (e) => { if (e.target.id === id) $("#" + id).hidden = true; }));
+  // link de invitación: ?amigo=CODIGO deja el código listo para agregar
+  { const c = params.get("amigo"); if (c && /^[A-Z0-9]{6}$/i.test(c)) { $("#am-cod-in").value = c.toUpperCase(); try { sessionStorage.setItem("gg_amigo_inv", c.toUpperCase()); } catch (e) {} } }
+  setTimeout(() => { if (tokenAm()) cargarAmigos(); }, 2500);
   const OBJ = { definir: "Perder peso y definir", fuerza: "Ser más fuerte", masa: "Ganar masa muscular", atletico: "Ser más atlético", salud: "Cuidar mi salud" };
   const EXPN = ["Nunca he entrenado", "Principiante", "Intermedio", "Avanzado"];
   const LUG = { casa: "en casa", u: "en el gimnasio de la U", calistenia: "calistenia", comercial: "en un gimnasio comercial" };
@@ -2287,11 +2579,10 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   const volverEditor = () => { verVista("rutina"); renderEditor(); };
   $("#bi-ok").onclick = volverEditor; $("#bi-back").onclick = volverEditor;
 
-  $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") renderRutinas(); window.scrollTo(0, 0); });
+  $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") renderRutinas(); if (b.dataset.tab === "amigos") abrirAmigos(); window.scrollTo(0, 0); });
   $$("[data-goto]").forEach(b => b.onclick = () => { if (st.plan) volverA = "semestre"; go(b.dataset.goto); });
-  $("#invitar").onclick = async () => { const url = location.href.replace(/empezar\/?.*$/, ""); try { if (navigator.share) await navigator.share({ title: "Gains & Grades", text: "Entrenemos sin descuidar la U:", url }); else { await navigator.clipboard.writeText(url); $("#inv-msg").textContent = "Link copiado. Pégalo en el grupo de tu carrera."; } } catch (e) {} };
   $("#rehacer").onclick = () => { volverA = null; go("u"); };
-  $("#logout").onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} const m = load(SYNC); if (m && m.token) api("salir", { token: m.token }).catch(() => {}); localStorage.removeItem(SYNC); ses = null; localStorage.removeItem(SES); go("google"); };
+  $("#logout").onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} const m = load(SYNC); if (m && m.token) api("salir", { token: m.token }).catch(() => {}); localStorage.removeItem(SYNC); ses = null; localStorage.removeItem(SES); localStorage.removeItem("gg_amigos_v1"); respaldar(true); go("google"); };
 
   const jwt = (t) => { try { const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return {}; } };
   function saludo() { $("#hola").textContent = ses ? `Hola, ${ses.n || ses.e}` : ""; }
