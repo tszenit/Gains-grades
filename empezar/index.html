@@ -810,6 +810,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         <div class="panel"><h2>Tu calendario <span class="chip" id="cal-chip">Google Calendar</span></h2>
           <p class="tip" id="cal-txt">Agrega tus entrenos de la semana y tus pruebas a tu calendario. Si cambias tu plan, vuelve a tocar el botón y se actualiza.</p>
           <div class="field" style="margin:0"><label for="cal-hora">¿A qué hora sueles entrenar?</label><input id="cal-hora" type="time" value="18:00"></div>
+          <div class="field" style="margin:0" id="cal-f-sel" hidden><label for="cal-sel">Calendario</label><select id="cal-sel"></select></div>
           <button class="btn" type="button" id="cal-go">Agregar a mi calendario</button>
           <p class="tip" id="cal-msg" role="status"></p>
         </div>
@@ -928,6 +929,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     enable();
     if (name === "ramos" && !st.ramos.length) { st.ramos.push({ nombre: "", horas: "4" }, { nombre: "", horas: "4" }); renderRamos(); }
     if (name === "pruebas") renderPruebas();
+    if (volverA) { $("#next").textContent = "Guardar"; $(".skip").hidden = true; }
     if (name === "equipo") renderEquipo($("#eqg"));
     if (name === "valor") renderValor();
     if (name === "notif") { const p = plan(), d = p.semana.find(x => x.m); $("#notif-txt").textContent = `${d ? d.w : "Entreno"}: ${d ? d.m : p.min} min`; }
@@ -954,9 +956,17 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     if (name === "pruebas") { st.pruebas = st.pruebas.filter(p => p.fecha); keep(); }
     return true;
   }
+  // cuando se edita algo desde la app (p. ej. agregar una evaluación), se vuelve al inicio sin repetir el cuestionario
+  let volverA = null;
+  function volverInicio() {
+    const t = volverA; volverA = null; st.plan = resumen(plan()); keep(); go("home");
+    const b = $(`#tabs [data-tab="${t}"]`); if (b) b.click();
+    if (esNat() && load(CALK)) sincronizarCalendario(); // si ya usa el calendario, lo mantenemos al día
+  }
   async function next() {
     const name = ORDER[cur];
     if (!valid(name)) return;
+    if (volverA) return volverInicio();
     if (name === "intro3") return go(ses ? "u" : "google");
     if (name === "firma") { st.firmado = true; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} keep(); }
     if (name === "notif") { try { if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission(); } catch (e) {} }
@@ -965,8 +975,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   $("#next").addEventListener("click", next);
   $("#alt").addEventListener("click", () => show(cur + 1));
-  $(".skip").addEventListener("click", () => { const n = ORDER[cur]; if (n === "pruebas") st.pruebas = []; if (n === "prioridad") st.prioridad = []; keep(); paint(); show(cur + 1); });
-  $(".back").addEventListener("click", () => { let i = cur - 1; while (i > 0 && ["gen", "google"].includes(ORDER[i])) i--; show(i); });
+  $(".skip").addEventListener("click", () => { if (volverA) return volverInicio(); const n = ORDER[cur]; if (n === "pruebas") st.pruebas = []; if (n === "prioridad") st.prioridad = []; keep(); paint(); show(cur + 1); });
+  $(".back").addEventListener("click", () => { if (volverA) { valid(ORDER[cur]); return volverInicio(); } let i = cur - 1; while (i > 0 && ["gen", "google"].includes(ORDER[i])) i--; show(i); });
 
   function paint() {
     $$("[data-pick]").forEach(ul => $$(".opt", ul).forEach(b => b.setAttribute("aria-pressed", String(st[ul.dataset.pick] === b.dataset.v))));
@@ -1312,18 +1322,31 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     try {
       const per = await nat("Calendar", "requestPermissions", { permissions: ["readCalendar", "writeCalendar"] });
       if (per && per.writeCalendar && per.writeCalendar !== "granted") throw { code: "OS-PLUG-CLDR-0020" };
+      // elegir el calendario: el de la cuenta de Google (no el local del teléfono, que no se sincroniza)
+      let cals = [];
+      try { const r = await nat("Calendar", "listCalendars"); cals = (r && r.calendars || []).filter(c => !/#holiday|#contacts|#weather|addressbook|feriados|festivos|cumplea|birthday/i.test(`${c.name} ${c.displayName || ""}`)); } catch (e) {}
+      const nom = (c) => c.displayName || c.name || "Calendario";
+      if (cals.length) {
+        const mail = (c) => /@/.test(`${c.name} ${c.displayName || ""}`), gmail = (c) => /@gmail\.com/i.test(`${c.name} ${c.displayName || ""}`);
+        const mejor = cals.find(c => c.isPrimary && gmail(c)) || cals.find(c => gmail(c)) || cals.find(c => c.isPrimary && mail(c)) || cals.find(c => mail(c)) || cals.find(c => c.isPrimary) || cals[0];
+        if (!st.calId || !cals.some(c => c.id === st.calId)) { st.calId = mejor.id; keep(); }
+        $("#cal-sel").innerHTML = cals.map(c => `<option value="${esc(c.id)}"${c.id === st.calId ? " selected" : ""}>${esc(nom(c))}</option>`).join("");
+        $("#cal-f-sel").hidden = false;
+      }
+      const elegido = cals.find(c => c.id === st.calId);
       const prev = load(CALK); // borra lo que agregamos la vez pasada para no duplicar
       if (prev && Array.isArray(prev.ids)) for (const id of prev.ids) { try { await nat("Calendar", "deleteEvent", { id }); } catch (e) {} }
       const ids = [];
-      for (const e of evs) { const r = await nat("Calendar", "createEvent", e); if (r && r.id) ids.push(r.id); }
+      for (const e of evs) { const r = await nat("Calendar", "createEvent", elegido ? Object.assign({ calendarId: elegido.id }, e) : e); if (r && r.id) ids.push(r.id); }
       save(CALK, { ids, t: Date.now() });
-      msg.innerHTML = `<b>Listo.</b> ${nE} entreno${nE === 1 ? "" : "s"} cada semana (por ${SEM_CAL} semanas) y ${nP} prueba${nP === 1 ? "" : "s"} en tu calendario${plat() === "android" ? " de Google" : ""}.`;
+      msg.innerHTML = `<b>Listo.</b> ${nE} entreno${nE === 1 ? "" : "s"} cada semana (por ${SEM_CAL} semanas) y ${nP} prueba${nP === 1 ? "" : "s"} en <b>${esc(elegido ? nom(elegido) : "tu calendario")}</b>. Si no los ves, elige otro calendario arriba y toca Actualizar.`;
     } catch (e) {
       msg.textContent = e && e.code === "OS-PLUG-CLDR-0020" ? "Sin permiso para el calendario. Actívalo en Ajustes → Apps → Gains & Grades → Permisos." : "No pudimos agregarlos. Inténtalo de nuevo.";
     }
     b.disabled = false; b.textContent = "Actualizar mi calendario";
   }
   $("#cal-go").onclick = sincronizarCalendario;
+  $("#cal-sel").onchange = (e) => { st.calId = e.target.value; keep(); $("#cal-msg").textContent = "Toca Actualizar para mover los eventos a este calendario."; };
 
   // Salud: Apple Salud (iPhone) o Health Connect (Android)
   async function renderSalud() {
@@ -1748,7 +1771,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   $("#bi-ok").onclick = volverEditor; $("#bi-back").onclick = volverEditor;
 
   $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") renderRutinas(); window.scrollTo(0, 0); });
-  $$("[data-goto]").forEach(b => b.onclick = () => go(b.dataset.goto));
+  $$("[data-goto]").forEach(b => b.onclick = () => { if (st.plan) volverA = "semestre"; go(b.dataset.goto); });
   $("#invitar").onclick = async () => { const url = location.href.replace(/empezar\/?.*$/, ""); try { if (navigator.share) await navigator.share({ title: "Gains & Grades", text: "Entrenemos sin descuidar la U:", url }); else { await navigator.clipboard.writeText(url); $("#inv-msg").textContent = "Link copiado. Pégalo en el grupo de tu carrera."; } } catch (e) {} };
   $("#rehacer").onclick = () => go("u");
   $("#logout").onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} ses = null; localStorage.removeItem(SES); go("google"); };
