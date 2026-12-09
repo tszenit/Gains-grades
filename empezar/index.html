@@ -927,6 +927,13 @@ img.am-av{object-fit:cover;padding:0}
           <button class="ghost" type="button" id="mr-new">＋ Nueva rutina</button>
           <button class="btn btn--text" type="button" id="mr-copy" style="height:auto;padding:4px 0;justify-content:flex-start">Copiar la rutina de la app para editarla</button>
         </div>
+        <div class="panel"><h2>Explorar rutinas <span class="chip" id="ex-chip"></span></h2>
+          <p class="tip" style="margin:0">Rutinas que otras personas subieron a su perfil. Cópialas con un toque y ajústalas a tu gusto.</p>
+          <input class="am-sel" id="ex-q" placeholder="Buscar: pierna, fuerza, 3 días…" style="padding:0 14px">
+          <div class="seg" id="ex-ord"><button type="button" data-o="top" aria-pressed="true">Más copiadas</button><button type="button" data-o="nuevas" aria-pressed="false">Nuevas</button></div>
+          <div id="ex-l"></div>
+          <p class="tip" id="ex-msg" role="status" style="margin:0"></p>
+        </div>
         <div class="panel"><h2>Mi semana <span class="chip">Mis rutinas</span></h2><ul class="week" id="mr-sem"></ul><p class="tip">Elige los días dentro de cada rutina.</p></div>
         <div class="panel">
           <h2>Análisis de tu semana <span class="chip" id="an-chip"></span></h2>
@@ -948,6 +955,10 @@ img.am-av{object-fit:cover;padding:0}
         <div class="panel"><h2>Análisis de esta rutina</h2><ul class="ins" id="re-ins"></ul></div>
         <button class="ghost" type="button" id="re-dup">Duplicar rutina</button>
         <button class="ghost" type="button" id="re-share" style="align-self:stretch">Compartir con un amigo</button>
+        <details id="re-pub-d" class="panel" style="padding:14px 16px"><summary id="re-pub-s" style="cursor:pointer">Subir a mi perfil</summary>
+          <div style="display:grid;gap:10px;margin-top:10px"><p class="tip" style="margin:0">Cualquiera la podrá ver en tu perfil y copiarla. Tu rutina sigue siendo tuya: si la cambias, vuelve a subirla.</p>
+          <div class="field" style="margin:0"><label for="re-desc">Descripción (opcional)</label><textarea id="re-desc" rows="2" maxlength="280" placeholder="Ej.: 4 días, foco en espalda y hombros, 60 min"></textarea></div>
+          <button class="btn" type="button" id="re-pub">Subir</button><button class="btn btn--text" type="button" id="re-unpub" hidden>Quitar de mi perfil</button><p class="tip" id="re-pub-msg" role="status" style="margin:0"></p></div></details>
         <button class="btn btn--text" type="button" id="re-del">Eliminar rutina</button>
       </div>
       <div class="view" data-view="biblio">
@@ -1004,6 +1015,7 @@ img.am-av{object-fit:cover;padding:0}
             </details>
           </div>
           <div class="panel" id="am-sol" hidden><h2>Solicitudes</h2><div id="am-sol-l"></div></div>
+          <div class="panel"><h2>Entrenar juntos <span class="chip" id="ej-n"></span></h2><div id="ej-l"></div><button class="ghost" type="button" id="ej-new">＋ Invitar a entrenar</button></div>
           <div class="panel" id="am-rut" hidden><h2>Rutinas que te mandaron</h2><div id="am-rut-l"></div></div>
           <div class="panel">
             <h2>Desafíos <span class="chip" id="am-ds-n"></span></h2>
@@ -1194,6 +1206,7 @@ img.am-av{object-fit:cover;padding:0}
   <div><h2 id="pf-n" style="justify-content:center"></h2><p class="tip" id="pf-u" style="margin:0"></p><span class="dest" id="pf-dest" hidden></span></div>
   <div class="stats3"><div><b id="pf-am">0</b><span>amigos</span></div><div><b id="pf-ga">0</b><span>desafíos ganados</span></div><div><b id="pf-ra">0</b><span>semanas de racha</span></div></div>
   <div class="pf-c" id="pf-c"></div>
+  <div id="pf-rut" style="text-align:left"></div>
   <button class="ghost" type="button" id="pf-x" style="align-self:stretch">Cerrar</button>
 </div></div>
 <div class="dlg" id="sw-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="sw-t">
@@ -1218,6 +1231,15 @@ img.am-av{object-fit:cover;padding:0}
   <button class="btn" type="button" id="ds-ok">Crear desafío</button>
   <button class="ghost" type="button" id="ds-no" style="align-self:stretch">Cancelar</button>
   <p class="err" id="ds-err" role="alert"></p>
+</div></div>
+<div class="dlg" id="ej-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="ej-t">
+  <h2 id="ej-t">Invitar a entrenar</h2>
+  <div id="ej-inv" class="kf" style="display:grid;gap:8px"></div>
+  <div class="field" style="margin:0"><label for="ej-f">Día y hora</label><input id="ej-f" type="datetime-local"></div>
+  <div class="field" style="margin:0"><label for="ej-lug">Dónde</label><input id="ej-lug" maxlength="80" placeholder="Ej.: Smart Fit Los Dominicos"></div>
+  <div class="field" style="margin:0"><label for="ej-nota">Qué van a entrenar (opcional)</label><input id="ej-nota" maxlength="200" placeholder="Ej.: pierna"></div>
+  <button class="btn" type="button" id="ej-ok">Enviar invitación</button><button class="ghost" type="button" id="ej-no" style="align-self:stretch">Cancelar</button>
+  <p class="err" id="ej-err" role="alert"></p>
 </div></div>
 <div class="dlg" id="sh-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="sh-t">
   <h2 id="sh-t">Compartir rutina</h2>
@@ -2427,7 +2449,7 @@ img.am-av{object-fit:cover;padding:0}
       || `<p class="tip" style="margin:0">${amigos.length ? "Arma uno: quién entrena más días, quién levanta más kilos o quién llega más lejos en un ejercicio." : "Cuando tengas amigos, arma desafíos: quién entrena más días, quién levanta más kilos o quién llega más lejos en un ejercicio."}</p>`;
     $("#am-ds-new").hidden = !amigos.length;
     // ranking
-    opcionesRanking(); renderRanking();
+    opcionesRanking(); renderRanking(); try { renderPlanes(); } catch (e) {}
     // amigos
     $("#am-l").innerHTML = amigos.map(o => filaPersona(o, `<button class="mut" data-quitar="${esc(o.codigo)}">Quitar</button><button class="mut" data-bloq="${esc(o.codigo)}" aria-label="Bloquear y reportar a ${esc(o.alias)}">Bloquear</button>`, [o.destacado || "", `${o.nAmigos || 0} ${o.nAmigos === 1 ? "amigo" : "amigos"}`, o.racha ? `🔥 ${o.racha} sem.` : "", o.semana ? `${o.semana} ${o.semana === 1 ? "día" : "días"} esta semana` : ""].filter(Boolean).map(esc).join(" · "))).join("")
       || `<p class="tip" style="margin:0">Todavía no tienes amigos. Comparte tu código o activa «Cerca de ti».</p>`;
@@ -2749,6 +2771,53 @@ img.am-av{object-fit:cover;padding:0}
     if (cambioCtx.tipo === "propia") { const r = st.rutinas.find(x => x.id === cambioCtx.rutina); if (r && r.ejs[cambioCtx.idx]) { r.ejs[cambioCtx.idx].id = nuevo; keep(); } }
     if (cambioCtx.log !== undefined && draft && draft.ejs[cambioCtx.log]) { const d = draft.ejs[cambioCtx.log]; d.id = nuevo; d.n = nx.n; d.sets.forEach(x => { x.kg = ""; x.ok = false; }); save(DRAFT, draft); renderLog(); }
     const enLog = cambioCtx.log !== undefined; $("#sw-dlg").hidden = true; cambioCtx = null; if (!enLog) { try { renderEditor(); } catch (x) {} } });
+  // ---------------------------------------------------------------- rutinas públicas y entrenar juntos
+  const filaRP = (x) => `<div class="am-r">${avatar(x.autor)}<span><b>${esc(x.nombre)}</b><small>${x.autor && x.autor.usuario ? "@" + esc(x.autor.usuario) + " · " : ""}${x.ejercicios} ejercicios${x.musculos ? " · " + esc(x.musculos) : ""}</small>${x.descripcion ? `<small>${esc(x.descripcion)}</small>` : ""}<small>${x.copias} ${x.copias === 1 ? "copia" : "copias"}</small></span><span class="acc"><button class="pri" type="button" data-rpc="${esc(x.id)}">Copiar</button></span></div>`;
+  function agregarRutina(R) { (R.ejPropios || []).forEach(p => { if (p && p.id && !st.ejPropios.some(x => x.id === p.id)) st.ejPropios.push(p); });
+    st.rutinas.push({ id: nid("r"), nombre: String(R.nombre || "Rutina").slice(0, 40), sc: R.sc || escala(), ejs: R.ejs || [] }); keep(); }
+  let exOrd = "top", exT = null;
+  async function explorar() {
+    if (!tokenAm()) { $("#ex-l").innerHTML = `<p class="tip" style="margin:0">Entra con tu cuenta para explorar y subir rutinas.</p>`; return; }
+    try { const j = await api("rut_explorar", { token: tokenAm(), q: $("#ex-q").value.trim(), orden: exOrd }); if (!j || !j.ok) throw 0;
+      st.publicadasSrv = j.mias || []; $("#ex-chip").textContent = j.rutinas.length ? `${j.rutinas.length}` : "";
+      $("#ex-l").innerHTML = j.rutinas.map(filaRP).join("") || `<p class="tip" style="margin:0">Todavía no hay rutinas con eso. ¡Sube la tuya desde el editor!</p>`; } catch (e) { $("#ex-l").innerHTML = `<p class="tip" style="margin:0">Sin conexión.</p>`; }
+  }
+  $("#ex-q").addEventListener("input", () => { clearTimeout(exT); exT = setTimeout(explorar, 400); });
+  $("#ex-ord").onclick = (e) => { const b = e.target.closest("[data-o]"); if (!b) return; exOrd = b.dataset.o; $$("#ex-ord [data-o]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); explorar(); };
+  document.addEventListener("click", async (e) => { const b = e.target.closest("[data-rpc]"); if (!b) return; b.disabled = true;
+    try { const j = await api("rut_copiar", { token: tokenAm(), id: b.dataset.rpc }); if (!j || !j.ok || !j.rutina) throw 0; agregarRutina(j.rutina); b.textContent = "Copiada ✓"; $("#ex-msg").textContent = `«${j.rutina.nombre}» quedó en Mis rutinas.`; renderRutinas(); }
+    catch (x) { b.disabled = false; b.textContent = "Reintentar"; } });
+  // subir la rutina que estás editando
+  function pintarPub() { const r = st.rutinas.find(x => x.id === edId), pid = r && (st.publicadas || {})[r.id];
+    $("#re-pub-s").textContent = pid ? "En tu perfil ✓ (actualizar o quitar)" : "Subir a mi perfil"; $("#re-unpub").hidden = !pid; $("#re-pub").textContent = pid ? "Actualizar" : "Subir"; }
+  $("#re-pub-d").addEventListener("toggle", pintarPub);
+  $("#re-pub").onclick = async () => { const r = st.rutinas.find(x => x.id === edId), msg = $("#re-pub-msg"); if (!r) return;
+    if (!tokenAm()) { msg.textContent = "Entra con tu cuenta para subir rutinas."; return; } if (!r.ejs.length) { msg.textContent = "Agrega ejercicios antes de subirla."; return; }
+    const mus = [...new Set(r.ejs.map(x => { const ex = exDe(x.id); return ex ? musN(LB.principal(ex)) : ""; }).filter(Boolean))].slice(0, 4).join(", ");
+    try { const j = await api("rut_publicar", { token: tokenAm(), id: (st.publicadas || {})[r.id] || "", descripcion: $("#re-desc").value.trim(), musculos: mus,
+        rutina: { nombre: r.nombre, sc: r.sc, ejs: r.ejs, ejPropios: st.ejPropios.filter(p => r.ejs.some(x => x.id === p.id)) } });
+      if (!j || !j.ok) throw new Error(j && j.error); st.publicadas = Object.assign({}, st.publicadas, { [r.id]: j.id }); keep(); msg.textContent = "Listo: está en tu perfil."; pintarPub(); }
+    catch (x) { msg.textContent = x.message === "grande" ? "La rutina es demasiado grande." : "No se pudo subir."; } };
+  $("#re-unpub").onclick = async () => { const r = st.rutinas.find(x => x.id === edId), pid = r && (st.publicadas || {})[r.id]; if (!pid) return;
+    try { await api("rut_despublicar", { token: tokenAm(), id: pid }); delete st.publicadas[r.id]; keep(); $("#re-pub-msg").textContent = "La quitaste de tu perfil."; pintarPub(); } catch (x) { $("#re-pub-msg").textContent = "No se pudo."; } };
+  // entrenar juntos
+  function renderPlanes() {
+    const L = (am && am.planes) || [], hoy = new Date();
+    $("#ej-n").textContent = L.length ? `${L.length}` : ""; $("#ej-new").hidden = !((am && am.amigos) || []).length;
+    const cuando = (f) => { const d = new Date(f); return isNaN(d) ? f : d.toLocaleString("es-CL", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
+    $("#ej-l").innerHTML = L.map(x => `<div class="rv"><b>${esc(cuando(x.fecha))}${x.lugar ? " · " + esc(x.lugar) : ""}</b><small>${x.nota ? esc(x.nota) + " · " : ""}${x.soyCreador ? "Tú invitaste" : "Invita " + esc(x.creador)}</small>
+      <small>${x.gente.map(g => `${esc(g.alias)} ${g.va === true ? "✅" : g.va === false ? "❌" : "⏳"}`).join(" · ")}</small>
+      <div class="acts">${x.soyCreador ? `<button type="button" data-ejc="${esc(x.id)}">Cancelar</button>` : `<button type="button" data-ejr="${esc(x.id)}" data-si="1">${x.miRespuesta === true ? "Voy ✅" : "Voy"}</button><button type="button" data-ejr="${esc(x.id)}" data-si="0">${x.miRespuesta === false ? "No puedo ❌" : "No puedo"}</button>`}</div></div>`).join("")
+      || `<p class="tip" style="margin:0">Invita a tus amigos a entrenar: día, hora y lugar. Ellos responden si van.</p>`;
+  }
+  $("#ej-new").onclick = () => { $("#ej-inv").innerHTML = ((am && am.amigos) || []).map(o => `<label class="chk"><input type="checkbox" value="${esc(o.codigo)}">${esc(o.alias)}${o.usuario ? " @" + esc(o.usuario) : ""}</label>`).join("");
+    const d = new Date(Date.now() + 864e5); d.setHours(18, 0, 0, 0); $("#ej-f").value = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); $("#ej-lug").value = st.gimnasio || ""; $("#ej-err").textContent = ""; $("#ej-dlg").hidden = false; };
+  $("#ej-no").onclick = () => { $("#ej-dlg").hidden = true; };
+  $("#ej-ok").onclick = async () => { const inv = $$("#ej-inv input:checked").map(i => i.value); if (!inv.length) { $("#ej-err").textContent = "Elige al menos un amigo."; return; }
+    if (!$("#ej-f").value) { $("#ej-err").textContent = "Elige día y hora."; return; }
+    try { await amApi("plan_crear", { invitados: inv, fecha: $("#ej-f").value.slice(0, 16), lugar: $("#ej-lug").value.trim(), nota: $("#ej-nota").value.trim() }); $("#ej-dlg").hidden = true; renderAmigos(); } catch (x) { $("#ej-err").textContent = amErr(x); } };
+  $("#ej-l").onclick = async (e) => { const b = e.target.closest("[data-ejr],[data-ejc]"); if (!b) return; b.disabled = true;
+    try { if (b.dataset.ejc) await amApi("plan_cancelar", { id: b.dataset.ejc }); else await amApi("plan_responder", { id: b.dataset.ejr, si: b.dataset.si === "1" }); renderAmigos(); } catch (x) { b.disabled = false; } };
   // ---------------------------------------------------------------- perfil público: usuario, foto, destacado
   const avatar = (o, cls) => o && o.foto ? `<img class="${cls || "am-av"}" src="${esc(o.foto)}" alt="">` : `<span class="${cls || "am-av"}">${ini(o && o.alias)}</span>`;
   const US_ERR = { usuario_formato: "Usa entre 3 y 20 letras, números, punto o guion bajo (sin empezar ni terminar con punto).", usuario_reservado: "Ese nombre está reservado. Prueba otro.", usuario_ocupado: "Ese nombre ya existe. Prueba otro:", foto: "La foto no se pudo guardar. Prueba con otra." };
@@ -2813,6 +2882,7 @@ img.am-av{object-fit:cover;padding:0}
       $("#pf-dest").hidden = !o.destacado; $("#pf-dest").textContent = o.destacado || "";
       $("#pf-am").textContent = o.nAmigos; $("#pf-ga").textContent = o.ganados; $("#pf-ra").textContent = o.racha;
       $("#pf-c").innerHTML = (o.whatsapp ? `<a href="https://wa.me/${esc(o.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : "") + (o.instagram ? `<a href="https://instagram.com/${esc(o.instagram)}" target="_blank" rel="noopener">Instagram</a>` : "") + (!o.esAmigo ? `<p class="tip" style="margin:0">Su WhatsApp e Instagram se ven cuando son amigos.</p>` : "");
+      $("#pf-rut").innerHTML = (o.rutinas || []).length ? `<p class="label" style="margin:6px 0">Sus rutinas</p>` + o.rutinas.map(filaRP).join("") : "";
       $("#pf-dlg").hidden = false; } catch (x) { $("#am-msg").textContent = "No se pudo abrir ese perfil."; }
   }
   document.addEventListener("click", (e) => { const t = e.target.closest("[data-pf]"); if (t && tokenAm()) verPerfil(t.dataset.pf); });
@@ -3192,7 +3262,7 @@ img.am-av{object-fit:cover;padding:0}
   const volverEditor = () => { verVista("rutina"); renderEditor(); };
   $("#bi-ok").onclick = volverEditor; $("#bi-back").onclick = volverEditor;
 
-  $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") renderRutinas(); if (b.dataset.tab === "amigos") { abrirAmigos(); cargarPro(); } if (b.dataset.tab === "perfil") cargarPro(); window.scrollTo(0, 0); });
+  $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") { renderRutinas(); explorar(); } if (b.dataset.tab === "amigos") { abrirAmigos(); cargarPro(); } if (b.dataset.tab === "perfil") cargarPro(); window.scrollTo(0, 0); });
   $$("[data-goto]").forEach(b => b.onclick = () => { if (st.plan) volverA = "semestre"; go(b.dataset.goto); });
   $("#rehacer").onclick = () => { volverA = null; go("u"); };
   $("#logout").onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} const m = load(SYNC); if (m && m.token) api("salir", { token: m.token }).catch(() => {}); localStorage.removeItem(SYNC); ses = null; localStorage.removeItem(SES); localStorage.removeItem("gg_amigos_v1"); respaldar(true); go("google"); };
