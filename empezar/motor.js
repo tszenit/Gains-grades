@@ -18,6 +18,12 @@
   - Descanso de 2-3 min en básicos (Schoenfeld y cols., 2016).
   - Semana de pruebas: se mantiene la carga y se baja el volumen; un tercio del volumen
     basta para mantener lo ganado durante semanas (Bickel y cols., 2011).
+  - Fase (definición, mantenimiento o volumen): en déficit la recuperación baja y un déficit de
+    ~500 kcal/día ya frena la ganancia de masa magra, aunque no la de fuerza (Murphy y Koehler, 2022).
+    Por eso en definición el máximo recuperable (MRV) baja ~15% y el volumen sube menos dentro del bloque,
+    pero no se recorta bajo lo habitual: más series (~10+/músculo) ayudan a conservar músculo en déficit
+    (Roth y cols., 2022) y la carga se mantiene (Helms y cols., 2014). En volumen (superávit) se recupera
+    mejor y el volumen puede llegar un ~10% más arriba dentro del MAV.
   - Salud: 2+ días de fuerza para todos los grupos y 150-300 min de actividad aeróbica
     moderada a la semana (OMS, 2020).
 */
@@ -39,6 +45,12 @@
     gemelos:    { n: "Gemelos y sóleo", mv: 3, mev: [8, 12], mav: [12, 16], mrv: 20, frq: [2, 4], reps: [8, 20], rir: [0, 2], g: 0 },
     core:       { n: "Core", mv: 0, mev: [1, 15], mav: [16, 20], mrv: 25, frq: [2, 6], reps: [8, 20], rir: [0, 2], g: 0 }
   };
+  // hitos ajustados a la fase: { mv, mev, mav, mrv } con el MRV y el techo del MAV según la recuperación
+  const FASE = { definicion: { mrv: .85, rampa: .5, extra: 1 }, mantenimiento: { mrv: 1, rampa: 1, extra: 1 }, volumen: { mrv: 1, rampa: 1, extra: 1.1 } };
+  function hitos(k, fase) {
+    const L = M[k], f = FASE[fase] || FASE.mantenimiento, mrv = Math.round(L.mrv * f.mrv * 2) / 2;
+    return { n: L.n, g: L.g, mv: L.mv, mev: L.mev, mav: [L.mav[0], Math.min(L.mav[1], Math.max(L.mav[0], mrv - 2))], mrv };
+  }
   const ORDEN = ["cuadriceps", "isquios", "pecho", "espalda", "gluteos", "deltoides", "triceps", "biceps", "trapecio", "gemelos", "core"];
 
   // ------------------------------------------------------------------ equipamiento
@@ -208,6 +220,11 @@
       if ((p.prioridad || []).includes(k)) { s = Math.min(s + 2, L.mrv - 3); e = Math.min(e + 3, L.mrv - 2); }
       else if ((p.prioridad || []).length && !L.g && nivel !== "casual") { e = Math.min(e, Math.max(s, L.mav[0])); }
       if (p.objetivo === "definir") e = Math.min(e, L.mev[1] + 2);           // mantener músculo en déficit
+      // fase: en déficit sube menos dentro del bloque y nunca pasa el MRV reducido; en superávit puede subir un poco más
+      const F = FASE[p.fase] || FASE.mantenimiento, H = hitos(k, p.fase);
+      if (nivel !== "casual") e = s + (e - s) * F.rampa;
+      if (F.extra > 1 && nivel !== "casual" && exp >= 1) e = Math.min(e * F.extra, H.mav[1]);
+      s = Math.min(s, H.mrv - 3); e = Math.min(e, H.mrv - 2);
       if (p.objetivo === "atletico") { s *= .9; e *= .9; }                    // deja espacio a potencia y condición
       if (p.objetivo === "salud") { s = Math.min(s, L.mev[0]); e = Math.min(e, L.mev[1]); }
       out[k] = { s: Math.round(s * 2) / 2, e: Math.round(Math.max(s, e) * 2) / 2 };
@@ -265,7 +282,8 @@
     const exp = Number(p.exp || 0), mol = p.molestias || [], nivel = p.nivel || "constante";
     const maxLv = exp === 0 ? 1 : exp === 1 ? 2 : 3;
     const solo = sesion.hint && sesion.hint[musc];
-    const cands = E.filter(e => e.m[musc] === 1 && disponible(e, eq) && !e.ev.some(x => mol.includes(x)) && !usadosSesion.has(e.id) && (!solo || solo.includes(e.p)));
+    const fuera = p.excluir || [], pref = p.preferir || [];
+    let cands = E.filter(e => e.m[musc] === 1 && disponible(e, eq) && !e.ev.some(x => mol.includes(x)) && !usadosSesion.has(e.id) && !fuera.includes(e.id) && (!solo || solo.includes(e.p) || pref.includes(e.id)));
     if (!cands.length) return null;
     const score = (e) => {
       let s = 0;
@@ -282,6 +300,7 @@
       if (e.eq.every(a => a.includes("bandas"))) s -= .5;            // las bandas cargan poco en el estiramiento
       if (e.fuerza && p.objetivo !== "fuerza") s -= 3;
       if (e.id === "domb" && exp >= 2) s -= 3;                         // asistidas: solo para quien aún no hace dominadas
+      if (pref.includes(e.id)) s += usadosSemana.has(e.id) ? 1 : 12;                                 // reemplazo que eligió el usuario
       s += ((sesion.i * 7 + e.id.length) % 5) * 0.01;               // desempate estable
       return s;
     };
@@ -417,6 +436,10 @@
     ["Gemelos: elevación de pie mejor que sentado", "Kinoshita y cols., 2023 · Frontiers in Physiology"],
     ["Entrenar cada músculo 2 veces por semana o más", "Schoenfeld, Ogborn y Krieger, 2016 · Sports Medicine"],
     ["Descansos más largos en ejercicios básicos", "Schoenfeld y cols., 2016 · J Strength Cond Res"],
+    ["En déficit: la masa magra crece menos (se frena con ~500 kcal/día de déficit); la fuerza no", "Murphy y Koehler, 2022 · Scand J Med Sci Sports"],
+    ["En déficit: más series por músculo ayudan a conservar masa magra", "Roth y cols., 2022 · Eur J Appl Physiol"],
+    ["Bajar 0,5-1% del peso por semana y mantener la carga en definición", "Helms y cols., 2014 · J Int Soc Sports Nutr"],
+    ["Subir 0,25-0,5% del peso por semana en volumen", "Iraki y cols., 2019 · Sports"],
     ["Mantener lo ganado con mucho menos volumen", "Bickel, Cross y Bamman, 2011 · Med Sci Sports Exerc"],
     ["Superseries para ahorrar tiempo", "Iversen y cols., 2021 · Sports Medicine"],
     ["Actividad física para la salud: 150-300 min y 2 días de fuerza", "OMS, 2020"]
@@ -433,5 +456,5 @@
   }
   const e1rm = (kg, reps, rir) => kg > 0 ? kg * (1 + ((reps || 0) + (rir || 0)) / 30) : 0;
 
-  window.GGMotor = { M, ORDEN, EQUIPOS, PRESETS, E, BY, generar, semanaDe, REFS, tipoRIR, incremento, e1rm };
+  window.GGMotor = { hitos, FASE, M, ORDEN, EQUIPOS, PRESETS, E, BY, generar, semanaDe, REFS, tipoRIR, incremento, e1rm };
 })();

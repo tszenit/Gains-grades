@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import Capacitor
 import HealthKit
 import WidgetKit
@@ -29,7 +30,8 @@ public class GGNativoPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "insets", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "respaldoGuardar", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "respaldoLeer", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "ubicacion", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "ubicacion", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "abrirAjustesSalud", returnType: CAPPluginReturnPromise)
     ]
 
     private let store = HKHealthStore()
@@ -122,6 +124,19 @@ extension GGNativoPlugin: CLLocationManagerDelegate {
             if let s = v as? String { out[String(k.dropFirst(3))] = s }
         }
         call.resolve(["datos": out])
+    }
+
+    /// Si la persona tocó "No permitir", iOS no vuelve a preguntar: se abre la app Salud (o Ajustes) para activarlo.
+    @objc func abrirAjustesSalud(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let ajustes = URL(string: UIApplication.openSettingsURLString)!
+            if let salud = URL(string: "x-apple-health://") {
+                UIApplication.shared.open(salud, options: [:]) { ok in
+                    if !ok { UIApplication.shared.open(ajustes) }
+                    call.resolve(["abierto": true])
+                }
+            } else { UIApplication.shared.open(ajustes); call.resolve(["abierto": true]) }
+        }
     }
 
     /// Ubicación aproximada (precisión de ~1 km), solo cuando la persona activa "Visible cerca".

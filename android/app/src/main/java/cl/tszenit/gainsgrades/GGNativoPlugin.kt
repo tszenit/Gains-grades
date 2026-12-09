@@ -144,6 +144,19 @@ class GGNativoPlugin : Plugin() {
     private fun instalado(pm: PackageManager, paquete: String): Boolean =
         try { pm.getPackageInfo(paquete, 0); true } catch (e: PackageManager.NameNotFoundException) { false }
 
+    /** Si se rechazó el permiso, Android no vuelve a preguntar: abre los permisos de Health Connect de esta app. */
+    @PluginMethod
+    fun abrirAjustesSalud(call: PluginCall) {
+        val intentos = mutableListOf<Intent>()
+        if (Build.VERSION.SDK_INT >= 34) intentos.add(Intent("android.health.connect.action.MANAGE_HEALTH_PERMISSIONS").putExtra(Intent.EXTRA_PACKAGE_NAME, context.packageName))
+        intentos.add(Intent(HealthConnectClient.ACTION_HEALTH_CONNECT_SETTINGS))
+        intentos.add(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + context.packageName)))
+        for (i in intentos) {
+            try { context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); call.resolve(JSObject().put("abierto", true)); return } catch (e: Exception) { }
+        }
+        call.reject("No se pudo abrir", "error")
+    }
+
     /** Bordes del sistema que tapan el WebView (barra de estado, cámara, barra de gestos), en px de CSS. */
     @PluginMethod
     fun insets(call: PluginCall) {
