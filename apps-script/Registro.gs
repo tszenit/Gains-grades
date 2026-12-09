@@ -24,7 +24,7 @@ const COLS = ["Fecha", "Correo", "Nombre", "Objetivo", "Universidad", "Carrera",
 const HOJA_SOL = "Solicitudes kine";
 const COLS_SOL = ["ID", "Fecha", "Nombre", "Teléfono", "Correo", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Instagram", "Mensaje", "Estado", "Especialidades"];
 const HOJA_KINE = "Kinesiólogos";
-const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado", "Certificado vence", "Especialidades"];
+const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado", "Certificado vence", "Especialidades", "Correo", "Clave portal (hash)", "Mercado Pago", "Estado pago"];
 const HOJA_SES = "Sesiones";
 const COLS_SES = ["Token (hash)", "Correo", "Nombre", "Creada", "Último uso", "Dispositivo"];
 const HOJA_CTA = "Cuentas";
@@ -46,11 +46,22 @@ const HOJA_AMI = "Amistades";
 const COLS_AMI = ["De", "Para", "Estado", "Creada", "Actualizada"];
 const HOJA_DES = "Desafíos";
 const COLS_DES = ["ID", "Creador", "Tipo", "Ejercicio", "Nombre ejercicio", "Título", "Inicio", "Fin", "Participantes", "Creado"];
+const HOJA_PRO = "Pro";
+const COLS_PRO = ["Correo", "Pro hasta", "Origen", "Créditos revisión", "Revisión del mes usada", "Actualizado"];
+const HOJA_RV = "Revisiones";
+const COLS_RV = ["ID", "Fecha", "Correo", "Alias", "Kine ID", "Kine", "Ejercicio", "Nota", "Estado", "Respuesta", "Revisada", "Confirmación", "Mes de pago", "Pagada"];
+const HOJA_DP = "Desafíos premio";
+const COLS_DP = ["ID", "Título", "Tipo", "Ejercicio (id)", "Ejercicio", "Inicio", "Fin", "Ámbito", "Ámbito valor", "Premio", "Auspiciador", "Bases", "Activo", "Creado"];
+const HOJA_IP = "Inscritos premio";
+const COLS_IP = ["Desafío", "Correo", "Fecha"];
+// precios en pesos chilenos; se pueden cambiar con propiedades del script del mismo nombre
+const PRECIO = (k, def) => Number(PropertiesService.getScriptProperties().getProperty(k)) || def;
+const precios = () => ({ proMes: PRECIO("PRO_MES", 3990), proAnio: PRECIO("PRO_ANIO", 29990), revision: PRECIO("REV_PRECIO", 4990), pagoKine: PRECIO("REV_PAGO_KINE", 2500), kineMes: PRECIO("KINE_MES", 9990) });
 const HOJA_REP = "Reportes amigos";
 const COLS_REP = ["Fecha", "Reporta", "Reportado", "Alias reportado", "Código reportado"];
 const HOJA_RC = "Rutinas compartidas";
 const COLS_RC = ["ID", "De", "Para", "Nombre", "Rutina (JSON)", "Enviada", "Estado"];
-const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado", "certVence", "especialidades"];
+const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado", "certVence", "especialidades", "correo", "claveHash", "mpId", "mpEstado"];
 
 function doPost(e) {
   try {
@@ -74,6 +85,8 @@ function doPost(e) {
     if (body.tipo === "kine_contacto") return kineContacto(body);
     if (body.tipo === "kine_recomendar") return kineRecomendar(body);
     if (body.tipo === "kine_mias") return kineMias(body);
+    if (["pro_estado", "rev_crear", "rev_confirmar", "premio_unirse"].indexOf(body.tipo) >= 0) return proApi(body);
+    if (body.tipo === "kine_portal") return kinePortal(body);
     if (["amigos", "amigo_agregar", "amigo_responder", "amigo_quitar", "cerca", "desafio_crear", "desafio_salir", "rutina_enviar", "rutina_abrir"].indexOf(body.tipo) >= 0) return amigosApi(body);
     return json({ ok: false, error: "tipo" });
   } catch (err) {
@@ -86,7 +99,8 @@ function doGet(e) {
   const tipo = e && e.parameter && e.parameter.tipo;
   if (tipo === "kines") {
     const est = statsKines();
-    const lista = leerKines().filter(k => k.activo === true || k.activo === "TRUE" || k.activo === "Sí")
+    const gracia = Utilities.formatDate(new Date(Date.now() - 3 * 864e5), "America/Santiago", "yyyy-MM-dd");
+    const lista = leerKines().filter(k => (k.activo === true || k.activo === "TRUE" || k.activo === "Sí") && (!k.vence || String(k.vence) >= gracia))
       .map(k => Object.assign({}, est[k.id] || statVacia(), { id: k.id, nombre: k.nombre, telefono: soloNumeros(k.telefono), titulo: k.titulo, univ: k.univ, comunas: k.comunas,
         servicios: k.servicios, especialidades: k.especialidades || "", bio: k.bio, precio: k.precio, estudiante: esEstudiante(k),
         // estudiantes: la verificación vale mientras el certificado de alumno regular esté vigente
@@ -318,6 +332,8 @@ function borrarCuenta(body) {
     borrarFilas(HOJA_REC, COLS_REC, 3, u.email);
     borrarFilas(HOJA_CON, COLS_CON, 2, u.email);
     borrarFilas(HOJA_AP, COLS_AP, 1, u.email);
+    borrarFilas(HOJA_PRO, COLS_PRO, 1, u.email); borrarFilas(HOJA_IP, COLS_IP, 2, u.email);
+    { const hv = obtenerHoja(HOJA_RV, COLS_RV), n = hv.getLastRow() - 1; if (n > 0) hv.getRange(2, 3, n, 1).getValues().forEach((v, i) => { if (String(v[0]).toLowerCase() === u.email) hv.getRange(i + 2, 3, 1, 2).setValues([["cuenta eliminada", "—"]]); }); } // se guardan para pagar al kine
     borrarFilas(HOJA_AMI, COLS_AMI, 1, u.email); borrarFilas(HOJA_AMI, COLS_AMI, 2, u.email);
     borrarFilas(HOJA_RC, COLS_RC, 2, u.email); borrarFilas(HOJA_RC, COLS_RC, 3, u.email);
     cerrarSesiones(u.email, null);
@@ -435,17 +451,25 @@ function admin(body) {
     const sol = leerTabla(HOJA_SOL, COLS_SOL).map(r => ({ id: r[0], fecha: r[1], nombre: r[2], telefono: r[3], correo: r[4], titulo: r[5], univ: r[6], registro: r[7], comunas: r[8], servicios: r[9], instagram: r[10], mensaje: r[11], estado: r[12], especialidades: r[13] || "" }));
     const usuarios = Math.max(Math.max(0, obtenerHoja(HOJA, COLS).getLastRow() - 1), Math.max(0, obtenerHoja(HOJA_CTA, COLS_CTA).getLastRow() - 1));
     const est = statsKines(true);
-    const kines = leerKines().map(k => Object.assign(k, est[k.id] || statVacia()));
+    const kines = leerKines().map(k => { const o = Object.assign(k, est[k.id] || statVacia()); o.tienePortal = !!o.claveHash; delete o.claveHash; return o; });
     const rec = leerTabla(HOJA_REC, COLS_REC).map(r => ({ id: r[0], kine: String(r[1]), correo: r[2], recomienda: r[3] === true || r[3] === "TRUE", elogios: r[4], comentario: r[5], fecha: r[7] || r[6], oculta: r[8] === true || r[8] === "TRUE" })).reverse().slice(0, 300);
-    return json({ ok: true, solicitudes: sol.reverse(), kines, usuarios, videos: leerVideos(), recomendaciones: rec });
+    const fch = (v) => v instanceof Date ? Utilities.formatDate(v, "America/Santiago", "yyyy-MM-dd") : String(v || "");
+    const pro = leerTabla(HOJA_PRO, COLS_PRO).map(r => ({ correo: r[0], hasta: fch(r[1]), origen: r[2], creditos: Number(r[3]) || 0 }));
+    const revisiones = leerTabla(HOJA_RV, COLS_RV).map(r => ({ id: r[0], fecha: fch(r[1]), correo: r[2], alias: r[3], kine: String(r[4]), kineN: r[5], ejercicio: r[6], estado: r[8], respuesta: r[9], revisada: fch(r[10]), confirmacion: r[11], mes: r[12], pagada: r[13] === true || r[13] === "TRUE" })).reverse().slice(0, 400);
+    const premios = leerTabla(HOJA_DP, COLS_DP).map(r => ({ id: r[0], titulo: r[1], tipo: r[2], ej: r[3], ejN: r[4], inicio: fch(r[5]), fin: fch(r[6]), ambito: r[7], ambitoV: r[8], premio: r[9], auspiciador: r[10], bases: r[11], activo: r[12] === true || r[12] === "TRUE",
+      inscritos: leerTabla(HOJA_IP, COLS_IP).filter(x => String(x[0]) === String(r[0])).length }));
+    return json({ ok: true, solicitudes: sol.reverse(), kines, usuarios, videos: leerVideos(), recomendaciones: rec, pro, revisiones, premios, precios: precios(), mp: !!PropertiesService.getScriptProperties().getProperty("MP_ACCESS_TOKEN") });
   }
   if (a === "guardar_kine") {
     const k = body.kine || {}, h = obtenerHoja(HOJA_KINE, COLS_KINE);
     h.getRange(1, 1, 1, COLS_KINE.length).setValues([COLS_KINE]); // agrega columnas nuevas en hojas antiguas
     if (!k.id) { k.id = "k" + Date.now().toString(36); k.creado = new Date(); }
-    const fila = CAMPOS_KINE.map(c => c === "telefono" ? soloNumeros(k[c]) : c === "activo" || c === "verificado" ? !!k[c] : k[c] === undefined ? "" : k[c]);
     const ids = h.getLastRow() > 1 ? h.getRange(2, 1, h.getLastRow() - 1, 1).getValues().map(r => String(r[0])) : [];
-    const i = ids.indexOf(String(k.id));
+    const i = ids.indexOf(String(k.id)), antes = i >= 0 ? h.getRange(i + 2, 1, 1, COLS_KINE.length).getValues()[0] : [];
+    ["claveHash", "mpId", "mpEstado"].forEach(c => { const j = CAMPOS_KINE.indexOf(c); k[c] = antes[j] || ""; });
+    if (k.correo === undefined) k.correo = antes[CAMPOS_KINE.indexOf("correo")] || "";
+    if (k.clavePortal) { if (String(k.clavePortal).length < 6) return json({ ok: false, error: "clave_corta" }); k.claveHash = guardarClave(String(k.clavePortal)); }
+    const fila = CAMPOS_KINE.map(c => c === "telefono" ? soloNumeros(k[c]) : c === "activo" || c === "verificado" ? !!k[c] : k[c] === undefined ? "" : k[c]);
     if (i >= 0) { fila[14] = h.getRange(i + 2, 15).getValue() || new Date(); h.getRange(i + 2, 1, 1, fila.length).setValues([fila]); }
     else h.appendRow(fila);
     if (body.solicitud) marcar(body.solicitud, "Registrado");
@@ -456,6 +480,27 @@ function admin(body) {
     const i = ids.indexOf(String(body.id)); if (i >= 0) h.deleteRow(i + 2);
     return json({ ok: true });
   }
+  if (a === "dar_pro") {
+    const correo = normCorreo(body.correo); if (!/@/.test(correo)) return json({ ok: false, error: "correo" });
+    const p = proDe(correo), base = p.hasta && p.hasta > hoyTxt() ? new Date(p.hasta + "T12:00:00") : new Date();
+    const hasta = Number(body.dias) > 0 ? Utilities.formatDate(new Date(base.getTime() + Number(body.dias) * 864e5), "America/Santiago", "yyyy-MM-dd") : p.hasta;
+    guardarPro(correo, { hasta, origen: body.dias ? "manual" : p.origen, creditos: p.creditos + (Number(body.creditos) || 0) });
+    return json({ ok: true });
+  }
+  if (a === "quitar_pro") { guardarPro(normCorreo(body.correo), { hasta: "", origen: "quitado" }); return json({ ok: true }); }
+  if (a === "pagar_mes") {
+    const h = obtenerHoja(HOJA_RV, COLS_RV), R = leerTabla(HOJA_RV, COLS_RV);
+    R.forEach((r, i) => { if (String(r[4]) === String(body.kine) && r[12] === body.mes && r[8] === "revisada" && r[11] !== "reclamo") h.getRange(i + 2, 14).setValue(true); });
+    return json({ ok: true });
+  }
+  if (a === "premio_guardar") {
+    const d = body.premio || {}, h = obtenerHoja(HOJA_DP, COLS_DP), R = leerTabla(HOJA_DP, COLS_DP), id = d.id || "p" + Date.now().toString(36);
+    const fila = [id, corto(d.titulo, 80), ["dias", "kg", "pr"].indexOf(d.tipo) >= 0 ? d.tipo : "dias", corto(d.ej, 60), corto(d.ejN, 80), corto(d.inicio, 10), corto(d.fin, 10), ["todos", "uni", "gym"].indexOf(d.ambito) >= 0 ? d.ambito : "todos", corto(d.ambitoV, 80), corto(d.premio, 200), corto(d.auspiciador, 80), corto(d.bases, 3000), d.activo !== false, new Date()];
+    const i = R.findIndex(r => String(r[0]) === String(id)); if (i >= 0) h.getRange(i + 2, 1, 1, fila.length).setValues([fila]); else h.appendRow(fila);
+    return json({ ok: true, id });
+  }
+  if (a === "premio_borrar") { const h = obtenerHoja(HOJA_DP, COLS_DP), R = leerTabla(HOJA_DP, COLS_DP), i = R.findIndex(r => String(r[0]) === String(body.id)); if (i >= 0) h.deleteRow(i + 2); return json({ ok: true }); }
+  if (a === "revisar_pagos") return json({ ok: true, revisados: revisarSuscripciones() });
   if (a === "ocultar_rec") {
     const h = obtenerHoja(HOJA_REC, COLS_REC), n = h.getLastRow() - 1, ids = n > 0 ? h.getRange(2, 1, n, 1).getValues().map(r => String(r[0])) : [];
     const i = ids.indexOf(String(body.id)); if (i >= 0) h.getRange(i + 2, 9).setValue(!!body.oculta);
@@ -525,6 +570,129 @@ function statsKines(admin) {
     out[id] = { rec: s.rec, elogios: Object.keys(s.el).sort((a, b) => s.el[b] - s.el[a]).slice(0, 3).map(t => ({ t, n: s.el[t] })), consultas: s.consultas };
     if (admin) out[id].no = s.no; });
   return out;
+}
+
+// ---------------------------------------------------------------- Pro (usuarios)
+// El cobro a usuarios va por App Store / Google Play (obligatorio para funciones digitales); mientras no estén
+// conectadas, Pro y créditos se dan desde el panel. Pro incluye 1 revisión de técnica al mes.
+function proDe(correo) {
+  const R = leerTabla(HOJA_PRO, COLS_PRO), i = R.findIndex(r => String(r[0]).toLowerCase() === correo), r = i >= 0 ? R[i] : [];
+  const fch = (v) => v instanceof Date ? Utilities.formatDate(v, "America/Santiago", "yyyy-MM-dd") : String(v || "");
+  return { fila: i >= 0 ? i + 2 : 0, hasta: fch(r[1]), origen: r[2] || "", creditos: Number(r[3]) || 0, mesUsado: String(r[4] || "") };
+}
+function guardarPro(correo, cambios) {
+  const h = obtenerHoja(HOJA_PRO, COLS_PRO), p = Object.assign(proDe(correo), cambios);
+  const fila = [correo, p.hasta, p.origen, p.creditos, p.mesUsado, new Date()];
+  if (p.fila) h.getRange(p.fila, 1, 1, fila.length).setValues([fila]); else h.appendRow(fila);
+}
+const esPro = (p) => !!p.hasta && p.hasta >= hoyTxt();
+const mesTxt = () => hoyTxt().slice(0, 7);
+function proApi(body) {
+  const u = usuarioDe(body.token); if (!u) return json({ ok: false, error: "sesion" });
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const t = body.tipo; let p = proDe(u.email);
+    const disponibles = (p) => p.creditos + (esPro(p) && p.mesUsado !== mesTxt() ? 1 : 0);
+    if (t === "rev_crear") {
+      const k = leerKines().find(x => String(x.id) === String(body.kine) && (x.activo === true || x.activo === "TRUE"));
+      if (!k) return json({ ok: false, error: "kine" });
+      if (disponibles(p) < 1) return json({ ok: false, error: "sin_creditos" });
+      if (esPro(p) && p.mesUsado !== mesTxt()) guardarPro(u.email, { mesUsado: mesTxt() }); else guardarPro(u.email, { creditos: p.creditos - 1 });
+      const id = "R" + Utilities.formatDate(new Date(), "America/Santiago", "MMdd") + aleatorio(2).toUpperCase();
+      const perf = leerPerfiles(obtenerHoja(HOJA_AP, COLS_AP)).find(x => x.correo === u.email);
+      obtenerHoja(HOJA_RV, COLS_RV).appendRow([id, new Date(), u.email, (perf && perf.alias) || String(u.nombre || "").split(" ")[0], k.id, k.nombre, corto(body.ejercicio, 80), corto(body.nota, 400), "pendiente", "", "", "", "", false]);
+      p = proDe(u.email);
+    }
+    if (t === "rev_confirmar") {
+      const h = obtenerHoja(HOJA_RV, COLS_RV), R = leerTabla(HOJA_RV, COLS_RV), i = R.findIndex(r => String(r[0]) === String(body.id) && String(r[2]).toLowerCase() === u.email);
+      if (i >= 0) h.getRange(i + 2, 12).setValue(body.ok ? "recibida" : "reclamo");
+    }
+    let resumen = null;
+    if (t === "premio_unirse") {
+      if (!esPro(p)) return json({ ok: false, error: "no_pro" });
+      const d = leerTabla(HOJA_DP, COLS_DP).find(r => String(r[0]) === String(body.id)); if (!d) return json({ ok: false, error: "premio" });
+      const perf = leerPerfiles(obtenerHoja(HOJA_AP, COLS_AP)).find(x => x.correo === u.email);
+      if (d[7] === "uni" && norm(perf && perf.uni) !== norm(d[8])) return json({ ok: false, error: "ambito_uni" });
+      if (d[7] === "gym" && norm(perf && perf.gimnasio) !== norm(d[8])) return json({ ok: false, error: "ambito_gym" });
+      if (!leerTabla(HOJA_IP, COLS_IP).some(r => String(r[0]) === String(body.id) && String(r[1]).toLowerCase() === u.email)) obtenerHoja(HOJA_IP, COLS_IP).appendRow([body.id, u.email, new Date()]);
+    }
+    const fch = (v) => v instanceof Date ? Utilities.formatDate(v, "America/Santiago", "yyyy-MM-dd") : String(v || "");
+    const kn = {}; leerKines().forEach(k => kn[String(k.id)] = soloNumeros(k.telefono));
+    const revisiones = leerTabla(HOJA_RV, COLS_RV).filter(r => String(r[2]).toLowerCase() === u.email).map(r => ({ id: r[0], fecha: fch(r[1]), kine: r[5], telefono: kn[String(r[4])] || "", ejercicio: r[6], estado: r[8], respuesta: r[9], confirmacion: r[11] })).reverse().slice(0, 20);
+    const P = leerPerfiles(obtenerHoja(HOJA_AP, COLS_AP)), porCorreo = (e) => P.find(x => x.correo === e), IP = leerTabla(HOJA_IP, COLS_IP), hace14 = Utilities.formatDate(new Date(Date.now() - 14 * 864e5), "America/Santiago", "yyyy-MM-dd");
+    const premios = leerTabla(HOJA_DP, COLS_DP).filter(r => (r[12] === true || r[12] === "TRUE") && fch(r[6]) >= hace14).map(r => {
+      const ini = fch(r[5]), fin = fch(r[6]), ins = IP.filter(x => String(x[0]) === String(r[0])).map(x => String(x[1]).toLowerCase());
+      const rk = ins.map(porCorreo).filter(Boolean).map(o => ({ alias: o.alias, uni: o.uni, yo: o.correo === u.email, valor: valorDesafio(o.resumen, r[2], String(r[3]), ini, fin) })).sort((a, b) => b.valor - a.valor);
+      const yo = rk.findIndex(x => x.yo);
+      return { id: r[0], titulo: r[1], tipo: r[2], ejN: r[4], inicio: ini, fin, ambito: r[7], ambitoV: r[8], premio: r[9], auspiciador: r[10], bases: r[11], inscritos: ins.length, unido: ins.indexOf(u.email) >= 0, top: rk.slice(0, 10).map((x, i) => Object.assign({ pos: i + 1 }, x)), miPos: yo >= 0 ? yo + 1 : 0, miValor: yo >= 0 ? rk[yo].valor : 0 };
+    });
+    return json({ ok: true, pro: esPro(p), hasta: p.hasta, creditos: disponibles(p), precios: precios(), revisiones, premios });
+  } finally { lock.releaseLock(); }
+}
+
+// ---------------------------------------------------------------- portal del kinesiólogo
+// Entra con su teléfono y la clave que le das en el panel. Ve sus revisiones, las marca y ve cuánto lleva en el mes.
+function kinePortal(body) {
+  const cache = CacheService.getScriptCache(), tel = soloNumeros(body.telefono), kf = "kp_" + tel, fallos = Number(cache.get(kf) || 0);
+  if (fallos >= 6) return json({ ok: false, error: "bloqueado" });
+  const h = obtenerHoja(HOJA_KINE, COLS_KINE), K = leerKines(), i = K.findIndex(k => soloNumeros(k.telefono) === tel && tel.length >= 8);
+  const k = K[i];
+  if (!k || !k.claveHash || !claveOk(String(body.clave || ""), k.claveHash)) { cache.put(kf, String(fallos + 1), 900); return json({ ok: false, error: "clave" }); }
+  const fila = i + 2, a = body.accion, pr = precios(), hv = obtenerHoja(HOJA_RV, COLS_RV);
+  if (a === "revisar") {
+    const R = leerTabla(HOJA_RV, COLS_RV), j = R.findIndex(r => String(r[0]) === String(body.id) && String(r[4]) === String(k.id));
+    if (j < 0) return json({ ok: false, error: "revision" });
+    if (String(body.respuesta || "").trim().length < 20) return json({ ok: false, error: "respuesta_corta" });
+    hv.getRange(j + 2, 9, 1, 5).setValues([["revisada", corto(body.respuesta, 2000), new Date(), R[j][11] || "", mesTxt()]]);
+  }
+  if (a === "suscribir") {
+    const tok = PropertiesService.getScriptProperties().getProperty("MP_ACCESS_TOKEN"); if (!tok) return json({ ok: false, error: "sin_mp" });
+    const correo = normCorreo(body.correo); if (!/@/.test(correo)) return json({ ok: false, error: "correo" });
+    // el primer cobro parte cuando terminan los meses gratis (o mañana si ya vencieron)
+    const ini = k.vence && String(k.vence) > hoyTxt() ? new Date(String(k.vence) + "T12:00:00-03:00") : new Date(Date.now() + 864e5);
+    const fin = new Date(ini.getTime() + 5 * 365 * 864e5);
+    const res = UrlFetchApp.fetch("https://api.mercadopago.com/preapproval", { method: "post", contentType: "application/json", muteHttpExceptions: true, headers: { Authorization: "Bearer " + tok },
+      payload: JSON.stringify({ reason: "Gains & Grades · Plan kinesiólogo", external_reference: String(k.id), payer_email: correo, back_url: "https://tszenit.cl/Gains-grades/kine/portal/", status: "pending",
+        auto_recurring: { frequency: 1, frequency_type: "months", start_date: ini.toISOString(), end_date: fin.toISOString(), transaction_amount: pr.kineMes, currency_id: "CLP" } }) });
+    const j = JSON.parse(res.getContentText() || "{}");
+    if (!j.init_point) return json({ ok: false, error: "mp", detalle: corto(j.message || res.getResponseCode(), 200) });
+    h.getRange(fila, CAMPOS_KINE.indexOf("correo") + 1).setValue(correo);
+    h.getRange(fila, CAMPOS_KINE.indexOf("mpId") + 1, 1, 2).setValues([[j.id, j.status || "pending"]]);
+    return json({ ok: true, url: j.init_point });
+  }
+  if (a === "revisar_pago") revisarSuscripciones(k.id);
+  const fch = (v) => v instanceof Date ? Utilities.formatDate(v, "America/Santiago", "yyyy-MM-dd") : String(v || "");
+  const mias = leerTabla(HOJA_RV, COLS_RV).filter(r => String(r[4]) === String(k.id));
+  const mes = mesTxt(), cuenta = (m) => mias.filter(r => r[12] === m && r[8] === "revisada" && r[11] !== "reclamo").length;
+  const k2 = leerKines()[i];
+  return json({ ok: true, kine: { nombre: k2.nombre, plan: k2.plan, vence: k2.vence, mpEstado: k2.mpEstado, correo: k2.correo }, precios: pr,
+    revisiones: mias.map(r => ({ id: r[0], fecha: fch(r[1]), alias: r[3], ejercicio: r[6], nota: r[7], estado: r[8], respuesta: r[9], confirmacion: r[11], mes: r[12], pagada: r[13] === true || r[13] === "TRUE" })).reverse().slice(0, 60),
+    mes: { mes, revisadas: cuenta(mes), monto: cuenta(mes) * pr.pagoKine } });
+}
+// Revisa en Mercado Pago las suscripciones de los kines y deja "Vence" al día. Corre sola si instalas el activador diario.
+function revisarSuscripciones(soloId) {
+  const tok = PropertiesService.getScriptProperties().getProperty("MP_ACCESS_TOKEN"); if (!tok) return 0;
+  const h = obtenerHoja(HOJA_KINE, COLS_KINE), K = leerKines(); let n = 0;
+  K.forEach((k, i) => {
+    if (soloId && String(k.id) !== String(soloId)) return;
+    if (!k.mpId) return;
+    const res = UrlFetchApp.fetch("https://api.mercadopago.com/preapproval/search?external_reference=" + encodeURIComponent(k.id), { muteHttpExceptions: true, headers: { Authorization: "Bearer " + tok } });
+    const L = (JSON.parse(res.getContentText() || "{}").results || []).sort((a, b) => String(b.last_modified).localeCompare(String(a.last_modified)));
+    const s = L.find(x => x.status === "authorized") || L[0]; if (!s) return;
+    const fila = i + 2; h.getRange(fila, CAMPOS_KINE.indexOf("mpId") + 1, 1, 2).setValues([[s.id, s.status]]);
+    if (s.status === "authorized") {
+      const prox = s.next_payment_date ? Utilities.formatDate(new Date(s.next_payment_date), "America/Santiago", "yyyy-MM-dd") : "";
+      if (prox && (!k.vence || prox > String(k.vence))) h.getRange(fila, CAMPOS_KINE.indexOf("vence") + 1).setValue(prox);
+      h.getRange(fila, CAMPOS_KINE.indexOf("plan") + 1).setValue("Mensual con tarjeta");
+    }
+    n++;
+  });
+  return n;
+}
+// Ejecuta una vez desde el editor para que la revisión de pagos corra sola cada día.
+function instalarRevisionDiaria() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "revisarSuscripciones").forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger("revisarSuscripciones").timeBased().everyDays(1).atHour(6).create();
 }
 
 // ---------------------------------------------------------------- amigos

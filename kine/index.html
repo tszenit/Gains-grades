@@ -58,7 +58,7 @@ form{display:grid;gap:14px}
 <div class="wrap">
   <header class="top">
     <a class="logo" href="../"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.4" y="11" width="7.2" height="2" rx="1" fill="#f4f1ec"/><rect x="1.2" y="5" width="2.4" height="14" rx=".7" fill="#e06b7f"/><rect x="3.9" y="3.5" width="2.2" height="17" rx=".7" fill="#f4f1ec"/><rect x="6.4" y="6.5" width="2.2" height="11" rx=".7" fill="#e06b7f" opacity=".75"/><rect x="20.4" y="5" width="2.4" height="14" rx=".7" fill="#e06b7f"/><rect x="17.9" y="3.5" width="2.2" height="17" rx=".7" fill="#f4f1ec"/><rect x="15.4" y="6.5" width="2.2" height="11" rx=".7" fill="#e06b7f" opacity=".75"/></svg>Gains &amp; Grades</a>
-    <a class="link" href="#registro">Postular</a>
+    <a class="link" href="portal/">Portal kine</a> <a class="link" href="#registro">Postular</a>
   </header>
 
   <div>
@@ -141,8 +141,7 @@ form{display:grid;gap:14px}
     <a class="link" href="../" style="color:var(--muted)">Volver a Gains &amp; Grades</a>
   </section>
 </div>
-<script src="../config.js">  document.getElementById("especialidades").addEventListener("change", (e) => { if (document.querySelectorAll("#especialidades input:checked").length > 4) e.target.checked = false; });
-</script>
+<script src="../config.js"></script>
 <script>
 (() => {
   const $ = (s) => document.querySelector(s), CFG = window.GG_CONFIG || {};
@@ -173,6 +172,7 @@ form{display:grid;gap:14px}
     }
   });
 })();
+  document.getElementById("especialidades").addEventListener("change", (e) => { if (document.querySelectorAll("#especialidades input:checked").length > 4) e.target.checked = false; });
 </script>
 </body>
 </html>

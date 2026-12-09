@@ -284,6 +284,13 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .kfil select{width:100%;min-width:0;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:0 12px;font:400 14px var(--font);text-overflow:ellipsis}
 #coach-go.off{opacity:.45}
 .calp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;border:1px dashed var(--line2);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.pro-ch{background:linear-gradient(90deg,#e06b7f,#f1a66a);color:#121316!important}
+.pro-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pro-l li{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:15px}.pro-l small{display:block;color:var(--muted);font-size:13px}
+.lock{position:relative}.lock .velo{position:absolute;inset:0;display:grid;place-items:center;background:rgba(13,14,17,.72);border-radius:16px;text-align:center;padding:16px;backdrop-filter:blur(3px)}
+.chart{width:100%;height:120px;display:block}
+.vt{display:grid;grid-template-columns:96px repeat(6,1fr);gap:4px;font-size:12.5px;align-items:center}.vt span{color:var(--muted)}.vt i{display:block;height:14px;border-radius:4px;background:var(--accent);opacity:.25}
+.rv{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}.rv:first-child{border-top:0}.rv b{font-weight:500}.rv small{color:var(--muted);font-size:13px}.rv .resp{background:var(--card2);border-radius:12px;padding:10px;font-size:14.5px;white-space:pre-wrap}
+.rv .acts{display:flex;gap:6px;flex-wrap:wrap}.rv .acts button{height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line2);background:none;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
 .fase3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fase3 button{border:1.5px solid var(--line2);background:var(--card2);color:var(--ink);border-radius:14px;padding:10px 6px;font:inherit;font-size:14px;cursor:pointer;display:grid;gap:2px}.fase3 button small{color:var(--muted);font-size:12px}.fase3 button b{font-weight:500;font-size:13px;overflow-wrap:normal;word-break:keep-all}.fase3 button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
 .cuerpo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cuerpo .field{margin:0}.cuerpo .full{grid-column:1/-1}
 .pesos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.pesos div{background:var(--card2);border-radius:14px;padding:10px 4px}.pesos b{display:block;font-size:20px;font-weight:500}.pesos span{color:var(--muted);font-size:12.5px}
@@ -804,6 +811,16 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         <div class="panel" id="entreno" hidden><h2>Ejercicios <span class="chip" id="e-chip"></span></h2><div class="seg" id="wk"></div><ul class="ex exd" id="e-list"></ul><p class="tip" id="e-tip"></p></div>
         <div class="panel"><h2>Tu semana <span class="chip">Toca un día</span></h2><ul class="week" id="week2"></ul></div>
         <div class="panel"><h2>Tus entrenos <span class="chip" id="h-chip"></span></h2><ul class="week" id="hist"></ul></div>
+        <div class="panel"><h2>Tu progreso <span class="chip pro-ch">Pro</span></h2>
+          <div class="lock" id="st-box">
+            <select class="am-sel" id="st-ej" aria-label="Ejercicio"></select>
+            <svg class="chart" id="st-chart" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <p class="tip" id="st-txt" style="margin:0"></p>
+            <p class="label" style="margin:8px 0 4px">Series por músculo · últimas 6 semanas</p>
+            <div class="vt" id="st-vol"></div>
+            <div class="velo" id="st-velo" hidden><div><b>Desbloquea tu progreso con Pro</b><p class="tip" style="margin:6px 0 10px">Fuerza estimada por ejercicio y series por músculo, semana a semana.</p><button class="ghost" type="button" data-irpro>Ver Pro</button></div></div>
+          </div>
+        </div>
         <div class="panel coach" id="coach">
           <h2><span id="coach-t">Evaluación con kinesiólogo</span> <span class="chip">WhatsApp</span></h2>
           <div class="kfil" id="kfil" hidden>
@@ -848,6 +865,15 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
           <details><summary>Ver el mensaje</summary><pre id="coach-pre"></pre></details>
           <button class="kine-link" type="button" data-kine>¿Eres kinesiólogo? Súmate a Gains &amp; Grades →</button>
         </div>
+        <div class="panel" id="rv-p"><h2>Revisión de técnica por video <span class="chip" id="rv-chip"></span></h2>
+          <p class="tip" style="margin:0">Grabas una serie, se la mandas por WhatsApp a un kine y te responde por escrito acá en la app.</p>
+          <div class="field" style="margin:0"><label for="rv-kine">Kinesiólogo</label><select id="rv-kine"></select></div>
+          <div class="field" style="margin:0"><label for="rv-ej">Ejercicio</label><select id="rv-ej"></select></div>
+          <div class="field" style="margin:0"><label for="rv-nota">¿Qué quieres que mire? (opcional)</label><textarea id="rv-nota" rows="2" maxlength="400" placeholder="Ej.: siento que se me curva la espalda abajo"></textarea></div>
+          <button class="btn" type="button" id="rv-go">Pedir revisión</button>
+          <p class="tip" id="rv-msg" role="status" style="margin:0"></p>
+          <div id="rv-l"></div>
+        </div>
       </div>
       <div class="view" data-view="log">
         <div class="lg-top"><button class="ghost" type="button" id="lg-back">‹ Volver</button><span class="chip" id="lg-clock">0:00</span></div>
@@ -866,6 +892,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
             <button type="button" data-modo="propia" aria-pressed="false"><b>Mis rutinas</b><small>Tú eliges ejercicios, orden, series, reps y RIR o RPE. La app las analiza y las ajusta en semana de pruebas.</small></button>
           </div>
           <p class="tip" id="mr-warn" hidden></p>
+          <button class="ghost" type="button" id="bq-go" style="align-self:stretch">🧠 Empezar un bloque nuevo <span class="chip pro-ch" style="margin-left:6px">Pro</span></button>
+          <p class="tip" id="bq-txt" style="margin:0"></p>
         </div>
         <div class="panel" id="qx-p" hidden><h2>Ejercicios que cambiaste</h2><p class="tip" style="margin:0">La rutina de la app ya no los usa. Tócalos para volver a usarlos.</p><div id="qx-l"></div></div>
         <div class="panel">
@@ -935,6 +963,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
           <p style="margin:0;color:var(--muted)">Agrega amigos, compara tus marcas, arma desafíos y compártanse rutinas. Para eso necesitas una cuenta.</p>
           <button class="btn" type="button" id="am-entrar" style="margin-top:8px">Entrar o crear cuenta</button>
         </div>
+        <div class="panel" id="pz-p" hidden><h2>Desafíos con premio <span class="chip pro-ch">Pro</span></h2><div id="pz-l" style="display:grid;gap:10px"></div><p class="tip" id="pz-msg" role="status" style="margin:0"></p></div>
         <div id="am-con" hidden style="display:flex;flex-direction:column;gap:18px">
           <div class="panel">
             <h2>Tu código <span class="chip" id="am-n">0 amigos</span></h2>
@@ -1016,6 +1045,16 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
               <p class="err" id="pw-err" role="alert"></p>
             </form></details>
           <ul class="week" id="perfil"></ul></div>
+        <div class="panel" id="pro-p"><h2>Gains &amp; Grades Pro <span class="chip" id="pro-chip">Gratis</span></h2>
+          <ul class="pro-l">
+            <li><span>🧠</span><span><b>Bloques nuevos y ajuste automático</b><small>Rota tus ejercicios cada bloque y ajusta series según cómo rindes.</small></span></li>
+            <li><span>📈</span><span><b>Estadísticas</b><small>Tu fuerza estimada por ejercicio y tus series por músculo, semana a semana.</small></span></li>
+            <li><span>🎥</span><span><b>1 revisión de técnica al mes</b><small>Un kinesiólogo revisa tu video y te responde por escrito.</small></span></li>
+            <li><span>🏆</span><span><b>Desafíos con premio</b><small>Compite por premios de auspiciadores en tu U o tu gimnasio.</small></span></li>
+          </ul>
+          <p class="tip" id="pro-txt" style="margin:0"></p>
+          <button class="btn" type="button" id="pro-go">Hazte Pro</button>
+        </div>
         <div class="panel" id="cu-p"><h2>Tu etapa y tu cuerpo <span class="chip" id="cu-chip"></span></h2>
           <div class="fase3" id="cu-fase"><button type="button" data-f="definicion"><b>Definición</b><small>bajar grasa</small></button><button type="button" data-f="mantenimiento"><b>Mantenimiento</b><small>mismo peso</small></button><button type="button" data-f="volumen"><b>Volumen</b><small>subir masa</small></button></div>
           <p class="tip" id="cu-fase-txt" style="margin:0"></p>
@@ -1334,7 +1373,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   const FASE_N = { definicion: "Definición", mantenimiento: "Mantenimiento", volumen: "Volumen" };
   function plan() {
     const c = carga(), quiere = Number(st.dias || 3), dias = Math.min(quiere, c.cap, 6), min = Math.min(Number(st.min || 45), c.capMin);
-    const perfil = { objetivo: st.objetivo || "masa", nivel: st.nivel || "constante", exp: st.exp || "1", lugar: st.lugar, equipo: equipo(), dias, min, prioridad: st.prioridad || [], molestias: (st.molestias || []).filter(x => x !== "ninguna"), fase: faseAct(), excluir: st.excluir || [], preferir: st.preferir || [] };
+    const perfil = { objetivo: st.objetivo || "masa", nivel: st.nivel || "constante", exp: st.exp || "1", lugar: st.lugar, equipo: equipo(), dias, min, prioridad: st.prioridad || [], molestias: (st.molestias || []).filter(x => x !== "ninguna"), fase: faseAct(), excluir: st.excluir || [], preferir: st.preferir || [], evitar: esPro() ? st.evitar || [] : [] };
     const g = G.generar(perfil);
     const semana = g.semana.map(x => x.sesion >= 0 ? { d: x.d, w: g.sesiones[x.sesion].nombre, m: g.sesiones[x.sesion].min, k: x.sesion } : { d: x.d, w: x.extra, m: 0, k: -1 });
     return { c, quiere: Math.min(quiere, 7), dias, min, semana, g, perfil, examDias: Math.max(1, dias - 1) };
@@ -1477,7 +1516,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
       return { tipo: "propia", p, semana, meso: 1, hoy: semanaHoy(1), sesiones: (wk, ex) => st.rutinas.map(r => sesionPropia(r, ex)), opciones: [["n", "Mi rutina"], ["x", "Semana de pruebas"]] };
     }
     const g = p.g;
-    return { tipo: "app", p, semana: p.semana, meso: g.meso, hoy: semanaHoy(g.meso), sesiones: (wk, ex) => G.semanaDe(g, p.perfil, wk, ex && st.examenAdapta !== false),
+    return { tipo: "app", p, semana: p.semana, meso: g.meso, hoy: semanaHoy(g.meso), sesiones: (wk, ex) => { const S = G.semanaDe(g, p.perfil, wk, ex && st.examenAdapta !== false), A = ex ? {} : ajusteAuto();
+        if (Object.keys(A).length) S.forEach(x => x.ejs.forEach(e => { if (A[e.m] && e.series > 2) e.series += A[e.m].d; })); return S; },
       opciones: Array.from({ length: g.meso }, (_, i) => [i + 1, g.meso === 5 && i === 4 ? "S5 · Descarga" : `Semana ${i + 1}`]).concat([["x", "Pruebas"]]) };
   }
   const wkNum = (f) => wkSel === "x" ? f.hoy.k : wkSel === "n" ? 1 : wkSel;
@@ -1501,6 +1541,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     $("#e-list").innerHTML = s.ejs.length ? s.ejs.map(e => filaEj(e, true)).join("") + (s.potencia ? s.potencia.map(x => `<li class="pw"><span class="n">${esc(x.n)}</span><span class="s">${x.series} × ${rango(x.reps)}</span><small>Potencia · al inicio, antes de las pesas · ${esc(x.nota)}</small></li>`).join("") : "")
       : `<li><span class="n" style="color:var(--muted)!important">Esta rutina no tiene ejercicios. Agrégalos en Rutinas.</span><span></span></li>`;
     $("#e-tip").innerHTML = wkSel === "x" ? (st.examenAdapta === false ? "<b>Semana de pruebas:</b> elegiste entrenar igual. Si te falta tiempo, activa la adaptación en Rutinas." : "<b>Semana de pruebas:</b> mitad de series y mismos pesos. Mantienes lo ganado y te queda tiempo para estudiar.")
+      : f.tipo === "app" && Object.keys(ajusteAuto()).length ? `<b>Ajuste automático (Pro):</b> ${Object.entries(ajusteAuto()).map(([m, a]) => `−1 serie en ${G.M[m].n.toLowerCase()} (tus marcas bajaron ${Math.abs(a.pct)}%)`).join("; ")}. Puede ser fatiga: recupera y vuelve a subir.`
       : f.tipo === "propia" ? "<b>Tu rutina, tus reglas.</b> Revisa el análisis en Rutinas: te avisa si un músculo queda corto, si te pasas de series o si un básico va al fallo."
       : "<b>RIR</b> = repeticiones en reserva: RIR 2 es que podrías hacer 2 más. <b>Aislados y máquinas van al fallo (RIR 0):</b> son seguros y es donde más estímulo sacas. <b>Básicos con peso libre</b> se quedan a 1-3 del fallo: llegar al límite ahí casi no suma músculo y sí fatiga y riesgo.";
     $("#week2").innerHTML = f.semana.map((x, i) => `<li class="${x.m ? "" : "rest"}${x.k === sesSel ? " sel" : ""}"${x.k >= 0 ? ` data-k="${x.k}"` : ""}><span class="d">${i === hoyIdx ? "Hoy" : x.d}</span><span class="w">${esc(x.w)}</span><span class="m">${x.m ? "~" + x.m + " min" : ""}</span></li>`).join("");
@@ -2548,6 +2589,110 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   $("#qx-l").onclick = (e) => { const b = e.target.closest("[data-volver]"); if (!b) return; const id = b.dataset.volver; st.excluir = (st.excluir || []).filter(x => x !== id);
     const alt = new Set(G.E.filter(x => x.m[Object.keys(G.BY[id].m).find(k => G.BY[id].m[k] === 1)] === 1).map(x => x.id)); st.preferir = (st.preferir || []).filter(x => !alt.has(x)); st.plan = resumen(plan()); keep(); renderHome(); renderQuitados(); };
+  // ---------------------------------------------------------------- Pro
+  const PROK = "gg_pro_v1";
+  let pro = load(PROK) || {};
+  const esPro = () => !!(pro && pro.pro && pro.hasta && pro.hasta >= diaLocal());
+  const clp = (n) => "$" + Math.round(n || 0).toLocaleString("es-CL");
+  async function cargarPro(extra) {
+    const t = tokenAm(); if (!t) { renderPro(); return; }
+    const { tipo, ...resto } = extra || {};
+    try { const j = await api(tipo || "pro_estado", Object.assign({ token: t }, resto));
+      if (j && j.ok) { const antes = esPro(); pro = j; save(PROK, pro); if (antes !== esPro() && st.plan) { try { renderHome(); } catch (e) {} } } else if (j && j.error) throw new Error(j.error); }
+    catch (x) { if (extra) throw x; }
+    renderPro();
+  }
+  function irPro() { $$("#tabs [data-tab]").forEach(x => { if (x.dataset.tab === "perfil") x.click(); }); setTimeout(() => $("#pro-p").scrollIntoView({ behavior: "smooth", block: "start" }), 80); }
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-irpro]")) irPro(); });
+  function renderPro() {
+    const P = pro || {}, pr = P.precios || { proMes: 3990, proAnio: 29990, revision: 4990 }, si = esPro();
+    $("#pro-chip").textContent = si ? "Activo" : "Gratis"; $("#pro-chip").classList.toggle("pro-ch", si);
+    $("#pro-txt").innerHTML = si ? `Pro activo hasta el ${fechaCorta(P.hasta)}. Revisiones disponibles: <b>${P.creditos || 0}</b>.` : `${clp(pr.proMes)} al mes o ${clp(pr.proAnio)} al año. Revisión extra: ${clp(pr.revision)}.`;
+    $("#pro-go").hidden = si;
+    renderStats(); renderRevisiones(); renderPremios();
+    $("#bq-txt").textContent = si ? (st.bloque ? `Vas en tu bloque ${st.bloque}. Uno nuevo rota los ejercicios accesorios y parte de la semana 1.` : "Un bloque nuevo rota los ejercicios accesorios y parte de la semana 1.") : "";
+  }
+  $("#pro-go").onclick = () => { $("#pro-txt").innerHTML = `Pro se compra con tu cuenta de App Store o Google Play y se activa cuando la app esté publicada en las tiendas. ${tokenAm() ? "" : "Entra con tu cuenta para que quede asociado a ti."}`; };
+  // 1 · bloque nuevo (rota ejercicios) y ajuste automático de series según rendimiento
+  $("#bq-go").onclick = () => {
+    if (!esPro()) return irPro();
+    const b = $("#bq-go"); if (!b.dataset.sure) { b.dataset.sure = 1; $("#bq-txt").textContent = "Toca otra vez para confirmar: rotan tus accesorios y vuelves a la semana 1."; return; } delete b.dataset.sure;
+    const g = plan().g; st.evitar = [...new Set(g.sesiones.flatMap(x => x.ejs.filter(e => !e.main && !(st.preferir || []).includes(e.id)).map(e => e.id)))];
+    st.creado = new Date().toISOString(); st.bloque = (st.bloque || 1) + 1; st.plan = resumen(plan()); keep(); wkSel = null; renderHome(); renderPro();
+    $("#bq-txt").textContent = `Listo: bloque ${st.bloque}. Cambiamos los accesorios y partes de la semana 1.`;
+  };
+  function ajusteAuto() { // compara la mejor marca de cada ejercicio en la última semana con la vez anterior; si cae >3% por músculo → -1 serie
+    if (!esPro()) return {};
+    const hace7 = new Date(Date.now() - 7 * 864e5).toLocaleDateString("en-CA"), hace35 = new Date(Date.now() - 35 * 864e5).toLocaleDateString("en-CA");
+    const best = (e) => Math.max(0, ...(e.sets || []).map(x => G.e1rm(num(x.kg), num(x.reps), num(x.rir)))), cambio = {};
+    log.filter(l => l.dia >= hace7).forEach(l => (l.ejs || []).forEach(e => { const ex = G.BY[e.id]; if (!ex) return; const v = best(e); if (!v) return;
+      const prev = log.filter(x => x.dia < l.dia && x.dia >= hace35).flatMap(x => (x.ejs || []).filter(y => y.id === e.id)).map(best).filter(Boolean).pop(); if (!prev) return;
+      const m = Object.keys(ex.m).find(k => ex.m[k] === 1); (cambio[m] = cambio[m] || []).push(v / prev - 1); }));
+    const out = {}; Object.keys(cambio).forEach(m => { const a = cambio[m].reduce((x, y) => x + y, 0) / cambio[m].length; if (a < -0.03) out[m] = { d: -1, pct: Math.round(a * 100) }; });
+    return out;
+  }
+  // 4 · estadísticas
+  function renderStats() {
+    const si = esPro(); $("#st-velo").hidden = si;
+    const ex = {}; log.forEach(l => (l.ejs || []).forEach(e => { if (!e.seg && e.u !== "seg" && e.u !== "min" && (e.sets || []).some(x => num(x.kg) > 0)) ex[e.id] = e.n; }));
+    const ks = Object.keys(ex), sel = $("#st-ej"), prev = sel.value;
+    sel.innerHTML = ks.map(k => `<option value="${esc(k)}">${esc(ex[k])}</option>`).join("") || `<option>Anota un entreno para ver tu progreso</option>`;
+    if (ks.includes(prev)) sel.value = prev;
+    const id = sel.value, pts = log.map(l => { const e = (l.ejs || []).find(x => x.id === id); return e ? { d: l.dia, v: Math.max(0, ...(e.sets || []).map(x => G.e1rm(num(x.kg), num(x.reps), num(x.rir)))) } : null; }).filter(x => x && x.v).slice(-20);
+    const sv = $("#st-chart");
+    if (pts.length >= 2) { const lo = Math.min(...pts.map(x => x.v)) * .97, hi = Math.max(...pts.map(x => x.v)) * 1.03, y = (v) => (114 - (v - lo) / (hi - lo) * 108).toFixed(1), x = (i) => (i / (pts.length - 1) * 292 + 4).toFixed(1);
+      sv.innerHTML = `<polyline fill="none" stroke="#e06b7f" stroke-width="2.5" stroke-linejoin="round" points="${pts.map((p, i) => `${x(i)},${y(p.v)}`).join(" ")}"/>` + pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.v)}" r="3" fill="#f4f1ec"/>`).join("");
+      const d = pts[pts.length - 1].v - pts[0].v; $("#st-txt").textContent = `Fuerza estimada a 1 rep: ${coma(Math.round(pts[0].v))} → ${coma(Math.round(pts[pts.length - 1].v))} kg (${d >= 0 ? "+" : ""}${coma(Math.round(d / pts[0].v * 1000) / 10)}%) en ${pts.length} sesiones.`; }
+    else { sv.innerHTML = ""; $("#st-txt").textContent = pts.length ? "Con una sesión más de este ejercicio ves la curva." : ""; }
+    const sem = [5, 4, 3, 2, 1, 0].map(k => { const l = lunesDe(new Date(Date.now() - k * 6048e5)); return l.toLocaleDateString("en-CA"); }), vol = {};
+    log.forEach(l => { const w = sem.filter(x => x <= l.dia).pop(); if (!w || l.dia < sem[0]) return; (l.ejs || []).forEach(e => { const exm = (G.BY[e.id] || LB.LIB[e.id] || {}).m || {}; Object.keys(exm).forEach(m => { if (!G.M[m]) return; vol[m] = vol[m] || {}; vol[m][w] = (vol[m][w] || 0) + exm[m] * (e.sets || []).length; }); }); });
+    const mx = Math.max(1, ...Object.values(vol).flatMap(o => Object.values(o)));
+    $("#st-vol").innerHTML = `<span></span>${sem.map(w => `<span style="text-align:center">${fechaCorta(w).split(",")[1] || ""}</span>`).join("")}` + G.ORDEN.filter(m => vol[m]).map(m => `<span>${esc(G.M[m].n.replace(" y sóleo", ""))}</span>` + sem.map(w => { const v = (vol[m] || {})[w] || 0; return `<i title="${coma(v)} series" style="opacity:${v ? (.2 + .8 * v / mx).toFixed(2) : .06}"></i>`; }).join("")).join("") || `<span style="grid-column:1/-1">Aún sin entrenos en estas semanas.</span>`;
+  }
+  $("#st-ej").onchange = renderStats;
+  // 3 · revisión de técnica (video por WhatsApp; el kine responde en su portal)
+  function renderRevisiones() {
+    const P = pro || {}, n = P.creditos || 0, con = !!tokenAm();
+    $("#rv-chip").textContent = con ? `${n} ${n === 1 ? "disponible" : "disponibles"}` : "";
+    $("#rv-kine").innerHTML = kines.filter(k => k.id && k.id !== "k0").map(k => `<option value="${esc(k.id)}">${esc(k.nombre || "Kinesiólogo")}${k.verificado ? " ✔" : ""}</option>`).join("") || `<option value="">Pronto habrá kinesiólogos disponibles</option>`;
+    const ej = {}; try { fuente().sesiones(1, false).forEach(x => x.ejs.forEach(e => ej[e.n] = 1)); } catch (e) {} log.slice(-10).forEach(l => (l.ejs || []).forEach(e => ej[e.n] = 1));
+    const prev = $("#rv-ej").value; $("#rv-ej").innerHTML = Object.keys(ej).sort((a, b) => a.localeCompare(b, "es")).map(n => `<option>${esc(n)}</option>`).join(""); if (prev && ej[prev]) $("#rv-ej").value = prev;
+    $("#rv-go").textContent = !con ? "Entra con tu cuenta para pedir" : n ? "Pedir revisión" : esPro() ? `Comprar revisión extra (${clp((P.precios || {}).revision || 4990)})` : "Pedir revisión (incluida en Pro)";
+    const EST = { pendiente: "Esperando al kine", revisada: "Revisada" };
+    $("#rv-l").innerHTML = (P.revisiones || []).map(r => `<div class="rv"><b>${esc(r.ejercicio)} · ${esc(r.kine)}</b><small>${fechaCorta(r.fecha)} · ${EST[r.estado] || esc(r.estado)} · #${esc(r.id)}</small>`
+      + (r.respuesta ? `<div class="resp">${esc(r.respuesta)}</div>` : `<div class="acts"><button type="button" data-rvwa="${esc(r.id)}">Mandar video por WhatsApp</button></div>`)
+      + (r.estado === "revisada" && !r.confirmacion ? `<div class="acts"><button type="button" data-rvok="${esc(r.id)}">Recibí la revisión ✅</button><button type="button" data-rvno="${esc(r.id)}">No me sirvió</button></div>` : r.confirmacion === "reclamo" ? `<small>Lo revisaremos con el kine.</small>` : "") + `</div>`).join("");
+  }
+  const waRev = (r) => `https://wa.me/${String(r.telefono || "").replace(/\D/g, "")}?text=${encodeURIComponent(`Hola ${String(r.kine || "").split(" ")[0]}! Te escribo desde Gains & Grades por la revisión de técnica #${r.id}: ${r.ejercicio}. Te mando mi video 🎥`)}`;
+  function abrirWA(url) { if (esNat() && plat() === "android") nat("GGNativo", "abrirWhatsApp", { url }).catch(() => window.open(url, "_blank")); else window.open(url, "_blank"); }
+  $("#rv-go").onclick = async () => {
+    const msg = $("#rv-msg"); msg.textContent = "";
+    if (!tokenAm()) { volverA = "entrenar"; return go("google"); }
+    if (!(pro && pro.creditos)) { if (!esPro()) return irPro(); msg.textContent = "Las revisiones extra se compran en la App Store o Google Play cuando la app esté publicada."; return; }
+    if (!$("#rv-kine").value) { msg.textContent = "Aún no hay kinesiólogos para revisiones."; return; }
+    const b = $("#rv-go"); b.disabled = true;
+    try { await cargarPro({ tipo: "rev_crear", kine: $("#rv-kine").value, ejercicio: $("#rv-ej").value, nota: $("#rv-nota").value.trim() }); $("#rv-nota").value = "";
+      const r = (pro.revisiones || [])[0]; if (r) abrirWA(waRev(r)); msg.textContent = "Listo. Manda tu video en WhatsApp: la respuesta te llega acá."; }
+    catch (x) { msg.textContent = x.message === "sin_creditos" ? "No te quedan revisiones este mes." : x.message === "kine" ? "Ese kinesiólogo ya no está disponible." : "No se pudo. Revisa tu conexión."; }
+    b.disabled = false;
+  };
+  $("#rv-l").onclick = async (e) => { const b = e.target.closest("[data-rvwa],[data-rvok],[data-rvno]"); if (!b) return;
+    if (b.dataset.rvwa) { const r = (pro.revisiones || []).find(x => x.id === b.dataset.rvwa); if (r) abrirWA(waRev(r)); return; }
+    b.disabled = true; try { await cargarPro({ tipo: "rev_confirmar", id: b.dataset.rvok || b.dataset.rvno, ok: !!b.dataset.rvok }); } catch (x) { b.disabled = false; } };
+  // 6 · desafíos con premio (auspiciados; sin pago por participar)
+  function renderPremios() {
+    const L = (pro && pro.premios) || []; $("#pz-p").hidden = !L.length || !tokenAm();
+    const fmt = (d, v) => d.tipo === "dias" ? `${v} ${v === 1 ? "día" : "días"}` : d.tipo === "kg" ? kgAm(v) : v ? `${coma(v)} kg` : "—", hoy = diaLocal(), AMB = { uni: "Solo para ", gym: "Solo para " };
+    $("#pz-l").innerHTML = L.map(d => `<div class="ds"><h3>${esc(d.titulo)}${d.ejN ? " · " + esc(d.ejN) : ""}</h3><small>🎁 ${esc(d.premio)}${d.auspiciador ? ` · auspicia ${esc(d.auspiciador)}` : ""}</small>`
+      + `<small>${d.fin < hoy ? "Terminó el " + fechaCorta(d.fin) : `Del ${fechaCorta(d.inicio)} al ${fechaCorta(d.fin)}`} · ${d.inscritos} ${d.inscritos === 1 ? "inscrito" : "inscritos"}${d.ambito !== "todos" ? ` · ${AMB[d.ambito]}${esc(d.ambitoV)}` : ""}</small>`
+      + (d.top || []).map(x => `<div class="fila${x.yo ? " yo" : ""}"><span class="am-pos">${x.pos}</span><span>${x.yo ? "Tú" : esc(x.alias)}${x.uni ? ` <small style="display:inline">· ${esc(x.uni)}</small>` : ""}</span><span>${fmt(d, x.valor)}</span></div>`).join("")
+      + (d.unido && d.miPos > 10 ? `<small>Vas en el lugar ${d.miPos} con ${fmt(d, d.miValor)}.</small>` : "")
+      + (!d.unido && d.fin >= hoy ? `<button class="ghost" type="button" data-pz="${esc(d.id)}">${esPro() ? "Inscribirme" : "Inscribirme (Pro)"}</button>` : "")
+      + `<details><summary style="color:var(--muted);cursor:pointer;font-size:13.5px">Bases</summary><p class="tip" style="white-space:pre-wrap;margin:6px 0 0">${esc(d.bases || "")}\n\nApple y Google no patrocinan ni participan de este desafío. Participar es gratis para usuarios Pro; no se paga por inscribirse.</p></details></div>`).join("");
+  }
+  $("#pz-l").onclick = async (e) => { const b = e.target.closest("[data-pz]"); if (!b) return; if (!esPro()) return irPro(); b.disabled = true; $("#pz-msg").textContent = "";
+    try { await cargarAmigos(); await cargarPro({ tipo: "premio_unirse", id: b.dataset.pz }); } catch (x) { $("#pz-msg").textContent = x.message === "ambito_uni" ? "Este desafío es para otra universidad." : x.message === "ambito_gym" ? "Este desafío es para otro gimnasio: revisa tu gimnasio en Perfil." : "No se pudo inscribir."; b.disabled = false; } };
+  setTimeout(() => cargarPro(), 3000);
   const OBJ = { definir: "Perder peso y definir", fuerza: "Ser más fuerte", masa: "Ganar masa muscular", atletico: "Ser más atlético", salud: "Cuidar mi salud" };
   const EXPN = ["Nunca he entrenado", "Principiante", "Intermedio", "Avanzado"];
   const LUG = { casa: "en casa", u: "en el gimnasio de la U", calistenia: "calistenia", comercial: "en un gimnasio comercial" };
@@ -2798,7 +2943,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   const volverEditor = () => { verVista("rutina"); renderEditor(); };
   $("#bi-ok").onclick = volverEditor; $("#bi-back").onclick = volverEditor;
 
-  $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") renderRutinas(); if (b.dataset.tab === "amigos") abrirAmigos(); window.scrollTo(0, 0); });
+  $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") renderRutinas(); if (b.dataset.tab === "amigos") { abrirAmigos(); cargarPro(); } if (b.dataset.tab === "perfil") cargarPro(); window.scrollTo(0, 0); });
   $$("[data-goto]").forEach(b => b.onclick = () => { if (st.plan) volverA = "semestre"; go(b.dataset.goto); });
   $("#rehacer").onclick = () => { volverA = null; go("u"); };
   $("#logout").onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} const m = load(SYNC); if (m && m.token) api("salir", { token: m.token }).catch(() => {}); localStorage.removeItem(SYNC); ses = null; localStorage.removeItem(SES); localStorage.removeItem("gg_amigos_v1"); respaldar(true); go("google"); };

@@ -72,11 +72,45 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       <div class="stat"><b id="n-kin">0</b><span>Kinesiólogos activos</span></div>
       <div class="stat"><b id="n-sol">0</b><span>Solicitudes nuevas</span></div>
     </div>
-    <div class="seg" id="tabs"><button type="button" data-t="sol" aria-pressed="true">Solicitudes</button><button type="button" data-t="kin" aria-pressed="false">Kinesiólogos</button><button type="button" data-t="form" aria-pressed="false">＋ Registrar</button><button type="button" data-t="vid" aria-pressed="false">Videos</button><button type="button" data-t="cal" aria-pressed="false">👍 Recomendaciones</button><button type="button" id="recargar">↻ Actualizar</button></div>
+    <div class="seg" id="tabs"><button type="button" data-t="sol" aria-pressed="true">Solicitudes</button><button type="button" data-t="kin" aria-pressed="false">Kinesiólogos</button><button type="button" data-t="form" aria-pressed="false">＋ Registrar</button><button type="button" data-t="vid" aria-pressed="false">Videos</button><button type="button" data-t="cal" aria-pressed="false">👍 Recomendaciones</button><button type="button" data-t="pago" aria-pressed="false">💳 Pro y pagos</button><button type="button" id="recargar">↻ Actualizar</button></div>
 
     <section class="panel" data-v="sol"><h2>Solicitudes <span class="chip g" id="c-sol"></span></h2><div class="list" id="l-sol"></div></section>
     <section class="panel" data-v="kin" hidden><h2>Kinesiólogos <span class="chip g" id="c-kin"></span></h2><div class="list" id="l-kin"></div></section>
 
+    <section class="panel" data-v="pago" hidden>
+      <h2>Pagos a kinesiólogos <span class="chip g" id="c-pago"></span></h2>
+      <p class="tip">Se paga por cada revisión marcada como hecha en el mes, salvo las que el usuario reclamó. Transfiere y toca «Marcar pagado».</p>
+      <div class="list" id="l-pago"></div>
+      <h2 style="margin-top:8px">Mercado Pago (cobro a kines) <span class="chip g" id="c-mp"></span></h2>
+      <p class="tip" id="mp-txt"></p>
+      <button class="ghost" type="button" id="mp-rev">Revisar pagos ahora</button>
+      <h2 style="margin-top:8px">Dar Pro o revisiones</h2>
+      <p class="tip">Mientras la app no esté en las tiendas, Pro se da desde acá (testers, ganadores, auspiciadores).</p>
+      <div class="g2"><div class="f full"><label for="pr-correo">Correo de la cuenta</label><input id="pr-correo" type="email" maxlength="120"></div>
+        <div class="f"><label for="pr-dias">Días de Pro</label><input id="pr-dias" inputmode="numeric" value="30"></div>
+        <div class="f"><label for="pr-cred">Revisiones extra</label><input id="pr-cred" inputmode="numeric" value="0"></div></div>
+      <button class="btn" type="button" id="pr-ok">Dar</button><p class="err" id="pr-err"></p>
+      <div class="list" id="l-pro"></div>
+      <h2 style="margin-top:8px">Desafíos con premio</h2>
+      <p class="tip">Gratis para usuarios Pro, sin pago por inscribirse. Escribe bases claras: quién auspicia, cómo se gana, cómo y cuándo se entrega el premio, y cómo verificas (por ejemplo, video del levantamiento).</p>
+      <div class="g2">
+        <input type="hidden" id="pz-id">
+        <div class="f full"><label for="pz-titulo">Título</label><input id="pz-titulo" maxlength="80" placeholder="Ej.: Más días entrenados en enero"></div>
+        <div class="f"><label for="pz-tipo">Gana</label><select id="pz-tipo"><option value="dias">Más días entrenados</option><option value="kg">Más kilos levantados</option><option value="pr">Mejor marca en un ejercicio</option></select></div>
+        <div class="f"><label for="pz-ej">Ejercicio (si es marca)</label><select id="pz-ej"></select></div>
+        <div class="f"><label for="pz-ini">Inicio</label><input id="pz-ini" type="date"></div>
+        <div class="f"><label for="pz-fin">Fin</label><input id="pz-fin" type="date"></div>
+        <div class="f"><label for="pz-amb">Para</label><select id="pz-amb"><option value="todos">Todos</option><option value="uni">Una universidad</option><option value="gym">Un gimnasio</option></select></div>
+        <div class="f"><label for="pz-ambv">¿Cuál? (igual a como lo escriben)</label><input id="pz-ambv" maxlength="80" placeholder="Ej.: Pontificia Universidad Católica de Chile"></div>
+        <div class="f"><label for="pz-premio">Premio</label><input id="pz-premio" maxlength="200" placeholder="Ej.: 3 meses de Smart Fit Black"></div>
+        <div class="f"><label for="pz-ausp">Auspiciador</label><input id="pz-ausp" maxlength="80"></div>
+        <div class="f full"><label for="pz-bases">Bases</label><textarea id="pz-bases" rows="6" maxlength="3000"></textarea></div>
+        <label class="chk full"><input type="checkbox" id="pz-activo" checked>Visible en la app</label>
+      </div>
+      <button class="btn" type="button" id="pz-ok">Guardar desafío</button><button class="ghost" type="button" id="pz-limpiar">Limpiar</button><p class="err" id="pz-err"></p>
+      <div class="list" id="l-pz"></div>
+      <h2 style="margin-top:8px">Últimas revisiones</h2><div class="list" id="l-rv"></div>
+    </section>
     <section class="panel" data-v="cal" hidden>
       <h2>Recomendaciones <span class="chip g" id="c-cal"></span></h2>
       <p class="tip">En la app se ve solo cuántos lo recomiendan (👍) y sus elogios más repetidos. Los 👎 y los comentarios solo los ves tú: úsalos para conversar con el kine o sacarlo si se repiten.</p>
@@ -107,8 +141,10 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
         <div class="f full"><label for="k-servicios">Servicios</label><input id="k-servicios" maxlength="300" value="Evaluación presencial, Coaching online"></div>
         <div class="f full"><label for="k-bio">Descripción corta (se ve en la app)</label><textarea id="k-bio" maxlength="240" placeholder="Ej.: Kinesiología deportiva, lesiones de rodilla y hombro."></textarea></div>
         <div class="f"><label for="k-precio">Precio evaluación (opcional)</label><input id="k-precio" maxlength="40" placeholder="Ej.: $25.000"></div>
-        <div class="f"><label for="k-plan">Plan</label><select id="k-plan"><option value="Fundador">Fundador · 3 meses gratis, luego $9.990</option><option value="Profesional">Profesional · $14.990/mes</option><option value="Cortesía">Cortesía</option></select></div>
-        <div class="f"><label for="k-vence">Pagado hasta</label><input id="k-vence" type="date"></div>
+        <div class="f"><label for="k-plan">Plan</label><select id="k-plan"><option value="Fundador">Fundador · 3 meses gratis, luego $9.990</option><option value="Profesional">Profesional · $14.990/mes</option><option value="Cortesía">Cortesía</option><option value="Mensual con tarjeta">Mensual con tarjeta (Mercado Pago)</option></select></div>
+        <div class="f"><label for="k-vence">Pagado hasta</label><input id="k-vence" type="date"><small class="tip">Al pasar esta fecha (+3 días) deja de aparecer en la app, salvo que pague con tarjeta.</small></div>
+        <div class="f"><label for="k-correo">Correo</label><input id="k-correo" type="email" maxlength="120"></div>
+        <div class="f"><label for="k-clavePortal">Clave del portal (nueva)</label><input id="k-clavePortal" type="text" autocomplete="off" maxlength="64" placeholder="Mín. 6 caracteres · déjala vacía para no cambiarla"><small class="tip">Con su WhatsApp y esta clave entra a tszenit.cl/Gains-grades/kine/portal/</small></div>
         <div class="f" style="align-content:end;gap:10px"><label class="chk"><input type="checkbox" id="k-activo" checked>Activo (aparece en la app)</label><label class="chk"><input type="checkbox" id="k-verificado"><span id="k-ver-txt">Verificado en el registro</span></label></div>
         <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" id="k-ok">Guardar</button><button class="ghost" type="button" id="k-limpiar">Limpiar</button></div>
         <p class="err full" id="k-err" role="alert"></p>
@@ -124,7 +160,7 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const CFG = window.GG_CONFIG || {}, esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   let clave = sessionStorage.getItem("gg_creador") || "", data = { solicitudes: [], kines: [], usuarios: 0, videos: {} };
-  const ERR = { clave: "Clave incorrecta.", bloqueado: "Demasiados intentos. Espera 15 minutos.", sin_clave: "Falta configurar CLAVE_ADMIN en el Apps Script (Configuración del proyecto > Propiedades).", red: "No hay conexión con el servidor." };
+  const ERR = { clave: "Clave incorrecta.", bloqueado: "Demasiados intentos. Espera 15 minutos.", sin_clave: "Falta configurar CLAVE_ADMIN en el Apps Script (Configuración del proyecto > Propiedades).", red: "No hay conexión con el servidor.", clave_corta: "La clave del portal debe tener al menos 6 caracteres.", correo: "Revisa el correo." };
   async function api(accion, extra) {
     if (!CFG.endpoint) throw new Error("red");
     let r; try { r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ tipo: "admin", clave, accion }, extra || {})) }); } catch (e) { throw new Error("red"); }
@@ -145,11 +181,48 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       return `<div class="it"><div class="h"><div><b>${esc(k.nombre)}</b><small>${esc(k.titulo)}${k.univ ? " · " + esc(k.univ) : ""}</small></div><span class="chip ${on ? "v" : "g"}">${on ? "Activo" : "Oculto"}</span></div>
       <small>📱 +${esc(k.telefono)} · ${esc(k.comunas || "")} · ${esc(k.servicios || "")}</small>
       <small>Plan ${esc(k.plan || "—")}${k.vence ? ` · pagado hasta ${fechaTxt(k.vence + "T12:00:00")}` : ""}${vencido ? " · ⚠️ vencido" : ""}${ver ? (esEst(k) ? " · ✔ estudiante verificado" : " · ✔ título verificado") : " · sin verificar"}</small>
+      <small>Portal: ${k.tienePortal ? "con clave" : "sin clave"}${k.mpEstado ? ` · Mercado Pago: ${k.mpEstado === "authorized" ? "pago activo ✅" : esc(k.mpEstado)}` : ""}</small>
       <small>👍 ${k.rec || 0} · 👎 ${k.no || 0} · ${k.consultas || 0} ${k.consultas === 1 ? "consulta" : "consultas"} con cuenta${k.especialidades ? " · " + esc(k.especialidades) : ""}</small>
       ${esEst(k) ? `<small>${k.certVence ? (new Date(k.certVence + "T23:59:59") < new Date() ? "⚠️ Certificado de alumno regular vencido el " : "Certificado de alumno regular vigente hasta ") + fechaTxt(k.certVence + "T12:00:00") : "⚠️ Falta el certificado de alumno regular"}</small>` : ""}
       <div class="acts"><button class="ghost" type="button" data-ed="${esc(k.id)}">Editar</button><button class="ghost" type="button" data-tog="${esc(k.id)}">${on ? "Ocultar" : "Activar"}</button><a class="ghost" target="_blank" rel="noopener" href="${wa(k.telefono)}">WhatsApp</a>${esEst(k) ? "" : `<a class="ghost" target="_blank" rel="noopener" href="https://rnpi.superdesalud.gob.cl/">Verificar ↗</a>`}<button class="ghost del" type="button" data-del="${esc(k.id)}">Eliminar</button></div></div>`; }).join("") || `<p class="tip">Todavía no registras kinesiólogos.</p>`;
     if (!document.querySelector('[data-v="cal"]').hidden) renderCal();
+    if (!document.querySelector('[data-v="pago"]').hidden) renderPagos();
   }
+  // ---------------- Pro y pagos
+  const clp = (n) => "$" + Math.round(n || 0).toLocaleString("es-CL");
+  function renderPagos() {
+    const P = data.precios || {}, R = data.revisiones || [], nomK = (id) => (data.kines.find(k => String(k.id) === String(id)) || {}).nombre || "(eliminado)";
+    const g = {}; R.filter(r => r.estado === "revisada" && r.mes).forEach(r => { const k = r.kine + "|" + r.mes; g[k] = g[k] || { kine: r.kine, mes: r.mes, n: 0, pag: 0, rec: 0 }; if (r.confirmacion === "reclamo") g[k].rec++; else { g[k].n++; if (r.pagada) g[k].pag++; } });
+    const L = Object.values(g).sort((a, b) => b.mes.localeCompare(a.mes));
+    $("#c-pago").textContent = `${clp(P.pagoKine)} por revisión`;
+    $("#l-pago").innerHTML = L.map(x => `<div class="it"><div class="h"><div><b>${esc(nomK(x.kine))} · ${esc(x.mes)}</b><small>${x.n} revisiones${x.rec ? ` · ${x.rec} reclamadas (no se pagan)` : ""}</small></div><span class="chip ${x.pag >= x.n ? "v" : ""}">${x.pag >= x.n ? "Pagado" : clp((x.n - x.pag) * P.pagoKine)}</span></div>
+      ${x.pag < x.n ? `<div class="acts"><button class="ghost" type="button" data-pagar="${esc(x.kine)}" data-mes="${esc(x.mes)}">Marcar pagado</button></div>` : ""}</div>`).join("") || `<p class="tip">Aún no hay revisiones hechas.</p>`;
+    $("#c-mp").textContent = data.mp ? "Conectado" : "Sin conectar";
+    $("#mp-txt").innerHTML = data.mp ? `Los kines activan el cobro mensual (${clp(P.kineMes)}) desde su portal. El primer cobro parte cuando terminan sus meses gratis. «Revisar pagos ahora» actualiza quién está al día.` : `Para cobrar con tarjeta: crea tu cuenta en Mercado Pago, copia el <b>Access Token de producción</b> (Tus integraciones → Credenciales) y pégalo en el Apps Script como propiedad <b>MP_ACCESS_TOKEN</b>.`;
+    $("#l-pro").innerHTML = (data.pro || []).map(p => `<div class="it"><div class="h"><div><b>${esc(p.correo)}</b><small>Pro hasta ${p.hasta ? fechaTxt(p.hasta + "T12:00:00") : "—"} · ${p.creditos} revisiones extra · ${esc(p.origen || "")}</small></div><button class="ghost del" type="button" data-qpro="${esc(p.correo)}">Quitar Pro</button></div></div>`).join("");
+    const ops = LIBV.map(e => `<option value="${esc(e.id)}">${esc(e.n)}</option>`).join(""); if (!$("#pz-ej").options.length) $("#pz-ej").innerHTML = ops;
+    const TIPO = { dias: "Más días", kg: "Más kilos", pr: "Mejor marca" };
+    $("#l-pz").innerHTML = (data.premios || []).map(d => `<div class="it"><div class="h"><div><b>${esc(d.titulo)}</b><small>${TIPO[d.tipo]}${d.ejN ? " · " + esc(d.ejN) : ""} · ${esc(d.inicio)} → ${esc(d.fin)} · ${d.inscritos} inscritos${d.ambito !== "todos" ? " · " + esc(d.ambitoV) : ""}</small><small>🎁 ${esc(d.premio)} · ${esc(d.auspiciador || "")}</small></div><span class="chip ${d.activo ? "v" : "g"}">${d.activo ? "Visible" : "Oculto"}</span></div>
+      <div class="acts"><button class="ghost" type="button" data-pzed="${esc(d.id)}">Editar</button><button class="ghost del" type="button" data-pzdel="${esc(d.id)}">Eliminar</button></div></div>`).join("");
+    const EST = { pendiente: "⏳ pendiente", revisada: "✅ revisada" };
+    $("#l-rv").innerHTML = (data.revisiones || []).slice(0, 60).map(r => `<div class="it"><div class="h"><div><b>#${esc(r.id)} · ${esc(r.ejercicio)}</b><small>${esc(r.alias)} → ${esc(r.kineN)} · ${esc(r.fecha)}</small></div><span class="chip ${r.confirmacion === "reclamo" ? "" : "g"}">${r.confirmacion === "reclamo" ? "Reclamo" : EST[r.estado] || esc(r.estado)}</span></div>${r.respuesta ? `<small>“${esc(r.respuesta)}”</small>` : ""}</div>`).join("") || `<p class="tip">Sin revisiones todavía.</p>`;
+  }
+  const pzCampos = { id: "pz-id", titulo: "pz-titulo", tipo: "pz-tipo", ej: "pz-ej", inicio: "pz-ini", fin: "pz-fin", ambito: "pz-amb", ambitoV: "pz-ambv", premio: "pz-premio", auspiciador: "pz-ausp", bases: "pz-bases" };
+  function llenarPz(d) { Object.entries(pzCampos).forEach(([k, id]) => $("#" + id).value = d[k] || (k === "tipo" ? "dias" : k === "ambito" ? "todos" : "")); $("#pz-activo").checked = d.activo !== false; }
+  $("#pz-limpiar").onclick = () => llenarPz({});
+  $("#pz-ok").onclick = async () => { const d = {}; Object.entries(pzCampos).forEach(([k, id]) => d[k] = $("#" + id).value.trim()); d.activo = $("#pz-activo").checked; d.ejN = d.tipo === "pr" ? $("#pz-ej").selectedOptions[0].textContent : "";
+    if (!d.titulo || !d.inicio || !d.fin || !d.premio || d.bases.length < 40) { $("#pz-err").textContent = "Completa título, fechas, premio y bases (al menos unas líneas)."; return; }
+    try { await api("premio_guardar", { premio: d }); llenarPz({}); $("#pz-err").textContent = "Guardado."; await cargar(); } catch (x) { $("#pz-err").textContent = ERR[x.message] || "Error: " + x.message; } };
+  $("#pr-ok").onclick = async () => { $("#pr-err").textContent = ""; try { await api("dar_pro", { correo: $("#pr-correo").value.trim(), dias: Number($("#pr-dias").value) || 0, creditos: Number($("#pr-cred").value) || 0 }); $("#pr-err").textContent = "Listo."; await cargar(); } catch (x) { $("#pr-err").textContent = ERR[x.message] || "Error: " + x.message; } };
+  $("#mp-rev").onclick = async () => { const b = $("#mp-rev"); b.disabled = true; try { const j = await api("revisar_pagos"); $("#mp-txt").textContent = `Revisados: ${j.revisados}.`; await cargar(); } catch (x) { $("#mp-txt").textContent = ERR[x.message] || "Error: " + x.message; } b.disabled = false; };
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-pagar],[data-qpro],[data-pzed],[data-pzdel]"); if (!b) return;
+    if (b.dataset.pzed) { llenarPz(data.premios.find(x => String(x.id) === b.dataset.pzed)); $("#pz-titulo").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if ((b.dataset.qpro || b.dataset.pzdel || b.dataset.pagar) && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = "¿Seguro?"; return; }
+    b.disabled = true;
+    try { if (b.dataset.pagar) await api("pagar_mes", { kine: b.dataset.pagar, mes: b.dataset.mes }); if (b.dataset.qpro) await api("quitar_pro", { correo: b.dataset.qpro }); if (b.dataset.pzdel) await api("premio_borrar", { id: b.dataset.pzdel }); await cargar(); }
+    catch (x) { b.disabled = false; }
+  });
   // ---------------- ranking y calificaciones
   function renderCal() {
     const R = data.recomendaciones || [], nom = (id) => { const k = data.kines.find(x => String(x.id) === String(id)); return k ? k.nombre : "(eliminado)"; };
@@ -201,8 +274,8 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       renderVideos();
     } catch (x) { $("#v-err").textContent = ERR[x.message] || (x.message === "video_link" ? "El link no es válido." : "Error: " + x.message); b.disabled = false; }
   });
-  function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); if (t === "vid") renderVideos(); if (t === "cal") renderCal(); }
-  const campos = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "certVence", "especialidades"];
+  function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); if (t === "vid") renderVideos(); if (t === "cal") renderCal(); if (t === "pago") renderPagos(); }
+  const campos = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "certVence", "especialidades", "correo", "clavePortal"];
   const esEst = (k) => /estudiante/i.test(String(k.titulo || ""));
   function tipoForm() { const est = esEst({ titulo: $("#k-titulo").value }); $("#k-f-registro").hidden = est; $("#k-f-cert").hidden = !est; $("#k-ver-txt").textContent = est ? "Verificado (certificado de alumno regular)" : "Verificado en el registro"; }
   $("#k-titulo").addEventListener("change", tipoForm);

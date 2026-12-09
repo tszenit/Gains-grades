@@ -300,6 +300,7 @@
       if (e.eq.every(a => a.includes("bandas"))) s -= .5;            // las bandas cargan poco en el estiramiento
       if (e.fuerza && p.objetivo !== "fuerza") s -= 3;
       if (e.id === "domb" && exp >= 2) s -= 3;                         // asistidas: solo para quien aún no hace dominadas
+      if ((p.evitar || []).includes(e.id)) s -= 6;                     // bloque nuevo: rota los ejercicios del bloque anterior
       if (pref.includes(e.id)) s += usadosSemana.has(e.id) ? 1 : 12;                                 // reemplazo que eligió el usuario
       s += ((sesion.i * 7 + e.id.length) % 5) * 0.01;               // desempate estable
       return s;
