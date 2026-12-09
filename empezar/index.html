@@ -286,10 +286,10 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .calp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;border:1px dashed var(--line2);border-radius:14px;padding:10px 12px;font-size:14.5px}
 img.am-av{object-fit:cover;padding:0}
 .rg{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:99px;font-size:13px;font-weight:600;border:0;cursor:pointer;color:#121316;vertical-align:middle;white-space:nowrap}
-.rg-pollo{background:linear-gradient(135deg,#fff3b0,#f7c948)}.rg-estetico{background:linear-gradient(135deg,#b8fff0,#3ad1c4)}.rg-veterano{background:linear-gradient(135deg,#e7d3b4,#a8794f)}.rg-bestia{background:linear-gradient(135deg,#ffb199,#e04a3f);color:#fff}.rg-elite{background:linear-gradient(135deg,#f9e27d,#b06df3);color:#fff;box-shadow:0 0 14px rgba(176,109,243,.5)}
+.rg-mechon{background:linear-gradient(135deg,#d9f2c9,#7cc26a)}.rg-ayudante{background:linear-gradient(135deg,#f3d1a8,#c07a3d)}.rg-profesor{background:linear-gradient(135deg,#f4f6f8,#9aa6b2)}.rg-decano{background:linear-gradient(135deg,#fff1a8,#e0a91f);box-shadow:0 0 10px rgba(224,169,31,.35)}.rg-rector{background:linear-gradient(135deg,#c9b6ff,#6b3fd6 55%,#f2c94c);color:#fff;box-shadow:0 0 16px rgba(130,90,230,.55)}
 .rg-sin{background:rgba(255,255,255,.08);color:var(--muted)}
 .ruta{display:grid;grid-template-columns:44px 1fr;gap:0 14px;position:relative;margin:6px 0}
-.ruta .via{grid-row:1/6;grid-column:1;justify-self:center;width:10px;border-radius:99px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}.ruta .via i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#f7c948,#3ad1c4,#a8794f,#e04a3f,#b06df3);border-radius:99px}
+.ruta .via{grid-row:1/6;grid-column:1;justify-self:center;width:10px;border-radius:99px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}.ruta .via i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#7cc26a,#c07a3d,#9aa6b2,#e0a91f,#6b3fd6);border-radius:99px}
 .ruta .tier{grid-column:2;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;margin:4px 0;background:var(--card2);opacity:.55}
 .ruta .tier.on{opacity:1;outline:2px solid var(--accent)}.ruta .tier.ok{opacity:.9}
 .ruta .em{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px}
@@ -1123,6 +1123,7 @@ img.am-av{object-fit:cover;padding:0}
             <div class="field"><label for="cu-meta">Meta de peso (kg)</label><input id="cu-meta" inputmode="decimal" maxlength="6" placeholder="Ej.: 80"></div>
             <div class="field"><label for="cu-est">Estatura (cm)</label><input id="cu-est" inputmode="numeric" maxlength="3" placeholder="Ej.: 178"></div>
             <div class="field"><label for="cu-gym">Tu gimnasio</label><input id="cu-gym" maxlength="80" placeholder="Ej.: Smart Fit Los Dominicos"></div>
+            <div class="field full"><label for="cu-sexo">Sexo (para comparar tu fuerza en los rangos)</label><select id="cu-sexo"><option value="">Prefiero no decir</option><option value="h">Hombre</option><option value="m">Mujer</option></select></div>
             <button class="btn full" type="submit">Guardar</button>
           </form>
           <p class="err" id="cu-msg" role="status" style="margin:0"></p>
@@ -2591,7 +2592,7 @@ img.am-av{object-fit:cover;padding:0}
     if (est && meta && meta / ((est / 100) ** 2) < 18.5) t += " Esa meta queda bajo un peso saludable para tu estatura: conversa con un profesional antes de ir por ella.";
     $("#cu-ritmo").textContent = t;
     if (document.activeElement !== $("#cu-meta")) $("#cu-meta").value = meta ? coma(meta) : ""; if (document.activeElement !== $("#cu-est")) $("#cu-est").value = est || "";
-    if (document.activeElement !== $("#cu-gym")) $("#cu-gym").value = st.gimnasio || "";
+    if (document.activeElement !== $("#cu-gym")) $("#cu-gym").value = st.gimnasio || ""; $("#cu-sexo").value = st.sexo || "";
   }
   $("#cu-fase").onclick = (e) => { const b = e.target.closest("[data-f]"); if (!b) return; st.fase = b.dataset.f; st.faseElegida = true; st.plan = resumen(plan()); keep(); renderHome(); $("#cu-msg").textContent = `Listo: tu rutina se ajustó a ${FASE_N[st.fase].toLowerCase()}.`; };
   $("#cu-form").addEventListener("submit", (e) => { e.preventDefault(); const msg = $("#cu-msg"); msg.textContent = "";
@@ -2600,7 +2601,7 @@ img.am-av{object-fit:cover;padding:0}
     if ($("#cu-meta").value.trim() && !(meta >= 30 && meta <= 300)) return msg.textContent = "Revisa la meta: entre 30 y 300 kg.";
     if ($("#cu-est").value.trim() && !(est >= 120 && est <= 230)) return msg.textContent = "Revisa tu estatura en centímetros, por ejemplo 175.";
     if (kg) { const hoy = diaLocal(), P = (st.pesos || []).filter(x => x.d !== hoy); P.push({ d: hoy, kg: Math.round(kg * 10) / 10 }); st.pesos = P.slice(-400); $("#cu-peso").value = ""; }
-    st.metaPeso = meta || ""; st.estatura = est || ""; st.gimnasio = $("#cu-gym").value.trim(); keep(); renderCuerpo(); renderHome(); msg.textContent = "Guardado."; });
+    st.metaPeso = meta || ""; st.estatura = est || ""; st.gimnasio = $("#cu-gym").value.trim(); st.sexo = $("#cu-sexo").value; keep(); try { renderRangos(); } catch (e) {} renderCuerpo(); renderHome(); msg.textContent = "Guardado."; });
   // metas de levantamiento (ej.: 100 kg en banca)
   function mejorDe(id) { let kg = 0, reps = 0, e1 = 0, fecha = ""; log.forEach(l => (l.ejs || []).forEach(e => { if (e.id !== id) return; (e.sets || []).forEach(x => { const v = G.e1rm(num(x.kg), num(x.reps), num(x.rir)); if (v > e1) { e1 = v; kg = num(x.kg); reps = num(x.reps); fecha = l.dia; } }); })); return { kg, reps, e1, fecha }; }
   const cumple = (m) => log.some(l => (l.ejs || []).some(e => e.id === m.id && (e.sets || []).some(x => num(x.kg) >= m.kg && num(x.reps) >= m.reps)));
@@ -2680,14 +2681,14 @@ img.am-av{object-fit:cover;padding:0}
     const alt = new Set(G.E.filter(x => x.m[Object.keys(G.BY[id].m).find(k => G.BY[id].m[k] === 1)] === 1).map(x => x.id)); st.preferir = (st.preferir || []).filter(x => !alt.has(x)); st.plan = resumen(plan()); keep(); renderHome(); renderQuitados(); };
   // ---------------------------------------------------------------- rangos de fuerza
   // Mejor marca estimada a 1 rep ÷ peso corporal frente a estándares de levantadores (posiciones 5, 20, 50, 80 y 95 de cada 100;
-  // referencia: estándares comunitarios de Strength Level). Pollo < 50 · Estético 50-75 · Veterano 75-90 · Bestia 90-99 · Élite top 1.
+  // referencia: estándares comunitarios de Strength Level). Mechón < 50 · Ayudante 50-75 · Profesor 75-90 · Decano 90-99 · Rector top 1.
   const STD = {
-    bp: { h: [0.5, 0.75, 1.25, 1.75, 2.0], m: [0.25, 0.5, 0.75, 1.0, 1.5] }, sq: { h: [0.75, 1.25, 1.5, 2.25, 2.75], m: [0.5, 0.75, 1.25, 1.5, 2.0] },
+    bp: { h: [0.5, 1.0, 1.25, 1.5, 2.0], m: [0.25, 0.5, 0.75, 1.0, 1.5] }, sq: { h: [0.75, 1.25, 1.5, 2.25, 2.75], m: [0.5, 0.75, 1.25, 1.5, 2.0] },
     dl: { h: [1.0, 1.5, 2.0, 2.5, 3.0], m: [0.5, 1.0, 1.25, 1.75, 2.5] }, ohp: { h: [0.4, 0.55, 0.8, 1.05, 1.35], m: [0.2, 0.35, 0.5, 0.75, 1.0] },
     remob: { h: [0.5, 0.75, 1.0, 1.5, 1.75], m: [0.25, 0.4, 0.65, 0.9, 1.2] }, ht: { h: [0.5, 1.0, 1.5, 2.25, 3.0], m: [0.5, 0.9, 1.25, 2.0, 2.6] },
     x_bpinc: { ref: "bp", f: 0.85 }, x_ohpsent: { ref: "ohp", f: 0.95 }, sqsm: { ref: "sq", f: 1.1 }, rdl: { ref: "dl", f: 0.85 }
   };
-  const RANGOS = [["pollo", "Pollo", "🐣", 0], ["estetico", "Estético", "✨", 50], ["veterano", "Veterano", "🎖️", 75], ["bestia", "Bestia", "🦍", 90], ["elite", "Élite", "👑", 99]];
+  const RANGOS = [["mechon", "Mechón", "🎒", 0], ["ayudante", "Ayudante", "📝", 50], ["profesor", "Profesor", "🎓", 75], ["decano", "Decano", "🏛️", 90], ["rector", "Rector", "👑", 99]];
   const pesoCorp = () => { const P = pesos(); return P.length ? P[P.length - 1].kg : num(st.pesoRango) || 0; };
   function stdDe(id) { const x = STD[id]; if (!x) return null; const sexo = st.sexo === "m" ? "m" : "h"; return x.ref ? STD[x.ref][sexo].map(v => v * x.f) : x[sexo]; }
   function posicion(id, e1) { // 0-100 por interpolación entre los puntos de referencia

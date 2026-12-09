@@ -122,6 +122,9 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       <h2>Videos de técnica <span class="chip g" id="c-vid"></span></h2>
       <p class="tip">Un video por ejercicio. Sube el video a <b>YouTube como "No listado"</b> (o a Google Drive con "Cualquier persona con el enlace") y pega el link. Aparece en la app al tiro, con el botón ▶ Técnica.</p>
       <div class="f"><label for="v-q">Buscar ejercicio</label><input id="v-q" type="search" placeholder="Ej.: remo gironda, sentadilla, hip thrust" autocomplete="off"></div>
+      <p class="tip">Para crear los videos con Gemini (Veo): copia el prompt de cada ejercicio, genera el video, súbelo a YouTube (no listado) o Drive y pega el link acá.</p>
+      <div class="acts"><button class="ghost" type="button" id="v-todos">Copiar prompts de los que faltan</button><button class="ghost" type="button" id="v-txt">Descargar todos (.txt)</button></div>
+      <p class="tip" id="v-pmsg"></p>
       <div class="seg" id="v-fil"><button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="con" aria-pressed="false">Con video</button><button type="button" data-f="sin" aria-pressed="false">Sin video</button></div>
       <div class="list" id="l-vid"></div>
       <p class="err" id="v-err" role="alert"></p>
@@ -243,6 +246,23 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
   const MUSN = (m) => { try { return Object.keys(m || {}).map(k => (window.GGMotor.M[k] || {}).n || k).slice(0, 2).join(", "); } catch (e) { return ""; } };
   let vFil = "todos", vEdit = null;
   const normv = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  // prompt para Gemini (Veo): mismo estilo para todos los videos de técnica
+  function promptDe(e) {
+    const L = window.GGLib || {}, mus = Object.keys(e.m || {}), prin = mus.filter(k => e.m[k] === 1).map(k => (L.NOMBRE || {})[k] || k), sec = mus.filter(k => e.m[k] < 1).map(k => (L.NOMBRE || {})[k] || k);
+    const imp = (L.IMP || {})[e.imp] || "", tiempo = e.u === "seg" || e.u === "min";
+    return `Video vertical 9:16 de 8 segundos, realista, limpio y bien iluminado, para una app de entrenamiento. `
+      + `Una persona joven con ropa deportiva lisa de colores oscuros (sin logos) hace el ejercicio «${e.n}» con técnica perfecta, en un gimnasio moderno y ordenado con el fondo desenfocado. `
+      + (imp && imp !== "Otro" ? `Implemento: ${imp.toLowerCase()}. ` : "")
+      + `Músculos que trabaja: ${prin.join(", ").toLowerCase()}${sec.length ? ` (y de apoyo ${sec.join(", ").toLowerCase()})` : ""}. `
+      + (tiempo ? `Muestra la posición correcta sostenida de forma estable, con respiración tranquila. ` : `Muestra 2 repeticiones completas a ritmo controlado: 2 segundos en la bajada, 1 segundo en la subida, con todo el rango de movimiento. `)
+      + `Cámara fija en ángulo lateral de 45 grados, cuerpo completo y el implemento siempre dentro del cuadro. `
+      + `Sin texto, sin subtítulos, sin música, sin voces, sin marcas ni logos. Anatomía y física realistas: agarre firme, pies estables, articulaciones alineadas, sin deformaciones ni objetos que aparezcan de la nada.`;
+  }
+  const copiar = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; } };
+  const todosPrompts = (soloFaltan) => LIBV.filter(e => !soloFaltan || !(data.videos || {})[e.id]).map(e => `### ${e.n} (id: ${e.id})\n${promptDe(e)}`).join("\n\n");
+  document.addEventListener("click", async (e) => { const b = e.target.closest("[data-vprompt]"); if (!b) return; const ex = LIBV.find(x => x.id === b.dataset.vprompt); if (ex && await copiar(promptDe(ex))) { const t = b.textContent; b.textContent = "¡Copiado!"; setTimeout(() => b.textContent = t, 1500); } });
+  $("#v-todos").onclick = async () => { const n = LIBV.filter(e => !(data.videos || {})[e.id]).length; $("#v-pmsg").textContent = await copiar(todosPrompts(true)) ? `Copiados ${n} prompts. Pégalos en Gemini de a uno.` : "No se pudo copiar."; };
+  $("#v-txt").onclick = () => { const b = new Blob([todosPrompts(false)], { type: "text/plain;charset=utf-8" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "prompts-videos-gains-grades.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   function renderVideos() {
     const V = data.videos || {}, q = normv($("#v-q").value);
     $("#c-vid").textContent = `${Object.keys(V).length} de ${LIBV.length}`;
@@ -252,7 +272,7 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       return `<div class="it"><div class="h"><div><b>${esc(e.n)}</b><small>${esc(MUSN(e.m))}</small></div><span class="chip ${url ? "v" : "g"}">${url ? "Con video" : "Sin video"}</span></div>`
         + (url && !ed ? `<small style="word-break:break-all">${esc(url)}</small>` : "")
         + (ed ? `<div class="f"><input data-vurl="${esc(e.id)}" type="url" inputmode="url" placeholder="https://youtu.be/…" value="${esc(url || "")}"></div><div class="acts"><button class="btn" style="height:42px" type="button" data-vsave="${esc(e.id)}">Guardar video</button><button class="ghost" type="button" data-vcancel>Cancelar</button></div>`
-          : `<div class="acts"><button class="ghost" type="button" data-vedit="${esc(e.id)}">${url ? "Cambiar video" : "Agregar video"}</button>${url ? `<a class="ghost" href="${esc(url)}" target="_blank" rel="noopener">Ver</a><button class="ghost del" type="button" data-vdel="${esc(e.id)}">Quitar</button>` : ""}</div>`)
+          : `<div class="acts"><button class="ghost" type="button" data-vprompt="${esc(e.id)}">Copiar prompt</button><button class="ghost" type="button" data-vedit="${esc(e.id)}">${url ? "Cambiar video" : "Agregar video"}</button>${url ? `<a class="ghost" href="${esc(url)}" target="_blank" rel="noopener">Ver</a><button class="ghost del" type="button" data-vdel="${esc(e.id)}">Quitar</button>` : ""}</div>`)
         + `</div>`;
     }).join("") + (LIBV.filter(e => (!q || normv(e.n).includes(q))).length > 60 ? `<p class="tip">Mostrando 60. Escribe para buscar el resto.</p>` : "") : `<p class="tip">No hay ejercicios con ese nombre.</p>`;
   }
