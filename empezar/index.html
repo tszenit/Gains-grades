@@ -270,16 +270,16 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .kc b{display:block;font-weight:500;font-size:15.5px}.kc small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
 .kc .ver{color:#9be3b6;font-size:12.5px;font-weight:500}.kc .pr{color:var(--muted);font-size:13px;white-space:nowrap}
 .kl.uno .kc{cursor:default;border-color:var(--line)}
-.kc .st{display:inline-flex;gap:4px;align-items:center;font-size:13px;color:#ffd36b;font-weight:500;margin-top:2px}.kc .st i{font-style:normal;color:var(--muted);font-weight:400}.kc .st.nuevo{color:var(--muted);font-weight:400}
+.kc .rec{display:block;font-size:13px;color:#9be3b6;font-weight:500;margin-top:2px}.kc .rec.nuevo{color:var(--muted);font-weight:400}
 .kc .nv{display:inline-block;margin:4px 6px 0 0;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:500;background:rgba(255,255,255,.07);color:var(--muted)}
-.kc .nv.elite{background:rgba(160,200,255,.16);color:#b9d5ff}.kc .nv.destacado{background:rgba(255,211,107,.16);color:#ffd36b}.kc .nv.recomendado{background:rgba(155,227,182,.14);color:#9be3b6}.kc .nv.rk{background:var(--accent-soft);color:#ffb3c0}
+.kc .nv.para{background:var(--accent-soft);color:#ffb3c0}.kc .nv.el{background:rgba(155,227,182,.12);color:#9be3b6}
 .kc .ver{display:inline-block;margin-top:4px}
 .kfil{display:grid;gap:8px;min-width:0}.kfil-r{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
 .kfil select{width:100%;min-width:0;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:0 12px;font:400 14px var(--font);text-overflow:ellipsis}
 #coach-go.off{opacity:.45}
 .calp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;border:1px dashed var(--line2);border-radius:14px;padding:10px 12px;font-size:14.5px}
-.stars{display:inline-flex;gap:2px}.stars button{border:0;background:none;color:#ffd36b;font-size:24px;line-height:1;padding:2px;cursor:pointer}
-.stars.big{justify-content:center}.stars.big button{font-size:40px;padding:4px}
+.calp .si{display:flex;gap:6px}.calp .si button{height:34px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line2);background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.rec2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rec2 button{height:56px;border-radius:16px;border:1.5px solid var(--line2);background:var(--card2);color:var(--ink);font:500 16px var(--font);cursor:pointer}.rec2 button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
 .calp .ghost{height:34px;padding:0 14px;font-size:13.5px}
 .sep{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:14px;margin:6px 0 2px;width:100%}
 .sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--line2)}
@@ -759,16 +759,16 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         <div class="panel coach" id="coach">
           <h2><span id="coach-t">Evaluación con kinesiólogo</span> <span class="chip">WhatsApp</span></h2>
           <div class="kfil" id="kfil" hidden>
+            <div class="seg" id="kf-orden"><button type="button" data-o="para" aria-pressed="true">✨ Para ti</button><button type="button" data-o="rec" aria-pressed="false">👍 Más recomendados</button></div>
             <div class="kfil-r">
-              <select id="kf-comuna" aria-label="Filtrar por comuna"><option value="">📍 Todas las comunas</option></select>
-              <select id="kf-orden" aria-label="Ordenar"><option value="rec">Recomendados</option><option value="top">Mejor nota</option><option value="mas">Más calificados</option></select>
+              <select id="kf-comuna" aria-label="Filtrar por comuna"><option value="">📍 Comuna</option></select>
+              <select id="kf-esp" aria-label="Filtrar por especialidad"><option value="">🩺 Especialidad</option><option>Hombro</option><option>Rodilla</option><option>Espalda baja</option><option>Codo y muñeca</option><option>Técnica de ejercicios</option><option>Fuerza e hipertrofia</option><option>Movilidad</option><option>Deportistas</option><option>Principiantes</option><option>Prevención de lesiones</option></select>
             </div>
             <div class="seg wrap" id="kf-chips">
               <button type="button" data-kt="todos" aria-pressed="true">Todos</button>
               <button type="button" data-kt="tit" aria-pressed="false">Titulados</button>
               <button type="button" data-kt="est" aria-pressed="false">Estudiantes</button>
               <button type="button" data-kb="ver" aria-pressed="false">✔ Verificados</button>
-              <button type="button" data-kb="cuatro" aria-pressed="false">★ 4 o más</button>
               <button type="button" data-kb="online" aria-pressed="false">Online</button>
             </div>
             <p class="tip" id="kf-n" style="margin:0"></p>
@@ -905,6 +905,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
             <label class="chk"><input type="checkbox" value="Coaching online" checked>Coaching online</label>
             <label class="chk"><input type="checkbox" value="Rutina escrita con videos">Rutina escrita con videos</label>
             <label class="chk"><input type="checkbox" value="Revisión de técnica por video">Revisión de técnica por video</label></div></div>
+          <div class="field"><label>Especialidades (hasta 4)</label><div class="chks" id="kn-esp"><label class="chk"><input type="checkbox" value="Hombro">Hombro</label><label class="chk"><input type="checkbox" value="Rodilla">Rodilla</label><label class="chk"><input type="checkbox" value="Espalda baja">Espalda baja</label><label class="chk"><input type="checkbox" value="Codo y muñeca">Codo y muñeca</label><label class="chk"><input type="checkbox" value="Técnica de ejercicios">Técnica de ejercicios</label><label class="chk"><input type="checkbox" value="Fuerza e hipertrofia">Fuerza e hipertrofia</label><label class="chk"><input type="checkbox" value="Movilidad">Movilidad</label><label class="chk"><input type="checkbox" value="Deportistas">Deportistas</label><label class="chk"><input type="checkbox" value="Principiantes">Principiantes</label><label class="chk"><input type="checkbox" value="Prevención de lesiones">Prevención de lesiones</label></div></div>
           <div class="field"><label for="kn-ig">Instagram (opcional)</label><input id="kn-ig" maxlength="80" placeholder="@tu_usuario"></div>
           <div class="field"><label for="kn-msg">Cuéntanos de ti (opcional)</label><textarea id="kn-msg" maxlength="1000" placeholder="Experiencia, especialidad, precio de tu evaluación…"></textarea></div>
           <label class="ok"><input type="checkbox" id="kn-ok">Acepto que Gains &amp; Grades me contacte por WhatsApp y muestre en la app mi nombre, título, comunas, servicios y número.</label>
@@ -954,14 +955,15 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   <p class="tip">Grabado por nuestro kinesiólogo.</p>
 </div></div>
 <div class="dlg" id="cal-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="cal-t">
-  <h2 id="cal-t">Califica</h2>
+  <h2 id="cal-t">¿Lo recomendarías?</h2>
   <p class="tip" id="cal-sub" style="margin:0"></p>
-  <div class="stars big" id="cal-st"><button type="button" data-e="1" aria-label="1 estrella">☆</button><button type="button" data-e="2" aria-label="2 estrellas">☆</button><button type="button" data-e="3" aria-label="3 estrellas">☆</button><button type="button" data-e="4" aria-label="4 estrellas">☆</button><button type="button" data-e="5" aria-label="5 estrellas">☆</button></div>
-  <p class="label" id="cal-lbl" style="margin:0;text-align:center">Toca las estrellas</p>
-  <div class="field" style="margin:0"><label for="cal-com">Comentario (opcional)</label><textarea id="cal-com" rows="3" maxlength="300" placeholder="¿Qué tal la sesión, la puntualidad, las correcciones?"></textarea></div>
-  <p class="tip" style="margin:0">Las estrellas se suman a su promedio público. El comentario solo lo ve el equipo de Gains &amp; Grades.</p>
-  <div id="cal-sin" hidden style="display:grid;gap:10px"><p class="tip" style="margin:0">Para calificar necesitas una cuenta: así cada persona califica una sola vez.</p><button class="btn" type="button" id="cal-cuenta">Entrar o crear cuenta</button></div>
-  <button class="btn" type="button" id="cal-ok">Enviar calificación</button>
+  <div class="rec2" id="cal-si"><button type="button" data-si="1" aria-pressed="false">👍 Sí</button><button type="button" data-si="0" aria-pressed="false">👎 No</button></div>
+  <div id="cal-el-box" hidden style="display:grid;gap:8px"><p class="label" style="margin:0">¿Qué destacas? (opcional)</p>
+    <div class="seg wrap" id="cal-el"><button type="button" data-el="Explica bien" aria-pressed="false">Explica bien</button><button type="button" data-el="Buenas correcciones" aria-pressed="false">Buenas correcciones</button><button type="button" data-el="Puntual" aria-pressed="false">Puntual</button><button type="button" data-el="Responde rápido" aria-pressed="false">Responde rápido</button><button type="button" data-el="Buen plan" aria-pressed="false">Buen plan</button><button type="button" data-el="Buena onda" aria-pressed="false">Buena onda</button></div></div>
+  <div class="field" style="margin:0"><label for="cal-com">Comentario (opcional)</label><textarea id="cal-com" rows="3" maxlength="300" placeholder="¿Qué tal la sesión, las correcciones, el seguimiento?"></textarea></div>
+  <p class="tip" style="margin:0">En la app solo se muestra cuántos lo recomiendan y sus elogios, sin tu nombre. El "no" y el comentario solo los ve el equipo de Gains &amp; Grades.</p>
+  <div id="cal-sin" hidden style="display:grid;gap:10px"><p class="tip" style="margin:0">Para recomendar necesitas una cuenta: así cada persona cuenta una sola vez.</p><button class="btn" type="button" id="cal-cuenta">Entrar o crear cuenta</button></div>
+  <button class="btn" type="button" id="cal-ok">Enviar</button>
   <button class="ghost" type="button" id="cal-no" style="align-self:stretch">Ahora no</button>
   <p class="err" id="cal-err" role="alert"></p>
 </div></div>
@@ -1780,6 +1782,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   $("#kn-back").onclick = () => verVista("perfil");
   const knReg = () => { const t = /titulado/.test($("#kn-titulo").value); $("#kn-f-reg").hidden = !t; $("#kn-f-cert").hidden = t; };
   $("#kn-titulo").onchange = knReg; knReg();
+  $("#kn-esp").addEventListener("change", (e) => { if ($$("#kn-esp input:checked").length > 4) e.target.checked = false; });
   $("#kn-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const tel = $("#kn-tel").value.replace(/\D/g, "").replace(/^56/, "");
@@ -1790,7 +1793,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     if (!CFG.endpoint) return err("El registro no está disponible en este momento. Inténtalo más tarde.");
     const datos = { nombre: $("#kn-nombre").value.trim(), telefono: "56" + tel, correo: $("#kn-correo").value.trim(), titulo: $("#kn-titulo").value, univ: $("#kn-univ").value.trim(),
       registro: $("#kn-f-reg").hidden ? "" : $("#kn-reg").value.trim(), comunas: $("#kn-comunas").value.trim(),
-      servicios: $$("#kn-serv input:checked").map(x => x.value).join(", "), instagram: $("#kn-ig").value.trim(), mensaje: $("#kn-msg").value.trim(), origen: "app" };
+      servicios: $$("#kn-serv input:checked").map(x => x.value).join(", "), especialidades: $$("#kn-esp input:checked").map(x => x.value).slice(0, 4).join(", "), instagram: $("#kn-ig").value.trim(), mensaje: $("#kn-msg").value.trim(), origen: "app" };
     const b = $("#kn-env"); b.disabled = true; b.textContent = "Enviando…"; err("");
     let j = null;
     try {
@@ -1899,20 +1902,33 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   // ---------------------------------------------------------------- profesional por WhatsApp
   // kinesiólogos: la lista activa viene del panel de creador; si no hay conexión, se usa la guardada o la base
-  const KINE_BASE = [{ id: "k0", nombre: "", titulo: "Estudiante de 5.º año de Kinesiología", univ: "Universidad de los Andes", telefono: "56999019210", servicios: "Revisión de técnica presencial, Coaching online", comunas: "", precio: "", verificado: false, estudiante: true, prom: 0, n: 0, nivel: "Nuevo", rank: 0 }];
+  const KINE_BASE = [{ id: "k0", nombre: "", titulo: "Estudiante de 5.º año de Kinesiología", univ: "Universidad de los Andes", telefono: "56999019210", servicios: "Revisión de técnica presencial, Coaching online", especialidades: "Técnica de ejercicios, Fuerza e hipertrofia, Principiantes", comunas: "", precio: "", verificado: false, estudiante: true, rec: 0, elogios: [], consultas: 0 }];
   let kines = load("gg_kines_v1") || KINE_BASE, kineId = null; // nadie elegido por defecto: el usuario escoge
-  const CONT = "gg_contactos_v1", CALIFK = "gg_calif_v1";
-  let contactos = load(CONT) || {}, misCal = load(CALIFK) || {};
-  const KF = { comuna: "", tipo: "todos", ver: false, cuatro: false, online: false, orden: "rec" };
+  const CONT = "gg_contactos_v1", RECK = "gg_recom_v1";
+  let contactos = load(CONT) || {}, misRec = load(RECK) || {};
+  const KF = { comuna: "", esp: "", tipo: "todos", ver: false, online: false, orden: "para" };
   const RND = {}, rnd = (id) => (id in RND ? RND[id] : (RND[id] = Math.random())); // orden al azar entre iguales, fijo mientras la app está abierta
   const kine = () => kines.find(k => k.id === kineId) || (kines.length === 1 ? kines[0] : null);
   const esEstK = (k) => !!(k && (k.estudiante === true || /estudiante/i.test(String(k.titulo || ""))));
-  const nrm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-  const comunasDe = (k) => String(k.comunas || "").split(/[,;/]|\sy\s/).map(x => x.trim()).filter(Boolean);
+  const nrm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  const lista = (t) => String(t || "").split(/[,;/]|\sy\s/).map(x => x.trim()).filter(Boolean);
+  const comunasDe = (k) => lista(k.comunas);
+  const espDe = (k) => String(k.especialidades || "").split(",").map(x => x.trim()).filter(Boolean);
   const esOnline = (k) => /online|remot|a distancia/i.test(String(k.servicios || ""));
-  const ptj = (k) => Number(k.puntaje) || 4;
-  const estrellas = (e) => "★★★★★".slice(0, e) + "☆☆☆☆☆".slice(0, 5 - e);
   const nomK = (k) => k.nombre || (esEstK(k) ? "Revisión de técnica y coaching online" : "Evaluación presencial y coaching online");
+  const pri = (k) => String(k.nombre || "tu kinesiólogo").split(" ")[0];
+  // "Para ti": cruza lo que la app ya sabe de ti con las especialidades y comunas del kine
+  const MOL_ESP = { hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Codo y muñeca", codo: "Codo y muñeca" };
+  const OBJ_ESP = { fuerza: ["Fuerza e hipertrofia"], masa: ["Fuerza e hipertrofia"], atletico: ["Deportistas"], salud: ["Prevención de lesiones", "Movilidad"], definir: [] };
+  function calce(k) {
+    const esp = espDe(k).map(nrm), por = [], tiene = (e) => esp.includes(nrm(e)); let p = 0;
+    new Set((st.molestias || []).map(m => MOL_ESP[m]).filter(Boolean)).forEach(e => { if (tiene(e)) { p += 3; por.push(e.toLowerCase()); } });
+    const donde = nrm($("#coach-lugar") ? $("#coach-lugar").value : ""), com = comunasDe(k).find(c => KF.comuna ? nrm(c) === KF.comuna : donde && donde.includes(nrm(c)));
+    if (com) { p += 2; por.push(com); }
+    (OBJ_ESP[st.objetivo] || []).forEach(e => { if (tiene(e)) { p += 1; por.push(e.toLowerCase()); } });
+    if (Number(st.exp || 0) <= 1 && tiene("Principiantes")) { p += 1; por.push("principiantes"); }
+    return { p, por: por.slice(0, 3) };
+  }
   // un estudiante no está habilitado para evaluar ni tratar: ofrece revisión de técnica y entrenamiento
   function textosCoach() {
     const est = esEstK(kine());
@@ -1931,87 +1947,94 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
       if (j && j.ok && Array.isArray(j.kines)) { kines = j.kines.length ? j.kines : KINE_BASE; save("gg_kines_v1", kines); if (!kines.some(k => k.id === kineId)) kineId = null; renderCoach(); } } catch (e) {}
     cargarMias();
   }
-  // lo que esta cuenta ya calificó y a quién contactó (también desde otros teléfonos)
+  // lo que esta cuenta ya recomendó y a quién contactó (también desde otros teléfonos)
   async function cargarMias() {
     const m = load(SYNC); if (!m || !m.token) return;
     try { const j = await api("kine_mias", { token: m.token }); if (!j || !j.ok) return;
-      misCal = j.calif || {}; save(CALIFK, misCal); (j.contactos || []).forEach(id => { if (!contactos[id]) contactos[id] = 1; }); save(CONT, contactos); renderCal(); } catch (e) {}
+      misRec = j.rec || {}; save(RECK, misRec); (j.contactos || []).forEach(id => { if (!contactos[id]) contactos[id] = 1; }); save(CONT, contactos); renderCal(); } catch (e) {}
   }
   function opcionesComuna() {
     const vistas = {}; kines.forEach(k => comunasDe(k).forEach(c => { const n = nrm(c); if (!vistas[n]) vistas[n] = c; }));
     const sel = $("#kf-comuna"), prev = sel.value;
-    sel.innerHTML = `<option value="">📍 Todas las comunas</option>` + Object.keys(vistas).sort((a, b) => a.localeCompare(b, "es")).map(n => `<option value="${esc(n)}">${esc(vistas[n])}</option>`).join("");
+    sel.innerHTML = `<option value="">📍 Comuna</option>` + Object.keys(vistas).sort((a, b) => a.localeCompare(b, "es")).map(n => `<option value="${esc(n)}">${esc(vistas[n])}</option>`).join("");
     sel.value = vistas[prev] ? prev : ""; KF.comuna = sel.value;
   }
   function visibles() {
-    const L = kines.filter(k => (!KF.comuna || comunasDe(k).some(c => nrm(c) === KF.comuna))
-      && (KF.tipo === "todos" || (KF.tipo === "est") === esEstK(k)) && (!KF.ver || k.verificado)
-      && (!KF.cuatro || (k.n > 0 && k.prom >= 4)) && (!KF.online || esOnline(k)));
-    const cmp = {
-      rec: (a, b) => (!!b.verificado - !!a.verificado) || (ptj(b) - ptj(a)) || (rnd(a.id) - rnd(b.id)),
-      top: (a, b) => ((b.n > 0) - (a.n > 0)) || (ptj(b) - ptj(a)) || ((b.n || 0) - (a.n || 0)) || (rnd(a.id) - rnd(b.id)),
-      mas: (a, b) => ((b.n || 0) - (a.n || 0)) || (ptj(b) - ptj(a)) || (rnd(a.id) - rnd(b.id)) }[KF.orden];
-    return L.sort(cmp);
+    const L = kines.filter(k => (!KF.comuna || comunasDe(k).some(c => nrm(c) === KF.comuna)) && (!KF.esp || espDe(k).some(e => nrm(e) === nrm(KF.esp)))
+      && (KF.tipo === "todos" || (KF.tipo === "est") === esEstK(k)) && (!KF.ver || k.verificado) && (!KF.online || esOnline(k)));
+    const C = {}; L.forEach(k => C[k.id] = calce(k));
+    const rec = (k) => Number(k.rec) || 0, azar = (a, b) => rnd(a.id) - rnd(b.id);
+    L.sort(KF.orden === "rec" ? (a, b) => (rec(b) - rec(a)) || (!!b.verificado - !!a.verificado) || azar(a, b)
+      : (a, b) => (C[b.id].p - C[a.id].p) || (!!b.verificado - !!a.verificado) || (rec(b) - rec(a)) || azar(a, b));
+    return { L, C };
   }
-  const NIV = { "Élite": ["elite", "💎"], "Destacado": ["destacado", "🏅"], "Recomendado": ["recomendado", "👍"] };
+  const consultasTxt = (n) => n >= 50 ? "+50 consultas" : n >= 20 ? "+20 consultas" : n >= 10 ? "+10 consultas" : "";
   function renderKines() {
-    const box = $("#coach-k"), varios = kines.length > 1, L = varios ? visibles() : kines;
+    const box = $("#coach-k"), varios = kines.length > 1, { L, C } = varios ? visibles() : { L: kines, C: { [kines[0].id]: calce(kines[0]) } };
     $("#kfil").hidden = !varios; box.classList.toggle("uno", !varios);
     if (varios) $("#kf-n").textContent = L.length === kines.length ? `${kines.length} kinesiólogos · toca uno para elegirlo` : `${L.length} de ${kines.length} kinesiólogos`;
     if (kineId && !L.some(k => k.id === kineId)) kineId = null;
-    box.innerHTML = L.map(k => { const nv = NIV[k.nivel];
-      const insig = `${k.rank && k.rank <= 3 ? `<span class="nv rk">🏆 #${k.rank} del ranking</span>` : ""}${nv ? `<span class="nv ${nv[0]}">${nv[1]} ${esc(k.nivel)}</span>` : k.nivel === "Nuevo" || !k.n ? `<span class="nv">Nuevo</span>` : ""}`;
+    box.innerHTML = L.map(k => { const c = C[k.id], esp = espDe(k), el = (k.elogios || []).slice(0, 3), cons = consultasTxt(Number(k.consultas) || 0);
       return `<button class="kc" type="button" data-k="${esc(k.id)}" aria-pressed="${kine() === k}"><span class="av">🩺</span><span><b>${esc(nomK(k))}</b><small>${esc([k.titulo, k.univ].filter(Boolean).join(", "))}</small>`
-        + (k.n ? `<span class="st">★ ${coma(Number(k.prom).toFixed(1))} <i>(${k.n} ${k.n === 1 ? "calificación" : "calificaciones"})</i></span>` : `<span class="st nuevo">Sin calificaciones aún</span>`)
-        + `${k.bio ? `<small>${esc(k.bio)}</small>` : ""}${k.comunas ? `<small>📍 ${esc(k.comunas)}</small>` : ""}<span>${insig}${k.verificado ? `<span class="ver">${esEstK(k) ? "✔ Estudiante verificado" : "✔ Kinesiólogo verificado"}</span>` : ""}</span></span>${k.precio ? `<span class="pr">${esc(k.precio)}</span>` : "<span></span>"}</button>`; }).join("")
+        + (k.rec ? `<span class="rec">👍 ${k.rec} ${k.rec === 1 ? "alumno lo recomienda" : "alumnos lo recomiendan"}</span>` : `<span class="rec nuevo">Nuevo en Gains &amp; Grades</span>`)
+        + `${esp.length ? `<small>Especialidades: ${esc(esp.join(", "))}</small>` : ""}${k.bio ? `<small>${esc(k.bio)}</small>` : ""}${k.comunas ? `<small>📍 ${esc(k.comunas)}</small>` : ""}`
+        + `<span>${c && c.p > 0 && varios ? `<span class="nv para">✨ Para ti: ${esc(c.por.join(", "))}</span>` : ""}${el.map(e => `<span class="nv el">${esc(e.t)} · ${e.n}</span>`).join("")}${cons ? `<span class="nv">${cons}</span>` : ""}</span>`
+        + `${k.verificado ? `<span class="ver">${esEstK(k) ? "✔ Estudiante verificado" : "✔ Kinesiólogo verificado"}</span>` : ""}</span>${k.precio ? `<span class="pr">${esc(k.precio)}</span>` : "<span></span>"}</button>`; }).join("")
       || `<p class="tip">Ningún kinesiólogo coincide con estos filtros. <button class="btn btn--text" type="button" id="kf-limpiar">Quitar filtros</button></p>`;
     renderCal();
   }
-  // estilo Uber: después de escribirle a alguien, la app te pide calificarlo
+  // estilo Uber: después de escribirle a alguien, la app te pregunta si lo recomendarías
   function renderCal() {
     const ids = Object.keys(contactos).filter(id => kines.some(k => k.id === id)).sort((a, b) => contactos[b] - contactos[a]).slice(0, 3);
-    $("#coach-cal").innerHTML = ids.map(id => { const k = kines.find(x => x.id === id), mia = misCal[id], nom = esc(String(k.nombre || "tu kinesiólogo").split(" ")[0]);
-      return mia ? `<div class="calp"><span>Tu calificación a <b>${nom}</b>: <span style="color:#ffd36b">${estrellas(mia)}</span></span><button class="ghost" type="button" data-calk="${esc(id)}" data-cale="${mia}">Cambiar</button></div>`
-        : `<div class="calp"><span>¿Cómo te fue con <b>${nom}</b>?</span><span class="stars">${[1, 2, 3, 4, 5].map(e => `<button type="button" data-calk="${esc(id)}" data-cale="${e}" aria-label="${e} estrellas">☆</button>`).join("")}</span></div>`; }).join("");
+    $("#coach-cal").innerHTML = ids.map(id => { const k = kines.find(x => x.id === id), mia = misRec[id], nom = esc(pri(k));
+      return mia ? `<div class="calp"><span>${mia.si ? `Recomendaste a <b>${nom}</b> 👍` : `No recomendaste a <b>${nom}</b>`}</span><button class="ghost" type="button" data-calk="${esc(id)}">Cambiar</button></div>`
+        : `<div class="calp"><span>¿Recomendarías a <b>${nom}</b>?</span><span class="si"><button type="button" data-calk="${esc(id)}" data-si="1">👍 Sí</button><button type="button" data-calk="${esc(id)}" data-si="0">👎 No</button></span></div>`; }).join("");
   }
-  const CAL_TXT = ["Toca las estrellas", "Malo", "Regular", "Bien", "Muy bien", "Excelente"];
-  let calK = null, calE = 0;
-  function pintarEstrellas() { $$("#cal-st [data-e]").forEach(b => b.textContent = Number(b.dataset.e) <= calE ? "★" : "☆"); $("#cal-lbl").textContent = CAL_TXT[calE]; }
-  function abrirCal(id, e) {
+  let calK = null, calSi = null;
+  function pintarRec() {
+    $$("#cal-si [data-si]").forEach(b => b.setAttribute("aria-pressed", String(calSi !== null && (b.dataset.si === "1") === calSi)));
+    $("#cal-el-box").hidden = calSi !== true;
+  }
+  function abrirCal(id, si) {
     const k = kines.find(x => x.id === id); if (!k) return;
-    calK = id; calE = Number(e) || 0; pintarEstrellas();
-    $("#cal-t").textContent = `Califica a ${String(k.nombre || "tu kinesiólogo").split(" ")[0]}`;
-    $("#cal-sub").textContent = misCal[id] ? "Ya lo calificaste: si cambias la nota, se reemplaza la anterior." : "¿Cómo te fue en la sesión o el coaching?";
+    const mia = misRec[id]; calK = id; calSi = si === "1" ? true : si === "0" ? false : mia ? mia.si : null;
+    $$("#cal-el [data-el]").forEach(b => b.setAttribute("aria-pressed", String(!!(mia && mia.elogios && mia.elogios.includes(b.dataset.el)))));
+    pintarRec();
+    $("#cal-t").textContent = `¿Recomendarías a ${pri(k)}?`;
+    $("#cal-sub").textContent = mia ? "Si cambias tu respuesta, reemplaza la anterior." : "Cuéntanos cómo te fue con la sesión o el coaching.";
     const m = load(SYNC), sin = !(m && m.token);
     $("#cal-sin").hidden = !sin; $("#cal-ok").hidden = sin; $("#cal-err").textContent = ""; $("#cal-com").value = "";
     $("#cal-dlg").hidden = false;
   }
   const cerrarCal = () => { $("#cal-dlg").hidden = true; };
-  $("#cal-st").onclick = (e) => { const b = e.target.closest("[data-e]"); if (!b) return; calE = Number(b.dataset.e); pintarEstrellas(); };
+  $("#cal-si").onclick = (e) => { const b = e.target.closest("[data-si]"); if (!b) return; calSi = b.dataset.si === "1"; pintarRec(); };
+  $("#cal-el").onclick = (e) => { const b = e.target.closest("[data-el]"); if (b) b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); };
   $("#cal-no").onclick = cerrarCal;
   $("#cal-dlg").addEventListener("click", (e) => { if (e.target.id === "cal-dlg") cerrarCal(); });
   $("#cal-cuenta").onclick = () => { cerrarCal(); volverA = "entrenar"; go("google"); };
   $("#cal-ok").onclick = async () => {
-    const m = load(SYNC); if (!calE) { $("#cal-err").textContent = "Elige de 1 a 5 estrellas."; return; }
+    const m = load(SYNC); if (calSi === null) { $("#cal-err").textContent = "Elige 👍 Sí o 👎 No."; return; }
     if (!m || !m.token) { $("#cal-sin").hidden = false; $("#cal-ok").hidden = true; return; }
+    const elogios = calSi ? $$("#cal-el [aria-pressed=true]").map(b => b.dataset.el) : [];
     const b = $("#cal-ok"); b.disabled = true; b.textContent = "Enviando…"; $("#cal-err").textContent = "";
     try {
-      const j = await api("kine_calificar", { token: m.token, kine: calK, estrellas: calE, comentario: $("#cal-com").value.trim() });
+      const j = await api("kine_recomendar", { token: m.token, kine: calK, recomienda: calSi, elogios, comentario: $("#cal-com").value.trim() });
       if (!j || !j.ok) throw new Error(j && j.error || "x");
-      misCal[calK] = calE; save(CALIFK, misCal);
+      misRec[calK] = { si: calSi, elogios }; save(RECK, misRec);
       const k = kines.find(x => x.id === calK); if (k && j.stats) { Object.assign(k, j.stats); save("gg_kines_v1", kines); }
       cerrarCal(); renderCoach();
     } catch (x) { $("#cal-err").textContent = x.message === "sesion" ? "Tu sesión se cerró. Vuelve a entrar desde Perfil." : "No se pudo enviar. Revisa tu conexión e intenta de nuevo."; }
-    b.disabled = false; b.textContent = "Enviar calificación";
+    b.disabled = false; b.textContent = "Enviar";
   };
-  $("#coach-cal").onclick = (e) => { const b = e.target.closest("[data-calk]"); if (b) abrirCal(b.dataset.calk, b.dataset.cale); };
+  $("#coach-cal").onclick = (e) => { const b = e.target.closest("[data-calk]"); if (b) abrirCal(b.dataset.calk, b.dataset.si); };
   $("#kf-comuna").onchange = () => { KF.comuna = $("#kf-comuna").value; renderCoach(); };
-  $("#kf-orden").onchange = () => { KF.orden = $("#kf-orden").value; renderCoach(); };
+  $("#kf-esp").onchange = () => { KF.esp = $("#kf-esp").value; renderCoach(); };
+  $("#kf-orden").onclick = (e) => { const b = e.target.closest("[data-o]"); if (!b) return; KF.orden = b.dataset.o; $$("#kf-orden [data-o]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderCoach(); };
   $("#kf-chips").onclick = (e) => { const b = e.target.closest("[data-kt],[data-kb]"); if (!b) return;
     if (b.dataset.kt) { KF.tipo = b.dataset.kt; $$("#kf-chips [data-kt]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }
     else { KF[b.dataset.kb] = !KF[b.dataset.kb]; b.setAttribute("aria-pressed", String(KF[b.dataset.kb])); }
     renderCoach(); };
-  function limpiarFiltros() { Object.assign(KF, { comuna: "", tipo: "todos", ver: false, cuatro: false, online: false }); $("#kf-comuna").value = "";
+  function limpiarFiltros() { Object.assign(KF, { comuna: "", esp: "", tipo: "todos", ver: false, online: false }); $("#kf-comuna").value = ""; $("#kf-esp").value = "";
     $$("#kf-chips [data-kt]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.kt === "todos"))); $$("#kf-chips [data-kb]").forEach(x => x.setAttribute("aria-pressed", "false")); renderCoach(); }
   const OBJ = { definir: "Perder peso y definir", fuerza: "Ser más fuerte", masa: "Ganar masa muscular", atletico: "Ser más atlético", salud: "Cuidar mi salud" };
   const EXPN = ["Nunca he entrenado", "Principiante", "Intermedio", "Avanzado"];

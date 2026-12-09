@@ -22,9 +22,9 @@ const IOS_CLIENT_ID = "646234191968-q6cijqoepstamih4nu5gp5odff2acvjt.apps.google
 const HOJA = "Registros";
 const COLS = ["Fecha", "Correo", "Nombre", "Objetivo", "Universidad", "Carrera", "Año", "Ramos", "Evaluaciones", "Experiencia", "Lugar", "Días", "Minutos", "Carga", "Interés Pro", "Perfil (JSON)"];
 const HOJA_SOL = "Solicitudes kine";
-const COLS_SOL = ["ID", "Fecha", "Nombre", "Teléfono", "Correo", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Instagram", "Mensaje", "Estado"];
+const COLS_SOL = ["ID", "Fecha", "Nombre", "Teléfono", "Correo", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Instagram", "Mensaje", "Estado", "Especialidades"];
 const HOJA_KINE = "Kinesiólogos";
-const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado", "Certificado vence"];
+const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado", "Certificado vence", "Especialidades"];
 const HOJA_SES = "Sesiones";
 const COLS_SES = ["Token (hash)", "Correo", "Nombre", "Creada", "Último uso", "Dispositivo"];
 const HOJA_CTA = "Cuentas";
@@ -35,12 +35,12 @@ const COLS_VID = ["Ejercicio (id)", "Nombre", "Video (link)", "Actualizado"];
 const HOJA_DAT = "Datos usuarios";
 const COLS_DAT = ["Correo", "Versión", "Actualizado", "Entrenos", "Partes"]; // desde la columna F van los datos en trozos
 const TROZO = 45000, MAX_TROZOS = 60; // ~2,7 MB por usuario
-const HOJA_CAL = "Calificaciones";
-const COLS_CAL = ["ID", "Kine ID", "Correo", "Estrellas", "Comentario", "Creada", "Actualizada", "Oculta"];
+const HOJA_REC = "Recomendaciones";
+const COLS_REC = ["ID", "Kine ID", "Correo", "Recomienda", "Elogios", "Comentario", "Creada", "Actualizada", "Oculta"];
 const HOJA_CON = "Contactos kine";
 const COLS_CON = ["Kine ID", "Correo", "Primera vez", "Última vez", "Veces"];
-const PRIOR_N = 3, PRIOR_M = 4; // promedio bayesiano: pocos votos no bastan para quedar arriba
-const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado", "certVence"];
+const ELOGIOS = ["Explica bien", "Buenas correcciones", "Puntual", "Responde rápido", "Buen plan", "Buena onda"];
+const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado", "certVence", "especialidades"];
 
 function doPost(e) {
   try {
@@ -62,7 +62,7 @@ function doPost(e) {
     if (body.tipo === "cambiar_clave") return cambiarClave(body);
     if (body.tipo === "borrar_cuenta") return borrarCuenta(body);
     if (body.tipo === "kine_contacto") return kineContacto(body);
-    if (body.tipo === "kine_calificar") return kineCalificar(body);
+    if (body.tipo === "kine_recomendar") return kineRecomendar(body);
     if (body.tipo === "kine_mias") return kineMias(body);
     return json({ ok: false, error: "tipo" });
   } catch (err) {
@@ -77,7 +77,7 @@ function doGet(e) {
     const est = statsKines();
     const lista = leerKines().filter(k => k.activo === true || k.activo === "TRUE" || k.activo === "Sí")
       .map(k => Object.assign({}, est[k.id] || statVacia(), { id: k.id, nombre: k.nombre, telefono: soloNumeros(k.telefono), titulo: k.titulo, univ: k.univ, comunas: k.comunas,
-        servicios: k.servicios, bio: k.bio, precio: k.precio, estudiante: esEstudiante(k),
+        servicios: k.servicios, especialidades: k.especialidades || "", bio: k.bio, precio: k.precio, estudiante: esEstudiante(k),
         // estudiantes: la verificación vale mientras el certificado de alumno regular esté vigente
         verificado: (k.verificado === true || k.verificado === "TRUE" || k.verificado === "Sí") && (!esEstudiante(k) || (!!k.certVence && String(k.certVence) >= hoyTxt())) }));
     return json({ ok: true, kines: lista });
@@ -304,7 +304,7 @@ function borrarCuenta(body) {
     borrarFilas(HOJA_CTA, COLS_CTA, 1, u.email);
     borrarFilas(HOJA_DAT, COLS_DAT, 1, u.email);
     borrarFilas(HOJA, COLS, 2, u.email);
-    borrarFilas(HOJA_CAL, COLS_CAL, 3, u.email);
+    borrarFilas(HOJA_REC, COLS_REC, 3, u.email);
     borrarFilas(HOJA_CON, COLS_CON, 2, u.email);
     cerrarSesiones(u.email, null);
   } finally { lock.releaseLock(); }
@@ -405,7 +405,7 @@ function solicitud(d) {
   cache.put(k, String(n + 1), 21600);
   const h = obtenerHoja(HOJA_SOL, COLS_SOL), id = "s" + Date.now().toString(36);
   h.appendRow([id, new Date(), corto(d.nombre, 80), tel, corto(d.correo, 120), corto(d.titulo, 60), corto(d.univ, 120), corto(d.registro, 40),
-    corto(d.comunas, 200), corto(d.servicios, 300), corto(d.instagram, 80), corto(d.mensaje, 1000), "Nueva"]);
+    corto(d.comunas, 200), corto(d.servicios, 300), corto(d.instagram, 80), corto(d.mensaje, 1000), "Nueva", corto(d.especialidades, 300)]);
   return json({ ok: true });
 }
 
@@ -418,16 +418,16 @@ function admin(body) {
   if (String(body.clave || "") !== clave) { cache.put("admin_fallos", String(fallos + 1), 900); return json({ ok: false, error: "clave" }); }
   const a = body.accion;
   if (a === "listar") {
-    const sol = leerTabla(HOJA_SOL, COLS_SOL).map(r => ({ id: r[0], fecha: r[1], nombre: r[2], telefono: r[3], correo: r[4], titulo: r[5], univ: r[6], registro: r[7], comunas: r[8], servicios: r[9], instagram: r[10], mensaje: r[11], estado: r[12] }));
+    const sol = leerTabla(HOJA_SOL, COLS_SOL).map(r => ({ id: r[0], fecha: r[1], nombre: r[2], telefono: r[3], correo: r[4], titulo: r[5], univ: r[6], registro: r[7], comunas: r[8], servicios: r[9], instagram: r[10], mensaje: r[11], estado: r[12], especialidades: r[13] || "" }));
     const usuarios = Math.max(Math.max(0, obtenerHoja(HOJA, COLS).getLastRow() - 1), Math.max(0, obtenerHoja(HOJA_CTA, COLS_CTA).getLastRow() - 1));
-    const est = statsKines(), con = contactosPorKine();
-    const kines = leerKines().map(k => Object.assign(k, est[k.id] || statVacia(), { contactos: con[k.id] || 0 }));
-    const cal = leerTabla(HOJA_CAL, COLS_CAL).map(r => ({ id: r[0], kine: String(r[1]), correo: r[2], estrellas: Number(r[3]), comentario: r[4], fecha: r[6] || r[5], oculta: r[7] === true || r[7] === "TRUE" })).reverse().slice(0, 300);
-    return json({ ok: true, solicitudes: sol.reverse(), kines, usuarios, videos: leerVideos(), calificaciones: cal });
+    const est = statsKines(true);
+    const kines = leerKines().map(k => Object.assign(k, est[k.id] || statVacia()));
+    const rec = leerTabla(HOJA_REC, COLS_REC).map(r => ({ id: r[0], kine: String(r[1]), correo: r[2], recomienda: r[3] === true || r[3] === "TRUE", elogios: r[4], comentario: r[5], fecha: r[7] || r[6], oculta: r[8] === true || r[8] === "TRUE" })).reverse().slice(0, 300);
+    return json({ ok: true, solicitudes: sol.reverse(), kines, usuarios, videos: leerVideos(), recomendaciones: rec });
   }
   if (a === "guardar_kine") {
     const k = body.kine || {}, h = obtenerHoja(HOJA_KINE, COLS_KINE);
-    if (h.getRange(1, COLS_KINE.length).getValue() === "") h.getRange(1, COLS_KINE.length).setValue(COLS_KINE[COLS_KINE.length - 1]); // columna nueva en hojas antiguas
+    h.getRange(1, 1, 1, COLS_KINE.length).setValues([COLS_KINE]); // agrega columnas nuevas en hojas antiguas
     if (!k.id) { k.id = "k" + Date.now().toString(36); k.creado = new Date(); }
     const fila = CAMPOS_KINE.map(c => c === "telefono" ? soloNumeros(k[c]) : c === "activo" || c === "verificado" ? !!k[c] : k[c] === undefined ? "" : k[c]);
     const ids = h.getLastRow() > 1 ? h.getRange(2, 1, h.getLastRow() - 1, 1).getValues().map(r => String(r[0])) : [];
@@ -442,9 +442,9 @@ function admin(body) {
     const i = ids.indexOf(String(body.id)); if (i >= 0) h.deleteRow(i + 2);
     return json({ ok: true });
   }
-  if (a === "ocultar_calif") {
-    const h = obtenerHoja(HOJA_CAL, COLS_CAL), n = h.getLastRow() - 1, ids = n > 0 ? h.getRange(2, 1, n, 1).getValues().map(r => String(r[0])) : [];
-    const i = ids.indexOf(String(body.id)); if (i >= 0) h.getRange(i + 2, 8).setValue(!!body.oculta);
+  if (a === "ocultar_rec") {
+    const h = obtenerHoja(HOJA_REC, COLS_REC), n = h.getLastRow() - 1, ids = n > 0 ? h.getRange(2, 1, n, 1).getValues().map(r => String(r[0])) : [];
+    const i = ids.indexOf(String(body.id)); if (i >= 0) h.getRange(i + 2, 9).setValue(!!body.oculta);
     return json({ ok: true });
   }
   if (a === "marcar_solicitud") { marcar(body.id, body.estado || "Revisada"); return json({ ok: true }); }
@@ -477,48 +477,40 @@ function kineContacto(body) {
   } finally { lock.releaseLock(); }
   return json({ ok: true });
 }
-function kineCalificar(body) {
+// "¿Lo recomendarías?": sí o no, con elogios opcionales. Público: solo los sí y los elogios.
+function kineRecomendar(body) {
   const u = usuarioDe(body.token); if (!u) return json({ ok: false, error: "sesion" });
-  const id = String(body.kine || ""), e = Math.round(Number(body.estrellas));
-  if (!(e >= 1 && e <= 5)) return json({ ok: false, error: "estrellas" });
+  const id = String(body.kine || ""), si = body.recomienda === true;
+  if (typeof body.recomienda !== "boolean") return json({ ok: false, error: "datos" });
   if (!leerKines().some(k => String(k.id) === id)) return json({ ok: false, error: "kine" });
+  const el = si ? (Array.isArray(body.elogios) ? body.elogios : []).filter(x => ELOGIOS.indexOf(x) >= 0).join(", ") : "", com = corto(body.comentario, 300);
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
-    const h = obtenerHoja(HOJA_CAL, COLS_CAL), n = h.getLastRow() - 1, v = n > 0 ? h.getRange(2, 1, n, 3).getValues() : [];
-    const i = v.findIndex(r => String(r[1]) === id && String(r[2]).toLowerCase() === u.email), com = corto(body.comentario, 300);
-    if (i >= 0) h.getRange(i + 2, 4, 1, 2).setValues([[e, com]]), h.getRange(i + 2, 7).setValue(new Date());
-    else h.appendRow(["c" + Date.now().toString(36) + aleatorio(3), id, u.email, e, com, new Date(), new Date(), false]);
+    const h = obtenerHoja(HOJA_REC, COLS_REC), n = h.getLastRow() - 1, v = n > 0 ? h.getRange(2, 1, n, 3).getValues() : [];
+    const i = v.findIndex(r => String(r[1]) === id && String(r[2]).toLowerCase() === u.email);
+    if (i >= 0) { h.getRange(i + 2, 4, 1, 3).setValues([[si, el, com]]); h.getRange(i + 2, 8).setValue(new Date()); }
+    else h.appendRow(["r" + Date.now().toString(36) + aleatorio(3), id, u.email, si, el, com, new Date(), new Date(), false]);
   } finally { lock.releaseLock(); }
   return json({ ok: true, stats: statsKines()[id] || statVacia() });
 }
 function kineMias(body) {
   const u = usuarioDe(body.token); if (!u) return json({ ok: false, error: "sesion" });
-  const calif = {}, contactos = [];
-  leerTabla(HOJA_CAL, COLS_CAL).forEach(r => { if (String(r[2]).toLowerCase() === u.email) calif[String(r[1])] = Number(r[3]); });
+  const rec = {}, contactos = [];
+  leerTabla(HOJA_REC, COLS_REC).forEach(r => { if (String(r[2]).toLowerCase() === u.email) rec[String(r[1])] = { si: r[3] === true || r[3] === "TRUE", elogios: String(r[4] || "").split(", ").filter(Boolean) }; });
   leerTabla(HOJA_CON, COLS_CON).forEach(r => { if (String(r[1]).toLowerCase() === u.email) contactos.push(String(r[0])); });
-  return json({ ok: true, calif, contactos });
+  return json({ ok: true, rec, contactos });
 }
-const statVacia = () => ({ prom: 0, n: 0, puntaje: PRIOR_M, nivel: "Nuevo", rank: 0 });
-// promedio, cantidad, puntaje para ordenar, nivel (estilo Uber) y lugar en el ranking
-function statsKines() {
-  const acc = {};
-  leerTabla(HOJA_CAL, COLS_CAL).forEach(r => { if (r[7] === true || r[7] === "TRUE") return; const id = String(r[1]), e = Number(r[3]); if (!(e >= 1 && e <= 5)) return;
-    acc[id] = acc[id] || { s: 0, n: 0 }; acc[id].s += e; acc[id].n++; });
-  const out = {};
-  Object.keys(acc).forEach(id => { const a = acc[id], prom = a.s / a.n;
-    out[id] = { prom: Math.round(prom * 10) / 10, n: a.n, puntaje: Math.round((PRIOR_N * PRIOR_M + a.s) / (PRIOR_N + a.n) * 1000) / 1000, nivel: nivelDe(prom, a.n), rank: 0 }; });
-  Object.keys(out).filter(id => out[id].n >= 3).sort((a, b) => out[b].puntaje - out[a].puntaje).forEach((id, i) => out[id].rank = i + 1);
+const statVacia = () => ({ rec: 0, elogios: [], consultas: 0 });
+// recomendaciones (sí), elogios más repetidos y consultas por la app; con admin, también los "no"
+function statsKines(admin) {
+  const out = {}, de = (id) => out[id] || (out[id] = { rec: 0, no: 0, el: {}, consultas: 0 });
+  leerTabla(HOJA_REC, COLS_REC).forEach(r => { if (r[8] === true || r[8] === "TRUE") return; const s = de(String(r[1]));
+    if (r[3] === true || r[3] === "TRUE") { s.rec++; String(r[4] || "").split(", ").filter(Boolean).forEach(e => s.el[e] = (s.el[e] || 0) + 1); } else s.no++; });
+  leerTabla(HOJA_CON, COLS_CON).forEach(r => { de(String(r[0])).consultas++; });
+  Object.keys(out).forEach(id => { const s = out[id];
+    out[id] = { rec: s.rec, elogios: Object.keys(s.el).sort((a, b) => s.el[b] - s.el[a]).slice(0, 3).map(t => ({ t, n: s.el[t] })), consultas: s.consultas };
+    if (admin) out[id].no = s.no; });
   return out;
-}
-function nivelDe(prom, n) {
-  if (n < 3) return "Nuevo";
-  if (n >= 25 && prom >= 4.8) return "Élite";
-  if (n >= 10 && prom >= 4.6) return "Destacado";
-  if (prom >= 4.3) return "Recomendado";
-  return "";
-}
-function contactosPorKine() {
-  const out = {}; leerTabla(HOJA_CON, COLS_CON).forEach(r => { const id = String(r[0]); out[id] = (out[id] || 0) + 1; }); return out;
 }
 
 function leerVideos() {

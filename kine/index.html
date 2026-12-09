@@ -71,7 +71,7 @@ form{display:grid;gap:14px}
     <h2>Cómo funciona</h2>
     <ol class="pasos">
       <li><b>Postula aquí</b><small>Te contactamos por WhatsApp, verificamos tu título y activamos tu perfil.</small></li>
-      <li><b>Apareces en la app</b><small>En la sección de evaluación, con tu nombre, tu universidad, tus comunas y tus servicios.</small></li>
+      <li><b>Apareces en la app</b><small>Con tu nombre, universidad, comunas y especialidades. Te mostramos primero a quienes calzan contigo: por ejemplo, si tratas hombro, apareces arriba para quienes tienen molestias de hombro.</small></li>
       <li><b>Te escriben directo</b><small>El mensaje llega con el perfil del usuario, su rutina y sus horarios. Tú respondes con tu disponibilidad y tu precio. Sin comisión por paciente.</small></li>
     </ol>
   </section>
@@ -113,6 +113,19 @@ form{display:grid;gap:14px}
           <label class="chk"><input type="checkbox" value="Rutina escrita con videos">Rutina escrita con videos</label>
           <label class="chk"><input type="checkbox" value="Revisión de técnica por video">Revisión de técnica por video</label>
         </div></div>
+      <div class="f"><span class="lbl">Especialidades (hasta 4)</span>
+        <div class="chks" id="especialidades">
+          <label class="chk"><input type="checkbox" value="Hombro">Hombro</label>
+          <label class="chk"><input type="checkbox" value="Rodilla">Rodilla</label>
+          <label class="chk"><input type="checkbox" value="Espalda baja">Espalda baja</label>
+          <label class="chk"><input type="checkbox" value="Codo y muñeca">Codo y muñeca</label>
+          <label class="chk"><input type="checkbox" value="Técnica de ejercicios">Técnica de ejercicios</label>
+          <label class="chk"><input type="checkbox" value="Fuerza e hipertrofia">Fuerza e hipertrofia</label>
+          <label class="chk"><input type="checkbox" value="Movilidad">Movilidad</label>
+          <label class="chk"><input type="checkbox" value="Deportistas">Deportistas</label>
+          <label class="chk"><input type="checkbox" value="Principiantes">Principiantes</label>
+          <label class="chk"><input type="checkbox" value="Prevención de lesiones">Prevención de lesiones</label>
+        </div></div>
       <div class="f"><label for="instagram">Instagram (opcional)</label><input id="instagram" maxlength="80" placeholder="@tu_usuario"></div>
       <div class="f"><label for="mensaje">Cuéntanos de ti (opcional)</label><textarea id="mensaje" maxlength="1000" placeholder="Experiencia, especialidad, deporte, precio de tu evaluación…"></textarea></div>
       <label class="ok"><input type="checkbox" id="acepto">Acepto que Gains &amp; Grades me contacte por WhatsApp y muestre en la app mi nombre, título, comunas, servicios y número.</label>
@@ -128,7 +141,8 @@ form{display:grid;gap:14px}
     <a class="link" href="../" style="color:var(--muted)">Volver a Gains &amp; Grades</a>
   </section>
 </div>
-<script src="../config.js"></script>
+<script src="../config.js">  document.getElementById("especialidades").addEventListener("change", (e) => { if (document.querySelectorAll("#especialidades input:checked").length > 4) e.target.checked = false; });
+</script>
 <script>
 (() => {
   const $ = (s) => document.querySelector(s), CFG = window.GG_CONFIG || {};
@@ -145,7 +159,7 @@ form{display:grid;gap:14px}
     if (!CFG.endpoint) return err("El registro no está disponible en este momento. Inténtalo más tarde.");
     const datos = { nombre: $("#nombre").value.trim(), telefono: "56" + tel, correo: $("#correo").value.trim(), titulo: tit.value, univ: $("#univ").value.trim(),
       registro: $("#f-reg").hidden ? "" : $("#registro-sis").value.trim(), comunas: $("#comunas").value.trim(),
-      servicios: [...document.querySelectorAll("#servicios input:checked")].map(x => x.value).join(", "), instagram: $("#instagram").value.trim(), mensaje: $("#mensaje").value.trim() };
+      servicios: [...document.querySelectorAll("#servicios input:checked")].map(x => x.value).join(", "), especialidades: [...document.querySelectorAll("#especialidades input:checked")].map(x => x.value).slice(0, 4).join(", "), instagram: $("#instagram").value.trim(), mensaje: $("#mensaje").value.trim() };
     const b = $("#enviar"); b.disabled = true; b.textContent = "Enviando…"; err("");
     try {
       const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "kine_solicitud", datos }) });
