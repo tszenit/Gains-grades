@@ -4,6 +4,7 @@
  * - Solicitudes de kinesiólogos que quieren sumarse
  * - Lista pública de kinesiólogos activos (la app la lee)
  * - Panel de creador protegido por clave
+ * - Cuentas: entrar con Google (web y app) y sincronizar perfil, rutinas y entrenos entre dispositivos
  *
  * Cómo instalarlo o actualizarlo:
  * 1. En tu Google Sheet: Extensiones > Apps Script. Borra todo y pega este archivo.
@@ -20,6 +21,11 @@ const HOJA_SOL = "Solicitudes kine";
 const COLS_SOL = ["ID", "Fecha", "Nombre", "Teléfono", "Correo", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Instagram", "Mensaje", "Estado"];
 const HOJA_KINE = "Kinesiólogos";
 const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado"];
+const HOJA_SES = "Sesiones";
+const COLS_SES = ["Token (hash)", "Correo", "Nombre", "Creada", "Último uso", "Dispositivo"];
+const HOJA_DAT = "Datos usuarios";
+const COLS_DAT = ["Correo", "Versión", "Actualizado", "Entrenos", "Partes"]; // desde la columna F van los datos en trozos
+const TROZO = 45000, MAX_TROZOS = 60; // ~2,7 MB por usuario
 const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado"];
 
 function doPost(e) {
@@ -28,6 +34,12 @@ function doPost(e) {
     if (body.tipo === "registro") return registro(body);
     if (body.tipo === "kine_solicitud") return solicitud(body.datos || {});
     if (body.tipo === "admin") return admin(body);
+    if (body.tipo === "app_codigo") return appCodigo(body);
+    if (body.tipo === "app_token") return appToken(body);
+    if (body.tipo === "sesion_web") return sesionWeb(body);
+    if (body.tipo === "sync_bajar") return syncBajar(body);
+    if (body.tipo === "sync_subir") return syncSubir(body);
+    if (body.tipo === "salir") return salir(body);
     return json({ ok: false, error: "tipo" });
   } catch (err) {
     return json({ ok: false, error: String(err) });
@@ -76,6 +88,117 @@ function verificar(token) {
   if (info.aud !== CLIENT_ID || info.email_verified !== "true") return null;
   return { email: String(info.email).toLowerCase(), name: info.name };
 }
+
+// ---------------------------------------------------------------- cuentas y sincronización
+// App: la página app-login/ entra con Google y pide un código de un solo uso, atado al "challenge" que generó la app (PKCE).
+// La app canjea el código con su "verifier" y recibe un token de sesión. El token nunca viaja por la URL.
+function appCodigo(body) {
+  const user = verificar(body.credential);
+  if (!user) return json({ ok: false, error: "token" });
+  const challenge = String(body.challenge || ""), metodo = body.metodo === "plain" ? "plain" : "S256";
+  if (challenge.length < 32 || challenge.length > 128) return json({ ok: false, error: "challenge" });
+  const code = aleatorio(24);
+  CacheService.getScriptCache().put("cod_" + code, JSON.stringify({ email: user.email, nombre: user.name || "", challenge, metodo }), 600);
+  return json({ ok: true, code });
+}
+function appToken(body) {
+  const cache = CacheService.getScriptCache(), k = "cod_" + String(body.code || "");
+  const raw = cache.get(k);
+  if (!raw) return json({ ok: false, error: "codigo" });
+  cache.remove(k); // un solo uso
+  const c = JSON.parse(raw), v = String(body.verifier || "");
+  const calc = c.metodo === "plain" ? v : b64url(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, v, Utilities.Charset.UTF_8));
+  if (!v || calc !== c.challenge) return json({ ok: false, error: "verifier" });
+  return json(Object.assign({ ok: true }, nuevaSesion(c.email, c.nombre, body.dispositivo || "app")));
+}
+// Web: ya tiene el credential de Google; lo cambia por un token de sesión que dura más que la hora del credential.
+function sesionWeb(body) {
+  const user = verificar(body.credential);
+  if (!user) return json({ ok: false, error: "token" });
+  return json(Object.assign({ ok: true }, nuevaSesion(user.email, user.name || "", "web")));
+}
+function nuevaSesion(email, nombre, dispositivo) {
+  const token = aleatorio(32);
+  obtenerHoja(HOJA_SES, COLS_SES).appendRow([hash(token), email, nombre, new Date(), new Date(), corto(dispositivo, 40)]);
+  return { token, email, nombre };
+}
+function usuarioDe(token, fresco) {
+  if (!token) return null;
+  const h = hash(token), cache = CacheService.getScriptCache(), enCache = fresco ? null : cache.get("ses_" + h);
+  if (enCache) return JSON.parse(enCache);
+  const hoja = obtenerHoja(HOJA_SES, COLS_SES), n = hoja.getLastRow() - 1;
+  if (n < 1) return null;
+  const filas = hoja.getRange(2, 1, n, 3).getValues();
+  for (let i = filas.length - 1; i >= 0; i--) if (filas[i][0] === h) {
+    hoja.getRange(i + 2, 5).setValue(new Date());
+    const u = { email: filas[i][1], nombre: filas[i][2], fila: i + 2 }; // fila solo sirve sin caché (salir)
+    cache.put("ses_" + h, JSON.stringify(u), 3600);
+    return u;
+  }
+  return null;
+}
+function salir(body) {
+  const u = usuarioDe(body.token, true);
+  if (u) { obtenerHoja(HOJA_SES, COLS_SES).deleteRow(u.fila); CacheService.getScriptCache().remove("ses_" + hash(body.token)); }
+  return json({ ok: true });
+}
+function filaDatos(hoja, email) {
+  const n = hoja.getLastRow() - 1;
+  if (n < 1) return -1;
+  const correos = hoja.getRange(2, 1, n, 1).getValues().map(r => r[0]);
+  const i = correos.indexOf(email);
+  return i < 0 ? -1 : i + 2;
+}
+function leerDatos(hoja, fila) {
+  const meta = hoja.getRange(fila, 1, 1, 5).getValues()[0], partes = Number(meta[4] || 0);
+  if (!partes) return { version: Number(meta[1] || 0), datos: null };
+  const txt = hoja.getRange(fila, 6, 1, partes).getValues()[0].join("");
+  return { version: Number(meta[1] || 0), datos: JSON.parse(txt) };
+}
+function syncBajar(body) {
+  const u = usuarioDe(body.token);
+  if (!u) return json({ ok: false, error: "sesion" });
+  const hoja = obtenerHoja(HOJA_DAT, COLS_DAT), fila = filaDatos(hoja, u.email);
+  if (fila < 0) return json({ ok: true, email: u.email, nombre: u.nombre, version: 0, datos: null });
+  const d = leerDatos(hoja, fila);
+  return json({ ok: true, email: u.email, nombre: u.nombre, version: d.version, datos: d.datos });
+}
+// Sube perfil y entrenos. Los entrenos se juntan con los que ya están (no se pierde ninguno); el perfil queda el que llega.
+function syncSubir(body) {
+  const u = usuarioDe(body.token);
+  if (!u) return json({ ok: false, error: "sesion" });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const hoja = obtenerHoja(HOJA_DAT, COLS_DAT);
+    let fila = filaDatos(hoja, u.email);
+    const antes = fila > 0 ? leerDatos(hoja, fila) : { version: 0, datos: null };
+    const llega = body.datos || {};
+    const log = juntarLog((antes.datos && antes.datos.log) || [], llega.log || []);
+    const datos = { perfil: llega.perfil || (antes.datos && antes.datos.perfil) || {}, log, actualizado: new Date().toISOString() };
+    const txt = JSON.stringify(datos), partes = [];
+    for (let i = 0; i < txt.length; i += TROZO) partes.push(txt.slice(i, i + TROZO));
+    if (partes.length > MAX_TROZOS) return json({ ok: false, error: "grande" });
+    const version = antes.version + 1;
+    if (fila < 0) { hoja.appendRow([u.email]); fila = hoja.getLastRow(); }
+    const viejas = fila > 0 ? Number(hoja.getRange(fila, 5).getValue() || 0) : 0;
+    hoja.getRange(fila, 1, 1, 5).setValues([[u.email, version, new Date(), log.length, partes.length]]);
+    hoja.getRange(fila, 6, 1, partes.length).setValues([partes]);
+    if (viejas > partes.length) hoja.getRange(fila, 6 + partes.length, 1, viejas - partes.length).clearContent();
+    return json({ ok: true, version, entrenos: log.length, log: log.length !== (llega.log || []).length ? log : undefined });
+  } finally { lock.releaseLock(); }
+}
+function juntarLog(a, b) {
+  const m = {};
+  a.concat(b).forEach(l => { if (l && l.fecha) m[l.fecha] = l; });
+  return Object.keys(m).sort().map(k => m[k]).slice(-1000);
+}
+function aleatorio(n) {
+  let s = "";
+  while (s.length < n) s += Utilities.getUuid().replace(/-/g, "");
+  return s.slice(0, n);
+}
+function b64url(bytes) { return Utilities.base64EncodeWebSafe(bytes).replace(/=+$/, ""); }
+function hash(t) { return b64url(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(t), Utilities.Charset.UTF_8)); }
 
 // ---------------------------------------------------------------- solicitudes de kinesiólogos
 function solicitud(d) {

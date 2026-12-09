@@ -270,6 +270,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .kc b{display:block;font-weight:500;font-size:15.5px}.kc small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
 .kc .ver{color:#9be3b6;font-size:12.5px;font-weight:500}.kc .pr{color:var(--muted);font-size:13px;white-space:nowrap}
 .kl.uno .kc{cursor:default;border-color:var(--line)}
+.dlg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.65);display:grid;place-items:end center;padding:16px}
+.dlg-in{width:100%;max-width:480px;border-radius:26px;background:var(--card);border:1px solid var(--line);padding:22px;display:grid;gap:12px}
+.dlg-in h2{margin:0;font-size:22px;font-weight:500}
 .kine-link{color:var(--muted);font-size:14px;font-weight:500;text-decoration:none;background:none;border:0;padding:0;text-align:left;cursor:pointer;font-family:inherit}
 .kf{display:grid;gap:14px}.kf .field{margin:0}
 .kf .field input,.kf .field select{background:var(--card2)}
@@ -415,7 +418,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
       <h1>Crea tu cuenta gratis</h1>
       <p class="sub">Entra con Google y armamos tu semestre y tu rutina en dos minutos. Si ya tienes cuenta, es el mismo botón.</p>
       <div class="g-v"><img src="../img/estudio.webp" alt=""></div>
-      <div class="gwrap"><div id="gbtn"></div><button class="btn" type="button" id="sin-cuenta" hidden>Continuar</button><p class="err" id="gerr" role="status"></p></div>
+      <div class="gwrap"><div id="gbtn"></div><button class="btn" type="button" id="g-app" hidden>Continuar con Google</button><button class="btn" type="button" id="sin-cuenta" hidden>Continuar</button><p class="err" id="gerr" role="status"></p></div>
       <p class="note">Solo usamos tu nombre y tu correo. Al seguir aceptas los <a href="../terminos.html">Términos</a> y la <a href="../privacidad.html">Privacidad</a>.</p>
     </section>
 
@@ -855,7 +858,11 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
         </div>
       </div>
       <div class="view" data-view="perfil">
-        <div class="panel"><h2>Tu cuenta</h2><ul class="week" id="perfil"></ul></div>
+        <div class="panel"><h2>Tu cuenta <span class="chip" id="sync-chip">Solo en este teléfono</span></h2>
+          <p class="tip" id="sync-txt">Entra con Google para guardar tus rutinas y entrenos en tu cuenta y verlos en cualquier teléfono.</p>
+          <button class="btn" type="button" id="sync-go">Entrar con Google</button>
+          <p class="tip" id="sync-msg" role="status"></p>
+          <ul class="week" id="perfil"></ul></div>
         <details class="panel"><summary>Tu equipamiento</summary><ul class="eqg" id="eqg2"></ul><p class="tip">Cada cambio rearma tu rutina al tiro.</p></details>
         <div class="panel" id="salud-p" hidden><h2><span id="salud-tit">Salud</span> <span class="chip" id="salud-chip">Desconectado</span></h2>
           <p class="tip" id="salud-txt"></p>
@@ -871,6 +878,13 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   </main>
 </div>
 
+<div class="dlg" id="sync-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+  <h2 id="dlg-t">Tu cuenta ya tiene datos</h2>
+  <p class="tip" id="dlg-txt"></p>
+  <button class="btn" type="button" id="dlg-cuenta">Usar los de mi cuenta</button>
+  <button class="ghost" type="button" id="dlg-local" style="align-self:stretch">Usar los de este teléfono</button>
+  <p class="tip">Tus entrenos anotados se juntan siempre: no se pierde ninguno.</p>
+</div></div>
 <div class="timer" id="rest" hidden><div class="in"><b id="rest-t">Descanso</b><button type="button" id="rest-mas">+30 s</button><button type="button" id="rest-no">Saltar</button></div></div>
 <div class="cta" id="cta"><div class="in"><button class="btn" type="button" id="next">Continuar</button><button class="btn btn--text" type="button" id="alt" hidden>Ahora no</button></div></div>
 
@@ -902,7 +916,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   const Q0 = ORDER.indexOf("u"), QN = ORDER.indexOf("firma");
   let ses = load(SES); if (ses && ses.exp && ses.exp < Date.now()) ses = null;
   const st = Object.assign({ objetivo: "", impide: "", enPruebas: "", uso: [], conocio: "", exp: "", edad: "", frase1: "", frase2: "", uni: "", carrera: "", anio: "1", ramos: [], pruebas: [], lugar: "", equipo: null, equipoDe: "", nivel: "", prioridad: [], molestias: [], dias: "", min: "", interesPro: params.get("plan") === "pro", firmado: false }, load(KEY) || {});
-  const keep = () => save(KEY, st);
+  const keep = () => { save(KEY, st); programarSubida(); };
   const G = window.GGMotor;
   ["prioridad", "molestias", "uso", "ramos", "pruebas", "rutinas", "ejPropios"].forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
   if (st.prioridad.length > 2) st.prioridad = st.prioridad.slice(-2);
@@ -1231,7 +1245,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     if ($("#cal-hora") && st.calHora) $("#cal-hora").value = st.calHora;
     if (load(CALK)) $("#cal-go").textContent = "Actualizar mi calendario";
     if (esNat() && plat() === "ios") $("#cal-chip").textContent = "Calendario";
-    renderSalud(); actualizarWidget();
+    renderSalud(); actualizarWidget(); renderCuenta();
   }
   // ---------------------------------------------------------------- registro de entrenos
   const LOG = "gg_log_v1", DRAFT = "gg_draft_v1";
@@ -1267,10 +1281,121 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   function verVista(v) { $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === v)); window.scrollTo(0, 0); }
 
-  // ---------------------------------------------------------------- integraciones del teléfono: calendario, salud y widget
+  // ---------------------------------------------------------------- cuenta de Google y sincronización entre dispositivos
   const esNat = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   const plat = () => (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()) || "web";
   const nat = (p, m, o) => window.Capacitor.nativePromise(p, m, o || {});
+  const SYNC = "gg_sync_v1", PKCE = "gg_pkce_v1", LOGIN_URL = "https://tszenit.cl/Gains-grades/app-login/";
+  const LOCALES = ["calId", "calHora", "salud", "nota"]; // ajustes propios de cada teléfono: no se sincronizan
+  const api = (tipo, extra) => fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ tipo }, extra || {})) }).then(r => r.json());
+  const b64u = (bytes) => btoa(String.fromCharCode.apply(null, Array.from(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  let subiendo = null, aplicando = false;
+  function perfilParaSubir() { const p = JSON.parse(JSON.stringify(st)); LOCALES.forEach(k => delete p[k]); return p; }
+  function juntarLog(a, b) { const m = {}; a.concat(b || []).forEach(l => { if (l && l.fecha) m[l.fecha] = l; }); return Object.keys(m).sort().map(k => m[k]); }
+  function aplicarCuenta(datos, version, usarPerfil) {
+    aplicando = true;
+    if (usarPerfil && datos.perfil) {
+      const loc = {}; LOCALES.forEach(k => { if (st[k] !== undefined) loc[k] = st[k]; });
+      Object.keys(st).forEach(k => delete st[k]); Object.assign(st, datos.perfil, loc);
+      ["prioridad", "molestias", "uso", "ramos", "pruebas", "rutinas", "ejPropios"].forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
+      if (!Array.isArray(st.diasPropios) || st.diasPropios.length !== 7) st.diasPropios = [null, null, null, null, null, null, null];
+      save(KEY, st);
+    }
+    log = juntarLog(log, datos.log); save(LOG, log);
+    const m = load(SYNC) || {}; m.version = version; save(SYNC, m);
+    aplicando = false;
+  }
+  function programarSubida() {
+    try { // puede llamarse antes de que exista todo (arranque): entonces no hace nada
+      if (aplicando) return;
+      const m = load(SYNC); if (!m || !m.token || !st.plan) return;
+      clearTimeout(subiendo); subiendo = setTimeout(subir, 2500);
+    } catch (e) {}
+  }
+  async function subir() {
+    const m = load(SYNC); if (!m || !m.token || !st.plan) return;
+    try {
+      const j = await api("sync_subir", { token: m.token, datos: { perfil: perfilParaSubir(), log } });
+      if (j && j.ok) { m.version = j.version; m.subido = Date.now(); save(SYNC, m); if (j.log) { log = j.log; save(LOG, log); } renderCuenta(); }
+      else if (j && j.error === "sesion") cuentaCaducada();
+    } catch (e) {}
+  }
+  function cuentaCaducada() { localStorage.removeItem(SYNC); renderCuenta(); $("#sync-msg").textContent = "Tu sesión venció. Vuelve a entrar con Google."; }
+  // al tener un token: baja lo de la cuenta y decide qué hacer con lo que ya hay en el teléfono
+  async function conectar(j) {
+    save(SYNC, { token: j.token, email: j.email, nombre: j.nombre, version: 0 });
+    ses = Object.assign({}, ses || {}, { e: j.email, n: (j.nombre || "").split(" ")[0] || (ses && ses.n) || "", cuenta: true, t: (ses && ses.t) || "", exp: (ses && ses.exp) || 0 });
+    if (esNat()) ses.local = true;
+    save(SES, ses); saludo(); renderCuenta();
+    let r;
+    try { r = await api("sync_bajar", { token: j.token }); } catch (e) { $("#sync-msg").textContent = "Entraste, pero no pudimos traer tus datos. Revisa tu conexión."; return seguir(); }
+    if (!r || !r.ok) return seguir();
+    const local = !!st.plan || log.length > 0;
+    if (!r.datos) { if (st.plan) await subir(); return seguir(); }
+    if (!local) { aplicarCuenta(r.datos, r.version, true); return seguir(); }
+    // los dos tienen datos: que elija qué perfil queda (los entrenos se juntan igual)
+    const nC = (r.datos.log || []).length, nL = log.length;
+    $("#dlg-txt").innerHTML = `En tu cuenta: <b>${nC} entreno${nC === 1 ? "" : "s"}</b>${r.datos.perfil && r.datos.perfil.carrera ? ` · ${esc(r.datos.perfil.carrera)}` : ""}. En este teléfono: <b>${nL} entreno${nL === 1 ? "" : "s"}</b>${st.carrera ? ` · ${esc(st.carrera)}` : ""}. ¿Qué perfil y rutinas quieres conservar?`;
+    $("#sync-dlg").hidden = false;
+    const elegir = async (cuenta) => { $("#sync-dlg").hidden = true; aplicarCuenta(r.datos, r.version, cuenta); await subir(); seguir(); };
+    $("#dlg-cuenta").onclick = () => elegir(true); $("#dlg-local").onclick = () => elegir(false);
+  }
+  function seguir() {
+    renderCuenta();
+    const paso = ORDER[cur];
+    if (paso === "google" || paso === "home" || paso === "u" || cur < ORDER.indexOf("u")) go(st.plan ? "home" : "u");
+    else if (st.plan) renderHome();
+  }
+  // al abrir: si la cuenta tiene algo más nuevo, se trae
+  async function bajarAlAbrir() {
+    const m = load(SYNC); if (!m || !m.token) return;
+    try {
+      const r = await api("sync_bajar", { token: m.token });
+      if (r && r.error === "sesion") return cuentaCaducada();
+      if (r && r.ok && r.datos && r.version > (m.version || 0)) { aplicarCuenta(r.datos, r.version, true); if (ORDER[cur] === "home") renderHome(); }
+      else if (r && r.ok && !r.datos && st.plan) subir();
+    } catch (e) {}
+  }
+  // app: abre la página de Google en el navegador y vuelve con un código de un solo uso (PKCE)
+  async function entrarApp() {
+    const bytes = crypto.getRandomValues(new Uint8Array(32)), verifier = b64u(bytes);
+    let challenge = verifier, metodo = "plain";
+    try { if (crypto.subtle) { challenge = b64u(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)))); metodo = "S256"; } } catch (e) {}
+    save(PKCE, { verifier, t: Date.now() });
+    window.open(`${LOGIN_URL}?c=${encodeURIComponent(challenge)}&m=${metodo}`, "_blank");
+  }
+  async function volvioDeLogin(url) {
+    if (!url || url.indexOf("cl.tszenit.gainsgrades://login") !== 0) return;
+    const code = new URLSearchParams(url.split("?")[1] || "").get("code"), p = load(PKCE);
+    if (!code || !p) return;
+    localStorage.removeItem(PKCE);
+    $("#gerr").textContent = "Entrando…"; $("#sync-msg").textContent = "Entrando…";
+    try {
+      const j = await api("app_token", { code, verifier: p.verifier, dispositivo: plat() });
+      if (j && j.ok) { $("#gerr").textContent = ""; $("#sync-msg").textContent = ""; return conectar(j); }
+      throw new Error(j && j.error);
+    } catch (e) { const t = String(e.message) === "tipo" ? "El servidor todavía no tiene la versión con cuentas." : "No pudimos entrar. Inténtalo de nuevo."; $("#gerr").textContent = t; $("#sync-msg").textContent = t; }
+  }
+  function renderCuenta() {
+    const m = load(SYNC);
+    $("#sync-chip").textContent = m && m.token ? "Sincronizada" : "Solo en este " + (esNat() ? "teléfono" : "navegador");
+    $("#sync-txt").textContent = m && m.token ? `Conectada como ${m.email}. Tus rutinas y entrenos se guardan solos y aparecen en cualquier teléfono donde entres con esta cuenta.`
+      : "Entra con Google para guardar tus rutinas y entrenos en tu cuenta y verlos en cualquier teléfono.";
+    $("#sync-go").textContent = m && m.token ? "Sincronizar ahora" : "Entrar con Google";
+  }
+  $("#sync-go").onclick = async () => {
+    const m = load(SYNC);
+    if (m && m.token) { $("#sync-msg").textContent = "Sincronizando…"; await bajarAlAbrir(); await subir(); $("#sync-msg").textContent = "Listo, todo al día."; return; }
+    if (esNat()) entrarApp(); else go("google");
+  };
+  $("#g-app").onclick = entrarApp;
+  if (esNat() && window.Capacitor.addListener) {
+    try { window.Capacitor.addListener("App", "appUrlOpen", (e) => volvioDeLogin(e && e.url)); } catch (e) {}
+    nat("App", "getLaunchUrl").then(r => r && r.url && volvioDeLogin(r.url)).catch(() => {});
+    try { window.Capacitor.addListener("App", "resume", () => bajarAlAbrir()); } catch (e) {}
+  }
+
+  // ---------------------------------------------------------------- integraciones del teléfono: calendario, salud y widget
   const CALK = "gg_cal_v1", SEM_CAL = 16;
   function eventosCalendario() {
     const f = fuente(), [hh, mm] = (st.calHora || "18:00").split(":").map(Number), ahora = new Date(), lun = lunesDe(ahora);
@@ -1488,7 +1613,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     guardarEnSalud(draft.inicio, Date.now(), draft.nombre);
     log.push({ dia: diaLocal(), fecha: new Date().toISOString(), nombre: draft.nombre, k: draft.k, wk: draft.wk, dur, ejs });
     if (log.length > 400) log = log.slice(-400);
-    save(LOG, log); draft = null; localStorage.removeItem(DRAFT); clearInterval(reloj); $("#rest").hidden = true;
+    save(LOG, log); programarSubida(); draft = null; localStorage.removeItem(DRAFT); clearInterval(reloj); $("#rest").hidden = true;
     $("#done").hidden = false;
     $("#done").innerHTML = `<h2>Entreno guardado <span class="chip">${esc(log[log.length - 1].nombre)}</span></h2><div class="big"><div><b>${series}</b><span>series</span></div><div><b>${Math.round(vol).toLocaleString("es-CL")}</b><span>kg movidos</span></div><div><b>${dur}</b><span>minutos</span></div></div>`
       + `<p class="tip">${records.length ? `<b>Nuevo récord en ${esc(records.join(", "))}.</b> ` : ""}La próxima vez te mostramos estos números para que los superes.</p>`;
@@ -1774,20 +1899,21 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   $$("[data-goto]").forEach(b => b.onclick = () => { if (st.plan) volverA = "semestre"; go(b.dataset.goto); });
   $("#invitar").onclick = async () => { const url = location.href.replace(/empezar\/?.*$/, ""); try { if (navigator.share) await navigator.share({ title: "Gains & Grades", text: "Entrenemos sin descuidar la U:", url }); else { await navigator.clipboard.writeText(url); $("#inv-msg").textContent = "Link copiado. Pégalo en el grupo de tu carrera."; } } catch (e) {} };
   $("#rehacer").onclick = () => go("u");
-  $("#logout").onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} ses = null; localStorage.removeItem(SES); go("google"); };
+  $("#logout").onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} const m = load(SYNC); if (m && m.token) api("salir", { token: m.token }).catch(() => {}); localStorage.removeItem(SYNC); ses = null; localStorage.removeItem(SES); go("google"); };
 
   const jwt = (t) => { try { const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return {}; } };
   function saludo() { $("#hola").textContent = ses ? `Hola, ${ses.n || ses.e}` : ""; }
   function alEntrar(resp) {
     const c = jwt(resp.credential);
     ses = { t: resp.credential, e: String(c.email || "").toLowerCase(), n: c.given_name || c.name || "", exp: (c.exp || 0) * 1000 };
-    save(SES, ses); saludo(); go(st.plan ? "home" : "u");
+    save(SES, ses); saludo();
+    api("sesion_web", { credential: resp.credential }).then(j => { if (j && j.ok) conectar(j); else go(st.plan ? "home" : "u"); }).catch(() => go(st.plan ? "home" : "u"));
   }
   // dentro de la app (Capacitor) Google no permite su botón web: se continúa sin cuenta y los datos quedan en el teléfono
   const NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   $("#sin-cuenta").onclick = () => { ses = { t: "", e: "", n: "", local: true, exp: 0 }; save(SES, ses); saludo(); go(st.plan ? "home" : "u"); };
   function cargarGIS() {
-    if (NATIVO) { const g = $(".step[data-step=google]"); $("h1", g).textContent = "Crea tu perfil"; $(".sub", g).textContent = "Armamos tu semestre y tu rutina en dos minutos."; $(".note", g).innerHTML = 'Al seguir aceptas los <a href="../terminos.html">Términos</a> y la <a href="../privacidad.html">Privacidad</a>.'; $("#sin-cuenta").hidden = false; $("#gerr").style.color = "var(--muted)"; $("#gerr").textContent = "El inicio con Google llega pronto a la app. Por ahora tus datos quedan guardados en este teléfono."; return; }
+    if (NATIVO) { const g = $(".step[data-step=google]"); $("h1", g).textContent = "Crea tu perfil"; $(".sub", g).textContent = "Armamos tu semestre y tu rutina en dos minutos."; $(".note", g).innerHTML = 'Al seguir aceptas los <a href="../terminos.html">Términos</a> y la <a href="../privacidad.html">Privacidad</a>.'; $("#g-app").hidden = false; $("#sin-cuenta").hidden = false; $("#sin-cuenta").className = "btn btn--text"; $("#sin-cuenta").textContent = "Seguir sin cuenta"; $("#gerr").style.color = "var(--muted)"; $("#gerr").textContent = "Con Google tus rutinas y entrenos quedan guardados y los ves en cualquier teléfono."; return; }
     if (!CFG.clientId) { $("#gerr").textContent = "Falta el ID de Google en config.js."; return; }
     const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
     s.onload = () => { google.accounts.id.initialize({ client_id: CFG.clientId, callback: alEntrar, ux_mode: "popup", auto_select: false }); google.accounts.id.renderButton($("#gbtn"), { theme: "filled_black", size: "large", text: "continue_with", shape: "pill", locale: "es", width: 300 }); };
@@ -1796,7 +1922,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
 
   $("#f-uni").value = st.uni; $("#f-carrera").value = st.carrera; $("#f-anio").value = st.anio || "1";
-  paint(); renderRamos(); cargarGIS(); saludo();
+  paint(); renderRamos(); cargarGIS(); saludo(); bajarAlAbrir();
   if (ses && st.plan) go("home"); else if (ses) go("u"); else if (location.hash === "#entrar") go("google"); else show(0);
 })();
 </script>

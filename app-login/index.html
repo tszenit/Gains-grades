@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0e11">
+<title>Entrar · Gains &amp; Grades</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#0d0e11;--card:#1a1c21;--line:rgba(255,255,255,.08);--ink:#f4f1ec;--muted:#a1a0a6;--accent:#e06b7f;--font:"Schibsted Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:28px 22px}
+.c{width:100%;max-width:420px;display:grid;gap:18px;text-align:center;justify-items:center}
+h1{font-weight:500;font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:0}
+p{margin:0;color:var(--muted)}
+#gbtn{min-height:46px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:58px;border-radius:99px;background:#f7f6f3;color:#121316;font-weight:500;font-size:18px;text-decoration:none}
+.err{color:#ff8d9c;font-size:14px;min-height:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="c">
+  <svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.4" y="11" width="7.2" height="2" rx="1" fill="#f4f1ec"/><rect x="1.2" y="5" width="2.4" height="14" rx=".7" fill="#e06b7f"/><rect x="3.9" y="3.5" width="2.2" height="17" rx=".7" fill="#f4f1ec"/><rect x="6.4" y="6.5" width="2.2" height="11" rx=".7" fill="#e06b7f" opacity=".75"/><rect x="20.4" y="5" width="2.4" height="14" rx=".7" fill="#e06b7f"/><rect x="17.9" y="3.5" width="2.2" height="17" rx=".7" fill="#f4f1ec"/><rect x="15.4" y="6.5" width="2.2" height="11" rx=".7" fill="#e06b7f" opacity=".75"/></svg>
+  <div id="paso1">
+    <h1>Entra a Gains &amp; Grades</h1>
+    <p style="margin-top:10px">Con tu cuenta de Google tus rutinas y entrenos quedan guardados y aparecen en cualquier teléfono.</p>
+  </div>
+  <div id="gbtn"></div>
+  <div id="paso2" hidden style="display:grid;gap:14px;width:100%">
+    <h1>¡Listo!</h1>
+    <p id="hola"></p>
+    <a class="btn" id="volver" href="#">Volver a la app</a>
+  </div>
+  <p class="err" id="err" role="alert"></p>
+</main>
+<script src="../config.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), CFG = window.GG_CONFIG || {};
+  const q = new URLSearchParams(location.search), challenge = q.get("c") || "", metodo = q.get("m") === "plain" ? "plain" : "S256";
+  const ESQUEMA = "cl.tszenit.gainsgrades://login";
+  const err = (t) => { $("#err").textContent = t; };
+  if (challenge.length < 32) { err("Abre esta página desde la app Gains & Grades."); return; }
+  async function alEntrar(resp) {
+    err(""); $("#gbtn").hidden = true;
+    try {
+      const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "app_codigo", credential: resp.credential, challenge, metodo }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "error");
+      const url = ESQUEMA + "?code=" + encodeURIComponent(j.code);
+      $("#paso1").hidden = true; $("#paso2").hidden = false; $("#volver").href = url;
+      try { const c = JSON.parse(decodeURIComponent(escape(atob(resp.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); $("#hola").textContent = "Entraste como " + (c.email || "") + "."; } catch (e) {}
+      location.href = url; // si el navegador no vuelve solo, queda el botón
+    } catch (e) {
+      $("#gbtn").hidden = false;
+      err(String(e.message) === "tipo" ? "El servidor todavía no tiene la versión con cuentas." : "No pudimos entrar. Inténtalo de nuevo.");
+    }
+  }
+  const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+  s.onload = () => {
+    google.accounts.id.initialize({ client_id: CFG.clientId, callback: alEntrar, ux_mode: "popup", auto_select: false });
+    google.accounts.id.renderButton($("#gbtn"), { theme: "filled_black", size: "large", text: "continue_with", shape: "pill", width: 300 });
+  };
+  s.onerror = () => err("No pudimos cargar el botón de Google. Revisa tu conexión.");
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
