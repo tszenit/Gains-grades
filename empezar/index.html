@@ -455,6 +455,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     <section class="step" data-step="u" data-cta="Continuar">
       <p class="label" id="hola" style="margin:0"></p>
       <h1>Partamos por la U</h1>
+      <button class="kine-link" type="button" id="ya-cuenta" style="justify-self:start">¿Ya tienes cuenta? Entra aquí →</button>
       <p class="sub">Tu carrera define cuánto tiempo real te queda para entrenar. Con eso armamos todo lo demás.</p>
       <div class="field"><label for="f-uni">Universidad</label><input id="f-uni" list="unis" autocomplete="off" placeholder="Escribe y elige de la lista"></div>
       <div class="field"><label for="f-carrera">Carrera</label><input id="f-carrera" list="carreras" autocomplete="off" placeholder="Ej.: Ingeniería Civil"></div>
@@ -990,6 +991,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     enable();
     if (name === "ramos" && !st.ramos.length) { st.ramos.push({ nombre: "", horas: "4" }, { nombre: "", horas: "4" }); renderRamos(); }
     if (name === "pruebas") renderPruebas();
+    if (name === "u") $("#ya-cuenta").hidden = !!(load("gg_sync_v1") || {}).token;
     if (volverA) { $("#next").textContent = "Guardar"; $(".skip").hidden = true; }
     if (name === "equipo") renderEquipo($("#eqg"));
     if (name === "valor") renderValor();
@@ -1545,6 +1547,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     go("google");
   };
   $("#g-app").onclick = entrarApp;
+  $("#ya-cuenta").onclick = () => go("google");
   if (esNat() && window.Capacitor.addListener) {
     try { window.Capacitor.addListener("App", "appUrlOpen", (e) => volvioDeLogin(e && e.url)); } catch (e) {}
     nat("App", "getLaunchUrl").then(r => r && r.url && volvioDeLogin(r.url)).catch(() => {});
@@ -2079,7 +2082,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 
   $("#f-uni").value = st.uni; $("#f-carrera").value = st.carrera; $("#f-anio").value = st.anio || "1";
   paint(); renderRamos(); cargarGIS(); saludo(); bajarAlAbrir(); cargarVideos();
-  if (ses && st.plan) go("home"); else if (ses) go("u"); else if (location.hash === "#entrar") go("google"); else show(0);
+  // sin cuenta y sin plan (por ejemplo, tras actualizar la app): primero la pantalla de cuenta
+  if (ses && st.plan) go("home"); else if (ses && ses.cuenta) go("u"); else if (ses) go("google"); else if (location.hash === "#entrar") go("google"); else show(0);
 })();
 </script>
 </body>
