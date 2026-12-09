@@ -41,7 +41,7 @@ const HOJA_CON = "Contactos kine";
 const COLS_CON = ["Kine ID", "Correo", "Primera vez", "Última vez", "Veces"];
 const ELOGIOS = ["Explica bien", "Buenas correcciones", "Puntual", "Responde rápido", "Buen plan", "Buena onda"];
 const HOJA_AP = "Amigos perfiles";
-const COLS_AP = ["Correo", "Código", "Alias", "Universidad", "Gimnasio", "Visible cerca", "Lat", "Lng", "Ubicación actualizada", "Menor", "Resumen (JSON)", "Actualizado"];
+const COLS_AP = ["Correo", "Código", "Alias", "Universidad", "Gimnasio", "Visible cerca", "Lat", "Lng", "Ubicación actualizada", "Menor", "Resumen (JSON)", "Actualizado", "Usuario", "Foto", "WhatsApp", "Instagram"];
 const HOJA_AMI = "Amistades";
 const COLS_AMI = ["De", "Para", "Estado", "Creada", "Actualizada"];
 const HOJA_DES = "Desafíos";
@@ -87,7 +87,7 @@ function doPost(e) {
     if (body.tipo === "kine_mias") return kineMias(body);
     if (["pro_estado", "rev_crear", "rev_confirmar", "premio_unirse"].indexOf(body.tipo) >= 0) return proApi(body);
     if (body.tipo === "kine_portal") return kinePortal(body);
-    if (["amigos", "amigo_agregar", "amigo_responder", "amigo_quitar", "cerca", "desafio_crear", "desafio_salir", "rutina_enviar", "rutina_abrir"].indexOf(body.tipo) >= 0) return amigosApi(body);
+    if (["amigos", "amigo_agregar", "amigo_responder", "amigo_quitar", "cerca", "desafio_crear", "desafio_salir", "rutina_enviar", "rutina_abrir", "usuario", "usuario_libre", "perfil_ver"].indexOf(body.tipo) >= 0) return amigosApi(body);
     return json({ ok: false, error: "tipo" });
   } catch (err) {
     return json({ ok: false, error: String(err) });
@@ -626,7 +626,7 @@ function proApi(body) {
       const yo = rk.findIndex(x => x.yo);
       return { id: r[0], titulo: r[1], tipo: r[2], ejN: r[4], inicio: ini, fin, ambito: r[7], ambitoV: r[8], premio: r[9], auspiciador: r[10], bases: r[11], inscritos: ins.length, unido: ins.indexOf(u.email) >= 0, top: rk.slice(0, 10).map((x, i) => Object.assign({ pos: i + 1 }, x)), miPos: yo >= 0 ? yo + 1 : 0, miValor: yo >= 0 ? rk[yo].valor : 0 };
     });
-    return json({ ok: true, pro: esPro(p), hasta: p.hasta, creditos: disponibles(p), precios: precios(), revisiones, premios });
+    return json({ ok: true, pro: esPro(p), hasta: p.hasta, origen: p.origen, creditos: disponibles(p), precios: precios(), revisiones, premios });
   } finally { lock.releaseLock(); }
 }
 
@@ -701,7 +701,7 @@ function instalarRevisionDiaria() {
 const ALFA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function amigosApi(body) {
   const u = usuarioDe(body.token); if (!u) return json({ ok: false, error: "sesion" });
-  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  const lock = LockService.getScriptLock(); lock.waitLock(15000); _ganados = null;
   try {
     const hp = obtenerHoja(HOJA_AP, COLS_AP), P = leerPerfiles(hp);
     let yo = P.find(x => x.correo === u.email);
@@ -710,7 +710,7 @@ function amigosApi(body) {
       yo = { correo: u.email, codigo: c, alias: corto(String(u.nombre || "").split(" ")[0] || "Atleta", 24), uni: "", gimnasio: "", visible: false, lat: "", lng: "", ubicFecha: "", menor: false, resumen: {}, fila: hp.getLastRow() + 1 };
       P.push(yo); guardarPerfil(hp, yo);
     }
-    const t = body.tipo, porCodigo = (c) => P.find(x => x.codigo === String(c || "").trim().toUpperCase());
+    const t = body.tipo, porCodigo = (c) => { const v = String(c || "").trim(); return P.find(x => x.codigo === v.toUpperCase()) || (v.replace(/^@/, "") ? P.find(x => x.usuario && x.usuario === v.replace(/^@/, "").toLowerCase()) : null); };
     const ha = obtenerHoja(HOJA_AMI, COLS_AMI), A = leerTabla(HOJA_AMI, COLS_AMI).map((r, i) => ({ de: String(r[0]).toLowerCase(), para: String(r[1]).toLowerCase(), estado: r[2], fila: i + 2 }));
     const rel = (a, b) => A.find(x => x.de === a && x.para === b);
     const bloqueo = (a, b) => A.some(x => x.estado === "bloqueado" && ((x.de === a && x.para === b) || (x.de === b && x.para === a)));
@@ -723,6 +723,28 @@ function amigosApi(body) {
       if (yo.menor) { yo.visible = false; yo.lat = ""; yo.lng = ""; }
       if (pf.resumen && typeof pf.resumen === "object") yo.resumen = pf.resumen;
       guardarPerfil(hp, yo);
+    }
+    // nombre de usuario único en toda la app (pepe ≠ pepe123), foto, contacto y destacado
+    const libre = (u2) => !P.some(x => x.correo !== u.email && x.usuario === u2);
+    const sugerir = (b) => { const base = b.replace(/[^a-z0-9._]/g, "").slice(0, 16) || "atleta", L = []; for (let n = 1; L.length < 3 && n < 999; n++) { const c = base + (n < 10 ? n : n * 7 % 1000); if (libre(c) && L.indexOf(c) < 0) L.push(c); } return L; };
+    if (t === "usuario_libre") { const v = String(body.usuario || "").trim().toLowerCase().replace(/^@/, ""), e = errorUsuario(v); return json({ ok: true, libre: !e && libre(v), error: e, sugerencias: sugerir(v) }); }
+    if (t === "usuario") {
+      if (body.usuario !== undefined) {
+        const v = String(body.usuario || "").trim().toLowerCase().replace(/^@/, ""), e = errorUsuario(v);
+        if (e) return err(e);
+        if (!libre(v)) return json({ ok: false, error: "usuario_ocupado", sugerencias: sugerir(v) });
+        yo.usuario = v;
+      }
+      if (body.foto !== undefined) { const f = String(body.foto || ""); if (f && (!/^data:image\/(jpeg|png|webp);base64,/.test(f) || f.length > 48000)) return err("foto"); yo.foto = f; }
+      if (body.whatsapp !== undefined) yo.whatsapp = soloNumeros(body.whatsapp).slice(0, 15);
+      if (body.instagram !== undefined) yo.instagram = corto(String(body.instagram || "").trim().replace(/^@/, "").replace(/[^a-zA-Z0-9._]/g, ""), 30);
+      if (body.alias !== undefined) yo.alias = corto(String(body.alias || "").replace(/[<>]/g, "").trim(), 24) || yo.alias;
+      guardarPerfil(hp, yo);
+    }
+    if (t === "perfil_ver") {
+      const o = porCodigo(body.codigo); if (!o || bloqueo(u.email, o.correo)) return err("codigo");
+      const esAmigo = amigos(u.email).indexOf(o.correo) >= 0 || o.correo === u.email;
+      return json({ ok: true, perfil: Object.assign(pubCompleto(o, A, P), esAmigo ? { whatsapp: o.whatsapp, instagram: o.instagram, gimnasio: o.gimnasio, esAmigo: true } : { esAmigo: false }) });
     }
     if (t === "amigo_agregar") {
       const o = porCodigo(body.codigo); if (!o) return err("codigo");
@@ -752,7 +774,7 @@ function amigosApi(body) {
       const mis = amigos(u.email), hace14 = Date.now() - 14 * 864e5, nu = norm(yo.uni), ng = norm(yo.gimnasio);
       const lista = P.filter(o => o.correo !== u.email && o.visible && !o.menor && o.lat !== "" && o.ubicFecha && new Date(o.ubicFecha).getTime() > hace14 && !bloqueo(u.email, o.correo))
         .map(o => ({ o, d: km(yo.lat, yo.lng, o.lat, o.lng) })).filter(x => x.d <= 30).sort((a, b) => a.d - b.d).slice(0, 40)
-        .map(({ o, d }) => ({ codigo: o.codigo, alias: o.alias, uni: o.uni, dist: d < 1.5 ? "a menos de 2 km" : d < 3.5 ? "a unos 3 km" : d < 7 ? "a unos 5 km" : d < 15 ? "a unos 10 km" : "a unos 20 km",
+        .map(({ o, d }) => ({ codigo: o.codigo, alias: o.alias, usuario: o.usuario, foto: o.foto, uni: o.uni, dist: d < 1.5 ? "a menos de 2 km" : d < 3.5 ? "a unos 3 km" : d < 7 ? "a unos 5 km" : d < 15 ? "a unos 10 km" : "a unos 20 km",
           mismaU: !!nu && norm(o.uni) === nu, mismoGym: !!ng && norm(o.gimnasio) === ng,
           estado: mis.indexOf(o.correo) >= 0 ? "amigo" : rel(u.email, o.correo) ? "enviada" : rel(o.correo, u.email) ? "recibida" : "" }));
       return json({ ok: true, cerca: lista });
@@ -786,9 +808,9 @@ function amigosApi(body) {
     const A2 = leerTabla(HOJA_AMI, COLS_AMI).map(r => ({ de: String(r[0]).toLowerCase(), para: String(r[1]).toLowerCase(), estado: r[2] }));
     const bl = (a, b) => A2.some(x => x.estado === "bloqueado" && ((x.de === a && x.para === b) || (x.de === b && x.para === a)));
     const porCorreo = (e) => P.find(x => x.correo === e);
-    const pub = (o) => ({ codigo: o.codigo, alias: o.alias, uni: o.uni });
+    const pub = (o) => pubCompleto(o, A2, P);
     const misA = A2.filter(x => x.estado === "aceptada" && (x.de === u.email || x.para === u.email)).map(x => x.de === u.email ? x.para : x.de).filter(o => !bl(u.email, o));
-    const lista = misA.map(porCorreo).filter(Boolean).map(o => Object.assign(pub(o), { gimnasio: o.gimnasio, racha: Number((o.resumen || {}).racha) || 0, semana: Number((o.resumen || {}).semana) || 0, prs: (o.resumen || {}).prs || {} }));
+    const lista = misA.map(porCorreo).filter(Boolean).map(o => Object.assign(pub(o), { gimnasio: o.gimnasio, whatsapp: o.whatsapp, instagram: o.instagram, semana: Number((o.resumen || {}).semana) || 0, prs: (o.resumen || {}).prs || {} }));
     const recibidas = A2.filter(x => x.para === u.email && x.estado === "pendiente").map(x => porCorreo(x.de)).filter(Boolean).map(pub);
     const enviadas = A2.filter(x => x.de === u.email && x.estado === "pendiente").map(x => porCorreo(x.para)).filter(Boolean).map(pub);
     const hace7 = Utilities.formatDate(new Date(Date.now() - 7 * 864e5), "America/Santiago", "yyyy-MM-dd");
@@ -799,8 +821,30 @@ function amigosApi(body) {
       return { id: r[0], tipo, ej, ejN: r[4], titulo: r[5], inicio: ini, fin, soyCreador: String(r[1]) === u.email, ranking };
     });
     const rutinas = leerTabla(HOJA_RC, COLS_RC).filter(r => String(r[2]).toLowerCase() === u.email && r[6] === "pendiente").map(r => ({ id: r[0], de: (porCorreo(String(r[1]).toLowerCase()) || { alias: "Un amigo" }).alias, nombre: r[3] }));
-    return json({ ok: true, yo: { codigo: yo.codigo, alias: yo.alias, visible: !!yo.visible, menor: !!yo.menor }, amigos: lista, recibidas, enviadas, desafios, rutinas });
+    return json({ ok: true, yo: Object.assign(pub(yo), { visible: !!yo.visible, menor: !!yo.menor, whatsapp: yo.whatsapp, instagram: yo.instagram }), amigos: lista, recibidas, enviadas, desafios, rutinas });
   } finally { lock.releaseLock(); }
+}
+const RESERVADOS = ["admin", "soporte", "gainsgrades", "gains", "grades", "kine", "kines", "tszenit", "oficial", "pro", "ayuda", "moderador"];
+function errorUsuario(v) {
+  if (!/^[a-z0-9._]{3,20}$/.test(v)) return "usuario_formato";
+  if (/^[._]|[._]$|\.\./.test(v)) return "usuario_formato";
+  if (RESERVADOS.indexOf(v.replace(/[._0-9]/g, "")) >= 0) return "usuario_reservado";
+  return "";
+}
+// lo público de un perfil: nombre de usuario, foto, cantidad de amigos, racha, destacado y desafíos ganados
+function pubCompleto(o, A, P) {
+  const n = A.filter(x => x.estado === "aceptada" && (x.de === o.correo || x.para === o.correo)).length, r = o.resumen || {};
+  return { codigo: o.codigo, alias: o.alias, usuario: o.usuario, foto: o.foto, uni: o.uni, nAmigos: n, racha: Number(r.racha) || 0, destacado: corto(r.destacado, 60), ganados: desafiosGanados(o, P) };
+}
+let _ganados = null;
+function desafiosGanados(o, P) {
+  if (!_ganados) { _ganados = {}; const hoy = hoyTxt(), fch = (v) => v instanceof Date ? Utilities.formatDate(v, "America/Santiago", "yyyy-MM-dd") : String(v);
+    const porCorreo = {}; P.forEach(x => porCorreo[x.correo] = x);
+    const gana = (emails, tipo, ej, ini, fin) => { let best = null, v0 = 0; emails.forEach(e => { const x = porCorreo[e]; if (!x) return; const v = valorDesafio(x.resumen, tipo, ej, ini, fin); if (v > v0) { v0 = v; best = e; } }); if (best) _ganados[best] = (_ganados[best] || 0) + 1; };
+    leerTabla(HOJA_DES, COLS_DES).forEach(r => { if (fch(r[7]) < hoy) gana(String(r[8]).split(","), r[2], String(r[3]), fch(r[6]), fch(r[7])); });
+    const IP = leerTabla(HOJA_IP, COLS_IP); leerTabla(HOJA_DP, COLS_DP).forEach(r => { if (fch(r[6]) < hoy) gana(IP.filter(x => String(x[0]) === String(r[0])).map(x => String(x[1]).toLowerCase()), r[2], String(r[3]), fch(r[5]), fch(r[6])); });
+  }
+  return _ganados[o.correo] || 0;
 }
 function valorDesafio(res, tipo, ej, ini, fin) {
   const act = (res && res.act) || {}; let v = 0;
@@ -811,11 +855,13 @@ function valorDesafio(res, tipo, ej, ini, fin) {
 function leerPerfiles(h) {
   const n = h.getLastRow() - 1; if (n < 1) return [];
   return h.getRange(2, 1, n, COLS_AP.length).getValues().map((r, i) => { let res = {}; try { res = JSON.parse(r[10] || "{}"); } catch (e) {}
-    return { correo: String(r[0]).toLowerCase(), codigo: String(r[1]), alias: String(r[2]), uni: String(r[3]), gimnasio: String(r[4]), visible: r[5] === true || r[5] === "TRUE", lat: r[6], lng: r[7], ubicFecha: r[8], menor: r[9] === true || r[9] === "TRUE", resumen: res, fila: i + 2 }; }).filter(x => x.correo);
+    return { correo: String(r[0]).toLowerCase(), codigo: String(r[1]), alias: String(r[2]), uni: String(r[3]), gimnasio: String(r[4]), visible: r[5] === true || r[5] === "TRUE", lat: r[6], lng: r[7], ubicFecha: r[8], menor: r[9] === true || r[9] === "TRUE", resumen: res, fila: i + 2,
+      usuario: String(r[12] || ""), foto: String(r[13] || ""), whatsapp: String(r[14] || ""), instagram: String(r[15] || "") }; }).filter(x => x.correo);
 }
 function guardarPerfil(h, o) {
   let res = JSON.stringify(o.resumen || {}); if (res.length > 45000) res = JSON.stringify({ racha: o.resumen.racha, semana: o.resumen.semana, prs: o.resumen.prs });
-  h.getRange(o.fila, 1, 1, COLS_AP.length).setValues([[o.correo, o.codigo, o.alias, o.uni, o.gimnasio, !!o.visible, o.lat, o.lng, o.ubicFecha || "", !!o.menor, res, new Date()]]);
+  if (o.fila === 2 || h.getRange(1, COLS_AP.length).getValue() === "") h.getRange(1, 1, 1, COLS_AP.length).setValues([COLS_AP]); // columnas nuevas en hojas antiguas
+  h.getRange(o.fila, 1, 1, COLS_AP.length).setValues([[o.correo, o.codigo, o.alias, o.uni, o.gimnasio, !!o.visible, o.lat, o.lng, o.ubicFecha || "", !!o.menor, res, new Date(), o.usuario || "", o.foto || "", o.whatsapp || "", o.instagram || ""]]);
 }
 const norm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
 function km(a, b, c, d) {

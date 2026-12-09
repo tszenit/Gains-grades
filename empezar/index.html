@@ -284,6 +284,15 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .kfil select{width:100%;min-width:0;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:0 12px;font:400 14px var(--font);text-overflow:ellipsis}
 #coach-go.off{opacity:.45}
 .calp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;border:1px dashed var(--line2);border-radius:14px;padding:10px 12px;font-size:14.5px}
+img.am-av{object-fit:cover;padding:0}
+.yo-h{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}.yo-h .ft{width:76px;height:76px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.07);color:var(--ink);font-size:28px;cursor:pointer;overflow:hidden;display:grid;place-items:center}.yo-h .ft img{width:100%;height:100%;object-fit:cover}
+.yo-h b{display:block;font-size:19px;font-weight:500}.yo-h small{display:block;color:var(--muted);font-size:13.5px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stats3 div{background:var(--card2);border-radius:14px;padding:10px 4px}.stats3 b{display:block;font-size:19px;font-weight:500}.stats3 span{color:var(--muted);font-size:12px}
+.dest{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:#ffb3c0;font-size:13px}
+.us-in{display:grid;grid-template-columns:auto 1fr;align-items:center;border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding-left:14px}.us-in span{color:var(--muted);font-size:18px}.us-in input{border:0!important;background:none!important;height:54px;padding:0 12px 0 4px;font:400 18px var(--font);color:var(--ink);outline:none;min-width:0}
+.pf-big{width:96px;height:96px;border-radius:50%;object-fit:cover;justify-self:center;background:rgba(255,255,255,.07);display:grid;place-items:center;font-size:36px}
+.pf-c{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.pf-c a{height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line2);display:inline-flex;align-items:center;text-decoration:none;font-size:14.5px}
+.pl-ed{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pl-ed .field{margin:0}.pl-ed .full{grid-column:1/-1}.pl-ed select{height:48px!important;font-size:15px!important;background-position:calc(100% - 22px) 21px,calc(100% - 16px) 21px!important}
 .pro-ch{background:linear-gradient(90deg,#e06b7f,#f1a66a);color:#121316!important}
 .pro-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pro-l li{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:15px}.pro-l small{display:block;color:var(--muted);font-size:13px}
 .lock{position:relative}.lock .velo{position:absolute;inset:0;display:grid;place-items:center;background:rgba(13,14,17,.72);border-radius:16px;text-align:center;padding:16px;backdrop-filter:blur(3px)}
@@ -308,7 +317,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .am-r .acc button.pri{background:var(--ink);color:#121316;border-color:var(--ink)}.am-r .acc button.mut{color:var(--muted)}
 .am-r.yo b{color:#ffb3c0}.am-pos{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500;text-align:center}
 .am-cod{font:500 26px var(--font);letter-spacing:.18em;color:var(--ink)}
-.am-add{display:grid;grid-template-columns:1fr auto;gap:8px}.am-add input{height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:0 14px;font:500 17px var(--font);letter-spacing:.12em;text-transform:uppercase;min-width:0}
+.am-add{display:grid;grid-template-columns:1fr auto;gap:8px}.am-add input{height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:0 14px;font:500 17px var(--font);min-width:0}
 .am-add .ghost{height:48px}.am-add input::placeholder{letter-spacing:0;text-transform:none;font-weight:400}
 .ds{display:grid;gap:8px;border:1px solid var(--line);border-radius:16px;padding:14px}.ds h3{margin:0;font-size:16px;font-weight:500}.ds small{color:var(--muted);font-size:13px}
 .ds .fila{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;font-size:14.5px}.ds .fila.yo{color:#ffb3c0}
@@ -787,14 +796,14 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     <section class="step" data-step="pro" data-cta="Continuar">
       <div class="pro-v" aria-hidden="true"><img src="../img/estudio-arriba.webp" alt=""></div>
       <p class="label" style="text-align:center;margin:0">Gains &amp; Grades es gratis</p>
-      <h1 style="text-align:center">Pero viene Pro, con la IA que adapta tu semana</h1>
+      <h1 style="text-align:center">Y con Pro vas más lejos</h1>
       <ul class="feat">
-        <li>Tu rutina se ajusta sola a cada prueba</li>
-        <li>Lectura de carga de tu carrera, semestre a semestre</li>
-        <li>Bloques de competencia con descarga</li>
-        <li>Estadísticas por ejercicio y por ramo</li>
+        <li>Bloques nuevos y ajuste automático según cómo rindes</li>
+        <li>Estadísticas de fuerza y series por músculo</li>
+        <li>Una revisión de técnica al mes con un kinesiólogo</li>
+        <li>Desafíos con premio en tu U y tu gimnasio</li>
       </ul>
-      <label class="sw"><span><b style="font-weight:500">Avísame cuando salga Pro</b><br><small style="color:var(--muted)">Te escribimos al correo de tu cuenta</small></span><input type="checkbox" id="pro-sw"></label>
+      <p class="tip" style="text-align:center;margin:0">Lo activas cuando quieras en Perfil.</p>
     </section>
 
     <section class="step home" data-step="home" data-cta="">
@@ -968,9 +977,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
           <div class="panel">
             <h2>Tu código <span class="chip" id="am-n">0 amigos</span></h2>
             <div class="am-cod" id="am-cod">······</div>
-            <p class="tip" style="margin:0">Compártelo para que te agreguen. Nadie ve tu correo, solo tu nombre y tu universidad.</p>
+            <p class="tip" style="margin:0" id="am-cod-tip">Te agregan con tu @usuario o con este código. Nadie ve tu correo.</p>
             <button class="btn" type="button" id="am-compartir">Invitar amigos</button>
-            <form class="am-add" id="am-add" novalidate><input id="am-cod-in" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Código de tu amigo" aria-label="Código de tu amigo"><button class="ghost" type="submit">Agregar</button></form>
+            <form class="am-add" id="am-add" novalidate><input id="am-cod-in" maxlength="21" autocomplete="off" autocapitalize="none" placeholder="@usuario o código" aria-label="Usuario o código de tu amigo"><button class="ghost" type="submit">Agregar</button></form>
             <p class="err" id="am-msg" role="status" style="margin:0"></p>
             <details><summary style="color:var(--muted);cursor:pointer">Cómo te ven tus amigos</summary>
               <div class="field" style="margin:10px 0 0"><label for="am-alias">Tu nombre</label><input id="am-alias" maxlength="24"></div>
@@ -1045,6 +1054,37 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
               <p class="err" id="pw-err" role="alert"></p>
             </form></details>
           <ul class="week" id="perfil"></ul></div>
+        <div class="panel" id="yo-p" hidden><h2>Tu perfil <span class="chip" id="yo-cod"></span></h2>
+          <div class="yo-h"><button class="ft" type="button" id="yo-ft" aria-label="Cambiar foto de perfil">📷</button><span><b id="yo-n"></b><small id="yo-u"></small><span class="dest" id="yo-dest" hidden></span></span></div>
+          <input type="file" id="yo-file" accept="image/*" hidden>
+          <div class="stats3"><div><b id="yo-am">0</b><span>amigos</span></div><div><b id="yo-ga">0</b><span>desafíos ganados</span></div><div><b id="yo-ra">0</b><span>semanas de racha</span></div></div>
+          <details><summary style="cursor:pointer">Editar perfil</summary>
+            <form class="pl-ed" id="yo-form" style="margin-top:12px" novalidate>
+              <div class="field full"><label for="yo-us">Nombre de usuario</label><div class="us-in"><span>@</span><input id="yo-us" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false"></div><small class="tip" id="yo-us-tip"></small></div>
+              <div class="field full"><label for="yo-al">Nombre</label><input id="yo-al" maxlength="24"></div>
+              <div class="field full"><label for="yo-de">Lo que muestras en tu perfil</label><select id="yo-de"></select></div>
+              <div class="field"><label for="yo-wa">WhatsApp</label><input id="yo-wa" inputmode="tel" maxlength="16" placeholder="9 1234 5678"></div>
+              <div class="field"><label for="yo-ig">Instagram</label><input id="yo-ig" maxlength="31" placeholder="@usuario" autocapitalize="none"></div>
+              <p class="tip full" style="margin:0">Tu WhatsApp e Instagram solo los ven tus amigos.</p>
+              <button class="btn full" type="submit">Guardar perfil</button>
+            </form></details>
+          <p class="tip" id="yo-msg" role="status" style="margin:0"></p>
+        </div>
+        <div class="panel"><h2>Cambiar mi plan</h2>
+          <p class="tip" style="margin:0">Cambia lo que quieras: tu rutina se rearma al tiro y no pierdes tus entrenos.</p>
+          <div class="pl-ed" id="pl-ed">
+            <div class="field full"><label for="pl-obj">Objetivo</label><select id="pl-obj" data-k="objetivo"><option value="masa">Ganar masa muscular</option><option value="fuerza">Ser más fuerte</option><option value="definir">Bajar grasa sin perder músculo</option><option value="atletico">Rendir en mi deporte</option><option value="salud">Moverme y sentirme mejor</option></select></div>
+            <div class="field"><label for="pl-niv">Nivel</label><select id="pl-niv" data-k="nivel"><option value="casual">Casual</option><option value="constante">Constante</option><option value="serio">Serio</option><option value="competitivo">Competitivo</option></select></div>
+            <div class="field"><label for="pl-exp">Experiencia</label><select id="pl-exp" data-k="exp"><option value="0">Nunca he entrenado</option><option value="1">Principiante</option><option value="2">Intermedio</option><option value="3">Avanzado</option></select></div>
+            <div class="field"><label for="pl-dias">Días por semana</label><select id="pl-dias" data-k="dias"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+            <div class="field"><label for="pl-min">Minutos por sesión</label><select id="pl-min" data-k="min"><option value="15">15</option><option value="30">30</option><option value="45">45</option><option value="60">60</option><option value="90">90</option></select></div>
+            <div class="field full"><label for="pl-lug">Dónde entrenas</label><select id="pl-lug" data-k="lugar"><option value="comercial">Gimnasio comercial</option><option value="u">Gimnasio de la U</option><option value="casa">En casa</option><option value="calistenia">Calistenia</option></select></div>
+            <div class="field"><label for="pl-p1">Prioridad 1</label><select id="pl-p1" data-pr="0"></select></div>
+            <div class="field"><label for="pl-p2">Prioridad 2</label><select id="pl-p2" data-pr="1"></select></div>
+            <div class="field full"><label>Molestias</label><div class="seg wrap" id="pl-mol"></div></div>
+          </div>
+          <p class="tip" id="pl-msg" role="status" style="margin:0"></p>
+        </div>
         <div class="panel" id="pro-p"><h2>Gains &amp; Grades Pro <span class="chip" id="pro-chip">Gratis</span></h2>
           <ul class="pro-l">
             <li><span>🧠</span><span><b>Bloques nuevos y ajuste automático</b><small>Rota tus ejercicios cada bloque y ajusta series según cómo rindes.</small></span></li>
@@ -1054,6 +1094,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
           </ul>
           <p class="tip" id="pro-txt" style="margin:0"></p>
           <button class="btn" type="button" id="pro-go">Hazte Pro</button>
+          <button class="ghost" type="button" id="pro-adm" hidden style="align-self:stretch">Administrar o cancelar suscripción</button>
         </div>
         <div class="panel" id="cu-p"><h2>Tu etapa y tu cuerpo <span class="chip" id="cu-chip"></span></h2>
           <div class="fase3" id="cu-fase"><button type="button" data-f="definicion"><b>Definición</b><small>bajar grasa</small></button><button type="button" data-f="mantenimiento"><b>Mantenimiento</b><small>mismo peso</small></button><button type="button" data-f="volumen"><b>Volumen</b><small>subir masa</small></button></div>
@@ -1115,6 +1156,21 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   <button class="btn" type="button" id="cal-ok">Enviar</button>
   <button class="ghost" type="button" id="cal-no" style="align-self:stretch">Ahora no</button>
   <p class="err" id="cal-err" role="alert"></p>
+</div></div>
+<div class="dlg" id="us-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="us-t">
+  <h2 id="us-t">Elige tu nombre de usuario</h2>
+  <p class="tip" style="margin:0">Así te encuentran tus amigos. Es único en toda la app: si ya existe, elige otro. Puedes cambiarlo después en Perfil.</p>
+  <div class="us-in"><span>@</span><input id="us-in" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="pepe"></div>
+  <p class="tip" id="us-tip" style="margin:0">Entre 3 y 20 letras, números, punto o guion bajo.</p>
+  <div class="seg wrap" id="us-sug"></div>
+  <button class="btn" type="button" id="us-ok">Continuar</button>
+</div></div>
+<div class="dlg" id="pf-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="pf-n" style="text-align:center">
+  <div id="pf-ft" class="pf-big"></div>
+  <div><h2 id="pf-n" style="justify-content:center"></h2><p class="tip" id="pf-u" style="margin:0"></p><span class="dest" id="pf-dest" hidden></span></div>
+  <div class="stats3"><div><b id="pf-am">0</b><span>amigos</span></div><div><b id="pf-ga">0</b><span>desafíos ganados</span></div><div><b id="pf-ra">0</b><span>semanas de racha</span></div></div>
+  <div class="pf-c" id="pf-c"></div>
+  <button class="ghost" type="button" id="pf-x" style="align-self:stretch">Cerrar</button>
 </div></div>
 <div class="dlg" id="sw-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="sw-t">
   <h2 id="sw-t">Ejercicio</h2>
@@ -1255,7 +1311,6 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     if (name === "gen") generar();
     if (name === "plan") renderPlan();
     if (name === "firma") { const n = plan().dias; $("#firma-n").textContent = `${n} ${n === 1 ? "vez" : "veces"} a la semana`; $("#pad-nom").textContent = (ses && ses.n) || st.nombre || ""; requestAnimationFrame(() => window.firmaReset()); }
-    if (name === "pro") $("#pro-sw").checked = !!st.interesPro;
     if (name === "home") renderHome();
     window.scrollTo(0, 0);
     const h = $("h1", el); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -1289,7 +1344,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     if (name === "intro3") return go(ses ? "u" : "google");
     if (name === "firma") { st.firmado = true; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} keep(); }
     if (name === "notif") { try { if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission(); } catch (e) {} }
-    if (name === "pro") { st.interesPro = $("#pro-sw").checked; keep(); await guardar(); return go("home"); }
+    if (name === "pro") { keep(); await guardar(); return go("home"); }
     show(cur + 1);
   }
   $("#next").addEventListener("click", next);
@@ -1492,7 +1547,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     if (CFG.endpoint && ses && ses.t) {
       try { const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "registro", credential: ses.t, perfil: st }) }); const j = await r.json(); if (j && j.ok) nota = "Tu perfil está guardado en tu cuenta."; } catch (e) {}
     }
-    st.nota = nota + (st.interesPro ? " Te avisaremos cuando salga Pro." : " Te avisaremos cuando salga la app."); keep();
+    st.nota = nota; keep();
   }
 
   // ---------------------------------------------------------------- fuente del plan: app o rutinas propias
@@ -1555,7 +1610,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
       + fila("Rutina", f.tipo === "propia" ? "Mis rutinas" : "La que arma la app") + fila("Plan", `${p.dias} × ${p.min} min · carga ${p.c.txt.toLowerCase()}`) + fila("Nivel", NIVEL[g.nivel]) + fila("Prioridad", g.prioridad.map(m => G.M[m].n).join(", ") || "Equilibrado") + fila("Molestias", mol.length ? mol.map(x => ({ hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Muñeca", codo: "Codo" })[x] || x).join(", ") : "Ninguna");
     $("#save-note").textContent = st.nota || "";
     if (!$("#eqg2").children.length) renderEquipo($("#eqg2"));
-    renderHist(); renderCoach(); renderRutinas(); renderCuerpo(); renderMetas();
+    renderHist(); renderCoach(); renderRutinas(); renderCuerpo(); renderMetas(); try { renderPlanEd(); renderYo(); } catch (e) {}
     if ($("#cal-hora") && st.calHora) $("#cal-hora").value = st.calHora;
     if (load(CALK)) $("#cal-go").textContent = "Actualizar mi calendario";
     if (esNat() && plat() === "ios") $("#cal-chip").textContent = "Calendario";
@@ -2282,7 +2337,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
           (e.sets || []).forEach(x => a.kg += num(x.kg) * num(x.reps)); if (best > 0) a.e[k] = Math.max(a.e[k] || 0, Math.round(best * 10) / 10); } });
       if (l.dia >= desde && !act[l.dia]) act[l.dia] = { kg: 0, e: {} }; });
     Object.values(act).forEach(a => a.kg = Math.round(a.kg));
-    return { racha: racha(), semana: dias.size, prs, act };
+    const R = { racha: racha(), semana: dias.size, prs, act };
+    try { const o = st.destacado; R.destacado = !o ? "" : o === "racha" ? `🔥 Racha de ${R.racha} ${R.racha === 1 ? "semana" : "semanas"}` : o === "ganados" ? `🏆 ${(am && am.yo && am.yo.ganados) || 0} desafíos ganados` : prs[o] ? `🏋️ ${coma(prs[o].kg)} kg × ${prs[o].reps} en ${prs[o].n}` : ""; } catch (e) {}
+    return R;
   }
   const edadMenor = () => String(st.edad || "") === "17";
   async function amApi(tipo, extra) {
@@ -2300,13 +2357,13 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     if (!tokenAm() || amCargando) return; amCargando = true;
     try { await amApi("amigos", conPerfil === false ? {} : { perfil: { alias: (am && am.yo && am.yo.alias) || (ses && ses.n) || "", uni: st.uni || "", gimnasio: st.gimnasio || "", menor: edadMenor(), resumen: resumenAmigos() } }); renderAmigos(); }
     catch (x) { if (x.message === "sesion") cuentaCaducada(); else if (x.message === "tipo") $("#am-msg").textContent = AM_ERR.tipo; }
-    amCargando = false;
+    amCargando = false; try { renderYo(); pedirUsuario(); } catch (e) {}
   }
   let cercaBuscada = false;
   async function abrirAmigos() { renderAmigos(); await cargarAmigos(); if (!cercaBuscada && am && am.yo && am.yo.visible && !am.yo.menor) { cercaBuscada = true; buscarCerca(true); } }
   let tAm = null; const subirResumen = () => { clearTimeout(tAm); tAm = setTimeout(() => cargarAmigos(), 3000); };
   function filaPersona(o, acc, sub) {
-    return `<div class="am-r"><span class="am-av">${ini(o.alias)}</span><span><b>${esc(o.alias)}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="acc">${acc || ""}</span></div>`;
+    return `<div class="am-r">${avatar(o)}<span data-pf="${esc(o.codigo)}" style="cursor:pointer"><b>${esc(o.alias)}${o.usuario ? ` <small style="display:inline;color:var(--muted)">@${esc(o.usuario)}</small>` : ""}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="acc">${acc || ""}</span></div>`;
   }
   function opcionesRanking() {
     const ex = {}; const yoPr = resumenAmigos().prs;
@@ -2318,7 +2375,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   function renderAmigos() {
     const con = !!tokenAm(); $("#am-sin").hidden = con; $("#am-con").hidden = !con; if (!con) return;
     const A = am || {}, yo = A.yo || {}, amigos = A.amigos || [];
-    $("#am-cod").textContent = yo.codigo || "······"; $("#am-n").textContent = `${amigos.length} ${amigos.length === 1 ? "amigo" : "amigos"}`;
+    $("#am-cod").textContent = yo.usuario ? "@" + yo.usuario : yo.codigo || "······"; $("#am-cod-tip").textContent = yo.usuario ? `También con el código ${yo.codigo}. Nadie ve tu correo.` : "Te agregan con este código. Nadie ve tu correo."; $("#am-n").textContent = `${amigos.length} ${amigos.length === 1 ? "amigo" : "amigos"}`;
     if (document.activeElement !== $("#am-alias")) $("#am-alias").value = yo.alias || ""; if (document.activeElement !== $("#am-gym")) $("#am-gym").value = st.gimnasio || "";
     // solicitudes
     const rec = A.recibidas || [], env = A.enviadas || [];
@@ -2340,7 +2397,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     // ranking
     opcionesRanking(); renderRanking();
     // amigos
-    $("#am-l").innerHTML = amigos.map(o => filaPersona(o, `<button class="mut" data-quitar="${esc(o.codigo)}">Quitar</button><button class="mut" data-bloq="${esc(o.codigo)}" aria-label="Bloquear y reportar a ${esc(o.alias)}">Bloquear</button>`, [o.uni, o.racha ? `🔥 ${o.racha} sem.` : "", o.semana ? `${o.semana} ${o.semana === 1 ? "día" : "días"} esta semana` : ""].filter(Boolean).map(esc).join(" · "))).join("")
+    $("#am-l").innerHTML = amigos.map(o => filaPersona(o, `<button class="mut" data-quitar="${esc(o.codigo)}">Quitar</button><button class="mut" data-bloq="${esc(o.codigo)}" aria-label="Bloquear y reportar a ${esc(o.alias)}">Bloquear</button>`, [o.destacado || "", `${o.nAmigos || 0} ${o.nAmigos === 1 ? "amigo" : "amigos"}`, o.racha ? `🔥 ${o.racha} sem.` : "", o.semana ? `${o.semana} ${o.semana === 1 ? "día" : "días"} esta semana` : ""].filter(Boolean).map(esc).join(" · "))).join("")
       || `<p class="tip" style="margin:0">Todavía no tienes amigos. Comparte tu código o activa «Cerca de ti».</p>`;
     // cerca
     const menor = !!yo.menor || edadMenor(); $("#am-cerca").checked = !!yo.visible && !menor; $("#am-cerca").disabled = menor;
@@ -2385,13 +2442,13 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   $("#am-entrar").onclick = () => { volverA = "amigos"; go("google"); };
   $("#am-rk-sel").onchange = () => { rkSel = $("#am-rk-sel").value; renderRanking(); };
   $("#am-compartir").onclick = async () => {
-    const c = (am && am.yo && am.yo.codigo) || ""; const url = `https://tszenit.cl/Gains-grades/empezar/?amigo=${c}`;
-    const txt = `Entrenemos juntos en Gains & Grades 💪 Agrégame con mi código ${c}`;
+    const Y = (am && am.yo) || {}, c = Y.codigo || ""; const url = `https://tszenit.cl/Gains-grades/empezar/?amigo=${c}`;
+    const txt = `Entrenemos juntos en Gains & Grades 💪 Agrégame: ${Y.usuario ? "@" + Y.usuario : "código " + c}`;
     try { if (navigator.share) await navigator.share({ title: "Gains & Grades", text: txt, url }); else { await navigator.clipboard.writeText(`${txt}: ${url}`); $("#am-msg").textContent = "Copiado. Pégalo en el grupo de tu carrera."; } } catch (e) {}
   };
   $("#am-add").addEventListener("submit", async (e) => { e.preventDefault();
-    const c = $("#am-cod-in").value.replace(/[^a-z0-9]/gi, "").toUpperCase(), msg = $("#am-msg");
-    if (c.length !== 6) { msg.textContent = "El código tiene 6 letras y números."; return; }
+    const v = $("#am-cod-in").value.trim(), msg = $("#am-msg"), c = /^@|[a-z._]/.test(v) && !/^[A-Z0-9]{6}$/.test(v) ? "@" + v.replace(/^@/, "").toLowerCase() : v.replace(/[^a-z0-9]/gi, "").toUpperCase();
+    if (c.length < 4) { msg.textContent = "Escribe el @usuario o el código de 6 letras de tu amigo."; return; }
     msg.textContent = "Enviando…";
     try { const antes = ((am && am.amigos) || []).length; await amApi("amigo_agregar", { codigo: c }); $("#am-cod-in").value = "";
       msg.textContent = (am.amigos || []).length > antes ? "¡Listo, ya son amigos!" : "Solicitud enviada. Cuando la acepte, aparece en tu lista."; renderAmigos(); }
@@ -2589,6 +2646,88 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
   }
   $("#qx-l").onclick = (e) => { const b = e.target.closest("[data-volver]"); if (!b) return; const id = b.dataset.volver; st.excluir = (st.excluir || []).filter(x => x !== id);
     const alt = new Set(G.E.filter(x => x.m[Object.keys(G.BY[id].m).find(k => G.BY[id].m[k] === 1)] === 1).map(x => x.id)); st.preferir = (st.preferir || []).filter(x => !alt.has(x)); st.plan = resumen(plan()); keep(); renderHome(); renderQuitados(); };
+  // ---------------------------------------------------------------- perfil público: usuario, foto, destacado
+  const avatar = (o, cls) => o && o.foto ? `<img class="${cls || "am-av"}" src="${esc(o.foto)}" alt="">` : `<span class="${cls || "am-av"}">${ini(o && o.alias)}</span>`;
+  const US_ERR = { usuario_formato: "Usa entre 3 y 20 letras, números, punto o guion bajo (sin empezar ni terminar con punto).", usuario_reservado: "Ese nombre está reservado. Prueba otro.", usuario_ocupado: "Ese nombre ya existe. Prueba otro:", foto: "La foto no se pudo guardar. Prueba con otra." };
+  function opcionesDestacado() {
+    const R = resumenAmigos(), L = [["", "Nada"], ["racha", `🔥 Racha: ${R.racha} ${R.racha === 1 ? "semana" : "semanas"}`], ["ganados", `🏆 Desafíos ganados: ${(am && am.yo && am.yo.ganados) || 0}`]];
+    Object.keys(R.prs).sort((a, b) => (["bp", "sq", "dl"].indexOf(b) - ["bp", "sq", "dl"].indexOf(a)) || R.prs[a].n.localeCompare(R.prs[b].n, "es")).forEach(k => { const p = R.prs[k]; L.push([k, `🏋️ ${coma(p.kg)} kg × ${p.reps} en ${p.n}`]); });
+    return L;
+  }
+  const destacadoTxt = () => { const o = opcionesDestacado().find(x => x[0] === st.destacado); return o && o[0] ? o[1] : ""; };
+  function renderYo() {
+    const con = !!tokenAm(); $("#yo-p").hidden = !con; if (!con) return;
+    const Y = (am && am.yo) || {};
+    $("#yo-ft").innerHTML = Y.foto ? `<img src="${esc(Y.foto)}" alt="">` : "📷"; $("#yo-n").textContent = Y.alias || (ses && ses.n) || ""; $("#yo-u").textContent = Y.usuario ? "@" + Y.usuario : "Sin nombre de usuario";
+    $("#yo-cod").textContent = Y.codigo || ""; const d = destacadoTxt(); $("#yo-dest").hidden = !d; $("#yo-dest").textContent = d;
+    $("#yo-am").textContent = Y.nAmigos || 0; $("#yo-ga").textContent = Y.ganados || 0; $("#yo-ra").textContent = racha();
+    const f = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v || ""; };
+    f("#yo-us", Y.usuario); f("#yo-al", Y.alias); f("#yo-wa", Y.whatsapp ? String(Y.whatsapp).replace(/^56/, "") : ""); f("#yo-ig", Y.instagram ? "@" + Y.instagram : "");
+    $("#yo-de").innerHTML = opcionesDestacado().map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join(""); $("#yo-de").value = st.destacado || "";
+  }
+  async function guardarUsuario(extra) { const j = await amApi("usuario", extra); renderAmigos(); renderYo(); return j; }
+  // foto: galería o cámara (el teléfono ofrece ambas); se recorta a 256 px para que pese poco
+  $("#yo-ft").onclick = () => $("#yo-file").click();
+  $("#yo-file").onchange = async () => {
+    const f = $("#yo-file").files[0]; if (!f) return; $("#yo-msg").textContent = "Subiendo foto…";
+    try {
+      const url = URL.createObjectURL(f), img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+      const c = document.createElement("canvas"), T = 256; c.width = c.height = T; const k = Math.min(img.width, img.height);
+      c.getContext("2d").drawImage(img, (img.width - k) / 2, (img.height - k) / 2, k, k, 0, 0, T, T); URL.revokeObjectURL(url);
+      let q = .82, data = c.toDataURL("image/jpeg", q); while (data.length > 45000 && q > .4) { q -= .1; data = c.toDataURL("image/jpeg", q); }
+      await guardarUsuario({ foto: data }); $("#yo-msg").textContent = "Foto lista.";
+    } catch (x) { $("#yo-msg").textContent = US_ERR[x.message] || "No se pudo usar esa foto."; }
+    $("#yo-file").value = "";
+  };
+  $("#yo-form").addEventListener("submit", async (e) => { e.preventDefault(); const msg = $("#yo-msg"); msg.textContent = "Guardando…";
+    st.destacado = $("#yo-de").value; keep();
+    const ex = { alias: $("#yo-al").value.trim(), whatsapp: $("#yo-wa").value.trim() ? "56" + $("#yo-wa").value.replace(/\D/g, "").replace(/^56/, "") : "", instagram: $("#yo-ig").value.trim() };
+    const u = $("#yo-us").value.trim().toLowerCase().replace(/^@/, ""); if (u && u !== ((am && am.yo && am.yo.usuario) || "")) ex.usuario = u;
+    try { await cargarAmigos(); await guardarUsuario(ex); msg.textContent = "Perfil guardado."; }
+    catch (x) { msg.textContent = (US_ERR[x.message] || amErr(x)); } });
+  // nombre de usuario obligatorio al tener cuenta
+  let usT = null;
+  function pedirUsuario() { if (!tokenAm() || !am || !am.yo || am.yo.usuario || !$("#us-dlg").hidden) return;
+    const base = String((ses && ses.n) || (am.yo.alias) || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9._]/g, "");
+    $("#us-in").value = base.length >= 3 ? base : ""; $("#us-dlg").hidden = false; revisarUsuario(); }
+  async function revisarUsuario() {
+    const v = $("#us-in").value.trim().toLowerCase().replace(/^@/, ""); $("#us-ok").disabled = true; $("#us-sug").innerHTML = "";
+    if (!v) { $("#us-tip").textContent = "Entre 3 y 20 letras, números, punto o guion bajo."; return; }
+    try { const j = await api("usuario_libre", { token: tokenAm(), usuario: v }); if ($("#us-in").value.trim().toLowerCase().replace(/^@/, "") !== v) return;
+      $("#us-tip").textContent = j.error ? US_ERR[j.error] : j.libre ? `✅ @${v} está disponible` : US_ERR.usuario_ocupado; $("#us-ok").disabled = !(j.libre && !j.error);
+      if (!j.libre && !j.error) $("#us-sug").innerHTML = (j.sugerencias || []).map(x => `<button type="button" data-us="${esc(x)}" aria-pressed="false">@${esc(x)}</button>`).join(""); } catch (e) { $("#us-tip").textContent = "Sin conexión."; }
+  }
+  $("#us-in").addEventListener("input", () => { clearTimeout(usT); usT = setTimeout(revisarUsuario, 350); });
+  $("#us-sug").onclick = (e) => { const b = e.target.closest("[data-us]"); if (b) { $("#us-in").value = b.dataset.us; revisarUsuario(); } };
+  $("#us-ok").onclick = async () => { const b = $("#us-ok"); b.disabled = true;
+    try { await guardarUsuario({ usuario: $("#us-in").value.trim().toLowerCase().replace(/^@/, "") }); $("#us-dlg").hidden = true; }
+    catch (x) { $("#us-tip").textContent = US_ERR[x.message] || amErr(x); b.disabled = false; } };
+  // ver el perfil de alguien
+  async function verPerfil(codigo) {
+    try { const j = await api("perfil_ver", { token: tokenAm(), codigo }); if (!j || !j.ok) throw new Error(j && j.error); const o = j.perfil;
+      $("#pf-ft").outerHTML = o.foto ? `<img id="pf-ft" class="pf-big" src="${esc(o.foto)}" alt="">` : `<div id="pf-ft" class="pf-big">${ini(o.alias)}</div>`;
+      $("#pf-n").textContent = o.alias; $("#pf-u").textContent = [o.usuario ? "@" + o.usuario : "", o.uni, o.gimnasio].filter(Boolean).join(" · ");
+      $("#pf-dest").hidden = !o.destacado; $("#pf-dest").textContent = o.destacado || "";
+      $("#pf-am").textContent = o.nAmigos; $("#pf-ga").textContent = o.ganados; $("#pf-ra").textContent = o.racha;
+      $("#pf-c").innerHTML = (o.whatsapp ? `<a href="https://wa.me/${esc(o.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : "") + (o.instagram ? `<a href="https://instagram.com/${esc(o.instagram)}" target="_blank" rel="noopener">Instagram</a>` : "") + (!o.esAmigo ? `<p class="tip" style="margin:0">Su WhatsApp e Instagram se ven cuando son amigos.</p>` : "");
+      $("#pf-dlg").hidden = false; } catch (x) { $("#am-msg").textContent = "No se pudo abrir ese perfil."; }
+  }
+  document.addEventListener("click", (e) => { const t = e.target.closest("[data-pf]"); if (t && tokenAm()) verPerfil(t.dataset.pf); });
+  $("#pf-x").onclick = () => { $("#pf-dlg").hidden = true; };
+  $("#pf-dlg").addEventListener("click", (e) => { if (e.target.id === "pf-dlg") $("#pf-dlg").hidden = true; });
+  // cambiar el plan cuando quieras
+  function renderPlanEd() {
+    $$("#pl-ed [data-k]").forEach(sel => { if (document.activeElement !== sel) sel.value = String(st[sel.dataset.k] ?? ""); });
+    const ops = `<option value="">Ninguna</option>` + G.ORDEN.map(m => `<option value="${m}">${esc(G.M[m].n)}</option>`).join("");
+    ["#pl-p1", "#pl-p2"].forEach((id, i) => { $(id).innerHTML = ops; $(id).value = (st.prioridad || [])[i] || ""; });
+    const mol = (st.molestias || []).filter(x => x !== "ninguna");
+    $("#pl-mol").innerHTML = Object.entries(MOLN).map(([k, n]) => `<button type="button" data-mol="${k}" aria-pressed="${mol.includes(k)}">${esc(n)}</button>`).join("");
+  }
+  function replanear(txt) { st.plan = resumen(plan()); keep(); renderHome(); $("#pl-msg").textContent = txt || "Listo: tu rutina se rearmó."; }
+  $("#pl-ed").addEventListener("change", (e) => { const t = e.target;
+    if (t.dataset.k) { st[t.dataset.k] = t.value; if (t.dataset.k === "lugar") { st.equipo = null; st.equipoDe = ""; } if (t.dataset.k === "objetivo" && !st.faseElegida) st.fase = { definir: "definicion", masa: "volumen" }[t.value] || "mantenimiento"; replanear(); }
+    if (t.dataset.pr !== undefined) { const p = [$("#pl-p1").value, $("#pl-p2").value].filter(Boolean); st.prioridad = [...new Set(p)].slice(0, 2); replanear(); } });
+  $("#pl-mol").onclick = (e) => { const b = e.target.closest("[data-mol]"); if (!b) return; const m = new Set((st.molestias || []).filter(x => x !== "ninguna")); m.has(b.dataset.mol) ? m.delete(b.dataset.mol) : m.add(b.dataset.mol); st.molestias = m.size ? [...m] : ["ninguna"]; replanear(); };
   // ---------------------------------------------------------------- Pro
   const PROK = "gg_pro_v1";
   let pro = load(PROK) || {};
@@ -2608,10 +2747,16 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     const P = pro || {}, pr = P.precios || { proMes: 3990, proAnio: 29990, revision: 4990 }, si = esPro();
     $("#pro-chip").textContent = si ? "Activo" : "Gratis"; $("#pro-chip").classList.toggle("pro-ch", si);
     $("#pro-txt").innerHTML = si ? `Pro activo hasta el ${fechaCorta(P.hasta)}. Revisiones disponibles: <b>${P.creditos || 0}</b>.` : `${clp(pr.proMes)} al mes o ${clp(pr.proAnio)} al año. Revisión extra: ${clp(pr.revision)}.`;
-    $("#pro-go").hidden = si;
+    $("#pro-go").hidden = si; $("#pro-adm").hidden = !si;
     renderStats(); renderRevisiones(); renderPremios();
     $("#bq-txt").textContent = si ? (st.bloque ? `Vas en tu bloque ${st.bloque}. Uno nuevo rota los ejercicios accesorios y parte de la semana 1.` : "Un bloque nuevo rota los ejercicios accesorios y parte de la semana 1.") : "";
   }
+  $("#pro-adm").onclick = () => {
+    if ((pro || {}).origen && !/apple|google|tienda/i.test(pro.origen)) { $("#pro-txt").innerHTML = `Tu Pro es de cortesía hasta el ${fechaCorta(pro.hasta)}: no se cobra ni se renueva solo.`; return; }
+    const url = plat() === "android" ? "https://play.google.com/store/account/subscriptions?package=cl.tszenit.gainsgrades" : "https://apps.apple.com/account/subscriptions";
+    window.open(url, "_blank");
+    $("#pro-txt").innerHTML = "Ahí puedes cancelar la renovación automática o la prueba gratis. Sigues con Pro hasta el final del período que ya pagaste.";
+  };
   $("#pro-go").onclick = () => { $("#pro-txt").innerHTML = `Pro se compra con tu cuenta de App Store o Google Play y se activa cuando la app esté publicada en las tiendas. ${tokenAm() ? "" : "Entra con tu cuenta para que quede asociado a ti."}`; };
   // 1 · bloque nuevo (rota ejercicios) y ajuste automático de series según rendimiento
   $("#bq-go").onclick = () => {
