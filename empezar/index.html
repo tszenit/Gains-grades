@@ -1294,7 +1294,7 @@ img.am-av{object-fit:cover;padding:0}
   const load = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
   // respaldo nativo (app): si el sistema limpia el almacenamiento del WebView, la sesión y los datos vuelven solos
   const NATIVA = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
-  const RESP = ["gg_sync_v1", "gg_ses_v1", "gg_perfil_v2", "gg_log_v1", "gg_amigos_v1"];
+  const RESP = ["gg_sync_v1", "gg_ses_v1", "gg_perfil_v2", "gg_log_v1", "gg_amigos_v1", "gg_dueno_v1"];
   let tResp = null;
   function respaldar(ya) {
     if (!NATIVA) return;
@@ -1319,7 +1319,7 @@ img.am-av{object-fit:cover;padding:0}
   const Q0 = ORDER.indexOf("u"), QN = ORDER.indexOf("firma");
   let ses = load(SES);
   // con cuenta propia (token de Gains & Grades) la sesión no vence; solo la de Google sin cuenta duraba una hora
-  { const m = load("gg_sync_v1"); if (m && m.token) { ses = Object.assign({ t: "", local: true }, ses || {}, { e: m.email, n: (ses && ses.n) || (m.nombre || "").split(" ")[0], exp: 0, cuenta: true }); save(SES, ses); }
+  { const m = load("gg_sync_v1"); if (m && m.token) { ses = Object.assign({ t: "", local: true }, ses || {}, { e: m.email, n: (ses && ses.n) || (m.nombre || "").split(" ")[0], exp: 0, cuenta: true }); save(SES, ses); if (!load("gg_dueno_v1")) save("gg_dueno_v1", m.email); }
     else if (ses && ses.exp && ses.exp < Date.now()) ses = null; }
   const st = Object.assign({ objetivo: "", impide: "", enPruebas: "", uso: [], conocio: "", exp: "", edad: "", frase1: "", frase2: "", uni: "", carrera: "", anio: "1", ramos: [], pruebas: [], lugar: "", equipo: null, equipoDe: "", nivel: "", prioridad: [], molestias: [], dias: "", min: "", interesPro: params.get("plan") === "pro", firmado: false }, load(KEY) || {});
   const keep = () => { save(KEY, st); programarSubida(); };
@@ -1793,8 +1793,25 @@ img.am-av{object-fit:cover;padding:0}
     try { await new Promise(r => setTimeout(r, 4000)); const j = await api("sync_bajar", { token: m.token }); if (!j || j.error !== "sesion") return; } catch (e) { return; } finally { caducando = false; }
     localStorage.removeItem(SYNC); respaldar(true); renderCuenta(); $("#sync-msg").textContent = "Tu sesión se cerró en el servidor. Vuelve a entrar.";
   }
+  // los datos del teléfono pertenecen a una sola cuenta (DUENO = su correo). Al salir o al entrar con otra cuenta se borran
+  // del teléfono (quedan guardados en su cuenta), para que una cuenta nueva no herede el perfil ni los entrenos de otra.
+  const DUENO = "gg_dueno_v1", QUEDAN = ["gg_videos_v1", "gg_kines_v1", "gg_kine_postulacion"];
+  function limpiarLocal() {
+    const loc = {}; LOCALES.forEach(k => { if (st[k] !== undefined) loc[k] = st[k]; });
+    Object.keys(localStorage).filter(k => k.indexOf("gg_") === 0 && !QUEDAN.includes(k)).forEach(k => localStorage.removeItem(k));
+    localStorage.setItem(KEY, JSON.stringify(loc));
+  }
   // al tener un token: baja lo de la cuenta y decide qué hacer con lo que ya hay en el teléfono
   async function conectar(j) {
+    const dueno = load(DUENO);
+    if (dueno && String(dueno).toLowerCase() !== String(j.email).toLowerCase()) {
+      // lo que hay en el teléfono es de otra cuenta: se borra y se parte con lo de esta cuenta
+      limpiarLocal();
+      save(SYNC, { token: j.token, email: j.email, nombre: j.nombre, version: 0, tieneClave: !!j.tieneClave }); save(DUENO, j.email);
+      save(SES, { t: "", e: j.email, n: (j.nombre || "").split(" ")[0], cuenta: true, local: true, exp: 0 });
+      respaldar(true); return location.replace(location.pathname);
+    }
+    save(DUENO, j.email);
     save(SYNC, { token: j.token, email: j.email, nombre: j.nombre, version: 0, tieneClave: !!j.tieneClave });
     ses = Object.assign({}, ses || {}, { e: j.email, n: (j.nombre || "").split(" ")[0] || (ses && ses.n) || "", cuenta: true, t: (ses && ses.t) || "", exp: 0 });
     if (esNat()) ses.local = true;
@@ -3310,7 +3327,18 @@ img.am-av{object-fit:cover;padding:0}
   $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") { renderRutinas(); explorar(); } if (b.dataset.tab === "amigos") { abrirAmigos(); cargarPro(); } if (b.dataset.tab === "perfil") cargarPro(); window.scrollTo(0, 0); });
   $$("[data-goto]").forEach(b => b.onclick = () => { if (st.plan) volverA = "semestre"; go(b.dataset.goto); });
   $("#rehacer").onclick = () => { volverA = null; go("u"); };
-  $("#logout").onclick = () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} const m = load(SYNC); if (m && m.token) api("salir", { token: m.token }).catch(() => {}); localStorage.removeItem(SYNC); ses = null; localStorage.removeItem(SES); localStorage.removeItem("gg_amigos_v1"); respaldar(true); go("google"); };
+  $("#logout").onclick = async () => {
+    try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+    const m = load(SYNC);
+    if (m && m.token) {
+      // con cuenta: se guarda lo último en la cuenta y se borra del teléfono (al volver a entrar, todo vuelve)
+      const b = $("#logout"); b.disabled = true; b.textContent = "Guardando…";
+      clearTimeout(subiendo); await Promise.race([subir(), new Promise(r => setTimeout(r, 8000))]);
+      api("salir", { token: m.token }).catch(() => {});
+      limpiarLocal(); respaldar(true); return location.replace(location.pathname);
+    }
+    localStorage.removeItem(SYNC); ses = null; localStorage.removeItem(SES); localStorage.removeItem("gg_amigos_v1"); respaldar(true); go("google");
+  };
 
   const jwt = (t) => { try { const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return {}; } };
   function saludo() { $("#hola").textContent = ses ? `Hola, ${ses.n || ses.e}` : ""; }
