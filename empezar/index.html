@@ -447,6 +447,7 @@ h1{font-weight:700;letter-spacing:-.03em}
 .panel h2{color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.01em}
 .chip{background:rgba(242,114,124,.13);color:#ffab97;border:1px solid rgba(242,114,124,.22);font-weight:600;font-size:13px;height:28px}
 .chip.ok{background:rgba(69,194,122,.14);color:#7fe0a6;border-color:rgba(69,194,122,.3)}
+.chip.aviso{background:rgba(240,180,80,.14);color:#f3c77a;border-color:rgba(240,180,80,.32)}
 .btn{height:54px;border-radius:16px;background:var(--grad);color:#fff;font-weight:600;font-size:17px;letter-spacing:-.005em;
   box-shadow:0 12px 26px -12px rgba(234,92,132,.75),inset 0 1px 0 rgba(255,255,255,.25)}
 .btn:hover{background:var(--grad);filter:brightness(1.06)}
@@ -1993,14 +1994,20 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
       clearTimeout(subiendo); subiendo = setTimeout(subir, 2500);
     } catch (e) {}
   }
+  // estado de la sincronización automática, solo para mostrarlo: "ok" | "subiendo" | "error"
+  let syncEstado = "ok";
+  const ponerSync = (e) => { syncEstado = e; try { renderCuenta(); } catch (x) {} };
   async function subir() {
     const m = load(SYNC); if (!m || !m.token || !st.plan) return;
+    ponerSync("subiendo");
     try {
       const j = await api("sync_subir", { token: m.token, datos: { perfil: perfilParaSubir(), log } });
-      if (j && j.ok) { m.version = j.version; m.subido = Date.now(); save(SYNC, m); if (j.log) { log = juntarLog(log, j.log); save(LOG, log); } renderCuenta(); }
-      else if (j && j.error === "sesion") cuentaCaducada();
-    } catch (e) {}
+      if (j && j.ok) { m.version = j.version; m.subido = Date.now(); save(SYNC, m); if (j.log) { log = juntarLog(log, j.log); save(LOG, log); } ponerSync("ok"); }
+      else { ponerSync("error"); if (j && j.error === "sesion") cuentaCaducada(); }
+    } catch (e) { ponerSync("error"); }
   }
+  // si se cayó internet, se reintenta solo apenas vuelve
+  window.addEventListener("online", () => { if (syncEstado === "error") subir(); });
   // el servidor dijo "sesión no existe": se confirma una vez más antes de sacar a la persona (evita cierres por un error pasajero)
   let caducando = false;
   async function cuentaCaducada() {
@@ -2101,12 +2108,16 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   }
   function renderCuenta() {
     const m = load(SYNC);
-    $("#sync-chip").textContent = m && m.token ? "✓ Sincronizada" : "Solo en este " + (esNat() ? "teléfono" : "navegador"); $("#sync-chip").classList.toggle("ok", !!(m && m.token));
-    $("#sync-txt").textContent = m && m.token ? `Conectada como ${m.email}. Tus rutinas y entrenos se guardan solos y aparecen en cualquier teléfono donde entres con esta cuenta.`
-      : "Entra con Google para guardar tus rutinas y entrenos en tu cuenta y verlos en cualquier teléfono.";
-    $("#sync-go").textContent = m && m.token ? "Sincronizar ahora" : "Entrar o crear cuenta";
+    const con = !!(m && m.token), chip = $("#sync-chip");
+    chip.textContent = !con ? "Solo en este " + (esNat() ? "teléfono" : "navegador") : syncEstado === "subiendo" ? "Guardando…" : syncEstado === "error" ? "Sin conexión" : "✓ Sincronizado";
+    chip.classList.toggle("ok", con && syncEstado === "ok"); chip.classList.toggle("aviso", con && syncEstado === "error");
+    // con cuenta todo se sincroniza solo: no hay botón ni explicación; sin cuenta se invita a entrar
+    $("#sync-txt").hidden = con; $("#sync-go").hidden = con;
+    $("#sync-txt").textContent = con ? "" : "Entra con Google para guardar tus rutinas y entrenos en tu cuenta.";
+    $("#sync-go").textContent = "Entrar o crear cuenta";
+    $("#sync-msg").textContent = con && syncEstado === "error" ? "No hay conexión. Lo último se guarda apenas vuelva." : (con ? "" : $("#sync-msg").textContent);
     $("#pw-p").hidden = !(m && m.token); $("#del-go").hidden = !(m && m.token);
-    if (m && m.token) { $("#pw-tit").textContent = m.tieneClave ? "Cambiar contraseña" : "Crear contraseña (para entrar también con tu correo)"; $("#pw-f-act").hidden = !m.tieneClave; }
+    if (m && m.token) { $("#pw-tit").textContent = m.tieneClave ? "Cambiar contraseña" : "Crear contraseña"; $("#pw-f-act").hidden = !m.tieneClave; }
   }
   // ---------------------------------------------------------------- cuenta con correo y contraseña
   const ERRC = {
