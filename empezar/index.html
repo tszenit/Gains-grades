@@ -855,7 +855,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
 
     <section class="step" data-step="molestias" data-cta="Continuar" data-need="molestias">
       <h1>¿Tienes alguna molestia?</h1>
-      <p class="sub">Dejamos fuera los ejercicios que más cargan esa zona. Si es una lesión, consulta a un kinesiólogo.</p>
+      <p class="sub">Dejamos fuera los ejercicios que más cargan esa zona. Si es una lesión, consulta con un profesional de la salud.</p>
       <ul class="opts compact" data-multi="molestias" data-max="5">
         <li><button class="opt" type="button" data-v="ninguna"><span class="em">✅</span>Ninguna</button></li>
         <li><button class="opt" type="button" data-v="hombro"><span class="em">🫱</span>Hombro</button></li>
@@ -1035,7 +1035,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
           </div>
         </div>
         <div class="panel coach" id="coach">
-          <h2><span id="coach-t">Evaluación con kinesiólogo</span> <span class="chip">WhatsApp</span></h2>
+          <h2><span id="coach-t">Evaluación con un entrenador</span> <span class="chip">WhatsApp</span></h2>
           <div class="kfil" id="kfil" hidden>
             <div class="seg" id="kf-orden"><button type="button" data-o="para" aria-pressed="true">✨ Para ti</button><button type="button" data-o="rec" aria-pressed="false">👍 Más recomendados</button></div>
             <div class="kfil-r">
@@ -1060,7 +1060,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
             <li><b>Tu plan por escrito</b><small id="paso2-s">Rutina y recomendaciones según tu evaluación, con videos de los ejercicios.</small></li>
             <li><b>Seguimiento online</b><small>Le mandas videos de tus series y te corrige la técnica y ajusta el plan.</small></li>
           </ol>
-          <p class="tip" id="coach-est" hidden>Es estudiante de último año: te ayuda con técnica y entrenamiento. <b>Si tienes dolor o una lesión, consulta a un kinesiólogo titulado.</b></p>
+          <p class="tip" id="coach-est" hidden>Te ayuda con la técnica, la rutina y tu progreso. <b>Si tienes dolor o una lesión, consulta primero con un profesional de la salud.</b></p>
           <p class="label" style="margin:0">¿Qué te interesa?</p>
           <div class="seg wrap" id="coach-s" data-uno="1">
             <button type="button" data-c="Evaluación presencial + plan escrito y seguimiento online" aria-pressed="true">Evaluación + coaching online</button>
@@ -1076,9 +1076,9 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
           </div>
           <div class="field" style="margin:0"><label for="coach-msg">¿Algo más? (opcional)</label><textarea id="coach-msg" rows="3" placeholder="Ej.: me molesta el hombro en el press, quiero mejorar mi sentadilla"></textarea></div>
           <a class="btn" id="coach-go" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-          <p class="tip">Se abre WhatsApp con tu perfil, tu rutina y tus horarios ya escritos. Él te responde con su disponibilidad para agendar la evaluación.</p>
+          <p class="tip">Se abre WhatsApp con tu perfil, tu rutina y tus horarios ya escritos. Te responde con su disponibilidad para agendar.</p>
           <details><summary>Ver el mensaje</summary><pre id="coach-pre"></pre></details>
-          <button class="kine-link" type="button" data-kine>¿Eres entrenador o kinesiólogo? Súmate a Gains &amp; Grades →</button>
+          <button class="kine-link" type="button" data-kine>¿Eres entrenador? Súmate a Gains &amp; Grades →</button>
         </div>
         <div class="panel" id="rv-p"><h2>Revisión de técnica por video <span class="chip" id="rv-chip"></span></h2>
           <p class="tip" style="margin:0">Grabas una serie, se la mandas por WhatsApp a un entrenador y te responde por escrito aquí en la app.</p>
@@ -1347,7 +1347,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
           <p class="tip" id="salud-txt"></p>
           <button class="ghost" type="button" id="salud-go">Conectar</button>
           <button class="btn btn--text" type="button" id="salud-aj" hidden style="height:auto;padding:4px 0;justify-content:flex-start">Abrir los ajustes de permisos</button></div>
-        <div class="panel"><h2>¿Eres entrenador o kinesiólogo? <span class="chip">Plan Fundador</span></h2>
+        <div class="panel"><h2>¿Eres entrenador? <span class="chip">Plan Fundador</span></h2>
           <p class="tip">Aparece en la app y recibe alumnos que ya entrenan, directo a tu WhatsApp. Sin comisión por alumno.</p>
           <button class="btn" type="button" data-kine>Quiero postular</button></div>
         <p class="note" id="save-note"></p>
@@ -1362,7 +1362,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
 <div class="dlg" id="vid-dlg" hidden><div class="dlg-in vid" role="dialog" aria-modal="true" aria-labelledby="vid-t">
   <div class="vid-h"><b id="vid-t"></b><button class="ghost" type="button" id="vid-x">Cerrar</button></div>
   <div class="vid-box" id="vid-box"></div>
-  <p class="tip" id="vid-pie">Grabado por nuestro kinesiólogo.</p>
+  <p class="tip" id="vid-pie">Grabado por nuestro equipo de entrenadores.</p>
 </div></div>
 <div class="dlg" id="cal-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="cal-t">
   <h2 id="cal-t">¿Lo recomendarías?</h2>
@@ -1941,7 +1941,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
       $("#vid-t").textContent = nombre || "Tutorial"; $("#vid-pie").hidden = true;
       const ex = exDe(id) || {}, mus = ex.m ? Object.keys(ex.m).filter(k => k !== "cardio").sort((x, y) => ex.m[y] - ex.m[x]).map(k => LB.NOMBRE[k] || k).join(", ") : "";
       $("#vid-box").className = "vid-box pronto";
-      $("#vid-box").innerHTML = `<div class="vp-ic" aria-hidden="true"><span>▶</span></div><b>Pronto subiremos este tutorial</b><p>Lo estamos grabando con un kinesiólogo para que veas la técnica paso a paso. Te va a aparecer aquí apenas esté listo.</p>${mus ? `<small>Trabaja: ${esc(mus)}</small>` : ""}<button type="button" class="ghost" id="vid-yt">Mientras tanto, buscar en YouTube ↗</button>`;
+      $("#vid-box").innerHTML = `<div class="vp-ic" aria-hidden="true"><span>▶</span></div><b>Pronto subiremos este tutorial</b><p>Lo estamos grabando con nuestro equipo de entrenadores para que veas la técnica paso a paso. Te va a aparecer aquí apenas esté listo.</p>${mus ? `<small>Trabaja: ${esc(mus)}</small>` : ""}<button type="button" class="ghost" id="vid-yt">Mientras tanto, buscar en YouTube ↗</button>`;
       $("#vid-yt").onclick = () => window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent((nombre || ex.n || "") + " técnica correcta"), "_blank");
       $("#vid-dlg").hidden = false; return;
     }
@@ -2542,7 +2542,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   const espDe = (k) => String(k.especialidades || "").split(",").map(x => x.trim()).filter(Boolean);
   const esOnline = (k) => /online|remot|a distancia/i.test(String(k.servicios || ""));
   const nomK = (k) => k.nombre || (tipoK(k) !== "kine" ? "Revisión de técnica y coaching online" : "Evaluación presencial y coaching online");
-  const pri = (k) => String(k.nombre || "tu entrenador").split(" ")[0];
+  const pri = (k) => k && k.nombre ? String(k.nombre).split(" ")[0] : "este entrenador";
   // "Para ti": cruza lo que la app ya sabe de ti con las especialidades y comunas del kine
   const MOL_ESP = { hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Codo y muñeca", codo: "Codo y muñeca" };
   const OBJ_ESP = { fuerza: ["Fuerza e hipertrofia"], masa: ["Fuerza e hipertrofia"], atletico: ["Deportistas"], salud: ["Prevención de lesiones", "Movilidad"], definir: [] };
@@ -2550,7 +2550,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     const esp = espDe(k).map(nrm), por = [], tiene = (e) => esp.includes(nrm(e)); let p = 0;
     new Set((st.molestias || []).map(m => MOL_ESP[m]).filter(Boolean)).forEach(e => { if (tiene(e)) { p += 3; por.push(e.toLowerCase()); } });
     // con molestias, un kinesiólogo titulado es quien puede evaluarlas: sube en "Para ti"
-    if ((st.molestias || []).some(m => m && m !== "ninguna") && tipoK(k) === "kine") { p += 2; por.push("kinesiólogo para tus molestias"); }
+    if ((st.molestias || []).some(m => m && m !== "ninguna") && tipoK(k) === "kine") { p += 2; por.push("especialista en tus molestias"); }
     const donde = nrm($("#coach-lugar") ? $("#coach-lugar").value : ""), com = comunasDe(k).find(c => KF.comuna ? nrm(c) === KF.comuna : donde && donde.includes(nrm(c)));
     if (com) { p += 2; por.push(com); }
     (OBJ_ESP[st.objetivo] || []).forEach(e => { if (tiene(e)) { p += 1; por.push(e.toLowerCase()); } });
@@ -2560,7 +2560,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   // un estudiante no está habilitado para evaluar ni tratar: ofrece revisión de técnica y entrenamiento
   function textosCoach() {
     const tk = kine() ? tipoK(kine()) : null, est = !!tk && tk !== "kine";
-    $("#coach-t").textContent = kines.length > 1 && !kine() ? "Entrenadores" : tk === "est" ? "Revisa tu técnica con un estudiante de kinesiología" : est ? "Revisa tu técnica con un entrenador" : "Evaluación con kinesiólogo";
+    $("#coach-t").textContent = kines.length > 1 && !kine() ? "Entrenadores" : est ? "Revisa tu técnica con un entrenador" : "Evaluación con un entrenador";
     $("#paso1-b").textContent = est ? "Revisión de técnica presencial" : "Evaluación presencial";
     $("#paso1-s").textContent = est ? "Una sesión: técnica, movilidad y cómo se sienten los ejercicios. En tu gimnasio si lo permite, o en un lugar que coordinen." : "Una sesión: movilidad, técnica, molestias y fuerza. En tu gimnasio si lo permite, o en un lugar que coordinen.";
     $("#paso2-s").textContent = est ? "Rutina y correcciones de técnica, con videos de los ejercicios." : "Rutina y recomendaciones según tu evaluación, con videos de los ejercicios.";
@@ -2568,7 +2568,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     a.dataset.c = est ? "Revisión de técnica presencial + plan escrito y seguimiento online" : "Evaluación presencial + plan escrito y seguimiento online"; a.textContent = est ? "Técnica + coaching online" : "Evaluación + coaching online";
     b.dataset.c = est ? "Solo la revisión de técnica presencial" : "Solo la evaluación presencial"; b.textContent = est ? "Solo revisión de técnica" : "Solo evaluación";
     $("#coach-est").hidden = !est;
-    if (est) $("#coach-est").innerHTML = (tk === "est" ? "Es estudiante de último año de Kinesiología: te ayuda con técnica y entrenamiento." : "Es entrenador/a: te ayuda con técnica, rutina y progreso.") + " <b>Si tienes dolor o una lesión, consulta a un kinesiólogo titulado.</b>";
+    if (est) $("#coach-est").innerHTML = "Te ayuda con la técnica, la rutina y tu progreso. <b>Si tienes dolor o una lesión, consulta primero con un profesional de la salud.</b>";
   }
   async function cargarKines() {
     if (!CFG.endpoint) return;
@@ -2966,7 +2966,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   }
   const SW_RESP = {
     maq: "Si no tienes esa máquina, desmárcala en Perfil → Tu equipamiento y toda la rutina se arma sin ella. O elige un reemplazo:",
-    dolor: "Si te duele, no lo fuerces: una variante con otro ángulo o agarre suele ir mejor. Si el dolor sigue, consulta a un kinesiólogo (Entrenar → Entrenadores).",
+    dolor: "Si te duele, no lo fuerces: una variante con otro ángulo o agarre suele ir mejor. Si el dolor sigue, consulta con un profesional de la salud.",
     "nosé": "Mira el video de técnica si está disponible y parte con poco peso. Si prefieres algo más simple, estas opciones son más fáciles de aprender:",
     gusto: "Lo importante es entrenar el mismo músculo con buena técnica y constancia. Estas opciones lo hacen igual de bien:"
   };
@@ -3368,7 +3368,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     $("#coach-pre").textContent = m;
     go.href = k ? `https://wa.me/${String(k.telefono).replace(/\D/g, "")}?text=${encodeURIComponent(m)}` : "#";
     go.classList.toggle("off", !k); go.setAttribute("aria-disabled", String(!k));
-    go.textContent = k ? `Escribir a ${k.nombre ? String(k.nombre).split(" ")[0] : "el entrenador"} por WhatsApp` : "Elige un entrenador arriba";
+    go.textContent = k ? (k.nombre ? `Escribir a ${String(k.nombre).split(" ")[0]} por WhatsApp` : "Escribir al entrenador por WhatsApp") : "Elige un entrenador arriba";
   }
   $("#coach-k").onclick = (e) => { if (e.target.closest("#kf-limpiar")) return limpiarFiltros(); const b = e.target.closest("[data-k]"); if (!b) return; kineId = b.dataset.k; renderCoach(); };
   setTimeout(cargarKines, 800);
