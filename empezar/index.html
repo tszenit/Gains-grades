@@ -999,7 +999,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
       <ul class="feat">
         <li>Bloques nuevos y ajuste automático según cómo rindes</li>
         <li>Estadísticas de fuerza y series por músculo</li>
-        <li>Una revisión de técnica al mes con un kinesiólogo</li>
+        <li>Una revisión de técnica al mes con un entrenador</li>
         <li>Desafíos con premio en tu U y tu gimnasio</li>
       </ul>
       <p class="tip" style="text-align:center;margin:0">Lo activas cuando quieras en Perfil.</p>
@@ -1044,8 +1044,10 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
             </div>
             <div class="seg wrap" id="kf-chips">
               <button type="button" data-kt="todos" aria-pressed="true">Todos</button>
-              <button type="button" data-kt="tit" aria-pressed="false">Titulados</button>
-              <button type="button" data-kt="est" aria-pressed="false">Estudiantes</button>
+              <button type="button" data-kt="kine" aria-pressed="false">🩺 Kinesiólogos</button>
+              <button type="button" data-kt="est" aria-pressed="false">🎓 Estudiantes de kine</button>
+              <button type="button" data-kt="pf" aria-pressed="false">🏋️ Preparadores físicos</button>
+              <button type="button" data-kt="cert" aria-pressed="false">🏅 Certificados</button>
               <button type="button" data-kb="ver" aria-pressed="false">✔ Verificados</button>
               <button type="button" data-kb="online" aria-pressed="false">Online</button>
             </div>
@@ -1076,11 +1078,11 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
           <a class="btn" id="coach-go" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
           <p class="tip">Se abre WhatsApp con tu perfil, tu rutina y tus horarios ya escritos. Él te responde con su disponibilidad para agendar la evaluación.</p>
           <details><summary>Ver el mensaje</summary><pre id="coach-pre"></pre></details>
-          <button class="kine-link" type="button" data-kine>¿Eres kinesiólogo? Súmate a Gains &amp; Grades →</button>
+          <button class="kine-link" type="button" data-kine>¿Eres entrenador o kinesiólogo? Súmate a Gains &amp; Grades →</button>
         </div>
         <div class="panel" id="rv-p"><h2>Revisión de técnica por video <span class="chip" id="rv-chip"></span></h2>
-          <p class="tip" style="margin:0">Grabas una serie, se la mandas por WhatsApp a un kine y te responde por escrito acá en la app.</p>
-          <div class="field" style="margin:0"><label for="rv-kine">Kinesiólogo</label><select id="rv-kine"></select></div>
+          <p class="tip" style="margin:0">Grabas una serie, se la mandas por WhatsApp a un entrenador y te responde por escrito aquí en la app.</p>
+          <div class="field" style="margin:0"><label for="rv-kine">Entrenador</label><select id="rv-kine"></select></div>
           <div class="field" style="margin:0"><label for="rv-ej">Ejercicio</label><select id="rv-ej"></select></div>
           <div class="field" style="margin:0"><label for="rv-nota">¿Qué quieres que mire? (opcional)</label><textarea id="rv-nota" rows="2" maxlength="400" placeholder="Ej.: siento que se me curva la espalda abajo"></textarea></div>
           <button class="btn" type="button" id="rv-go">Pedir revisión</button>
@@ -1224,21 +1226,22 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
         </div>
       </div>
       <div class="view" data-view="kine">
-        <div class="lg-top"><button class="ghost" type="button" id="kn-back">‹ Perfil</button><span class="chip">Kinesiólogos</span></div>
+        <div class="lg-top"><button class="ghost" type="button" id="kn-back">‹ Perfil</button><span class="chip">Entrenadores</span></div>
         <h2 class="lg-t">Súmate a Gains &amp; Grades</h2>
-        <p class="tip">Te mostramos en la sección de evaluación. Los usuarios te escriben por WhatsApp con su rutina, sus molestias y sus horarios. Tú pones tu precio.</p>
-        <div class="kp"><span>Plan Fundador · primeros 10</span><b>3 meses gratis</b><span>Luego $9.990 al mes. Sin comisión por paciente.</span></div>
+        <p class="tip">Para kinesiólogos, estudiantes de último año de Kinesiología, profesores de Educación Física, preparadores físicos y entrenadores certificados. Los usuarios te escriben por WhatsApp con su rutina, sus objetivos y sus horarios. Tú pones tu precio.</p>
+        <div class="kp"><span>Plan Fundador · primeros 10</span><b>3 meses gratis</b><span>Luego $9.990 al mes. Sin comisión por alumno.</span></div>
         <form class="panel kf" id="kn-form" novalidate>
           <div class="field"><label for="kn-nombre">Nombre y apellido</label><input id="kn-nombre" autocomplete="name" maxlength="80"></div>
           <div class="field"><label for="kn-tel">WhatsApp</label><div class="tel"><span>+56</span><input id="kn-tel" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678" maxlength="16"></div></div>
           <div class="field"><label for="kn-correo">Correo</label><input id="kn-correo" type="email" autocomplete="email" maxlength="120"></div>
-          <div class="field"><label for="kn-titulo">Título</label><select id="kn-titulo"><option>Kinesiólogo/a titulado/a</option><option>Estudiante de Kinesiología de último año</option></select></div>
-          <div class="field"><label for="kn-univ">Universidad</label><input id="kn-univ" maxlength="120" placeholder="Ej.: Universidad de los Andes"></div>
-          <p class="tip" id="kn-f-cert" hidden>Te pediremos por WhatsApp tu <b>certificado de alumno regular</b> vigente (con código de verificación). Los titulados se verifican en el registro de la Superintendencia de Salud.</p>
-          <div class="field" id="kn-f-reg"><label for="kn-reg">N.º de registro en la Superintendencia de Salud</label><input id="kn-reg" maxlength="40" placeholder="Para verificar tu título"></div>
+          <div class="field"><label for="kn-titulo">¿Cómo postulas?</label><select id="kn-titulo"><option value="Kinesiólogo/a titulado/a">Kinesiólogo/a titulado/a</option><option value="Estudiante de Kinesiología de último año">Estudiante de último año de Kinesiología</option><option value="Profesor/a de Educación Física o preparador/a físico">Profesor/a de Educación Física o preparador/a físico (título)</option><option value="Entrenador/a con certificación internacional">Entrenador/a con certificación internacional</option></select></div>
+          <div class="field"><label for="kn-univ" id="kn-univ-l">Universidad</label><input id="kn-univ" maxlength="120" placeholder="Ej.: Universidad de los Andes"></div>
+          <p class="tip" id="kn-f-cert" hidden></p>
+          <div class="field" id="kn-f-reg"><label for="kn-reg" id="kn-reg-l">N.º de registro en la Superintendencia de Salud</label><input id="kn-reg" maxlength="40" placeholder="Para verificar tu título"></div>
           <div class="field"><label for="kn-comunas">Comunas donde atiendes</label><input id="kn-comunas" maxlength="200" placeholder="Ej.: Las Condes, Providencia, Ñuñoa"></div>
           <div class="field"><label>Servicios</label><div class="chks" id="kn-serv">
             <label class="chk"><input type="checkbox" value="Evaluación presencial" checked>Evaluación presencial</label>
+            <label class="chk" hidden><input type="checkbox" value="Revisión de técnica presencial" onchange="this.dataset.toc=1">Revisión de técnica presencial</label>
             <label class="chk"><input type="checkbox" value="Coaching online" checked>Coaching online</label>
             <label class="chk"><input type="checkbox" value="Rutina escrita con videos">Rutina escrita con videos</label>
             <label class="chk"><input type="checkbox" value="Revisión de técnica por video">Revisión de técnica por video</label></div></div>
@@ -1252,7 +1255,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
         <div class="panel" id="kn-hecho" hidden style="text-align:center;justify-items:center;padding:28px 20px">
           <img src="../img/pesa-rusa.webp" alt="" style="width:96px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))">
           <h2 style="justify-content:center;color:var(--ink);font-size:22px">¡Postulación enviada!</h2>
-          <p class="tip">Te escribiremos por WhatsApp para verificar tu título y activar tu perfil.</p>
+          <p class="tip">Te escribiremos por WhatsApp para verificar tu título o certificación y activar tu perfil.</p>
         </div>
       </div>
       <div class="view" data-view="perfil">
@@ -1287,7 +1290,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
             </form></details>
           <ul class="week" id="perfil"></ul></div>
         <div class="panel"><h2>Cambiar mi plan</h2>
-          <p class="tip" style="margin:0">Cambia lo que quieras: tu rutina se rearma al tiro y no pierdes tus entrenos.</p>
+          <p class="tip" style="margin:0">Cambia lo que quieras: tu rutina se rearma al instante y no pierdes tus entrenos.</p>
           <div class="pl-ed" id="pl-ed">
             <div class="field full"><label for="pl-obj">Objetivo</label><select id="pl-obj" data-k="objetivo"><option value="masa">Ganar masa muscular</option><option value="fuerza">Ser más fuerte</option><option value="definir">Bajar grasa sin perder músculo</option><option value="atletico">Rendir en mi deporte</option><option value="salud">Moverme y sentirme mejor</option></select></div>
             <div class="field"><label for="pl-niv">Nivel</label><select id="pl-niv" data-k="nivel"><option value="casual">Casual</option><option value="constante">Constante</option><option value="serio">Serio</option><option value="competitivo">Competitivo</option></select></div>
@@ -1305,7 +1308,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
           <ul class="pro-l">
             <li><span>🧠</span><span><b>Bloques nuevos y ajuste automático</b><small>Rota tus ejercicios cada bloque y ajusta series según cómo rindes.</small></span></li>
             <li><span>📈</span><span><b>Estadísticas</b><small>Tu fuerza estimada por ejercicio y tus series por músculo, semana a semana.</small></span></li>
-            <li><span>🎥</span><span><b>1 revisión de técnica al mes</b><small>Un kinesiólogo revisa tu video y te responde por escrito.</small></span></li>
+            <li><span>🎥</span><span><b>1 revisión de técnica al mes</b><small>Un entrenador revisa tu video y te responde por escrito.</small></span></li>
             <li><span>🏆</span><span><b>Desafíos con premio</b><small>Compite por premios de auspiciadores en tu U o tu gimnasio.</small></span></li>
           </ul>
           <p class="tip" id="pro-txt" style="margin:0"></p>
@@ -1339,14 +1342,14 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
             </form></details>
           <p class="err" id="mt-msg" role="status" style="margin:0"></p>
         </div>
-        <details class="panel"><summary>Tu equipamiento</summary><ul class="eqg" id="eqg2"></ul><p class="tip">Cada cambio rearma tu rutina al tiro.</p></details>
+        <details class="panel"><summary>Tu equipamiento</summary><ul class="eqg" id="eqg2"></ul><p class="tip">Cada cambio rearma tu rutina al instante.</p></details>
         <div class="panel" id="salud-p" hidden><h2><span id="salud-tit">Salud</span> <span class="chip" id="salud-chip">Desconectado</span></h2>
           <p class="tip" id="salud-txt"></p>
           <button class="ghost" type="button" id="salud-go">Conectar</button>
           <button class="btn btn--text" type="button" id="salud-aj" hidden style="height:auto;padding:4px 0;justify-content:flex-start">Abrir los ajustes de permisos</button></div>
-        <div class="panel"><h2>¿Eres kinesiólogo? <span class="chip">Plan Fundador</span></h2>
-          <p class="tip">Aparece en la app y recibe pacientes que ya entrenan, directo a tu WhatsApp. Sin comisión por paciente.</p>
-          <button class="btn" type="button" data-kine>Soy kinesiólogo</button></div>
+        <div class="panel"><h2>¿Eres entrenador o kinesiólogo? <span class="chip">Plan Fundador</span></h2>
+          <p class="tip">Aparece en la app y recibe alumnos que ya entrenan, directo a tu WhatsApp. Sin comisión por alumno.</p>
+          <button class="btn" type="button" data-kine>Quiero postular</button></div>
         <p class="note" id="save-note"></p>
         <button class="ghost" type="button" id="rehacer">Rehacer mi plan</button>
         <button class="ghost" type="button" id="logout">Cerrar sesión</button>
@@ -2365,7 +2368,18 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   }
   document.addEventListener("click", e => { if (e.target.closest("[data-kine]")) abrirKine(); });
   $("#kn-back").onclick = () => verVista("perfil");
-  const knReg = () => { const t = /titulado/.test($("#kn-titulo").value); $("#kn-f-reg").hidden = !t; $("#kn-f-cert").hidden = t; };
+  // qué se pide para verificar según cómo postula
+  const KN_REQ = {
+    kine: { univ: "Universidad", reg: "N.º de registro en la Superintendencia de Salud", ph: "Para verificar tu título", tip: "" },
+    est: { univ: "Universidad", reg: "", tip: "Te pediremos por WhatsApp tu <b>certificado de alumno regular</b> vigente (con código de verificación)." },
+    pf: { univ: "Universidad o instituto donde te titulaste", reg: "", tip: "Te pediremos por WhatsApp tu <b>certificado de título</b> (Pedagogía en Educación Física, Ciencias de la Actividad Física, Preparación Física o Entrenador Deportivo)." },
+    cert: { univ: "Institución que te certificó", reg: "Certificación y número", ph: "Ej.: NSCA-CSCS 1234567", tip: "Aceptamos certificaciones vigentes de <b>NSCA (CSCS o CPT), ACSM, NASM o ISSA</b>. Te pediremos el certificado con su fecha de vencimiento." },
+  };
+  const knReg = () => { const t = tipoK({ titulo: $("#kn-titulo").value }), r = KN_REQ[t];
+    $("#kn-univ-l").textContent = r.univ; $("#kn-univ").placeholder = { kine: "Ej.: Universidad de los Andes", est: "Ej.: Universidad de los Andes", pf: "Ej.: UMCE, INACAP", cert: "Ej.: NSCA, ACSM, NASM o ISSA" }[t]; $("#kn-f-reg").hidden = !r.reg; if (r.reg) { $("#kn-reg-l").textContent = r.reg; $("#kn-reg").placeholder = r.ph; }
+    $("#kn-f-cert").hidden = !r.tip; $("#kn-f-cert").innerHTML = r.tip;
+    const ev = $("#kn-serv input[value='Evaluación presencial']"); if (ev) { ev.closest("label").hidden = t !== "kine"; if (t !== "kine") ev.checked = false; }
+    const rt = $("#kn-serv input[value='Revisión de técnica presencial']"); if (rt) { rt.closest("label").hidden = t === "kine"; if (t !== "kine" && !rt.dataset.toc) rt.checked = true; } };
   $("#kn-titulo").onchange = knReg; knReg();
   $("#kn-esp").addEventListener("change", (e) => { if ($$("#kn-esp input:checked").length > 4) e.target.checked = false; });
   $("#kn-form").addEventListener("submit", async (e) => {
@@ -2511,20 +2525,32 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   const KF = { comuna: "", esp: "", tipo: "todos", ver: false, online: false, orden: "para" };
   const RND = {}, rnd = (id) => (id in RND ? RND[id] : (RND[id] = Math.random())); // orden al azar entre iguales, fijo mientras la app está abierta
   const kine = () => kines.find(k => k.id === kineId) || (kines.length === 1 ? kines[0] : null);
-  const esEstK = (k) => !!(k && (k.estudiante === true || /estudiante/i.test(String(k.titulo || ""))));
+  function esEstK(k) { return !!(k && (k.estudiante === true || /estudiante/i.test(String(k.titulo || "")))); }
+  // tipos de entrenador: kinesiólogo titulado, estudiante de último año de kinesiología, profesor de Ed. Física / preparador físico, o certificación internacional
+  const TIPOK = {
+    kine: { n: "Kinesiólogo/a", ic: "🩺", ver: "✔ Kinesiólogo verificado" },
+    est: { n: "Estudiante de Kinesiología", ic: "🎓", ver: "✔ Estudiante verificado" },
+    pf: { n: "Preparador/a físico", ic: "🏋️", ver: "✔ Título verificado" },
+    cert: { n: "Entrenador/a certificado", ic: "🏅", ver: "✔ Certificación verificada" },
+  };
+  // (declaración de función: el formulario de postulación la usa antes de esta línea)
+  function tipoK(k) { if (!k) return "kine"; if (["kine", "est", "pf", "cert"].includes(k.tipo)) return k.tipo; const t = String(k.titulo || "");
+    return esEstK(k) ? "est" : /kinesi/i.test(t) ? "kine" : /certific|nsca|acsm|nasm|issa|ace\b/i.test(t) ? "cert" : /educaci[oó]n f[ií]sica|preparador|actividad f[ií]sica|deport/i.test(t) ? "pf" : "kine"; }
   const nrm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
   const lista = (t) => String(t || "").split(/[,;/]|\sy\s/).map(x => x.trim()).filter(Boolean);
   const comunasDe = (k) => lista(k.comunas);
   const espDe = (k) => String(k.especialidades || "").split(",").map(x => x.trim()).filter(Boolean);
   const esOnline = (k) => /online|remot|a distancia/i.test(String(k.servicios || ""));
-  const nomK = (k) => k.nombre || (esEstK(k) ? "Revisión de técnica y coaching online" : "Evaluación presencial y coaching online");
-  const pri = (k) => String(k.nombre || "tu kinesiólogo").split(" ")[0];
+  const nomK = (k) => k.nombre || (tipoK(k) !== "kine" ? "Revisión de técnica y coaching online" : "Evaluación presencial y coaching online");
+  const pri = (k) => String(k.nombre || "tu entrenador").split(" ")[0];
   // "Para ti": cruza lo que la app ya sabe de ti con las especialidades y comunas del kine
   const MOL_ESP = { hombro: "Hombro", rodilla: "Rodilla", espalda: "Espalda baja", muneca: "Codo y muñeca", codo: "Codo y muñeca" };
   const OBJ_ESP = { fuerza: ["Fuerza e hipertrofia"], masa: ["Fuerza e hipertrofia"], atletico: ["Deportistas"], salud: ["Prevención de lesiones", "Movilidad"], definir: [] };
   function calce(k) {
     const esp = espDe(k).map(nrm), por = [], tiene = (e) => esp.includes(nrm(e)); let p = 0;
     new Set((st.molestias || []).map(m => MOL_ESP[m]).filter(Boolean)).forEach(e => { if (tiene(e)) { p += 3; por.push(e.toLowerCase()); } });
+    // con molestias, un kinesiólogo titulado es quien puede evaluarlas: sube en "Para ti"
+    if ((st.molestias || []).some(m => m && m !== "ninguna") && tipoK(k) === "kine") { p += 2; por.push("kinesiólogo para tus molestias"); }
     const donde = nrm($("#coach-lugar") ? $("#coach-lugar").value : ""), com = comunasDe(k).find(c => KF.comuna ? nrm(c) === KF.comuna : donde && donde.includes(nrm(c)));
     if (com) { p += 2; por.push(com); }
     (OBJ_ESP[st.objetivo] || []).forEach(e => { if (tiene(e)) { p += 1; por.push(e.toLowerCase()); } });
@@ -2533,8 +2559,8 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   }
   // un estudiante no está habilitado para evaluar ni tratar: ofrece revisión de técnica y entrenamiento
   function textosCoach() {
-    const est = esEstK(kine());
-    $("#coach-t").textContent = est ? "Revisa tu técnica con un estudiante de kinesiología" : kines.length > 1 && !kine() ? "Kinesiólogos" : "Evaluación con kinesiólogo";
+    const tk = kine() ? tipoK(kine()) : null, est = !!tk && tk !== "kine";
+    $("#coach-t").textContent = kines.length > 1 && !kine() ? "Entrenadores" : tk === "est" ? "Revisa tu técnica con un estudiante de kinesiología" : est ? "Revisa tu técnica con un entrenador" : "Evaluación con kinesiólogo";
     $("#paso1-b").textContent = est ? "Revisión de técnica presencial" : "Evaluación presencial";
     $("#paso1-s").textContent = est ? "Una sesión: técnica, movilidad y cómo se sienten los ejercicios. En tu gimnasio si lo permite, o en un lugar que coordinen." : "Una sesión: movilidad, técnica, molestias y fuerza. En tu gimnasio si lo permite, o en un lugar que coordinen.";
     $("#paso2-s").textContent = est ? "Rutina y correcciones de técnica, con videos de los ejercicios." : "Rutina y recomendaciones según tu evaluación, con videos de los ejercicios.";
@@ -2542,6 +2568,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     a.dataset.c = est ? "Revisión de técnica presencial + plan escrito y seguimiento online" : "Evaluación presencial + plan escrito y seguimiento online"; a.textContent = est ? "Técnica + coaching online" : "Evaluación + coaching online";
     b.dataset.c = est ? "Solo la revisión de técnica presencial" : "Solo la evaluación presencial"; b.textContent = est ? "Solo revisión de técnica" : "Solo evaluación";
     $("#coach-est").hidden = !est;
+    if (est) $("#coach-est").innerHTML = (tk === "est" ? "Es estudiante de último año de Kinesiología: te ayuda con técnica y entrenamiento." : "Es entrenador/a: te ayuda con técnica, rutina y progreso.") + " <b>Si tienes dolor o una lesión, consulta a un kinesiólogo titulado.</b>";
   }
   async function cargarKines() {
     if (!CFG.endpoint) return;
@@ -2564,7 +2591,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   function visibles() {
     // los filtros no esconden a nadie: los que calzan van arriba y el resto sigue disponible abajo
     const pasa = (k) => (!KF.comuna || comunasDe(k).some(c => nrm(c) === KF.comuna)) && (!KF.esp || espDe(k).some(e => nrm(e) === nrm(KF.esp)))
-      && (KF.tipo === "todos" || (KF.tipo === "est") === esEstK(k)) && (!KF.ver || k.verificado) && (!KF.online || esOnline(k));
+      && (KF.tipo === "todos" || KF.tipo === tipoK(k)) && (!KF.ver || k.verificado) && (!KF.online || esOnline(k));
     const L = kines.slice(), C = {}; L.forEach(k => { C[k.id] = calce(k); C[k.id].ok = pasa(k); });
     const rec = (k) => Number(k.rec) || 0, azar = (a, b) => rnd(a.id) - rnd(b.id);
     const ord = KF.orden === "rec" ? (a, b) => (rec(b) - rec(a)) || (!!b.verificado - !!a.verificado) || azar(a, b)
@@ -2577,16 +2604,16 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     const box = $("#coach-k"), varios = kines.length > 1, { L, C } = varios ? visibles() : { L: kines, C: { [kines[0].id]: calce(kines[0]) } };
     $("#kfil").hidden = !varios; box.classList.toggle("uno", !varios);
     const filtrando = varios && !!(KF.comuna || KF.esp || KF.tipo !== "todos" || KF.ver || KF.online), nOk = L.filter(k => C[k.id].ok).length;
-    if (varios) $("#kf-n").textContent = !filtrando ? `${kines.length} kinesiólogos · toca uno para elegirlo` : nOk ? `${nOk} de ${kines.length} calzan con tus filtros · los demás siguen abajo` : "Ninguno calza con tus filtros: igual puedes elegir cualquiera";
-    box.innerHTML = L.map((k, i) => { const sep = filtrando && nOk && !C[k.id].ok && C[L[i - 1].id].ok ? `<p class="label" style="margin:6px 0 0">Otros kinesiólogos</p>` : "";
+    if (varios) $("#kf-n").textContent = !filtrando ? `${kines.length} entrenadores · toca uno para elegirlo` : nOk ? `${nOk} de ${kines.length} calzan con tus filtros · los demás siguen abajo` : "Ninguno calza con tus filtros: igual puedes elegir cualquiera";
+    box.innerHTML = L.map((k, i) => { const sep = filtrando && nOk && !C[k.id].ok && C[L[i - 1].id].ok ? `<p class="label" style="margin:6px 0 0">Otros entrenadores</p>` : "";
       return sep + kc(k); }).join("") + (filtrando ? `<button class="btn btn--text" type="button" id="kf-limpiar">Quitar filtros</button>` : "");
     renderCal();
     function kc(k) { const c = C[k.id], esp = espDe(k), el = (k.elogios || []).slice(0, 3), cons = consultasTxt(Number(k.consultas) || 0);
-      return `<button class="kc" type="button" data-k="${esc(k.id)}" aria-pressed="${kine() === k}"><span class="av">🩺</span><span><b>${esc(nomK(k))}</b><small>${esc([k.titulo, k.univ].filter(Boolean).join(", "))}</small>`
+      return `<button class="kc" type="button" data-k="${esc(k.id)}" aria-pressed="${kine() === k}"><span class="av">${TIPOK[tipoK(k)].ic}</span><span><b>${esc(nomK(k))}</b><small>${esc([k.titulo, k.univ].filter(Boolean).join(", "))}</small>`
         + (k.rec ? `<span class="rec">👍 ${k.rec} ${k.rec === 1 ? "alumno lo recomienda" : "alumnos lo recomiendan"}</span>` : `<span class="rec nuevo">Nuevo en Gains &amp; Grades</span>`)
         + `${esp.length ? `<small>Especialidades: ${esc(esp.join(", "))}</small>` : ""}${k.bio ? `<small>${esc(k.bio)}</small>` : ""}${k.comunas ? `<small>📍 ${esc(k.comunas)}</small>` : ""}`
         + `<span>${c && c.p > 0 && varios ? `<span class="nv para">✨ Para ti: ${esc(c.por.join(", "))}</span>` : ""}${el.map(e => `<span class="nv el">${esc(e.t)} · ${e.n}</span>`).join("")}${cons ? `<span class="nv">${cons}</span>` : ""}</span>`
-        + `${k.verificado ? `<span class="ver">${esEstK(k) ? "✔ Estudiante verificado" : "✔ Kinesiólogo verificado"}</span>` : ""}</span>${k.precio ? `<span class="pr">${esc(k.precio)}</span>` : "<span></span>"}</button>`; }
+        + `${k.verificado ? `<span class="ver">${TIPOK[tipoK(k)].ver}</span>` : ""}</span>${k.precio ? `<span class="pr">${esc(k.precio)}</span>` : "<span></span>"}</button>`; }
   }
   // estilo Uber: después de escribirle a alguien, la app te pregunta si lo recomendarías
   function renderCal() {
@@ -2939,7 +2966,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   }
   const SW_RESP = {
     maq: "Si no tienes esa máquina, desmárcala en Perfil → Tu equipamiento y toda la rutina se arma sin ella. O elige un reemplazo:",
-    dolor: "Si te duele, no lo fuerces: una variante con otro ángulo o agarre suele ir mejor. Si el dolor sigue, consulta a un kinesiólogo (Entrenar → Kinesiólogos).",
+    dolor: "Si te duele, no lo fuerces: una variante con otro ángulo o agarre suele ir mejor. Si el dolor sigue, consulta a un kinesiólogo (Entrenar → Entrenadores).",
     "nosé": "Mira el video de técnica si está disponible y parte con poco peso. Si prefieres algo más simple, estas opciones son más fáciles de aprender:",
     gusto: "Lo importante es entrenar el mismo músculo con buena técnica y constancia. Estas opciones lo hacen igual de bien:"
   };
@@ -3267,11 +3294,11 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   function renderRevisiones() {
     const P = pro || {}, n = P.creditos || 0, con = !!tokenAm();
     $("#rv-chip").textContent = con ? `${n} ${n === 1 ? "disponible" : "disponibles"}` : "";
-    $("#rv-kine").innerHTML = kines.filter(k => k.id && k.id !== "k0").map(k => `<option value="${esc(k.id)}">${esc(k.nombre || "Kinesiólogo")}${k.verificado ? " ✔" : ""}</option>`).join("") || `<option value="">Pronto habrá kinesiólogos disponibles</option>`;
+    $("#rv-kine").innerHTML = kines.filter(k => k.id && k.id !== "k0").map(k => `<option value="${esc(k.id)}">${esc(k.nombre || "Entrenador")}${k.verificado ? " ✔" : ""}</option>`).join("") || `<option value="">Pronto habrá kinesiólogos disponibles</option>`;
     const ej = {}; try { fuente().sesiones(1, false).forEach(x => x.ejs.forEach(e => ej[e.n] = 1)); } catch (e) {} log.slice(-10).forEach(l => (l.ejs || []).forEach(e => ej[e.n] = 1));
     const prev = $("#rv-ej").value; $("#rv-ej").innerHTML = Object.keys(ej).sort((a, b) => a.localeCompare(b, "es")).map(n => `<option>${esc(n)}</option>`).join(""); if (prev && ej[prev]) $("#rv-ej").value = prev;
     $("#rv-go").textContent = !con ? "Entra con tu cuenta para pedir" : n ? "Pedir revisión" : esPro() ? `Comprar revisión extra (${clp((P.precios || {}).revision || 4990)})` : "Pedir revisión (incluida en Pro)";
-    const EST = { pendiente: "Esperando al kine", revisada: "Revisada" };
+    const EST = { pendiente: "Esperando al entrenador", revisada: "Revisada" };
     $("#rv-l").innerHTML = (P.revisiones || []).map(r => `<div class="rv"><b>${esc(r.ejercicio)} · ${esc(r.kine)}</b><small>${fechaCorta(r.fecha)} · ${EST[r.estado] || esc(r.estado)} · #${esc(r.id)}</small>`
       + (r.respuesta ? `<div class="resp">${esc(r.respuesta)}</div>` : `<div class="acts"><button type="button" data-rvwa="${esc(r.id)}">Mandar video por WhatsApp</button></div>`)
       + (r.estado === "revisada" && !r.confirmacion ? `<div class="acts"><button type="button" data-rvok="${esc(r.id)}">Recibí la revisión ✅</button><button type="button" data-rvno="${esc(r.id)}">No me sirvió</button></div>` : r.confirmacion === "reclamo" ? `<small>Lo revisaremos con el kine.</small>` : "") + `</div>`).join("");
@@ -3282,11 +3309,11 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     const msg = $("#rv-msg"); msg.textContent = "";
     if (!tokenAm()) { volverA = "entrenar"; return go("google"); }
     if (!(pro && pro.creditos)) { if (!esPro()) return irPro(); msg.textContent = "Las revisiones extra se compran en la App Store o Google Play cuando la app esté publicada."; return; }
-    if (!$("#rv-kine").value) { msg.textContent = "Aún no hay kinesiólogos para revisiones."; return; }
+    if (!$("#rv-kine").value) { msg.textContent = "Aún no hay entrenadores para revisiones."; return; }
     const b = $("#rv-go"); b.disabled = true;
     try { await cargarPro({ tipo: "rev_crear", kine: $("#rv-kine").value, ejercicio: $("#rv-ej").value, nota: $("#rv-nota").value.trim() }); $("#rv-nota").value = "";
       const r = (pro.revisiones || [])[0]; if (r) abrirWA(waRev(r)); msg.textContent = "Listo. Manda tu video en WhatsApp: la respuesta te llega acá."; }
-    catch (x) { msg.textContent = x.message === "sin_creditos" ? "No te quedan revisiones este mes." : x.message === "kine" ? "Ese kinesiólogo ya no está disponible." : "No se pudo. Revisa tu conexión."; }
+    catch (x) { msg.textContent = x.message === "sin_creditos" ? "No te quedan revisiones este mes." : x.message === "kine" ? "Ese entrenador ya no está disponible." : "No se pudo. Revisa tu conexión."; }
     b.disabled = false;
   };
   $("#rv-l").onclick = async (e) => { const b = e.target.closest("[data-rvwa],[data-rvok],[data-rvno]"); if (!b) return;
@@ -3314,10 +3341,10 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     const p = plan(), g = p.g, sel = $$("#coach-s [aria-pressed=true]").map(b => b.dataset.c), mol = (st.molestias || []).filter(x => x !== "ninguna");
     const hs = $$("#coach-h [aria-pressed=true]").map(b => b.dataset.h), lugar = $("#coach-lugar").value.trim();
     const K = kine() || {}, kn = K.nombre ? " " + String(K.nombre).split(" ")[0] : "";
-    const L = [`Hola${kn}! Te escribo desde Gains & Grades. Me interesa: ${sel.join(", ") || (esEstK(kine()) ? "la revisión de técnica" : "la evaluación presencial")}.`,
+    const L = [`Hola${kn}! Te escribo desde Gains & Grades. Me interesa: ${sel.join(", ") || (tipoK(kine()) !== "kine" ? "la revisión de técnica" : "la evaluación presencial")}.`,
       `- Dónde entreno: ${lugar || (LUG[st.lugar] ? LUG[st.lugar].replace(/^en /, "") : "por definir")}`,
       `- Me acomoda: ${hs.length ? hs.join(", ").toLowerCase() : "a coordinar"}`,
-      `¿Qué horarios tienes disponibles para la ${esEstK(kine()) ? "sesión" : "evaluación"}?`, "", "*Sobre mí*"];
+      `¿Qué horarios tienes disponibles para la ${tipoK(kine()) !== "kine" ? "sesión" : "evaluación"}?`, "", "*Sobre mí*"];
     if (ses && (ses.n || ses.e)) L.push(`- Nombre: ${ses.n || ses.e}`);
     L.push(`- Objetivo: ${OBJ[st.objetivo] || "—"} · Nivel: ${NIVEL[g.nivel]}`, `- Experiencia: ${EXPN[Number(st.exp || 0)]}`);
     if (st.carrera) L.push(`- Estudio: ${st.carrera}${st.uni ? `, ${st.uni}` : ""} (carga ${p.c.txt.toLowerCase()})`);
@@ -3341,7 +3368,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     $("#coach-pre").textContent = m;
     go.href = k ? `https://wa.me/${String(k.telefono).replace(/\D/g, "")}?text=${encodeURIComponent(m)}` : "#";
     go.classList.toggle("off", !k); go.setAttribute("aria-disabled", String(!k));
-    go.textContent = k ? `Escribir a ${k.nombre ? String(k.nombre).split(" ")[0] : "kinesiólogo"} por WhatsApp` : "Elige un kinesiólogo arriba";
+    go.textContent = k ? `Escribir a ${k.nombre ? String(k.nombre).split(" ")[0] : "el entrenador"} por WhatsApp` : "Elige un entrenador arriba";
   }
   $("#coach-k").onclick = (e) => { if (e.target.closest("#kf-limpiar")) return limpiarFiltros(); const b = e.target.closest("[data-k]"); if (!b) return; kineId = b.dataset.k; renderCoach(); };
   setTimeout(cargarKines, 800);
@@ -3352,7 +3379,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   $("#coach-go").addEventListener("click", (e) => {
     renderCoach();
     const k = kine();
-    if (!k) { e.preventDefault(); $("#coach-k").scrollIntoView({ behavior: "smooth", block: "center" }); $("#kf-n").textContent = "Primero toca un kinesiólogo de la lista."; return; }
+    if (!k) { e.preventDefault(); $("#coach-k").scrollIntoView({ behavior: "smooth", block: "center" }); $("#kf-n").textContent = "Primero toca un entrenador de la lista."; return; }
     contactos[k.id] = Date.now(); save(CONT, contactos); renderCal();
     const m = load(SYNC); if (m && m.token) api("kine_contacto", { token: m.token, kine: k.id }).catch(() => {});
     // en Android abre WhatsApp normal aunque WhatsApp Business sea la app predeterminada

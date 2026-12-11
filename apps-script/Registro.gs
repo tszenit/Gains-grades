@@ -107,8 +107,8 @@ function doGet(e) {
     const lista = leerKines().filter(k => (k.activo === true || k.activo === "TRUE" || k.activo === "Sí") && (!k.vence || String(k.vence) >= gracia))
       .map(k => Object.assign({}, est[k.id] || statVacia(), { id: k.id, nombre: k.nombre, telefono: soloNumeros(k.telefono), titulo: k.titulo, univ: k.univ, comunas: k.comunas,
         servicios: k.servicios, especialidades: k.especialidades || "", bio: k.bio, precio: k.precio, estudiante: esEstudiante(k),
-        // estudiantes: la verificación vale mientras el certificado de alumno regular esté vigente
-        verificado: (k.verificado === true || k.verificado === "TRUE" || k.verificado === "Sí") && (!esEstudiante(k) || (!!k.certVence && String(k.certVence) >= hoyTxt())) }));
+        // estudiantes y entrenadores certificados: la verificación vale mientras el certificado esté vigente
+        verificado: (k.verificado === true || k.verificado === "TRUE" || k.verificado === "Sí") && (!requiereVigencia(k) || (!!k.certVence && String(k.certVence) >= hoyTxt())) }));
     return json({ ok: true, kines: lista });
   }
   if (tipo === "videos") return json({ ok: true, videos: leerVideos() });
@@ -657,7 +657,7 @@ function kinePortal(body) {
     const ini = k.vence && String(k.vence) > hoyTxt() ? new Date(String(k.vence) + "T12:00:00-03:00") : new Date(Date.now() + 864e5);
     const fin = new Date(ini.getTime() + 5 * 365 * 864e5);
     const res = UrlFetchApp.fetch("https://api.mercadopago.com/preapproval", { method: "post", contentType: "application/json", muteHttpExceptions: true, headers: { Authorization: "Bearer " + tok },
-      payload: JSON.stringify({ reason: "Gains & Grades · Plan kinesiólogo", external_reference: String(k.id), payer_email: correo, back_url: "https://tszenit.cl/Gains-grades/kine/portal/", status: "pending",
+      payload: JSON.stringify({ reason: "Gains & Grades · Plan entrenador", external_reference: String(k.id), payer_email: correo, back_url: "https://tszenit.cl/Gains-grades/kine/portal/", status: "pending",
         auto_recurring: { frequency: 1, frequency_type: "months", start_date: ini.toISOString(), end_date: fin.toISOString(), transaction_amount: pr.kineMes, currency_id: "CLP" } }) });
     const j = JSON.parse(res.getContentText() || "{}");
     if (!j.init_point) return json({ ok: false, error: "mp", detalle: corto(j.message || res.getResponseCode(), 200) });
@@ -942,6 +942,8 @@ function obtenerHoja(nombre, cols) {
   return h;
 }
 const esEstudiante = (k) => /estudiante/i.test(String(k.titulo || ""));
+// tienen fecha de vencimiento: el certificado de alumno regular y las certificaciones internacionales (NSCA, ACSM, NASM, ISSA)
+const requiereVigencia = (k) => esEstudiante(k) || /certificaci/i.test(String(k.titulo || ""));
 const hoyTxt = () => Utilities.formatDate(new Date(), "America/Santiago", "yyyy-MM-dd");
 const soloNumeros = (t) => String(t || "").replace(/\D/g, "");
 const corto = (t, n) => String(t || "").slice(0, n);

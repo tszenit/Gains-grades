@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Para kinesiólogos · Gains &amp; Grades</title>
-<meta name="description" content="Súmate a Gains &amp; Grades como kinesiólogo: universitarios que entrenan te contactan por WhatsApp para una evaluación presencial y coaching online.">
+<title>Para entrenadores y kinesiólogos · Gains &amp; Grades</title>
+<meta name="description" content="Súmate a Gains &amp; Grades como entrenador o kinesiólogo: universitarios que entrenan te contactan por WhatsApp para revisión de técnica, planes y coaching online.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0d0e11">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,17 +76,18 @@ form{display:grid;gap:14px}
   </header>
 
   <div>
-    <span class="chip">Para kinesiólogos</span>
-    <h1>Pacientes que ya entrenan, directo a tu WhatsApp</h1>
+    <span class="chip">Para entrenadores y kinesiólogos</span>
+    <h1>Alumnos que ya entrenan, directo a tu WhatsApp</h1>
   </div>
-  <p class="sub">Universitarios que usan Gains &amp; Grades para entrenar te escriben para una evaluación presencial y coaching online. Llegan con su rutina, sus molestias y su historial de pesos ya escritos.</p>
+  <p class="sub">Universitarios que usan Gains &amp; Grades te escriben para revisar su técnica, armar su plan y hacer coaching online. Llegan con su rutina, sus objetivos y su historial de pesos ya escritos.</p>
+  <p class="tip">Pueden postular <b>kinesiólogos titulados</b>, <b>estudiantes de último año de Kinesiología</b>, <b>profesores de Educación Física o preparadores físicos</b> con título, y <b>entrenadores con certificación internacional vigente</b> (NSCA, ACSM, NASM o ISSA). Las molestias y lesiones se derivan a kinesiólogos.</p>
 
   <section class="panel">
     <h2>Cómo funciona</h2>
     <ol class="pasos">
-      <li><b>Postula aquí</b><small>Te contactamos por WhatsApp, verificamos tu título y activamos tu perfil.</small></li>
-      <li><b>Apareces en la app</b><small>Con tu nombre, universidad, comunas y especialidades. Te mostramos primero a quienes calzan contigo: por ejemplo, si tratas hombro, apareces arriba para quienes tienen molestias de hombro.</small></li>
-      <li><b>Te escriben directo</b><small>El mensaje llega con el perfil del usuario, su rutina y sus horarios. Tú respondes con tu disponibilidad y tu precio. Sin comisión por paciente.</small></li>
+      <li><b>Postula aquí</b><small>Te contactamos por WhatsApp, verificamos tu título o certificación y activamos tu perfil.</small></li>
+      <li><b>Apareces en la app</b><small>Con tu nombre, universidad, comunas y especialidades. Te mostramos primero a quienes calzan contigo: por ejemplo, si te especializas en fuerza, apareces arriba para quienes quieren ganar fuerza.</small></li>
+      <li><b>Te escriben directo</b><small>El mensaje llega con el perfil del usuario, su rutina y sus horarios. Tú respondes con tu disponibilidad y tu precio. Sin comisión por alumno.</small></li>
     </ol>
   </section>
 
@@ -105,7 +106,7 @@ form{display:grid;gap:14px}
         <ul><li>Perfil en la app</li><li>Contactos ilimitados por WhatsApp</li><li>Cancelas cuando quieras</li></ul>
       </div>
     </div>
-    <p class="tip">Una sola evaluación suele cobrarse entre $20.000 y $35.000: con un paciente al mes el plan ya se paga.</p>
+    <p class="tip">Una sesión o un plan suele cobrarse entre $20.000 y $35.000: con un alumno al mes el plan ya se paga.</p>
   </section>
 
   <section class="panel" id="registro">
@@ -114,11 +115,11 @@ form{display:grid;gap:14px}
       <div class="f"><label for="nombre">Nombre y apellido</label><input id="nombre" autocomplete="name" maxlength="80" required></div>
       <div class="f"><label for="telefono">WhatsApp</label><div class="tel"><span>+56</span><input id="telefono" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678" maxlength="16" required></div></div>
       <div class="f"><label for="correo">Correo</label><input id="correo" type="email" autocomplete="email" maxlength="120"></div>
-      <div class="f"><label for="titulo">Título</label>
-        <select id="titulo"><option>Kinesiólogo/a titulado/a</option><option>Estudiante de Kinesiología de último año</option></select></div>
-      <div class="f"><label for="univ">Universidad</label><input id="univ" maxlength="120" placeholder="Ej.: Universidad de los Andes"></div>
-      <p class="tip" id="f-cert" hidden style="margin:0">Te pediremos por WhatsApp tu <b>certificado de alumno regular</b> vigente (con código de verificación). Los kinesiólogos titulados se verifican en el registro de la Superintendencia de Salud.</p>
-      <div class="f" id="f-reg"><label for="registro-sis">N.º de registro en la Superintendencia de Salud</label><input id="registro-sis" maxlength="40" placeholder="Lo usamos para verificar tu título"></div>
+      <div class="f"><label for="titulo">¿Cómo postulas?</label>
+        <select id="titulo"><option value="Kinesiólogo/a titulado/a">Kinesiólogo/a titulado/a</option><option value="Estudiante de Kinesiología de último año">Estudiante de último año de Kinesiología</option><option value="Profesor/a de Educación Física o preparador/a físico">Profesor/a de Educación Física o preparador/a físico (título)</option><option value="Entrenador/a con certificación internacional">Entrenador/a con certificación internacional</option></select></div>
+      <div class="f"><label for="univ" id="univ-l">Universidad</label><input id="univ" maxlength="120" placeholder="Ej.: Universidad de los Andes"></div>
+      <p class="tip" id="f-cert" hidden style="margin:0"></p>
+      <div class="f" id="f-reg"><label for="registro-sis" id="reg-l">N.º de registro en la Superintendencia de Salud</label><input id="registro-sis" maxlength="40" placeholder="Lo usamos para verificar tu título"></div>
       <div class="f"><label for="comunas">Comunas donde atiendes</label><input id="comunas" maxlength="200" placeholder="Ej.: Las Condes, Providencia, Ñuñoa"></div>
       <div class="f"><span class="lbl">Servicios</span>
         <div class="chks" id="servicios">
@@ -160,7 +161,16 @@ form{display:grid;gap:14px}
 (() => {
   const $ = (s) => document.querySelector(s), CFG = window.GG_CONFIG || {};
   const tit = $("#titulo");
-  const verReg = () => { $("#f-reg").hidden = !/titulado/.test(tit.value); $("#f-cert").hidden = /titulado/.test(tit.value); };
+  const REQ = [
+    [/kinesi.*titulad/i, "Universidad", "N.º de registro en la Superintendencia de Salud", "Lo usamos para verificar tu título", ""],
+    [/estudiante/i, "Universidad", "", "", "Te pediremos por WhatsApp tu <b>certificado de alumno regular</b> vigente (con código de verificación)."],
+    [/educaci|preparador/i, "Universidad o instituto donde te titulaste", "", "", "Te pediremos por WhatsApp tu <b>certificado de título</b> (Pedagogía en Educación Física, Ciencias de la Actividad Física, Preparación Física o Entrenador Deportivo)."],
+    [/certific/i, "Institución que te certificó", "Certificación y número", "Ej.: NSCA-CSCS 1234567", "Aceptamos certificaciones vigentes de <b>NSCA (CSCS o CPT), ACSM, NASM o ISSA</b>. Te pediremos el certificado con su fecha de vencimiento."],
+  ];
+  const verReg = () => { const r = REQ.find(x => x[0].test(tit.value)) || REQ[0];
+    $("#univ-l").textContent = r[1]; $("#univ").placeholder = r[1] === "Universidad" ? "Ej.: Universidad de los Andes" : /certific/i.test(r[1]) ? "Ej.: NSCA, ACSM, NASM o ISSA" : "Ej.: UMCE, INACAP"; $("#f-reg").hidden = !r[2]; if (r[2]) { $("#reg-l").textContent = r[2]; $("#registro-sis").placeholder = r[3]; }
+    $("#f-cert").hidden = !r[4]; $("#f-cert").innerHTML = r[4];
+    const ev = document.querySelector('#servicios input[value="Evaluación presencial"]'); if (ev) { const k = r === REQ[0]; ev.closest("label").hidden = !k; if (!k) ev.checked = false; } };
   tit.addEventListener("change", verReg); verReg();
   $("#form").addEventListener("submit", async (e) => {
     e.preventDefault();

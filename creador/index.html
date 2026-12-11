@@ -83,16 +83,16 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
   <main id="app" hidden style="display:flex;flex-direction:column;gap:18px">
     <div class="stats">
       <div class="stat"><b id="n-usu">0</b><span>Usuarios</span></div>
-      <div class="stat"><b id="n-kin">0</b><span>Kinesiólogos activos</span></div>
+      <div class="stat"><b id="n-kin">0</b><span>Entrenadores activos</span></div>
       <div class="stat"><b id="n-sol">0</b><span>Solicitudes nuevas</span></div>
     </div>
-    <div class="seg" id="tabs"><button type="button" data-t="sol" aria-pressed="true">Solicitudes</button><button type="button" data-t="kin" aria-pressed="false">Kinesiólogos</button><button type="button" data-t="form" aria-pressed="false">＋ Registrar</button><button type="button" data-t="vid" aria-pressed="false">Videos</button><button type="button" data-t="cal" aria-pressed="false">👍 Recomendaciones</button><button type="button" data-t="pago" aria-pressed="false">💳 Pro y pagos</button><button type="button" id="recargar">↻ Actualizar</button></div>
+    <div class="seg" id="tabs"><button type="button" data-t="sol" aria-pressed="true">Solicitudes</button><button type="button" data-t="kin" aria-pressed="false">Entrenadores</button><button type="button" data-t="form" aria-pressed="false">＋ Registrar</button><button type="button" data-t="vid" aria-pressed="false">Videos</button><button type="button" data-t="cal" aria-pressed="false">👍 Recomendaciones</button><button type="button" data-t="pago" aria-pressed="false">💳 Pro y pagos</button><button type="button" id="recargar">↻ Actualizar</button></div>
 
     <section class="panel" data-v="sol"><h2>Solicitudes <span class="chip g" id="c-sol"></span></h2><div class="list" id="l-sol"></div></section>
-    <section class="panel" data-v="kin" hidden><h2>Kinesiólogos <span class="chip g" id="c-kin"></span></h2><div class="list" id="l-kin"></div></section>
+    <section class="panel" data-v="kin" hidden><h2>Entrenadores <span class="chip g" id="c-kin"></span></h2><div class="list" id="l-kin"></div></section>
 
     <section class="panel" data-v="pago" hidden>
-      <h2>Pagos a kinesiólogos <span class="chip g" id="c-pago"></span></h2>
+      <h2>Pagos a entrenadores <span class="chip g" id="c-pago"></span></h2>
       <p class="tip">Se paga por cada revisión marcada como hecha en el mes, salvo las que el usuario reclamó. Transfiere y toca «Marcar pagado».</p>
       <div class="list" id="l-pago"></div>
       <h2 style="margin-top:8px">Mercado Pago (cobro a kines) <span class="chip g" id="c-mp"></span></h2>
@@ -144,15 +144,15 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       <p class="err" id="v-err" role="alert"></p>
     </section>
     <section class="panel" data-v="form" hidden>
-      <h2 id="f-tit">Registrar kinesiólogo</h2>
+      <h2 id="f-tit">Registrar entrenador</h2>
       <form id="kf" class="g2">
         <input type="hidden" id="k-id"><input type="hidden" id="k-sol">
         <div class="f"><label for="k-nombre">Nombre</label><input id="k-nombre" required maxlength="80"></div>
         <div class="f"><label for="k-telefono">WhatsApp (con 56)</label><input id="k-telefono" inputmode="tel" required placeholder="56912345678"></div>
-        <div class="f"><label for="k-titulo">Título</label><select id="k-titulo"><option>Kinesiólogo/a titulado/a</option><option>Estudiante de Kinesiología de último año</option></select></div>
-        <div class="f"><label for="k-univ">Universidad</label><input id="k-univ" maxlength="120"></div>
-        <div class="f" id="k-f-registro"><label for="k-registro">N.º registro Superintendencia de Salud</label><input id="k-registro" maxlength="40"><a class="ghost" href="https://rnpi.superdesalud.gob.cl/" target="_blank" rel="noopener" style="justify-self:start">Buscar en el registro oficial ↗</a><small class="tip">Busca por nombre o RUT. Si aparece como kinesiólogo, marca "Verificado".</small></div>
-        <div class="f" id="k-f-cert" hidden><label for="k-certVence">Certificado de alumno regular vigente hasta</label><input id="k-certVence" type="date"><small class="tip">Pídelo cada semestre (UC y UAndes traen código de verificación). Al vencer, deja de aparecer como verificado.</small></div>
+        <div class="f"><label for="k-titulo">Título</label><select id="k-titulo"><option>Kinesiólogo/a titulado/a</option><option>Estudiante de Kinesiología de último año</option><option>Profesor/a de Educación Física o preparador/a físico</option><option>Entrenador/a con certificación internacional</option></select></div>
+        <div class="f"><label for="k-univ" id="k-univ-l">Universidad</label><input id="k-univ" maxlength="120"></div>
+        <div class="f" id="k-f-registro"><label for="k-registro" id="k-reg-l">N.º registro Superintendencia de Salud</label><input id="k-registro" maxlength="40"><a class="ghost" id="k-reg-a" href="https://rnpi.superdesalud.gob.cl/" target="_blank" rel="noopener" style="justify-self:start">Buscar en el registro oficial ↗</a><small class="tip" id="k-reg-tip">Busca por nombre o RUT. Si aparece como kinesiólogo, marca "Verificado".</small></div>
+        <div class="f" id="k-f-cert" hidden><label for="k-certVence" id="k-cert-l">Certificado de alumno regular vigente hasta</label><input id="k-certVence" type="date"><small class="tip" id="k-cert-tip">Pídelo cada semestre (UC y UAndes traen código de verificación). Al vencer, deja de aparecer como verificado.</small></div>
         <div class="f"><label for="k-comunas">Comunas</label><input id="k-comunas" maxlength="200"></div>
         <div class="f full"><span class="lbl" style="font-size:14px;color:var(--muted)">Especialidades (hasta 4) · se usan para "Para ti" y el filtro</span><div class="esp" id="k-esp"><label class="chk"><input type="checkbox" value="Hombro">Hombro</label><label class="chk"><input type="checkbox" value="Rodilla">Rodilla</label><label class="chk"><input type="checkbox" value="Espalda baja">Espalda baja</label><label class="chk"><input type="checkbox" value="Codo y muñeca">Codo y muñeca</label><label class="chk"><input type="checkbox" value="Técnica de ejercicios">Técnica de ejercicios</label><label class="chk"><input type="checkbox" value="Fuerza e hipertrofia">Fuerza e hipertrofia</label><label class="chk"><input type="checkbox" value="Movilidad">Movilidad</label><label class="chk"><input type="checkbox" value="Deportistas">Deportistas</label><label class="chk"><input type="checkbox" value="Principiantes">Principiantes</label><label class="chk"><input type="checkbox" value="Prevención de lesiones">Prevención de lesiones</label></div><input type="hidden" id="k-especialidades"></div>
         <div class="f full"><label for="k-servicios">Servicios</label><input id="k-servicios" maxlength="300" value="Evaluación presencial, Coaching online"></div>
@@ -197,10 +197,10 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
     $("#l-kin").innerHTML = data.kines.map(k => { const on = k.activo === true || k.activo === "TRUE", ver = k.verificado === true || k.verificado === "TRUE", vencido = k.vence && new Date(k.vence + "T23:59:59") < new Date();
       return `<div class="it"><div class="h"><div><b>${esc(k.nombre)}</b><small>${esc(k.titulo)}${k.univ ? " · " + esc(k.univ) : ""}</small></div><span class="chip ${on ? "v" : "g"}">${on ? "Activo" : "Oculto"}</span></div>
       <small>📱 +${esc(k.telefono)} · ${esc(k.comunas || "")} · ${esc(k.servicios || "")}</small>
-      <small>Plan ${esc(k.plan || "—")}${k.vence ? ` · pagado hasta ${fechaTxt(k.vence + "T12:00:00")}` : ""}${vencido ? " · ⚠️ vencido" : ""}${ver ? (esEst(k) ? " · ✔ estudiante verificado" : " · ✔ título verificado") : " · sin verificar"}</small>
+      <small>Plan ${esc(k.plan || "—")}${k.vence ? ` · pagado hasta ${fechaTxt(k.vence + "T12:00:00")}` : ""}${vencido ? " · ⚠️ vencido" : ""}${ver ? (esEst(k) ? " · ✔ estudiante verificado" : esCert(k) ? " · ✔ certificación verificada" : " · ✔ título verificado") : " · sin verificar"}</small>
       <small>Portal: ${k.tienePortal ? "con clave" : "sin clave"}${k.mpEstado ? ` · Mercado Pago: ${k.mpEstado === "authorized" ? "pago activo ✅" : esc(k.mpEstado)}` : ""}</small>
       <small>👍 ${k.rec || 0} · 👎 ${k.no || 0} · ${k.consultas || 0} ${k.consultas === 1 ? "consulta" : "consultas"} con cuenta${k.especialidades ? " · " + esc(k.especialidades) : ""}</small>
-      ${esEst(k) ? `<small>${k.certVence ? (new Date(k.certVence + "T23:59:59") < new Date() ? "⚠️ Certificado de alumno regular vencido el " : "Certificado de alumno regular vigente hasta ") + fechaTxt(k.certVence + "T12:00:00") : "⚠️ Falta el certificado de alumno regular"}</small>` : ""}
+      ${esEst(k) || esCert(k) ? `<small>${k.certVence ? (new Date(k.certVence + "T23:59:59") < new Date() ? `⚠️ ${venceDoc(k)} vencido el ` : `${venceDoc(k)} vigente hasta `) + fechaTxt(k.certVence + "T12:00:00") : `⚠️ Falta la fecha de vigencia (${venceDoc(k).toLowerCase()})`}</small>` : ""}
       <div class="acts"><button class="ghost" type="button" data-ed="${esc(k.id)}">Editar</button><button class="ghost" type="button" data-tog="${esc(k.id)}">${on ? "Ocultar" : "Activar"}</button><a class="ghost" target="_blank" rel="noopener" href="${wa(k.telefono)}">WhatsApp</a>${esEst(k) ? "" : `<a class="ghost" target="_blank" rel="noopener" href="https://rnpi.superdesalud.gob.cl/">Verificar ↗</a>`}<button class="ghost del" type="button" data-del="${esc(k.id)}">Eliminar</button></div></div>`; }).join("") || `<p class="tip">Todavía no registras kinesiólogos.</p>`;
     if (!document.querySelector('[data-v="cal"]').hidden) renderCal();
     if (!document.querySelector('[data-v="pago"]').hidden) renderPagos();
@@ -311,7 +311,18 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
   function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); if (t === "vid") renderVideos(); if (t === "cal") renderCal(); if (t === "pago") renderPagos(); }
   const campos = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "certVence", "especialidades", "correo", "clavePortal"];
   const esEst = (k) => /estudiante/i.test(String(k.titulo || ""));
-  function tipoForm() { const est = esEst({ titulo: $("#k-titulo").value }); $("#k-f-registro").hidden = est; $("#k-f-cert").hidden = !est; $("#k-ver-txt").textContent = est ? "Verificado (certificado de alumno regular)" : "Verificado en el registro"; }
+  const esCert = (k) => /certificaci/i.test(String(k.titulo || ""));
+  const esPF = (k) => /educaci|preparador/i.test(String(k.titulo || ""));
+  // estudiantes y certificados vencen: se pide la fecha de vigencia; kinesiólogos se verifican en el RNPI; preparadores físicos con su certificado de título
+  const venceDoc = (k) => esEst(k) ? "Certificado de alumno regular" : "Certificación";
+  function tipoForm() { const k = { titulo: $("#k-titulo").value }, est = esEst(k), cert = esCert(k), pf = esPF(k);
+    $("#k-f-registro").hidden = est; $("#k-f-cert").hidden = !(est || cert);
+    $("#k-univ-l").textContent = pf ? "Universidad o instituto (título)" : cert ? "Institución certificadora" : "Universidad";
+    $("#k-reg-l").textContent = cert ? "Certificación y número (ej.: NSCA-CSCS 1234567)" : pf ? "N.º o folio del certificado de título" : "N.º registro Superintendencia de Salud";
+    $("#k-reg-a").hidden = cert || pf; $("#k-reg-tip").textContent = cert ? "Revisa el número en el buscador de la certificadora (NSCA, ACSM, NASM o ISSA)." : pf ? "Pide el certificado de título con código de verificación." : "Busca por nombre o RUT. Si aparece como kinesiólogo, marca \"Verificado\".";
+    $("#k-cert-l").textContent = cert ? "Certificación vigente hasta" : "Certificado de alumno regular vigente hasta";
+    $("#k-cert-tip").textContent = cert ? "Al vencer, deja de aparecer como verificado." : "Pídelo cada semestre (UC y UAndes traen código de verificación). Al vencer, deja de aparecer como verificado.";
+    $("#k-ver-txt").textContent = est ? "Verificado (certificado de alumno regular)" : cert ? "Verificado (certificación vigente)" : pf ? "Verificado (certificado de título)" : "Verificado en el registro"; }
   $("#k-titulo").addEventListener("change", tipoForm);
   $("#k-esp").addEventListener("change", (e) => { const on = $$("#k-esp input:checked"); if (on.length > 4) { e.target.checked = false; } $("#k-especialidades").value = $$("#k-esp input:checked").map(i => i.value).join(", "); });
   function llenar(k, sol) {
@@ -319,7 +330,7 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
     $("#k-activo").checked = k.activo === undefined ? true : (k.activo === true || k.activo === "TRUE");
     $("#k-verificado").checked = k.verificado === true || k.verificado === "TRUE"; tipoForm();
     const esp = String(k.especialidades || "").split(",").map(x => x.trim()); $$("#k-esp input").forEach(i => i.checked = esp.includes(i.value));
-    $("#k-sol").value = sol || ""; $("#f-tit").textContent = k.id ? "Editar kinesiólogo" : "Registrar kinesiólogo"; $("#k-err").textContent = "";
+    $("#k-sol").value = sol || ""; $("#f-tit").textContent = k.id ? "Editar entrenador" : "Registrar entrenador"; $("#k-err").textContent = "";
     if (!k.id && !k.vence) { const d = new Date(); d.setMonth(d.getMonth() + 3); $("#k-vence").value = d.toLocaleDateString("en-CA"); }
     vista("form"); window.scrollTo({ top: 0, behavior: "smooth" });
   }
