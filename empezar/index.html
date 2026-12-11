@@ -431,6 +431,119 @@ img.am-av{object-fit:cover;padding:0}
 .form2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form2 .full{grid-column:1/-1}
 .form2 select,.form2 input{height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font:400 15px var(--font);padding:0 12px;width:100%}
+
+/* ================= tema 2026-12: estética (solo estilos; las funciones no cambian) ================= */
+:root{--bg:#0b0e13;--card:#191d25;--card2:#222731;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);
+  --ink:#f5f3f0;--muted:#a3a7b0;--dim:#6c717c;--accent:#f2727c;--accent-soft:rgba(242,114,124,.14);
+  --grad:linear-gradient(90deg,#f78c6c 0%,#ef6f7a 55%,#e85c84 100%);--warm:#ffad8a;--ok:#45c27a;--r:20px}
+body{background:
+  radial-gradient(90% 55% at 0% 0%,rgba(36,98,104,.34),transparent 60%),
+  radial-gradient(80% 50% at 100% 100%,rgba(120,44,58,.30),transparent 62%),
+  radial-gradient(60% 40% at 100% 10%,rgba(60,50,90,.18),transparent 60%),var(--bg);background-attachment:fixed}
+body::before{background:#0b0e13}
+h1{font-weight:700;letter-spacing:-.03em}
+.panel{background:linear-gradient(180deg,rgba(34,39,50,.92),rgba(22,26,34,.94));border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 22px 40px -26px rgba(0,0,0,.85);padding:20px}
+.panel h2{color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.chip{background:rgba(242,114,124,.13);color:#ffab97;border:1px solid rgba(242,114,124,.22);font-weight:600;font-size:13px;height:28px}
+.chip.ok{background:rgba(69,194,122,.14);color:#7fe0a6;border-color:rgba(69,194,122,.3)}
+.btn{height:54px;border-radius:16px;background:var(--grad);color:#fff;font-weight:600;font-size:17px;letter-spacing:-.005em;
+  box-shadow:0 12px 26px -12px rgba(234,92,132,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:hover{background:var(--grad);filter:brightness(1.06)}
+.btn:disabled{background:#272b33;color:#6b6f78;box-shadow:none;filter:none}
+.btn--text{background:none;box-shadow:none;color:var(--muted);height:44px;font-weight:500}
+.btn--text:hover{background:none;filter:none;color:var(--ink)}
+.ghost{border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.035);font-weight:600}
+.ghost:hover{background:rgba(255,255,255,.07)}
+.opt{background:linear-gradient(180deg,rgba(34,39,50,.9),rgba(24,28,36,.9));border:1px solid var(--line);border-radius:18px}
+.opt[aria-pressed=true]{border-color:rgba(242,114,124,.7);background:linear-gradient(180deg,rgba(242,114,124,.18),rgba(242,114,124,.05));box-shadow:0 0 0 1px rgba(242,114,124,.25)}
+.field input,.field select,.field textarea{border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.035)}
+.seg button[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}
+.bar i{background:var(--grad)} .dots i.on{background:var(--grad)}
+.sw input:checked{background:var(--grad)}
+/* barra superior de la app */
+.hh{padding-top:14px}
+.logo{font-weight:700;font-size:23px;letter-spacing:-.025em;gap:10px}
+.gg-logo{filter:drop-shadow(0 4px 14px rgba(242,114,124,.45))}
+.streak{height:34px;padding:0 13px;border-radius:99px;border:1px solid rgba(255,138,92,.45);background:rgba(255,120,80,.10);color:#ffb08a;font-size:15px;font-weight:600;gap:5px}
+/* tarjeta de hoy */
+.today{min-height:0;padding:0;justify-content:flex-start;border-radius:24px;border:1px solid var(--line);
+  background:radial-gradient(70% 55% at 55% 18%,rgba(255,150,90,.28),transparent 70%),linear-gradient(180deg,#232833,#171b22 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 26px 50px -28px rgba(0,0,0,.9)}
+.today img{position:relative;display:block;top:auto;left:auto;transform:none;width:118%;max-width:none;margin:8px -9% -18px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.65)) saturate(1.05)}
+.today .k,.today h2,.today p,.today .acts{padding:0 22px}
+.today .k{color:#ff9a86;font-size:13px;font-weight:700;letter-spacing:.09em;margin-top:6px}
+.today h2{font-size:40px;font-weight:700;letter-spacing:-.03em;margin:2px 0 4px}
+.today p{margin:0 0 18px;font-size:15.5px}
+.today .acts{display:grid;gap:10px;padding-bottom:22px}
+.today .btn--text{height:50px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font-weight:600;font-size:16px}
+.today .btn--text:hover{background:rgba(255,255,255,.08)}
+/* semana en 7 cuadros */
+.dias7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.week.dias7 li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 1px 9px;border:1px solid var(--line);border-top:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);text-align:center;min-width:0}
+.week.dias7 li:first-child{border-top:1px solid var(--line)}
+.dias7 .d{font-size:13.5px;font-weight:600;color:var(--ink)}
+.dias7 .w{font-size:10px;letter-spacing:-.02em;line-height:1.15;color:var(--muted);font-weight:500;max-width:100%;overflow:hidden;padding:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;white-space:nowrap}
+.dias7 li.hecho .w{color:#7fe0a6}
+.dias7 i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;flex:none}
+.dias7 i.ok{background:var(--ok);color:#0b1a10;font-weight:800;font-size:16px;box-shadow:0 0 14px rgba(69,194,122,.45)}
+.dias7 i.zz{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:15px;font-weight:600}.dias7 i.zz sup{font-size:10px}
+.dias7 i.ring{border:3px solid rgba(255,255,255,.12);border-top-color:#f78c6c;border-right-color:#e85c84}
+.dias7 i.pt{width:10px;height:10px;margin:10px;background:rgba(255,255,255,.18)}
+.dias7 li.hoy{border-color:rgba(242,114,124,.75);background:linear-gradient(180deg,rgba(242,114,124,.16),rgba(242,114,124,.04));box-shadow:0 0 18px -6px rgba(242,114,124,.6)}
+.dias7 li.hoy .w,.dias7 li.hoy .d{color:#ff9f8e}
+.dias7 li.rest .w,.dias7 li.rest .d{color:var(--dim)}
+.dias7 li.sel:not(.hoy){border-color:rgba(255,255,255,.28)}
+.dias7 li[data-k]{cursor:pointer}
+.dias7-pie{margin:2px 0 0;text-align:center;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.dias7-pie::before,.dias7-pie::after{content:"";flex:1;height:1px;background:var(--line)}
+/* rangos */
+.rgs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rgs .it2.rgc{grid-template-columns:1fr;gap:8px;align-content:start;padding:12px;border:1px solid var(--line);border-top:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.rgs .it2.rgc:first-child{border-top:1px solid var(--line)}
+.rgs .it2.rgc b{font-size:14.5px;line-height:1.25}.rgs .it2.rgc .rg{justify-self:start}
+.rgs>p{grid-column:1/-1}
+.rg{height:26px;font-size:12.5px;font-weight:700;border-radius:8px}
+.rg-profesor{background:linear-gradient(135deg,#c9dcf5,#5d84b8)}
+.ruta{grid-template-columns:18px 1fr;gap:0 12px}
+.ruta .via{width:6px}
+.ruta .tier{grid-template-columns:44px 1fr;padding:11px 12px;border-radius:14px;opacity:.95;border:1px solid transparent}
+.ruta .tier.ok{opacity:.85}.ruta .tier.on{opacity:1;outline:0;border:1.5px solid #f2727c;box-shadow:0 0 22px -6px rgba(242,114,124,.65)}
+.ruta .em{width:44px;height:44px;border-radius:12px;font-size:23px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.ruta .tier b{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ruta .tier small{color:rgba(255,255,255,.62)}
+.t-rector{background:linear-gradient(135deg,rgba(124,82,214,.55),rgba(70,45,130,.45))}
+.t-decano{background:linear-gradient(135deg,rgba(196,150,40,.45),rgba(110,84,24,.42))}
+.t-profesor{background:linear-gradient(135deg,rgba(70,110,160,.5),rgba(38,60,92,.45))}
+.t-ayudante{background:linear-gradient(135deg,rgba(150,96,52,.48),rgba(84,54,30,.45))}
+.t-mechon{background:linear-gradient(135deg,rgba(52,140,92,.5),rgba(28,78,52,.48))}
+.aca{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:3px 7px;border-radius:6px;background:rgba(242,114,124,.22);color:#ffb0a2;border:1px solid rgba(242,114,124,.45)}
+#rg-falta{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+#rg-falta b{color:var(--ink);font-weight:600;font-size:14.5px}#rg-falta small{color:var(--muted);font-size:12.5px}
+.rg-bar{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.rg-bar i{display:block;height:100%;border-radius:inherit;background:var(--grad)}
+/* perfil */
+.yo-h{grid-template-columns:84px 1fr;gap:16px}
+.yo-h .ft{width:84px;height:84px;position:relative;background:#1d222b;box-shadow:0 0 0 3px #0f1217,0 0 0 5px #f2727c,0 0 22px rgba(242,114,124,.35);overflow:visible}
+.yo-h .ft img{border-radius:50%}
+.yo-h .ft::after{content:"✎";position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#2a303b;border:2px solid #0f1217;display:grid;place-items:center;font-size:13px;color:var(--ink)}
+.yo-h b{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.stats3{gap:10px}.stats3 div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;padding:14px 4px}
+.stats3 b{font-size:26px;font-weight:700}.stats3 span{font-size:12.5px}
+.chip:empty{display:none}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:auto;min-height:48px;padding:8px 18px;line-height:1.25}.ghost .chip{height:22px;font-size:11.5px;padding:0 8px}
+.lg-top .ghost,.calp .ghost,.am-add .ghost,.today .ghost,.dlg .ghost[style]{min-height:0}
+.panel details>summary{list-style:none;cursor:pointer;min-height:50px;padding:10px 14px;text-align:center;line-height:1.3;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.035);display:grid;place-items:center;font-weight:600;color:var(--ink)}
+.panel details>summary::-webkit-details-marker{display:none}
+details.panel>summary{height:auto;border:0;background:none;display:flex;place-items:normal}
+/* barra de pestañas */
+.tabs{background:rgba(11,14,19,.9);backdrop-filter:blur(14px) saturate(1.2);border-top:1px solid rgba(255,255,255,.06)}
+.tabs button{color:#737884}
+.tabs button[aria-selected=true]{color:#ff8b7f}
+.tabs button[aria-selected=true] svg{filter:drop-shadow(0 0 8px rgba(242,114,124,.55))}
+.timer .in{background:var(--grad);color:#fff}.timer button{background:rgba(255,255,255,.2);color:#fff}
+.lx{background:linear-gradient(180deg,rgba(34,39,50,.92),rgba(22,26,34,.94));border-radius:18px}
+.lg .lr.ok .ck{background:var(--ok);border-color:var(--ok)}
+.dlg-in{background:linear-gradient(180deg,#20252f,#171b22);border-radius:24px}
 @media (prefers-reduced-motion:reduce){.step,.orbit .sat{animation:none}.bar i{transition:none}}
 </style>
 <script src="../config.js"></script>
@@ -743,7 +856,21 @@ img.am-av{object-fit:cover;padding:0}
 
     <section class="step center" data-step="notif" data-cta="Continuar" data-alt="Ahora no">
       <div class="phone" aria-hidden="true"><span class="clock">9:41</span></div>
-      <div class="notif-w" aria-hidden="true"><div class="notif"><span class="ap"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="8.4" y="11" width="7.2" height="2" rx="1" fill="#f4f1ec"/><rect x="1.2" y="5" width="2.4" height="14" rx=".7" fill="#e06b7f"/><rect x="3.9" y="3.5" width="2.2" height="17" rx=".7" fill="#f4f1ec"/><rect x="6.4" y="6.5" width="2.2" height="11" rx=".7" fill="#e06b7f" opacity=".75"/><rect x="20.4" y="5" width="2.4" height="14" rx=".7" fill="#e06b7f"/><rect x="17.9" y="3.5" width="2.2" height="17" rx=".7" fill="#f4f1ec"/><rect x="15.4" y="6.5" width="2.2" height="11" rx=".7" fill="#e06b7f" opacity=".75"/></svg></span><span><small>Gains &amp; Grades</small><b>¡Hoy toca entrenar!</b><small id="notif-txt">Torso: 45 min</small></span><span class="t">hace 2 h</span></div></div>
+      <div class="notif-w" aria-hidden="true"><div class="notif"><span class="ap"><svg width="32" height="32" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="nt-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb08a"/><stop offset=".5" stop-color="#f4777a"/><stop offset="1" stop-color="#e2547f"/></linearGradient>
+<linearGradient id="nt-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc3a0"/><stop offset="1" stop-color="#f27a78"/></linearGradient>
+</defs>
+<rect x="17" y="40" width="30" height="4.6" rx="2.3" fill="url(#nt-a)"/>
+<rect x="3" y="34.5" width="5.2" height="15.6" rx="2.4" fill="url(#nt-a)"/>
+<rect x="9.6" y="29.5" width="6.4" height="25.6" rx="2.8" fill="url(#nt-a)"/>
+<rect x="48" y="29.5" width="6.4" height="25.6" rx="2.8" fill="url(#nt-a)"/>
+<rect x="55.8" y="34.5" width="5.2" height="15.6" rx="2.4" fill="url(#nt-a)"/>
+<path d="M22.5 22.2v7.4c0 2.6 4.3 4.7 9.5 4.7s9.5-2.1 9.5-4.7v-7.4L32 26.4z" fill="url(#nt-a)"/>
+<path d="M32 8.6 52 17.4 32 26.2 12 17.4z" fill="url(#nt-b)"/>
+<path d="M48.2 19.1v8.2" stroke="#ffb08a" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="46.6" y="26.6" width="3.2" height="4.6" rx="1.3" fill="#ffb08a"/>
+</svg></span><span><small>Gains &amp; Grades</small><b>¡Hoy toca entrenar!</b><small id="notif-txt">Torso: 45 min</small></span><span class="t">hace 2 h</span></div></div>
       <h1 style="margin-top:110px">Activa los recordatorios para no perder el foco</h1>
       <p class="sub">Te avisamos qué toca entrenar cada día y cuándo viene una prueba.</p>
     </section>
@@ -818,7 +945,7 @@ img.am-av{object-fit:cover;padding:0}
     </section>
 
     <section class="step home" data-step="home" data-cta="">
-      <div class="hh"><span class="logo"><svg width="28" height="28" viewBox="0 0 24 24"><rect x="8.4" y="11" width="7.2" height="2" rx="1" fill="#f4f1ec"/><rect x="1.2" y="5" width="2.4" height="14" rx=".7" fill="#e06b7f"/><rect x="3.9" y="3.5" width="2.2" height="17" rx=".7" fill="#f4f1ec"/><rect x="6.4" y="6.5" width="2.2" height="11" rx=".7" fill="#e06b7f" opacity=".75"/><rect x="20.4" y="5" width="2.4" height="14" rx=".7" fill="#e06b7f"/><rect x="17.9" y="3.5" width="2.2" height="17" rx=".7" fill="#f4f1ec"/><rect x="15.4" y="6.5" width="2.2" height="11" rx=".7" fill="#e06b7f" opacity=".75"/></svg>Gains &amp; Grades</span><span class="streak">🔥 <span>0</span></span></div>
+      <div class="hh"><span class="logo"><svg class="gg-logo" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb08a"/><stop offset=".5" stop-color="#f4777a"/><stop offset="1" stop-color="#e2547f"/></linearGradient><linearGradient id="lg-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc3a0"/><stop offset="1" stop-color="#f27a78"/></linearGradient></defs><rect x="17" y="40" width="30" height="4.6" rx="2.3" fill="url(#lg-a)"/><rect x="3" y="34.5" width="5.2" height="15.6" rx="2.4" fill="url(#lg-a)"/><rect x="9.6" y="29.5" width="6.4" height="25.6" rx="2.8" fill="url(#lg-a)"/><rect x="48" y="29.5" width="6.4" height="25.6" rx="2.8" fill="url(#lg-a)"/><rect x="55.8" y="34.5" width="5.2" height="15.6" rx="2.4" fill="url(#lg-a)"/><path d="M22.5 22.2v7.4c0 2.6 4.3 4.7 9.5 4.7s9.5-2.1 9.5-4.7v-7.4L32 26.4z" fill="url(#lg-a)"/><path d="M32 8.6 52 17.4 32 26.2 12 17.4z" fill="url(#lg-b)"/><path d="M48.2 19.1v8.2" stroke="#ffb08a" stroke-width="1.6" stroke-linecap="round"/><rect x="46.6" y="26.6" width="3.2" height="4.6" rx="1.3" fill="#ffb08a"/></svg>Gains &amp; Grades</span><span class="streak" title="Semanas seguidas entrenando">🔥 <span>0</span> racha</span></div>
       <div class="view on" data-view="entrenar">
         <div class="today">
           <img src="../img/estudio.webp" alt="">
@@ -829,7 +956,7 @@ img.am-av{object-fit:cover;padding:0}
         </div>
         <div class="panel done-p" id="done" hidden></div>
         <div class="panel" id="entreno" hidden><h2>Ejercicios <span class="chip" id="e-chip"></span></h2><div class="seg" id="wk"></div><ul class="ex exd" id="e-list"></ul><p class="tip" id="e-tip"></p></div>
-        <div class="panel"><h2>Tu semana <span class="chip">Toca un día</span></h2><ul class="week" id="week2"></ul></div>
+        <div class="panel"><h2>Tu semana</h2><ul class="week dias7" id="week2"></ul><p class="dias7-pie" id="week2-pie"></p></div>
         <div class="panel"><h2>Tus entrenos <span class="chip" id="h-chip"></span></h2><ul class="week" id="hist"></ul></div>
         <div class="panel"><h2>Tus rangos <span class="chip" id="rg-chip"></span></h2>
           <p class="tip" style="margin:0" id="rg-tip">Comparamos tu mejor marca con la de otras personas que entrenan, según tu peso y sexo.</p>
@@ -1068,22 +1195,8 @@ img.am-av{object-fit:cover;padding:0}
         </div>
       </div>
       <div class="view" data-view="perfil">
-        <div class="panel"><h2>Tu cuenta <span class="chip" id="sync-chip">Solo en este teléfono</span></h2>
-          <p class="tip" id="sync-txt">Entra con Google para guardar tus rutinas y entrenos en tu cuenta y verlos en cualquier teléfono.</p>
-          <button class="btn" type="button" id="sync-go">Entrar con Google</button>
-          <p class="tip" id="sync-msg" role="status"></p>
-          <details id="pw-p" hidden><summary id="pw-tit">Cambiar contraseña</summary>
-            <form id="pw-form" class="kf" style="margin-top:12px" novalidate>
-              <div class="field" id="pw-f-act"><label for="pw-act">Contraseña actual</label><input id="pw-act" type="password" autocomplete="current-password" maxlength="128"></div>
-              <div class="field"><label for="pw-new">Contraseña nueva</label><div class="pw"><input id="pw-new" type="password" autocomplete="new-password" maxlength="128"><button type="button" class="ojo" data-ojo="pw-new">Ver</button></div></div>
-              <div class="field"><label for="pw-new2">Confirma la contraseña nueva</label><input id="pw-new2" type="password" autocomplete="new-password" maxlength="128"></div>
-              <p class="tip">Mínimo 8 caracteres, con al menos una letra y un número. Se cierra la sesión en tus otros dispositivos.</p>
-              <button class="btn" type="submit" id="pw-ok">Guardar contraseña</button>
-              <p class="err" id="pw-err" role="alert"></p>
-            </form></details>
-          <ul class="week" id="perfil"></ul></div>
         <div class="panel" id="yo-p" hidden><h2>Tu perfil <span class="chip" id="yo-cod"></span></h2>
-          <div class="yo-h"><button class="ft" type="button" id="yo-ft" aria-label="Cambiar foto de perfil">📷</button><span><b id="yo-n"></b><small id="yo-u"></small><span class="dest" id="yo-dest" hidden></span></span></div>
+          <div class="yo-h"><button class="ft" type="button" id="yo-ft" aria-label="Cambiar foto de perfil">📷</button><span><b id="yo-n"></b><small id="yo-u"></small><small id="yo-ca"></small><span class="dest" id="yo-dest" hidden></span></span></div>
           <input type="file" id="yo-file" accept="image/*" hidden>
           <div class="stats3"><div><b id="yo-am">0</b><span>amigos</span></div><div><b id="yo-ga">0</b><span>desafíos ganados</span></div><div><b id="yo-ra">0</b><span>semanas de racha</span></div></div>
           <details><summary style="cursor:pointer">Editar perfil</summary>
@@ -1098,6 +1211,20 @@ img.am-av{object-fit:cover;padding:0}
             </form></details>
           <p class="tip" id="yo-msg" role="status" style="margin:0"></p>
         </div>
+        <div class="panel"><h2>Tu cuenta <span class="chip" id="sync-chip">Solo en este teléfono</span></h2>
+          <p class="tip" id="sync-txt">Entra con Google para guardar tus rutinas y entrenos en tu cuenta y verlos en cualquier teléfono.</p>
+          <button class="btn" type="button" id="sync-go">Entrar con Google</button>
+          <p class="tip" id="sync-msg" role="status"></p>
+          <details id="pw-p" hidden><summary id="pw-tit">Cambiar contraseña</summary>
+            <form id="pw-form" class="kf" style="margin-top:12px" novalidate>
+              <div class="field" id="pw-f-act"><label for="pw-act">Contraseña actual</label><input id="pw-act" type="password" autocomplete="current-password" maxlength="128"></div>
+              <div class="field"><label for="pw-new">Contraseña nueva</label><div class="pw"><input id="pw-new" type="password" autocomplete="new-password" maxlength="128"><button type="button" class="ojo" data-ojo="pw-new">Ver</button></div></div>
+              <div class="field"><label for="pw-new2">Confirma la contraseña nueva</label><input id="pw-new2" type="password" autocomplete="new-password" maxlength="128"></div>
+              <p class="tip">Mínimo 8 caracteres, con al menos una letra y un número. Se cierra la sesión en tus otros dispositivos.</p>
+              <button class="btn" type="submit" id="pw-ok">Guardar contraseña</button>
+              <p class="err" id="pw-err" role="alert"></p>
+            </form></details>
+          <ul class="week" id="perfil"></ul></div>
         <div class="panel"><h2>Cambiar mi plan</h2>
           <p class="tip" style="margin:0">Cambia lo que quieras: tu rutina se rearma al tiro y no pierdes tus entrenos.</p>
           <div class="pl-ed" id="pl-ed">
@@ -1645,7 +1772,15 @@ img.am-av{object-fit:cover;padding:0}
       : f.tipo === "app" && Object.keys(ajusteAuto()).length ? `<b>Ajuste automático (Pro):</b> ${Object.entries(ajusteAuto()).map(([m, a]) => `−1 serie en ${G.M[m].n.toLowerCase()} (tus marcas bajaron ${Math.abs(a.pct)}%)`).join("; ")}. Puede ser fatiga: recupera y vuelve a subir.`
       : f.tipo === "propia" ? "<b>Tu rutina, tus reglas.</b> Revisa el análisis en Rutinas: te avisa si un músculo queda corto, si te pasas de series o si un básico va al fallo."
       : "<b>RIR</b> = repeticiones en reserva: RIR 2 es que podrías hacer 2 más. <b>Aislados y máquinas van al fallo (RIR 0):</b> son seguros y es donde más estímulo sacas. <b>Básicos con peso libre</b> se quedan a 1-3 del fallo: llegar al límite ahí casi no suma músculo y sí fatiga y riesgo.";
-    $("#week2").innerHTML = f.semana.map((x, i) => `<li class="${x.m ? "" : "rest"}${x.k === sesSel ? " sel" : ""}"${x.k >= 0 ? ` data-k="${x.k}"` : ""}><span class="d">${i === hoyIdx ? "Hoy" : x.d}</span><span class="w">${esc(x.w)}</span><span class="m">${x.m ? "~" + x.m + " min" : ""}</span></li>`).join("");
+    // semana en 7 cuadros: hecho (✓), descanso (zZ), hoy (anillo) o por venir (nombre del entreno); tocar uno muestra sus ejercicios
+    const lun = lunesDe(new Date()), hechos = new Set(log.map(l => l.dia)), iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    let nHechos = 0, nPlan = 0;
+    $("#week2").innerHTML = f.semana.map((x, i) => { const d = new Date(lun); d.setDate(lun.getDate() + i); const hecho = hechos.has(iso(d)); if (hecho) nHechos++; if (x.m) nPlan++;
+      const est = hecho ? "hecho" : i === hoyIdx ? "hoy" : !x.m ? "rest" : i < hoyIdx ? "paso" : "prox";
+      const ic = est === "hecho" ? `<i class="ok">✓</i>` : est === "rest" ? `<i class="zz">z<sup>z</sup></i>` : est === "hoy" ? `<i class="ring"></i>` : `<i class="pt"></i>`;
+      const tx = est === "hecho" ? "Listo" : est === "hoy" ? "Hoy" : est === "rest" ? "Libre" : `${x.m} min`;
+      return `<li class="${est}${x.m ? "" : " rest"}${x.k === sesSel ? " sel" : ""}"${x.k >= 0 ? ` data-k="${x.k}"` : ""} title="${esc(x.d + " · " + x.w + (x.m ? " · ~" + x.m + " min" : ""))}"><span class="d">${x.d.slice(0, 3)}</span>${ic}<span class="w">${tx}</span></li>`; }).join("");
+    $("#week2-pie").textContent = `${nHechos} de ${nPlan} entrenamiento${nPlan === 1 ? "" : "s"} completado${nPlan === 1 ? "" : "s"} esta semana`;
     const evs = st.pruebas.slice().sort((a, b) => a.fecha.localeCompare(b.fecha));
     $("#ev-list").innerHTML = evs.length ? evs.map(x => `<li><span class="d">${fechaCorta(x.fecha)}</span><span class="w">${esc(x.tipo)} · ${esc(x.ramo)}</span><span class="m"></span></li>`).join("") : `<li class="vacio">Aún no tienes pruebas. Toca «Agregar evaluación» y tu plan bajará la carga esas semanas.</li>`;
     $("#r-chip").textContent = st.ramos.length;
@@ -1886,7 +2021,7 @@ img.am-av{object-fit:cover;padding:0}
   }
   function renderCuenta() {
     const m = load(SYNC);
-    $("#sync-chip").textContent = m && m.token ? "Sincronizada" : "Solo en este " + (esNat() ? "teléfono" : "navegador");
+    $("#sync-chip").textContent = m && m.token ? "✓ Sincronizada" : "Solo en este " + (esNat() ? "teléfono" : "navegador"); $("#sync-chip").classList.toggle("ok", !!(m && m.token));
     $("#sync-txt").textContent = m && m.token ? `Conectada como ${m.email}. Tus rutinas y entrenos se guardan solos y aparecen en cualquier teléfono donde entres con esta cuenta.`
       : "Entra con Google para guardar tus rutinas y entrenos en tu cuenta y verlos en cualquier teléfono.";
     $("#sync-go").textContent = m && m.token ? "Sincronizar ahora" : "Entrar o crear cuenta";
@@ -2796,8 +2931,9 @@ img.am-av{object-fit:cover;padding:0}
     $("#rg-sub").innerHTML = `Tu mejor serie: <b>${coma(b.kg)} kg × ${b.reps}</b> (~${coma(Math.round(b.e1))} kg a 1 rep).${STD[id] ? "" : " <small>Rango estimado según el tipo de ejercicio.</small>"}`;
     const lleno = Math.min(100, (i + (sig ? (p - R[3]) / (sig[3] - R[3]) : 1)) / RANGOS.length * 100 + 100 / RANGOS.length / 2);
     $("#rg-ruta").innerHTML = `<span class="via"><i style="height:${lleno.toFixed(1)}%"></i></span>` + RANGOS.slice().reverse().map((x, k) => { const j = RANGOS.length - 1 - k, kg = Math.round(kgPara(id, x[3]) / 2.5) * 2.5;
-      return `<div class="tier${j === i ? " on" : j < i ? " ok" : ""}"><span class="em rg-${x[0]}">${x[2]}</span><span><b>${x[1]}${j === i ? " · estás acá" : ""}</b><small>${j === 0 ? "Donde parte todo el mundo" : `Desde ~${coma(kg)} kg a 1 rep`}</small></span></div>`; }).join("");
-    $("#rg-falta").textContent = sig ? `Te faltan ~${coma(Math.max(2.5, Math.round((kgPara(id, sig[3]) - b.e1) / 2.5) * 2.5))} kg a 1 rep para ${sig[1]}.` : "Estás en lo más alto. 👑";
+      return `<div class="tier t-${x[0]}${j === i ? " on" : j < i ? " ok" : ""}"><span class="em rg-${x[0]}">${x[2]}</span><span><b>${x[1]}${j === i ? ` <em class="aca">ESTÁS ACÁ</em>` : ""}</b><small>${j === 0 ? "Donde parte todo el mundo" : `Desde ~${coma(kg)} kg a 1 rep`}</small></span></div>`; }).join("");
+    const avance = sig ? Math.max(0, Math.min(100, (b.e1 - kgPara(id, R[3])) / Math.max(1, kgPara(id, sig[3]) - kgPara(id, R[3])) * 100)) : 100;
+    $("#rg-falta").innerHTML = sig ? `<b>Te faltan ~${coma(Math.max(2.5, Math.round((kgPara(id, sig[3]) - b.e1) / 2.5) * 2.5))} kg a 1 rep para ${sig[1]}</b><span class="rg-bar"><i style="width:${avance.toFixed(0)}%"></i></span><small>${avance.toFixed(0)}% del camino hacia ${sig[1]}</small>` : "<b>Estás en lo más alto. 👑</b>";
     $("#rg-dlg").hidden = false;
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-rg]"); if (b) abrirRango(b.dataset.rg); });
@@ -2809,7 +2945,7 @@ img.am-av{object-fit:cover;padding:0}
     const ids = [...new Set(log.flatMap(l => (l.ejs || []).map(e => e.id)))].filter(id => STD[id] || stdEstimado(id));
     const L = ids.map(id => ({ id, b: mejorDe(id) })).filter(x => x.b.e1 > 0).sort((a, b) => (!!STD[b.id] - !!STD[a.id]) || ((exDe(a.id) || {}).n || "").localeCompare((exDe(b.id) || {}).n || "", "es"));
     $("#rg-chip").textContent = L.length ? `${L.length} ${L.length === 1 ? "ejercicio" : "ejercicios"}` : "";
-    $("#rg-l").innerHTML = L.map(x => `<div class="it2"><span><b>${esc((exDe(x.id) || {}).n || x.id)}</b><small>${coma(x.b.kg)} kg × ${x.b.reps} · ~${coma(Math.round(x.b.e1))} kg a 1 rep</small></span>${chipRango(x.id) || ""}</div>`).join("")
+    $("#rg-l").innerHTML = L.map(x => `<div class="it2 rgc"><span><b>${esc((exDe(x.id) || {}).n || x.id)}</b><small>${coma(x.b.kg)} kg × ${x.b.reps} · ~${coma(Math.round(x.b.e1))} kg a 1 rep</small></span>${chipRango(x.id) || ""}</div>`).join("")
       || `<p class="tip" style="margin:0">Anota un entreno con peso para ver tus rangos. Toca cada rango para ver tu ruta.</p>`;
   }
   $("#rg-datos").addEventListener("change", () => { const kg = num($("#rg-peso").value); if (kg >= 30 && kg <= 300) st.pesoRango = kg; st.sexo = $("#rg-sexo").value; keep(); renderRangos(); });
@@ -2892,7 +3028,7 @@ img.am-av{object-fit:cover;padding:0}
   function renderYo() {
     const con = !!tokenAm(); $("#yo-p").hidden = !con; if (!con) return;
     const Y = (am && am.yo) || {};
-    $("#yo-ft").innerHTML = Y.foto ? `<img src="${esc(Y.foto)}" alt="">` : "📷"; $("#yo-n").textContent = Y.alias || (ses && ses.n) || ""; $("#yo-u").textContent = Y.usuario ? "@" + Y.usuario : "Sin nombre de usuario";
+    $("#yo-ft").innerHTML = Y.foto ? `<img src="${esc(Y.foto)}" alt="">` : "📷"; $("#yo-n").textContent = Y.alias || (ses && ses.n) || ""; $("#yo-u").textContent = Y.usuario ? "@" + Y.usuario : "Sin nombre de usuario"; $("#yo-ca").textContent = [st.carrera && `${st.carrera}, año ${st.anio || 1}`, st.uni].filter(Boolean).join(" · ");
     $("#yo-cod").textContent = Y.codigo || ""; const d = destacadoTxt(); $("#yo-dest").hidden = !d; $("#yo-dest").textContent = d;
     $("#yo-am").textContent = Y.nAmigos || 0; $("#yo-ga").textContent = Y.ganados || 0; $("#yo-ra").textContent = racha();
     const f = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v || ""; };
