@@ -1738,7 +1738,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     $("#prog-txt").innerHTML = (g.meso === 5 ? "Cada semana sumas algunas series y te acercas un poco más al fallo. La semana 5 baja a la mitad para recuperarte y volver más fuerte. " : "Mismas series todo el bloque, a 2 o 3 repeticiones del fallo. ") + "RIR: básicos libres / aislados. " + "<b>Doble progresión:</b> cuando completas el tope de repeticiones en todas las series, sube el peso entre 2,5 y 5 %.";
     const prox = st.pruebas.slice().sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
     $("#exam-txt").textContent = (prox ? `Tu próxima evaluación es ${prox.tipo.toLowerCase()} de ${prox.ramo}, el ${fechaCorta(prox.fecha)}. ` : "") + `Esa semana haces la mitad de las series, te quedas a 2 o 3 repeticiones del fallo y mantienes los pesos. Así conservas lo ganado con mucho menos tiempo, y no entrenas pesado el día antes de la evaluación.`;
-    $("#refs").innerHTML = G.REFS.map(([a, b]) => `<li>${esc(a)}<small>${esc(b)}</small></li>`).join("");
+    $("#refs").innerHTML = G.REFS.map(([a]) => `<li>${esc(a)}</li>`).join(""); // solo la explicación, sin las fuentes
     const lunes = lunesDe(new Date());
     const N = 16, exam = new Array(N).fill(false);
     const fechas = st.pruebas.map(x => new Date(x.fecha + "T12:00:00")).filter(d => !isNaN(d)).sort((a, b) => a - b);
@@ -2867,9 +2867,9 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   setTimeout(() => { if (tokenAm()) cargarAmigos(); }, 2500);
   // ---------------------------------------------------------------- etapa, peso y metas
   const FASE_TXT = {
-    definicion: "<b>Definición:</b> comiendo menos te recuperas peor, así que tu máximo recuperable baja ~15% y el volumen sube menos en el bloque. Mantén los pesos: un déficit de ~500 kcal/día ya frena la ganancia de músculo, pero no la de fuerza (Murphy y Koehler, 2022). Baja 0,5-1% de tu peso por semana (Helms y cols., 2014).",
+    definicion: "<b>Definición:</b> comiendo menos te recuperas peor, así que tu máximo recuperable baja ~15% y el volumen sube menos en el bloque. Mantén los pesos: un déficit de ~500 kcal/día ya frena la ganancia de músculo, pero no la de fuerza. Baja 0,5-1% de tu peso por semana.",
     mantenimiento: "<b>Mantenimiento:</b> volumen normal según tu nivel. Ideal para recomposición si estás partiendo o vuelves después de un tiempo.",
-    volumen: "<b>Volumen:</b> con un poco más de comida te recuperas mejor y el volumen puede subir hasta el techo útil (MAV). Apunta a subir 0,25-0,5% de tu peso por semana para ganar músculo sin sumar tanta grasa (Iraki y cols., 2019)."
+    volumen: "<b>Volumen:</b> con un poco más de comida te recuperas mejor y el volumen puede subir hasta el techo útil (MAV). Apunta a subir 0,25-0,5% de tu peso por semana para ganar músculo sin sumar tanta grasa."
   };
   const RITMO = { definicion: [-1, -0.5], mantenimiento: [-0.25, 0.25], volumen: [0.25, 0.5] };
   const pesos = () => (Array.isArray(st.pesos) ? st.pesos : []).slice().sort((a, b) => a.d.localeCompare(b.d));
