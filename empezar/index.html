@@ -596,6 +596,14 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
 .vid-box.pronto p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45;max-width:34ch}
 .vid-box.pronto small{color:#ffab97;font-size:12.5px;font-weight:600}
 .vid-box.pronto .ghost{margin-top:8px}
+
+/* postulación: subir certificado */
+#kn-f-doc:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+#kn-f-doc label.doc-up{display:flex;flex-direction:row;align-items:center;font-size:15px}
+.doc-up{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px;border-radius:14px;border:1.5px dashed rgba(242,114,124,.45);background:rgba(242,114,124,.06);cursor:pointer;font-weight:600;color:var(--ink)}
+.doc-up:hover{background:rgba(242,114,124,.1)}
+.doc-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);flex:none}
+#kn-f-doc.ok .doc-up{border-style:solid;border-color:rgba(69,194,122,.55);background:rgba(69,194,122,.08);color:#7fe0a6}
 /* barra de pestañas */
 .tabs{background:rgba(11,14,19,.9);backdrop-filter:blur(14px) saturate(1.2);border-top:1px solid rgba(255,255,255,.06)}
 .tabs button{color:#737884}
@@ -1045,7 +1053,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
             <div class="seg wrap" id="kf-chips">
               <button type="button" data-kt="todos" aria-pressed="true">Todos</button>
               <button type="button" data-kt="kine" aria-pressed="false">🩺 Kinesiólogos</button>
-              <button type="button" data-kt="est" aria-pressed="false">🎓 Estudiantes de kine</button>
+              <button type="button" data-kt="est" aria-pressed="false">🎓 Estudiantes de último año</button>
               <button type="button" data-kt="pf" aria-pressed="false">🏋️ Preparadores físicos</button>
               <button type="button" data-kt="cert" aria-pressed="false">🏅 Certificados</button>
               <button type="button" data-kb="ver" aria-pressed="false">✔ Verificados</button>
@@ -1234,9 +1242,12 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
           <div class="field"><label for="kn-nombre">Nombre y apellido</label><input id="kn-nombre" autocomplete="name" maxlength="80"></div>
           <div class="field"><label for="kn-tel">WhatsApp</label><div class="tel"><span>+56</span><input id="kn-tel" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678" maxlength="16"></div></div>
           <div class="field"><label for="kn-correo">Correo</label><input id="kn-correo" type="email" autocomplete="email" maxlength="120"></div>
-          <div class="field"><label for="kn-titulo">¿Cómo postulas?</label><select id="kn-titulo"><option value="Kinesiólogo/a titulado/a">Kinesiólogo/a titulado/a</option><option value="Estudiante de Kinesiología de último año">Estudiante de último año de Kinesiología</option><option value="Profesor/a de Educación Física o preparador/a físico">Profesor/a de Educación Física o preparador/a físico (título)</option><option value="Entrenador/a con certificación internacional">Entrenador/a con certificación internacional</option></select></div>
+          <div class="field"><label for="kn-titulo">¿Cómo postulas?</label><select id="kn-titulo"><option value="Kinesiólogo/a titulado/a">Kinesiólogo/a titulado/a</option><option value="Estudiante de Kinesiología de último año">Estudiante de último año de Kinesiología</option><option value="Estudiante de Educación Física de último año">Estudiante de último año de Educación Física</option><option value="Profesor/a de Educación Física o preparador/a físico">Profesor/a de Educación Física o preparador/a físico (título)</option><option value="Entrenador/a con certificación internacional">Entrenador/a con certificación internacional</option></select></div>
           <div class="field"><label for="kn-univ" id="kn-univ-l">Universidad</label><input id="kn-univ" maxlength="120" placeholder="Ej.: Universidad de los Andes"></div>
           <p class="tip" id="kn-f-cert" hidden></p>
+          <div class="field" id="kn-f-ct" hidden><label for="kn-ct">Certificación</label><select id="kn-ct"><option value="">Elige tu certificación</option><option>NSCA-CSCS</option><option>NSCA-CPT</option><option>ACSM-CPT</option><option>ACSM-EP</option><option>NASM-CPT</option><option>ISSA-CPT</option></select></div>
+          <div class="field" id="kn-f-vence" hidden><label for="kn-vence">Vigente hasta</label><input id="kn-vence" type="date"></div>
+          <div class="field" id="kn-f-doc" hidden><label for="kn-doc" id="kn-doc-l">Certificado</label><label class="doc-up" for="kn-doc"><span class="doc-ic" aria-hidden="true">📄</span><span id="kn-doc-t">Subir PDF o foto</span></label><input id="kn-doc" type="file" accept="application/pdf,image/*" hidden><small class="tip" id="kn-doc-s">PDF o foto, hasta 5 MB. Solo lo vemos nosotros para verificarte.</small></div>
           <div class="field" id="kn-f-reg"><label for="kn-reg" id="kn-reg-l">N.º de registro en la Superintendencia de Salud</label><input id="kn-reg" maxlength="40" placeholder="Para verificar tu título"></div>
           <div class="field"><label for="kn-comunas">Comunas donde atiendes</label><input id="kn-comunas" maxlength="200" placeholder="Ej.: Las Condes, Providencia, Ñuñoa"></div>
           <div class="field"><label>Servicios</label><div class="chks" id="kn-serv">
@@ -2369,17 +2380,40 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   document.addEventListener("click", e => { if (e.target.closest("[data-kine]")) abrirKine(); });
   $("#kn-back").onclick = () => verVista("perfil");
   // qué se pide para verificar según cómo postula
+  // qué se pide en la postulación según cómo postula (se verifica antes de activar el perfil)
   const KN_REQ = {
-    kine: { univ: "Universidad", reg: "N.º de registro en la Superintendencia de Salud", ph: "Para verificar tu título", tip: "" },
-    est: { univ: "Universidad", reg: "", tip: "Te pediremos por WhatsApp tu <b>certificado de alumno regular</b> vigente (con código de verificación)." },
-    pf: { univ: "Universidad o instituto donde te titulaste", reg: "", tip: "Te pediremos por WhatsApp tu <b>certificado de título</b> (Pedagogía en Educación Física, Ciencias de la Actividad Física, Preparación Física o Entrenador Deportivo)." },
-    cert: { univ: "Institución que te certificó", reg: "Certificación y número", ph: "Ej.: NSCA-CSCS 1234567", tip: "Aceptamos certificaciones vigentes de <b>NSCA (CSCS o CPT), ACSM, NASM o ISSA</b>. Te pediremos el certificado con su fecha de vencimiento." },
+    kine: { univ: "Universidad", ph2: "Ej.: Universidad de los Andes", reg: "N.º de registro en la Superintendencia de Salud", ph: "Ej.: 123456", doc: "", tip: "Lo revisamos en el Registro Nacional de Prestadores Individuales de Salud." },
+    est: { univ: "Universidad", ph2: "Ej.: Universidad de los Andes", reg: "", doc: "Certificado de alumno regular", tip: "Sube tu <b>certificado de alumno regular</b> vigente, idealmente con código de verificación." },
+    pfe: { univ: "Universidad", ph2: "Ej.: UMCE, Universidad de Chile", reg: "", doc: "Certificado de alumno regular", tip: "Sube tu <b>certificado de alumno regular</b> vigente de Educación Física (o Ciencias de la Actividad Física), idealmente con código de verificación." },
+    pf: { univ: "Universidad o instituto donde te titulaste", ph2: "Ej.: UMCE, INACAP", reg: "", doc: "Certificado de título", tip: "Sube tu <b>certificado de título</b>: Pedagogía en Educación Física, Ciencias de la Actividad Física, Preparación Física o Entrenador Deportivo." },
+    cert: { univ: "Institución que te certificó", ph2: "Ej.: NSCA", reg: "N.º de certificación", ph: "Ej.: 1234567", doc: "Certificado de tu certificación", tip: "Aceptamos certificaciones vigentes de <b>NSCA, ACSM, NASM o ISSA</b>." },
   };
-  const knReg = () => { const t = tipoK({ titulo: $("#kn-titulo").value }), r = KN_REQ[t];
-    $("#kn-univ-l").textContent = r.univ; $("#kn-univ").placeholder = { kine: "Ej.: Universidad de los Andes", est: "Ej.: Universidad de los Andes", pf: "Ej.: UMCE, INACAP", cert: "Ej.: NSCA, ACSM, NASM o ISSA" }[t]; $("#kn-f-reg").hidden = !r.reg; if (r.reg) { $("#kn-reg-l").textContent = r.reg; $("#kn-reg").placeholder = r.ph; }
+  const knTipo = () => tipoK({ titulo: $("#kn-titulo").value });
+  const knReg = () => { const t = knTipo(), r = KN_REQ[t];
+    $("#kn-univ-l").textContent = r.univ; $("#kn-univ").placeholder = r.ph2;
+    $("#kn-f-reg").hidden = !r.reg; if (r.reg) { $("#kn-reg-l").textContent = r.reg; $("#kn-reg").placeholder = r.ph; }
+    $("#kn-f-ct").hidden = t !== "cert"; $("#kn-f-vence").hidden = t !== "cert";
+    $("#kn-f-doc").hidden = !r.doc; if (r.doc) $("#kn-doc-l").textContent = r.doc;
     $("#kn-f-cert").hidden = !r.tip; $("#kn-f-cert").innerHTML = r.tip;
     const ev = $("#kn-serv input[value='Evaluación presencial']"); if (ev) { ev.closest("label").hidden = t !== "kine"; if (t !== "kine") ev.checked = false; }
     const rt = $("#kn-serv input[value='Revisión de técnica presencial']"); if (rt) { rt.closest("label").hidden = t === "kine"; if (t !== "kine" && !rt.dataset.toc) rt.checked = true; } };
+  // el certificado: las fotos se achican a JPEG (máx. 1600 px); los PDF van tal cual (máx. 5 MB)
+  let knDoc = null;
+  async function leerDoc(f) {
+    if (!f) return null;
+    if (f.type === "application/pdf") { if (f.size > 5 * 1024 * 1024) throw new Error("grande");
+      const b = await new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = mal; r.readAsDataURL(f); });
+      return { nombre: f.name, tipo: "application/pdf", b64: b }; }
+    if (!/^image\//.test(f.type)) throw new Error("tipo");
+    const url = URL.createObjectURL(f), img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
+    const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    return { nombre: f.name, tipo: "image/jpeg", b64: c.toDataURL("image/jpeg", .82).split(",")[1] };
+  }
+  $("#kn-doc").onchange = async () => { const f = $("#kn-doc").files[0]; knDoc = null; $("#kn-doc-t").textContent = "Subir PDF o foto"; $("#kn-f-doc").classList.remove("ok");
+    if (!f) return; $("#kn-doc-t").textContent = "Preparando…";
+    try { knDoc = await leerDoc(f); $("#kn-doc-t").textContent = "✓ " + f.name; $("#kn-f-doc").classList.add("ok"); }
+    catch (x) { $("#kn-doc-t").textContent = x.message === "grande" ? "El PDF pesa más de 5 MB: prueba con una foto" : "Ese archivo no sirve: sube un PDF o una foto"; $("#kn-doc").value = ""; } };
   $("#kn-titulo").onchange = knReg; knReg();
   $("#kn-esp").addEventListener("change", (e) => { if ($$("#kn-esp input:checked").length > 4) e.target.checked = false; });
   $("#kn-form").addEventListener("submit", async (e) => {
@@ -2388,10 +2422,17 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     const err = (t, el) => { $("#kn-err").textContent = t; if (el) el.focus(); return false; };
     if ($("#kn-nombre").value.trim().length < 3) return err("Escribe tu nombre y apellido.", $("#kn-nombre"));
     if (!/^9\d{8}$/.test(tel)) return err("Escribe un celular chileno de 9 dígitos, por ejemplo 9 1234 5678.", $("#kn-tel"));
+    const t = knTipo(), R = KN_REQ[t];
+    if ($("#kn-univ").value.trim().length < 2) return err(`Escribe ${R.univ.toLowerCase()}.`, $("#kn-univ"));
+    if (t === "kine" && !/\d{3,}/.test($("#kn-reg").value)) return err("Escribe tu número de registro en la Superintendencia de Salud.", $("#kn-reg"));
+    if (t === "cert" && !$("#kn-ct").value) return err("Elige tu certificación.", $("#kn-ct"));
+    if (t === "cert" && $("#kn-reg").value.trim().length < 3) return err("Escribe el número de tu certificación.", $("#kn-reg"));
+    if (t === "cert" && !($("#kn-vence").value >= new Date().toISOString().slice(0, 10))) return err("Indica hasta cuándo está vigente tu certificación (debe estar vigente).", $("#kn-vence"));
+    if (R.doc && !knDoc) return err(`Sube tu ${R.doc.toLowerCase()}.`, $("#kn-f-doc label.doc-up"));
     if (!$("#kn-ok").checked) return err("Necesitamos tu autorización para contactarte y mostrar tu perfil.", $("#kn-ok"));
     if (!CFG.endpoint) return err("El registro no está disponible en este momento. Inténtalo más tarde.");
     const datos = { nombre: $("#kn-nombre").value.trim(), telefono: "56" + tel, correo: $("#kn-correo").value.trim(), titulo: $("#kn-titulo").value, univ: $("#kn-univ").value.trim(),
-      registro: $("#kn-f-reg").hidden ? "" : $("#kn-reg").value.trim(), comunas: $("#kn-comunas").value.trim(),
+      registro: t === "cert" ? `${$("#kn-ct").value} ${$("#kn-reg").value.trim()}` : t === "kine" ? $("#kn-reg").value.trim() : "", vence: t === "cert" ? $("#kn-vence").value : "", doc: R.doc ? knDoc : null, comunas: $("#kn-comunas").value.trim(),
       servicios: $$("#kn-serv input:checked").map(x => x.value).join(", "), especialidades: $$("#kn-esp input:checked").map(x => x.value).slice(0, 4).join(", "), instagram: $("#kn-ig").value.trim(), mensaje: $("#kn-msg").value.trim(), origen: "app" };
     const b = $("#kn-env"); b.disabled = true; b.textContent = "Enviando…"; err("");
     let j = null;
@@ -2404,6 +2445,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     const motivo = j && j.error;
     if (motivo === "espera") { save(KN_ENV, { t: Date.now() }); $("#kn-form").hidden = true; $("#kn-hecho").hidden = false; return; }
     err(motivo === "red" ? "Sin conexión. Revisa tu internet e inténtalo de nuevo."
+      : motivo === "documento" ? "No pudimos guardar tu certificado. Prueba con una foto o un PDF más liviano."
       : `No pudimos enviarla (código: ${motivo || "desconocido"}). Inténtalo más tarde.`);
   });
   function abrirLog() {
@@ -2530,12 +2572,13 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   const TIPOK = {
     kine: { n: "Kinesiólogo/a", ic: "🩺", ver: "✔ Kinesiólogo verificado" },
     est: { n: "Estudiante de Kinesiología", ic: "🎓", ver: "✔ Estudiante verificado" },
+    pfe: { n: "Estudiante de Educación Física", ic: "🎓", ver: "✔ Estudiante verificado" },
     pf: { n: "Preparador/a físico", ic: "🏋️", ver: "✔ Título verificado" },
     cert: { n: "Entrenador/a certificado", ic: "🏅", ver: "✔ Certificación verificada" },
   };
   // (declaración de función: el formulario de postulación la usa antes de esta línea)
-  function tipoK(k) { if (!k) return "kine"; if (["kine", "est", "pf", "cert"].includes(k.tipo)) return k.tipo; const t = String(k.titulo || "");
-    return esEstK(k) ? "est" : /kinesi/i.test(t) ? "kine" : /certific|nsca|acsm|nasm|issa|ace\b/i.test(t) ? "cert" : /educaci[oó]n f[ií]sica|preparador|actividad f[ií]sica|deport/i.test(t) ? "pf" : "kine"; }
+  function tipoK(k) { if (!k) return "kine"; if (["kine", "est", "pfe", "pf", "cert"].includes(k.tipo)) return k.tipo; const t = String(k.titulo || "");
+    return esEstK(k) ? (/educaci|actividad f/i.test(t) ? "pfe" : "est") : /kinesi/i.test(t) ? "kine" : /certific|nsca|acsm|nasm|issa|ace\b/i.test(t) ? "cert" : /educaci[oó]n f[ií]sica|preparador|actividad f[ií]sica|deport/i.test(t) ? "pf" : "kine"; }
   const nrm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
   const lista = (t) => String(t || "").split(/[,;/]|\sy\s/).map(x => x.trim()).filter(Boolean);
   const comunasDe = (k) => lista(k.comunas);
@@ -2591,7 +2634,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   function visibles() {
     // los filtros no esconden a nadie: los que calzan van arriba y el resto sigue disponible abajo
     const pasa = (k) => (!KF.comuna || comunasDe(k).some(c => nrm(c) === KF.comuna)) && (!KF.esp || espDe(k).some(e => nrm(e) === nrm(KF.esp)))
-      && (KF.tipo === "todos" || KF.tipo === tipoK(k)) && (!KF.ver || k.verificado) && (!KF.online || esOnline(k));
+      && (KF.tipo === "todos" || KF.tipo === tipoK(k) || (KF.tipo === "est" && tipoK(k) === "pfe")) && (!KF.ver || k.verificado) && (!KF.online || esOnline(k));
     const L = kines.slice(), C = {}; L.forEach(k => { C[k.id] = calce(k); C[k.id].ok = pasa(k); });
     const rec = (k) => Number(k.rec) || 0, azar = (a, b) => rnd(a.id) - rnd(b.id);
     const ord = KF.orden === "rec" ? (a, b) => (rec(b) - rec(a)) || (!!b.verificado - !!a.verificado) || azar(a, b)

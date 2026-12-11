@@ -22,7 +22,7 @@ const IOS_CLIENT_ID = "646234191968-q6cijqoepstamih4nu5gp5odff2acvjt.apps.google
 const HOJA = "Registros";
 const COLS = ["Fecha", "Correo", "Nombre", "Objetivo", "Universidad", "Carrera", "Año", "Ramos", "Evaluaciones", "Experiencia", "Lugar", "Días", "Minutos", "Carga", "Interés Pro", "Perfil (JSON)"];
 const HOJA_SOL = "Solicitudes kine";
-const COLS_SOL = ["ID", "Fecha", "Nombre", "Teléfono", "Correo", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Instagram", "Mensaje", "Estado", "Especialidades"];
+const COLS_SOL = ["ID", "Fecha", "Nombre", "Teléfono", "Correo", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Instagram", "Mensaje", "Estado", "Especialidades", "Vigente hasta", "Documento"];
 const HOJA_KINE = "Kinesiólogos";
 const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado", "Certificado vence", "Especialidades", "Correo", "Clave portal (hash)", "Mercado Pago", "Estado pago"];
 const HOJA_SES = "Sesiones";
@@ -439,9 +439,29 @@ function solicitud(d) {
   if (n >= 3) return json({ ok: false, error: "espera" });
   cache.put(k, String(n + 1), 21600);
   const h = obtenerHoja(HOJA_SOL, COLS_SOL), id = "s" + Date.now().toString(36);
+  // certificado adjunto (alumno regular, título o certificación): se guarda en una carpeta privada de tu Drive
+  let doc = "";
+  if (d.doc && d.doc.b64) {
+    try { doc = guardarDocumento(d.doc, id + " · " + corto(d.nombre, 60)); } catch (e) { return json({ ok: false, error: "documento" }); }
+  }
+  const vence = /^\d{4}-\d{2}-\d{2}$/.test(String(d.vence || "")) ? String(d.vence) : "";
   h.appendRow([id, new Date(), corto(d.nombre, 80), tel, corto(d.correo, 120), corto(d.titulo, 60), corto(d.univ, 120), corto(d.registro, 40),
-    corto(d.comunas, 200), corto(d.servicios, 300), corto(d.instagram, 80), corto(d.mensaje, 1000), "Nueva", corto(d.especialidades, 300)]);
+    corto(d.comunas, 200), corto(d.servicios, 300), corto(d.instagram, 80), corto(d.mensaje, 1000), "Nueva", corto(d.especialidades, 300), vence, doc]);
   return json({ ok: true });
+}
+// Guarda el certificado en la carpeta "Gains & Grades · Certificados" (solo tú la ves) y devuelve el link
+const DOC_TIPOS = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+function guardarDocumento(doc, nombre) {
+  const tipo = String(doc.tipo || ""), ext = DOC_TIPOS[tipo];
+  if (!ext) throw new Error("tipo");
+  const bytes = Utilities.base64Decode(String(doc.b64));
+  if (bytes.length > 6 * 1024 * 1024) throw new Error("grande");
+  const props = PropertiesService.getScriptProperties();
+  let carpeta = null;
+  try { const idc = props.getProperty("CARPETA_DOCS"); if (idc) carpeta = DriveApp.getFolderById(idc); } catch (e) { carpeta = null; }
+  if (!carpeta) { carpeta = DriveApp.createFolder("Gains & Grades · Certificados"); props.setProperty("CARPETA_DOCS", carpeta.getId()); }
+  const f = carpeta.createFile(Utilities.newBlob(bytes, tipo, nombre.replace(/[\\/:*?"<>|]/g, " ") + "." + ext));
+  return f.getUrl();
 }
 
 // ---------------------------------------------------------------- panel de creador
@@ -453,7 +473,7 @@ function admin(body) {
   if (String(body.clave || "") !== clave) { cache.put("admin_fallos", String(fallos + 1), 900); return json({ ok: false, error: "clave" }); }
   const a = body.accion;
   if (a === "listar") {
-    const sol = leerTabla(HOJA_SOL, COLS_SOL).map(r => ({ id: r[0], fecha: r[1], nombre: r[2], telefono: r[3], correo: r[4], titulo: r[5], univ: r[6], registro: r[7], comunas: r[8], servicios: r[9], instagram: r[10], mensaje: r[11], estado: r[12], especialidades: r[13] || "" }));
+    const sol = leerTabla(HOJA_SOL, COLS_SOL).map(r => ({ id: r[0], fecha: r[1], nombre: r[2], telefono: r[3], correo: r[4], titulo: r[5], univ: r[6], registro: r[7], comunas: r[8], servicios: r[9], instagram: r[10], mensaje: r[11], estado: r[12], especialidades: r[13] || "", vence: r[14] instanceof Date ? Utilities.formatDate(r[14], "America/Santiago", "yyyy-MM-dd") : String(r[14] || ""), documento: r[15] || "" }));
     const usuarios = Math.max(Math.max(0, obtenerHoja(HOJA, COLS).getLastRow() - 1), Math.max(0, obtenerHoja(HOJA_CTA, COLS_CTA).getLastRow() - 1));
     const est = statsKines(true);
     const kines = leerKines().map(k => { const o = Object.assign(k, est[k.id] || statVacia()); o.tienePortal = !!o.claveHash; delete o.claveHash; return o; });

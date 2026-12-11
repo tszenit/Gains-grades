@@ -36,6 +36,10 @@ h1{font-weight:500;font-size:clamp(32px,8vw,44px);line-height:1.06;letter-spacin
 .plan ul{margin:6px 0 0;padding:0 0 0 18px;color:var(--muted);font-size:14.5px;display:grid;gap:4px}
 .tip{margin:0;color:var(--muted);font-size:14px;line-height:1.5}.tip b{color:var(--ink);font-weight:500}
 form{display:grid;gap:14px}
+#f-doc:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+.doc-up{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 14px;border-radius:14px;border:1.5px dashed rgba(242,114,124,.5);background:rgba(242,114,124,.06);cursor:pointer;font-weight:600}
+.doc-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);flex:none}
+#f-doc.ok .doc-up{border-style:solid;border-color:rgba(69,194,122,.6);background:rgba(69,194,122,.08)}
 .f{display:grid;gap:7px}.f label,.lbl{font-size:14px;color:var(--muted);font-weight:500}
 .f input,.f select,.f textarea{width:100%;height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);padding:0 16px;font-size:16px}
 .f textarea{height:auto;min-height:96px;padding:12px 16px;resize:vertical}
@@ -116,9 +120,12 @@ form{display:grid;gap:14px}
       <div class="f"><label for="telefono">WhatsApp</label><div class="tel"><span>+56</span><input id="telefono" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678" maxlength="16" required></div></div>
       <div class="f"><label for="correo">Correo</label><input id="correo" type="email" autocomplete="email" maxlength="120"></div>
       <div class="f"><label for="titulo">¿Cómo postulas?</label>
-        <select id="titulo"><option value="Kinesiólogo/a titulado/a">Kinesiólogo/a titulado/a</option><option value="Estudiante de Kinesiología de último año">Estudiante de último año de Kinesiología</option><option value="Profesor/a de Educación Física o preparador/a físico">Profesor/a de Educación Física o preparador/a físico (título)</option><option value="Entrenador/a con certificación internacional">Entrenador/a con certificación internacional</option></select></div>
+        <select id="titulo"><option value="Kinesiólogo/a titulado/a">Kinesiólogo/a titulado/a</option><option value="Estudiante de Kinesiología de último año">Estudiante de último año de Kinesiología</option><option value="Estudiante de Educación Física de último año">Estudiante de último año de Educación Física</option><option value="Profesor/a de Educación Física o preparador/a físico">Profesor/a de Educación Física o preparador/a físico (título)</option><option value="Entrenador/a con certificación internacional">Entrenador/a con certificación internacional</option></select></div>
       <div class="f"><label for="univ" id="univ-l">Universidad</label><input id="univ" maxlength="120" placeholder="Ej.: Universidad de los Andes"></div>
       <p class="tip" id="f-cert" hidden style="margin:0"></p>
+      <div class="f" id="f-ct" hidden><label for="ct">Certificación</label><select id="ct"><option value="">Elige tu certificación</option><option>NSCA-CSCS</option><option>NSCA-CPT</option><option>ACSM-CPT</option><option>ACSM-EP</option><option>NASM-CPT</option><option>ISSA-CPT</option></select></div>
+      <div class="f" id="f-vence" hidden><label for="vence">Vigente hasta</label><input id="vence" type="date"></div>
+      <div class="f" id="f-doc" hidden><span class="lbl" id="doc-l">Certificado</span><label class="doc-up" for="doc"><span class="doc-ic" aria-hidden="true">📄</span><span id="doc-t">Subir PDF o foto</span></label><input id="doc" type="file" accept="application/pdf,image/*" hidden><small class="tip">PDF o foto, hasta 5 MB. Solo lo vemos nosotros para verificarte.</small></div>
       <div class="f" id="f-reg"><label for="registro-sis" id="reg-l">N.º de registro en la Superintendencia de Salud</label><input id="registro-sis" maxlength="40" placeholder="Lo usamos para verificar tu título"></div>
       <div class="f"><label for="comunas">Comunas donde atiendes</label><input id="comunas" maxlength="200" placeholder="Ej.: Las Condes, Providencia, Ñuñoa"></div>
       <div class="f"><span class="lbl">Servicios</span>
@@ -161,16 +168,38 @@ form{display:grid;gap:14px}
 (() => {
   const $ = (s) => document.querySelector(s), CFG = window.GG_CONFIG || {};
   const tit = $("#titulo");
+  // qué se pide según cómo postula: [patrón, tipo, institución, ejemplo, registro, ejemplo registro, documento, aviso]
   const REQ = [
-    [/kinesi.*titulad/i, "Universidad", "N.º de registro en la Superintendencia de Salud", "Lo usamos para verificar tu título", ""],
-    [/estudiante/i, "Universidad", "", "", "Te pediremos por WhatsApp tu <b>certificado de alumno regular</b> vigente (con código de verificación)."],
-    [/educaci|preparador/i, "Universidad o instituto donde te titulaste", "", "", "Te pediremos por WhatsApp tu <b>certificado de título</b> (Pedagogía en Educación Física, Ciencias de la Actividad Física, Preparación Física o Entrenador Deportivo)."],
-    [/certific/i, "Institución que te certificó", "Certificación y número", "Ej.: NSCA-CSCS 1234567", "Aceptamos certificaciones vigentes de <b>NSCA (CSCS o CPT), ACSM, NASM o ISSA</b>. Te pediremos el certificado con su fecha de vencimiento."],
+    [/kinesi.*titulad/i, "kine", "Universidad", "Ej.: Universidad de los Andes", "N.º de registro en la Superintendencia de Salud", "Ej.: 123456", "", "Lo revisamos en el Registro Nacional de Prestadores Individuales de Salud."],
+    [/estudiante.*educaci/i, "pfe", "Universidad", "Ej.: UMCE, Universidad de Chile", "", "", "Certificado de alumno regular", "Sube tu <b>certificado de alumno regular</b> vigente de Educación Física (o Ciencias de la Actividad Física), idealmente con código de verificación."],
+    [/estudiante/i, "est", "Universidad", "Ej.: Universidad de los Andes", "", "", "Certificado de alumno regular", "Sube tu <b>certificado de alumno regular</b> vigente, idealmente con código de verificación."],
+    [/educaci|preparador/i, "pf", "Universidad o instituto donde te titulaste", "Ej.: UMCE, INACAP", "", "", "Certificado de título", "Sube tu <b>certificado de título</b>: Pedagogía en Educación Física, Ciencias de la Actividad Física, Preparación Física o Entrenador Deportivo."],
+    [/certific/i, "cert", "Institución que te certificó", "Ej.: NSCA", "N.º de certificación", "Ej.: 1234567", "Certificado de tu certificación", "Aceptamos certificaciones vigentes de <b>NSCA, ACSM, NASM o ISSA</b>."],
   ];
-  const verReg = () => { const r = REQ.find(x => x[0].test(tit.value)) || REQ[0];
-    $("#univ-l").textContent = r[1]; $("#univ").placeholder = r[1] === "Universidad" ? "Ej.: Universidad de los Andes" : /certific/i.test(r[1]) ? "Ej.: NSCA, ACSM, NASM o ISSA" : "Ej.: UMCE, INACAP"; $("#f-reg").hidden = !r[2]; if (r[2]) { $("#reg-l").textContent = r[2]; $("#registro-sis").placeholder = r[3]; }
-    $("#f-cert").hidden = !r[4]; $("#f-cert").innerHTML = r[4];
-    const ev = document.querySelector('#servicios input[value="Evaluación presencial"]'); if (ev) { const k = r === REQ[0]; ev.closest("label").hidden = !k; if (!k) ev.checked = false; } };
+  const req = () => REQ.find(x => x[0].test(tit.value)) || REQ[0];
+  const verReg = () => { const r = req();
+    $("#univ-l").textContent = r[2]; $("#univ").placeholder = r[3];
+    $("#f-reg").hidden = !r[4]; if (r[4]) { $("#reg-l").textContent = r[4]; $("#registro-sis").placeholder = r[5]; }
+    $("#f-ct").hidden = r[1] !== "cert"; $("#f-vence").hidden = r[1] !== "cert";
+    $("#f-doc").hidden = !r[6]; if (r[6]) $("#doc-l").textContent = r[6];
+    $("#f-cert").hidden = !r[7]; $("#f-cert").innerHTML = r[7];
+    const ev = document.querySelector('#servicios input[value="Evaluación presencial"]'); if (ev) { const k = r[1] === "kine"; ev.closest("label").hidden = !k; if (!k) ev.checked = false; } };
+  // certificado: fotos a JPEG (máx. 1600 px); PDF tal cual (máx. 5 MB)
+  let doc = null;
+  async function leerDoc(f) {
+    if (f.type === "application/pdf") { if (f.size > 5 * 1024 * 1024) throw new Error("grande");
+      const b = await new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = mal; r.readAsDataURL(f); });
+      return { nombre: f.name, tipo: "application/pdf", b64: b }; }
+    if (!/^image\//.test(f.type)) throw new Error("tipo");
+    const url = URL.createObjectURL(f), img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
+    const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    return { nombre: f.name, tipo: "image/jpeg", b64: c.toDataURL("image/jpeg", .82).split(",")[1] };
+  }
+  $("#doc").addEventListener("change", async () => { const f = $("#doc").files[0]; doc = null; $("#doc-t").textContent = "Subir PDF o foto"; $("#f-doc").classList.remove("ok"); if (!f) return;
+    $("#doc-t").textContent = "Preparando…";
+    try { doc = await leerDoc(f); $("#doc-t").textContent = "✓ " + f.name; $("#f-doc").classList.add("ok"); }
+    catch (x) { $("#doc-t").textContent = x.message === "grande" ? "El PDF pesa más de 5 MB: prueba con una foto" : "Ese archivo no sirve: sube un PDF o una foto"; $("#doc").value = ""; } });
   tit.addEventListener("change", verReg); verReg();
   $("#form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -178,10 +207,17 @@ form{display:grid;gap:14px}
     const err = (t, el) => { $("#err").textContent = t; if (el) el.focus(); };
     if ($("#nombre").value.trim().length < 3) return err("Escribe tu nombre y apellido.", $("#nombre"));
     if (!/^9\d{8}$/.test(tel)) return err("Escribe un celular chileno de 9 dígitos, por ejemplo 9 1234 5678.", $("#telefono"));
+    const r = req();
+    if ($("#univ").value.trim().length < 2) return err(`Escribe ${r[2].toLowerCase()}.`, $("#univ"));
+    if (r[1] === "kine" && !/\d{3,}/.test($("#registro-sis").value)) return err("Escribe tu número de registro en la Superintendencia de Salud.", $("#registro-sis"));
+    if (r[1] === "cert" && !$("#ct").value) return err("Elige tu certificación.", $("#ct"));
+    if (r[1] === "cert" && $("#registro-sis").value.trim().length < 3) return err("Escribe el número de tu certificación.", $("#registro-sis"));
+    if (r[1] === "cert" && !($("#vence").value >= new Date().toISOString().slice(0, 10))) return err("Indica hasta cuándo está vigente tu certificación (debe estar vigente).", $("#vence"));
+    if (r[6] && !doc) return err(`Sube tu ${r[6].toLowerCase()}.`);
     if (!$("#acepto").checked) return err("Necesitamos tu autorización para contactarte y mostrar tu perfil.", $("#acepto"));
     if (!CFG.endpoint) return err("El registro no está disponible en este momento. Inténtalo más tarde.");
     const datos = { nombre: $("#nombre").value.trim(), telefono: "56" + tel, correo: $("#correo").value.trim(), titulo: tit.value, univ: $("#univ").value.trim(),
-      registro: $("#f-reg").hidden ? "" : $("#registro-sis").value.trim(), comunas: $("#comunas").value.trim(),
+      registro: r[1] === "cert" ? `${$("#ct").value} ${$("#registro-sis").value.trim()}` : r[1] === "kine" ? $("#registro-sis").value.trim() : "", vence: r[1] === "cert" ? $("#vence").value : "", doc: r[6] ? doc : null, comunas: $("#comunas").value.trim(),
       servicios: [...document.querySelectorAll("#servicios input:checked")].map(x => x.value).join(", "), especialidades: [...document.querySelectorAll("#especialidades input:checked")].map(x => x.value).slice(0, 4).join(", "), instagram: $("#instagram").value.trim(), mensaje: $("#mensaje").value.trim() };
     const b = $("#enviar"); b.disabled = true; b.textContent = "Enviando…"; err("");
     try {
@@ -191,7 +227,7 @@ form{display:grid;gap:14px}
       $("#registro").hidden = true; $("#hecho").hidden = false; $("#hecho").scrollIntoView({ behavior: "smooth" });
     } catch (x) {
       const m = String(x.message);
-      err(m === "espera" ? "Ya recibimos tu postulación. Te escribiremos pronto." : m === "Failed to fetch" || m === "Load failed" ? "Sin conexión. Revisa tu internet e inténtalo de nuevo." : `No pudimos enviarla (código: ${m}). Inténtalo más tarde.`);
+      err(m === "espera" ? "Ya recibimos tu postulación. Te escribiremos pronto." : m === "Failed to fetch" || m === "Load failed" ? "Sin conexión. Revisa tu internet e inténtalo de nuevo." : m === "documento" ? "No pudimos guardar tu certificado. Prueba con una foto o un PDF más liviano." : `No pudimos enviarla (código: ${m}). Inténtalo más tarde.`);
       b.disabled = false; b.textContent = "Enviar postulación";
     }
   });
