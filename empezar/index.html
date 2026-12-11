@@ -582,6 +582,19 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
 .rec2 button,.fase3 button{border:1px solid var(--line2);background:rgba(255,255,255,.035)}
 .vol .f{background:var(--ink)}.vol .r.pr .f{background:var(--grad)}
 .meta .bar3 i,.ds .bar2 i{background:var(--grad)}
+
+/* tutorial en el registro */
+.lx-acc .tut{display:inline-flex;align-items:center;gap:7px;border:0;background:var(--grad);color:#fff;box-shadow:0 8px 18px -10px rgba(234,92,132,.8)}
+.lx-acc .tut i{font-style:normal;font-size:10px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.25)}
+.lx-acc .tut.pronto{background:rgba(242,114,124,.12);color:#ffab97;border:1px solid rgba(242,114,124,.35);box-shadow:none}
+.lx-acc .tut.pronto i{background:rgba(242,114,124,.2)}
+.vid-box.pronto{aspect-ratio:auto;background:radial-gradient(90% 70% at 50% 0%,rgba(242,114,124,.18),transparent 70%),linear-gradient(180deg,#1d222b,#151920);border:1px solid var(--line);display:grid;justify-items:center;text-align:center;gap:10px;padding:28px 20px 22px}
+.vid-box.pronto .vp-ic{width:76px;height:76px;border-radius:50%;padding:3px;background:var(--grad);box-shadow:0 0 30px rgba(242,114,124,.45);margin-bottom:6px}
+.vid-box.pronto .vp-ic span{width:100%;height:100%;border-radius:50%;background:#171b22;display:grid;place-items:center;color:#ff9a86;font-size:24px;padding-left:4px}
+.vid-box.pronto b{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.vid-box.pronto p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.45;max-width:34ch}
+.vid-box.pronto small{color:#ffab97;font-size:12.5px;font-weight:600}
+.vid-box.pronto .ghost{margin-top:8px}
 /* barra de pestañas */
 .tabs{background:rgba(11,14,19,.9);backdrop-filter:blur(14px) saturate(1.2);border-top:1px solid rgba(255,255,255,.06)}
 .tabs button{color:#737884}
@@ -606,7 +619,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   </header>
 
   <main id="entrar">
-    <section class="step is-on center" data-step="intro1" data-intro="0" data-cta="Continuar">
+    <section class="step is-on center" data-step="intro1" data-intro="0" data-cta="Continuar" data-alt="Ya tengo cuenta · Iniciar sesión">
       <h1>Registra tus entrenos</h1>
       <p class="sub">Cada serie y cada repetición, con lo que hiciste la vez anterior al lado.</p>
       <div class="hero-v">
@@ -622,7 +635,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
       <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     </section>
 
-    <section class="step center" data-step="intro2" data-intro="1" data-cta="Continuar">
+    <section class="step center" data-step="intro2" data-intro="1" data-cta="Continuar" data-alt="Ya tengo cuenta · Iniciar sesión">
       <h1>Ordena tu semestre</h1>
       <p class="sub">Tus ramos y tus pruebas en el mismo calendario que tus entrenos.</p>
       <div class="hero-v">
@@ -638,7 +651,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
       <div class="dots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
     </section>
 
-    <section class="step center" data-step="intro3" data-intro="2" data-cta="Empezar">
+    <section class="step center" data-step="intro3" data-intro="2" data-cta="Empezar" data-alt="Ya tengo cuenta · Iniciar sesión">
       <h1>Compite con tu carrera</h1>
       <p class="sub">Racha semanal y ranking con tus compañeros de carrera y de universidad.</p>
       <div class="hero-v" style="place-items:end center">
@@ -653,8 +666,8 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     </section>
 
     <section class="step center" data-step="google" data-cta="">
-      <h1>Crea tu cuenta gratis</h1>
-      <p class="sub">Entra con Google o con tu correo y armamos tu semestre y tu rutina en dos minutos.</p>
+      <h1>Inicia sesión o crea tu cuenta</h1>
+      <p class="sub">¿Ya tienes cuenta? Entra con el mismo Google o correo y vuelven tus rutinas y entrenos. Si eres nuevo, se crea gratis.</p>
       <div class="g-v"><img src="../img/estudio.webp" alt=""></div>
       <div class="gwrap"><div id="gbtn"></div><button class="btn" type="button" id="g-app" hidden>Continuar con Google</button><button class="btn" type="button" id="sin-cuenta" hidden>Continuar</button><p class="err" id="gerr" role="status"></p></div>
       <div class="sep"><span>o con tu correo</span></div>
@@ -1345,7 +1358,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
 <div class="dlg" id="vid-dlg" hidden><div class="dlg-in vid" role="dialog" aria-modal="true" aria-labelledby="vid-t">
   <div class="vid-h"><b id="vid-t"></b><button class="ghost" type="button" id="vid-x">Cerrar</button></div>
   <div class="vid-box" id="vid-box"></div>
-  <p class="tip">Grabado por nuestro kinesiólogo.</p>
+  <p class="tip" id="vid-pie">Grabado por nuestro kinesiólogo.</p>
 </div></div>
 <div class="dlg" id="cal-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="cal-t">
   <h2 id="cal-t">¿Lo recomendarías?</h2>
@@ -1568,7 +1581,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     show(cur + 1);
   }
   $("#next").addEventListener("click", next);
-  $("#alt").addEventListener("click", () => show(cur + 1));
+  $("#alt").addEventListener("click", () => { const el = $$(".step")[cur]; if (el && el.dataset.intro !== undefined) { go("google"); cfVer("entrar"); return; } show(cur + 1); });
   $(".skip").addEventListener("click", () => { if (volverA) return volverInicio(); const n = ORDER[cur]; if (n === "pruebas") st.pruebas = []; if (n === "prioridad") st.prioridad = []; keep(); paint(); show(cur + 1); });
   $(".back").addEventListener("click", () => { if (volverA) { valid(ORDER[cur]); return volverInicio(); } let i = cur - 1; while (i > 0 && ["gen", "google"].includes(ORDER[i])) i--; show(i); });
 
@@ -1909,6 +1922,8 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
   const VIDK = "gg_videos_v1";
   let videos = (() => { try { return JSON.parse(localStorage.getItem(VIDK) || "{}") || {}; } catch (e) { return {}; } })();
   function btnVideo(e) { try { return e && videos[e.id] ? ` <button class="vbtn" type="button" data-video="${esc(e.id)}" data-vn="${esc(e.n)}">▶ Técnica</button>` : ""; } catch (x) { return ""; } }
+  // en el registro de series el botón de tutorial siempre está: si aún no hay video, avisa que viene pronto
+  function btnTutorial(e) { const hay = !!(e && videos[e.id]); return `<button type="button" class="tut${hay ? "" : " pronto"}" data-video="${esc(e.id)}" data-vn="${esc(e.n)}"><i aria-hidden="true">▶</i>Tutorial</button>`; }
   function embedVideo(url) {
     const u = String(url || ""); let m;
     if ((m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/))) return { tipo: "iframe", src: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1&modestbranding=1`, alto: /shorts\//.test(u) };
@@ -1917,6 +1932,16 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
     return { tipo: "link", src: u };
   }
   function abrirVideo(id, nombre) {
+    if (!videos[id]) {
+      // todavía no hay video grabado: tarjeta de "pronto" con un atajo para buscarlo mientras tanto
+      $("#vid-t").textContent = nombre || "Tutorial"; $("#vid-pie").hidden = true;
+      const ex = exDe(id) || {}, mus = ex.m ? Object.keys(ex.m).filter(k => k !== "cardio").sort((x, y) => ex.m[y] - ex.m[x]).map(k => LB.NOMBRE[k] || k).join(", ") : "";
+      $("#vid-box").className = "vid-box pronto";
+      $("#vid-box").innerHTML = `<div class="vp-ic" aria-hidden="true"><span>▶</span></div><b>Pronto subiremos este tutorial</b><p>Lo estamos grabando con un kinesiólogo para que veas la técnica paso a paso. Te va a aparecer aquí apenas esté listo.</p>${mus ? `<small>Trabaja: ${esc(mus)}</small>` : ""}<button type="button" class="ghost" id="vid-yt">Mientras tanto, buscar en YouTube ↗</button>`;
+      $("#vid-yt").onclick = () => window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent((nombre || ex.n || "") + " técnica correcta"), "_blank");
+      $("#vid-dlg").hidden = false; return;
+    }
+    $("#vid-pie").hidden = false;
     const v = embedVideo(videos[id]); if (!v.src) return;
     if (v.tipo === "link") { window.open(v.src, "_blank"); return; }
     $("#vid-t").textContent = nombre || "Técnica";
@@ -2374,7 +2399,7 @@ details.panel>summary{height:auto;border:0;background:none;display:flex;place-it
           + `<select data-f="rir" aria-label="${esc(e.n)}, ${e.sc === "rpe" ? "RPE" : "RIR"} serie ${j + 1}">${(e.sc === "rpe" ? [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10] : [0, 1, 2, 3, 4, 5]).map(r => `<option value="${r}"${String(s.rir) === String(r) ? " selected" : ""}>${coma(r)}</option>`).join("")}</select>`
           + `<button class="ck" type="button" data-ok aria-pressed="${s.ok}" aria-label="Serie ${j + 1} lista">✓</button></div>`; }).join("");
       const it = intTxt({ rir: e.rir, sc: e.scP || e.sc });
-      return `<section class="lx"><div class="lx-h"><b>${esc(e.n)}</b><span>${e.series} × ${repsTxt(e)}${it ? " · " + it : ""}</span></div><div class="lx-acc">${btnVideo(e).trim()}<button type="button" data-cambiar="${i}">⇄ Cambiar</button>${chipRango(e.id)}</div><p class="lx-m">${meta(e, prev)}${e.nota ? `<br>📝 ${esc(e.nota)}` : ""}</p>`
+      return `<section class="lx"><div class="lx-h"><b>${esc(e.n)}</b><span>${e.series} × ${repsTxt(e)}${it ? " · " + it : ""}</span></div><div class="lx-acc">${btnTutorial(e)}<button type="button" data-cambiar="${i}">⇄ Cambiar</button>${chipRango(e.id)}</div><p class="lx-m">${meta(e, prev)}${e.nota ? `<br>📝 ${esc(e.nota)}` : ""}</p>`
         + `<div class="lg"><div class="lh"><span>#</span><span>${prev2 ? "Últimas 2" : "Anterior"}</span><span>kg</span><span>${e.u === "min" ? "Min" : e.u === "seg" || e.seg ? "Seg" : "Reps"}</span><span>${e.sc === "rpe" ? "RPE" : "RIR"}</span><span></span></div>${rows}</div>`
         + `<button class="lx-add" type="button" data-add="${i}">＋ Agregar serie</button></section>`;
     }).join("");
