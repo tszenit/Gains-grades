@@ -22,9 +22,9 @@ const IOS_CLIENT_ID = "646234191968-q6cijqoepstamih4nu5gp5odff2acvjt.apps.google
 const HOJA = "Registros";
 const COLS = ["Fecha", "Correo", "Nombre", "Objetivo", "Universidad", "Carrera", "Año", "Ramos", "Evaluaciones", "Experiencia", "Lugar", "Días", "Minutos", "Carga", "Interés Pro", "Perfil (JSON)"];
 const HOJA_SOL = "Solicitudes kine";
-const COLS_SOL = ["ID", "Fecha", "Nombre", "Teléfono", "Correo", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Instagram", "Mensaje", "Estado", "Especialidades", "Vigente hasta", "Documento"];
+const COLS_SOL = ["ID", "Fecha", "Nombre", "Teléfono", "Correo", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Instagram", "Mensaje", "Estado", "Especialidades", "Vigente hasta", "Documento", "Foto", "Cuenta app"];
 const HOJA_KINE = "Kinesiólogos";
-const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado", "Certificado vence", "Especialidades", "Correo", "Clave portal (hash)", "Mercado Pago", "Estado pago"];
+const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado", "Certificado vence", "Especialidades", "Correo", "Clave portal (hash)", "Mercado Pago", "Estado pago", "Foto", "Cuenta app"];
 const HOJA_SES = "Sesiones";
 const COLS_SES = ["Token (hash)", "Correo", "Nombre", "Creada", "Último uso", "Dispositivo"];
 const HOJA_CTA = "Cuentas";
@@ -65,13 +65,13 @@ const HOJA_REP = "Reportes amigos";
 const COLS_REP = ["Fecha", "Reporta", "Reportado", "Alias reportado", "Código reportado"];
 const HOJA_RC = "Rutinas compartidas";
 const COLS_RC = ["ID", "De", "Para", "Nombre", "Rutina (JSON)", "Enviada", "Estado"];
-const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado", "certVence", "especialidades", "correo", "claveHash", "mpId", "mpEstado"];
+const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado", "certVence", "especialidades", "correo", "claveHash", "mpId", "mpEstado", "foto", "cuenta"];
 
 function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents);
     if (body.tipo === "registro") return registro(body);
-    if (body.tipo === "kine_solicitud") return solicitud(body.datos || {});
+    if (body.tipo === "kine_solicitud") return solicitud(body.datos || {}, body);
     if (body.tipo === "admin") return admin(body);
     if (body.tipo === "app_codigo") return appCodigo(body);
     if (body.tipo === "app_token") return appToken(body);
@@ -88,6 +88,7 @@ function doPost(e) {
     if (body.tipo === "borrar_cuenta") return borrarCuenta(body);
     if (body.tipo === "kine_contacto") return kineContacto(body);
     if (body.tipo === "kine_recomendar") return kineRecomendar(body);
+    if (body.tipo === "mi_entrenador") return miEntrenador(body);
     if (body.tipo === "kine_mias") return kineMias(body);
     if (["pro_estado", "rev_crear", "rev_confirmar", "premio_unirse"].indexOf(body.tipo) >= 0) return proApi(body);
     if (body.tipo === "kine_portal") return kinePortal(body);
@@ -106,7 +107,7 @@ function doGet(e) {
     const gracia = Utilities.formatDate(new Date(Date.now() - 3 * 864e5), "America/Santiago", "yyyy-MM-dd");
     const lista = leerKines().filter(k => (k.activo === true || k.activo === "TRUE" || k.activo === "Sí") && (!k.vence || String(k.vence) >= gracia))
       .map(k => Object.assign({}, est[k.id] || statVacia(), { id: k.id, nombre: k.nombre, telefono: soloNumeros(k.telefono), titulo: k.titulo, univ: k.univ, comunas: k.comunas,
-        servicios: k.servicios, especialidades: k.especialidades || "", bio: k.bio, precio: k.precio, estudiante: esEstudiante(k),
+        servicios: k.servicios, especialidades: k.especialidades || "", bio: k.bio, precio: k.precio, estudiante: esEstudiante(k), foto: fotoOk(k.foto),
         // estudiantes y entrenadores certificados: la verificación vale mientras el certificado esté vigente
         verificado: (k.verificado === true || k.verificado === "TRUE" || k.verificado === "Sí") && (!requiereVigencia(k) || (!!k.certVence && String(k.certVence) >= hoyTxt())) }));
     return json({ ok: true, kines: lista });
@@ -431,7 +432,8 @@ function b64url(bytes) { return Utilities.base64EncodeWebSafe(bytes).replace(/=+
 function hash(t) { return b64url(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(t), Utilities.Charset.UTF_8)); }
 
 // ---------------------------------------------------------------- solicitudes de kinesiólogos
-function solicitud(d) {
+function solicitud(d, body) {
+  body = body || {};
   const tel = soloNumeros(d.telefono);
   if (!d.nombre || tel.length < 8) return json({ ok: false, error: "datos" });
   // freno simple contra spam: máximo 3 solicitudes por teléfono cada 6 horas
@@ -445,8 +447,10 @@ function solicitud(d) {
     try { doc = guardarDocumento(d.doc, id + " · " + corto(d.nombre, 60)); } catch (e) { return json({ ok: false, error: "documento" }); }
   }
   const vence = /^\d{4}-\d{2}-\d{2}$/.test(String(d.vence || "")) ? String(d.vence) : "";
+  // foto de perfil (JPEG chico, va directo en la planilla) y la cuenta de la app desde la que postuló
+  const foto = fotoOk(d.foto), cu = body.token ? usuarioDe(body.token) : null;
   h.appendRow([id, new Date(), corto(d.nombre, 80), tel, corto(d.correo, 120), corto(d.titulo, 60), corto(d.univ, 120), corto(d.registro, 40),
-    corto(d.comunas, 200), corto(d.servicios, 300), corto(d.instagram, 80), corto(d.mensaje, 1000), "Nueva", corto(d.especialidades, 300), vence, doc]);
+    corto(d.comunas, 200), corto(d.servicios, 300), corto(d.instagram, 80), corto(d.mensaje, 1000), "Nueva", corto(d.especialidades, 300), vence, doc, foto, cu ? cu.email : ""]);
   return json({ ok: true });
 }
 // Guarda el certificado en la carpeta "Gains & Grades · Certificados" (solo tú la ves) y devuelve el link
@@ -473,7 +477,7 @@ function admin(body) {
   if (String(body.clave || "") !== clave) { cache.put("admin_fallos", String(fallos + 1), 900); return json({ ok: false, error: "clave" }); }
   const a = body.accion;
   if (a === "listar") {
-    const sol = leerTabla(HOJA_SOL, COLS_SOL).map(r => ({ id: r[0], fecha: r[1], nombre: r[2], telefono: r[3], correo: r[4], titulo: r[5], univ: r[6], registro: r[7], comunas: r[8], servicios: r[9], instagram: r[10], mensaje: r[11], estado: r[12], especialidades: r[13] || "", vence: r[14] instanceof Date ? Utilities.formatDate(r[14], "America/Santiago", "yyyy-MM-dd") : String(r[14] || ""), documento: r[15] || "" }));
+    const sol = leerTabla(HOJA_SOL, COLS_SOL).map(r => ({ id: r[0], fecha: r[1], nombre: r[2], telefono: r[3], correo: r[4], titulo: r[5], univ: r[6], registro: r[7], comunas: r[8], servicios: r[9], instagram: r[10], mensaje: r[11], estado: r[12], especialidades: r[13] || "", vence: r[14] instanceof Date ? Utilities.formatDate(r[14], "America/Santiago", "yyyy-MM-dd") : String(r[14] || ""), documento: r[15] || "", foto: r[16] || "", cuenta: r[17] || "" }));
     const usuarios = Math.max(Math.max(0, obtenerHoja(HOJA, COLS).getLastRow() - 1), Math.max(0, obtenerHoja(HOJA_CTA, COLS_CTA).getLastRow() - 1));
     const est = statsKines(true);
     const kines = leerKines().map(k => { const o = Object.assign(k, est[k.id] || statVacia()); o.tienePortal = !!o.claveHash; delete o.claveHash; return o; });
@@ -493,6 +497,8 @@ function admin(body) {
     const i = ids.indexOf(String(k.id)), antes = i >= 0 ? h.getRange(i + 2, 1, 1, COLS_KINE.length).getValues()[0] : [];
     ["claveHash", "mpId", "mpEstado"].forEach(c => { const j = CAMPOS_KINE.indexOf(c); k[c] = antes[j] || ""; });
     if (k.correo === undefined) k.correo = antes[CAMPOS_KINE.indexOf("correo")] || "";
+    ["foto", "cuenta"].forEach(c => { if (k[c] === undefined) k[c] = antes[CAMPOS_KINE.indexOf(c)] || ""; });
+    k.foto = fotoOk(k.foto); k.cuenta = normCorreo(k.cuenta);
     if (k.clavePortal) { if (String(k.clavePortal).length < 6) return json({ ok: false, error: "clave_corta" }); k.claveHash = guardarClave(String(k.clavePortal)); }
     const fila = CAMPOS_KINE.map(c => c === "telefono" ? soloNumeros(k[c]) : c === "activo" || c === "verificado" ? !!k[c] : k[c] === undefined ? "" : k[c]);
     if (i >= 0) { fila[14] = h.getRange(i + 2, 15).getValue() || new Date(); h.getRange(i + 2, 1, 1, fila.length).setValues([fila]); }
@@ -567,6 +573,7 @@ function kineRecomendar(body) {
   const id = String(body.kine || ""), si = body.recomienda === true;
   if (typeof body.recomienda !== "boolean") return json({ ok: false, error: "datos" });
   if (!leerKines().some(k => String(k.id) === id)) return json({ ok: false, error: "kine" });
+  if (!kinesRevisados(u.email)[id]) return json({ ok: false, error: "sin_revision" });
   const el = si ? (Array.isArray(body.elogios) ? body.elogios : []).filter(x => ELOGIOS.indexOf(x) >= 0).join(", ") : "", com = corto(body.comentario, 300);
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
@@ -582,9 +589,28 @@ function kineMias(body) {
   const rec = {}, contactos = [];
   leerTabla(HOJA_REC, COLS_REC).forEach(r => { if (String(r[2]).toLowerCase() === u.email) rec[String(r[1])] = { si: r[3] === true || r[3] === "TRUE", elogios: String(r[4] || "").split(", ").filter(Boolean) }; });
   leerTabla(HOJA_CON, COLS_CON).forEach(r => { if (String(r[1]).toLowerCase() === u.email) contactos.push(String(r[0])); });
-  return json({ ok: true, rec, contactos });
+  return json({ ok: true, rec, contactos, revisados: Object.keys(kinesRevisados(u.email)) });
 }
 const statVacia = () => ({ rec: 0, elogios: [], consultas: 0 });
+// foto válida: data URL JPEG/PNG/WebP de máx. ~45 KB (cabe en una celda)
+const fotoOk = (f) => { f = String(f || ""); return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f) && f.length <= 45000 ? f : ""; };
+// revisiones ya respondidas por ese entrenador a este usuario: solo entonces puede recomendarlo
+function kinesRevisados(email) {
+  const ok = {}; leerTabla(HOJA_RV, COLS_RV).forEach(r => { if (String(r[2]).toLowerCase() === email && (r[8] === "revisada" || String(r[9] || "").trim())) ok[String(r[4])] = true; }); return ok;
+}
+// estado de entrenador de esta cuenta: su postulación y, si ya fue aprobada, su perfil
+function miEntrenador(body) {
+  const u = usuarioDe(body.token); if (!u) return json({ ok: false, error: "sesion" });
+  const k = leerKines().find(x => normCorreo(x.cuenta) === u.email);
+  const sols = leerTabla(HOJA_SOL, COLS_SOL).filter(r => normCorreo(r[17]) === u.email);
+  const s0 = sols[sols.length - 1];
+  const gracia = Utilities.formatDate(new Date(Date.now() - 3 * 864e5), "America/Santiago", "yyyy-MM-dd");
+  return json({ ok: true,
+    solicitud: s0 ? { estado: String(s0[12] || "Nueva"), titulo: s0[5], fecha: s0[1] } : null,
+    kine: k ? { id: k.id, nombre: k.nombre, titulo: k.titulo, activo: (k.activo === true || k.activo === "TRUE" || k.activo === "Sí") && (!k.vence || String(k.vence) >= gracia),
+      verificado: (k.verificado === true || k.verificado === "TRUE" || k.verificado === "Sí") && (!requiereVigencia(k) || (!!k.certVence && String(k.certVence) >= hoyTxt())),
+      vence: k.vence ? String(k.vence instanceof Date ? Utilities.formatDate(k.vence, "America/Santiago", "yyyy-MM-dd") : k.vence) : "", portal: !!k.claveHash, foto: !!fotoOk(k.foto) } : null });
+}
 // recomendaciones (sí), elogios más repetidos y consultas por la app; con admin, también los "no"
 function statsKines(admin) {
   const out = {}, de = (id) => out[id] || (out[id] = { rec: 0, no: 0, el: {}, consultas: 0 });
@@ -670,6 +696,10 @@ function kinePortal(body) {
     if (String(body.respuesta || "").trim().length < 20) return json({ ok: false, error: "respuesta_corta" });
     hv.getRange(j + 2, 9, 1, 5).setValues([["revisada", corto(body.respuesta, 2000), new Date(), R[j][11] || "", mesTxt()]]);
   }
+  if (a === "foto") {
+    const f = fotoOk(body.foto); if (body.foto && !f) return json({ ok: false, error: "foto" });
+    h.getRange(fila, CAMPOS_KINE.indexOf("foto") + 1).setValue(f);
+  }
   if (a === "suscribir") {
     const tok = PropertiesService.getScriptProperties().getProperty("MP_ACCESS_TOKEN"); if (!tok) return json({ ok: false, error: "sin_mp" });
     const correo = normCorreo(body.correo); if (!/@/.test(correo)) return json({ ok: false, error: "correo" });
@@ -690,7 +720,7 @@ function kinePortal(body) {
   const mias = leerTabla(HOJA_RV, COLS_RV).filter(r => String(r[4]) === String(k.id));
   const mes = mesTxt(), cuenta = (m) => mias.filter(r => r[12] === m && r[8] === "revisada" && r[11] !== "reclamo").length;
   const k2 = leerKines()[i];
-  return json({ ok: true, kine: { nombre: k2.nombre, plan: k2.plan, vence: k2.vence, mpEstado: k2.mpEstado, correo: k2.correo }, precios: pr,
+  return json({ ok: true, kine: { nombre: k2.nombre, plan: k2.plan, vence: k2.vence, mpEstado: k2.mpEstado, correo: k2.correo, foto: fotoOk(k2.foto) }, precios: pr,
     revisiones: mias.map(r => ({ id: r[0], fecha: fch(r[1]), alias: r[3], ejercicio: r[6], nota: r[7], estado: r[8], respuesta: r[9], confirmacion: r[11], mes: r[12], pagada: r[13] === true || r[13] === "TRUE" })).reverse().slice(0, 60),
     mes: { mes, revisadas: cuenta(mes), monto: cuenta(mes) * pr.pagoKine } });
 }

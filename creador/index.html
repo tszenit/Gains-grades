@@ -161,6 +161,8 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
         <div class="f"><label for="k-plan">Plan</label><select id="k-plan"><option value="Fundador">Fundador · 3 meses gratis, luego $9.990</option><option value="Profesional">Profesional · $14.990/mes</option><option value="Cortesía">Cortesía</option><option value="Mensual con tarjeta">Mensual con tarjeta (Mercado Pago)</option></select></div>
         <div class="f"><label for="k-vence">Pagado hasta</label><input id="k-vence" type="date"><small class="tip">Al pasar esta fecha (+3 días) deja de aparecer en la app, salvo que pague con tarjeta.</small></div>
         <div class="f"><label for="k-correo">Correo</label><input id="k-correo" type="email" maxlength="120"></div>
+        <div class="f"><label for="k-cuenta">Correo de su cuenta en la app</label><input id="k-cuenta" type="email" maxlength="120" placeholder="Con este correo su cuenta pasa a ser de entrenador"><small class="tip">Al guardar, la app le avisa que su cuenta ahora es de entrenador.</small></div>
+        <div class="f"><span class="lbl">Foto de perfil</span><div style="display:flex;gap:12px;align-items:center"><span id="k-foto-v" style="width:56px;height:56px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.06);flex:none">📷</span><input id="k-foto-f" type="file" accept="image/*"><button class="ghost" type="button" id="k-foto-x">Quitar</button></div></div>
         <div class="f"><label for="k-clavePortal">Clave del portal (nueva)</label><input id="k-clavePortal" type="text" autocomplete="off" maxlength="64" placeholder="Mín. 6 caracteres · déjala vacía para no cambiarla"><small class="tip">Con su WhatsApp y esta clave entra a tszenit.cl/Gains-grades/kine/portal/</small></div>
         <div class="f" style="align-content:end;gap:10px"><label class="chk"><input type="checkbox" id="k-activo" checked>Activo (aparece en la app)</label><label class="chk"><input type="checkbox" id="k-verificado"><span id="k-ver-txt">Verificado en el registro</span></label></div>
         <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit" id="k-ok">Guardar</button><button class="ghost" type="button" id="k-limpiar">Limpiar</button></div>
@@ -190,13 +192,13 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
     const activos = data.kines.filter(k => k.activo === true || k.activo === "TRUE");
     $("#n-usu").textContent = data.usuarios; $("#n-kin").textContent = activos.length; $("#n-sol").textContent = data.solicitudes.filter(s => s.estado === "Nueva").length;
     $("#c-sol").textContent = data.solicitudes.length; $("#c-kin").textContent = data.kines.length;
-    $("#l-sol").innerHTML = data.solicitudes.map(s => `<div class="it"><div class="h"><div><b>${esc(s.nombre)}</b><small>${esc(s.titulo)}${s.univ ? " · " + esc(s.univ) : ""}</small></div><span class="chip ${s.estado === "Nueva" ? "" : "g"}">${esc(s.estado)}</span></div>
+    $("#l-sol").innerHTML = data.solicitudes.map(s => `<div class="it"><div class="h"><div style="display:flex;gap:10px;align-items:center">${s.foto ? `<img src="${esc(s.foto)}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none">` : ""}<div><b>${esc(s.nombre)}</b><small>${esc(s.titulo)}${s.univ ? " · " + esc(s.univ) : ""}</small>${s.cuenta ? `<small>Cuenta en la app: ${esc(s.cuenta)}</small>` : ""}</div></div><span class="chip ${s.estado === "Nueva" ? "" : "g"}">${esc(s.estado)}</span></div>
       <small>📱 +${esc(s.telefono)}${s.correo ? " · ✉️ " + esc(s.correo) : ""}${s.instagram ? " · " + esc(s.instagram) : ""}</small>
       ${s.especialidades ? `<small>Especialidades: ${esc(s.especialidades)}</small>` : ""}<small>${s.registro ? (/certific/i.test(s.titulo) ? "Certificación: " : "Registro SIS: ") + esc(s.registro) + " · " : ""}${esc(s.comunas || "Sin comunas")} · ${esc(s.servicios || "")}</small>${s.mensaje ? `<small>“${esc(s.mensaje)}”</small>` : ""}${s.vence ? `<small>Vigente hasta ${fechaTxt(s.vence + "T12:00:00")}</small>` : ""}${s.documento ? `<a class="ghost" target="_blank" rel="noopener" href="${esc(s.documento)}" style="justify-self:start">📄 Ver certificado</a>` : /estudiante|educaci|preparador|certific/i.test(s.titulo) ? `<small>⚠️ Sin certificado adjunto</small>` : ""}<small>${fechaTxt(s.fecha)}</small>
       <div class="acts"><button class="ghost" type="button" data-reg="${esc(s.id)}">Registrar</button><a class="ghost" target="_blank" rel="noopener" href="${wa(s.telefono, `Hola ${String(s.nombre).split(" ")[0]}! Te escribo de Gains & Grades por tu postulación como entrenador.`)}">WhatsApp</a>${s.estado === "Nueva" ? `<button class="ghost" type="button" data-rev="${esc(s.id)}">Marcar revisada</button>` : ""}</div></div>`).join("") || `<p class="tip">Aún no hay solicitudes. Comparte tszenit.cl/Gains-grades/kine/ con kinesiólogos.</p>`;
     $("#l-kin").innerHTML = data.kines.map(k => { const on = k.activo === true || k.activo === "TRUE", ver = k.verificado === true || k.verificado === "TRUE", vencido = k.vence && new Date(k.vence + "T23:59:59") < new Date();
-      return `<div class="it"><div class="h"><div><b>${esc(k.nombre)}</b><small>${esc(k.titulo)}${k.univ ? " · " + esc(k.univ) : ""}</small></div><span class="chip ${on ? "v" : "g"}">${on ? "Activo" : "Oculto"}</span></div>
-      <small>📱 +${esc(k.telefono)} · ${esc(k.comunas || "")} · ${esc(k.servicios || "")}</small>
+      return `<div class="it"><div class="h"><div style="display:flex;gap:10px;align-items:center">${k.foto ? `<img src="${esc(k.foto)}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none">` : ""}<div><b>${esc(k.nombre)}</b><small>${esc(k.titulo)}${k.univ ? " · " + esc(k.univ) : ""}</small></div></div><span class="chip ${on ? "v" : "g"}">${on ? "Activo" : "Oculto"}</span></div>
+      <small>📱 +${esc(k.telefono)} · ${esc(k.comunas || "")} · ${esc(k.servicios || "")}</small>${k.cuenta ? `<small>Cuenta en la app: ${esc(k.cuenta)}</small>` : `<small>⚠️ Sin cuenta de la app ligada</small>`}
       <small>Plan ${esc(k.plan || "—")}${k.vence ? ` · pagado hasta ${fechaTxt(k.vence + "T12:00:00")}` : ""}${vencido ? " · ⚠️ vencido" : ""}${ver ? (esEst(k) ? " · ✔ estudiante verificado" : esCert(k) ? " · ✔ certificación verificada" : " · ✔ título verificado") : " · sin verificar"}</small>
       <small>Portal: ${k.tienePortal ? "con clave" : "sin clave"}${k.mpEstado ? ` · Mercado Pago: ${k.mpEstado === "authorized" ? "pago activo ✅" : esc(k.mpEstado)}` : ""}</small>
       <small>👍 ${k.rec || 0} · 👎 ${k.no || 0} · ${k.consultas || 0} ${k.consultas === 1 ? "consulta" : "consultas"} con cuenta${k.especialidades ? " · " + esc(k.especialidades) : ""}</small>
@@ -309,7 +311,18 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
     } catch (x) { $("#v-err").textContent = ERR[x.message] || (x.message === "video_link" ? "El link no es válido." : "Error: " + x.message); b.disabled = false; }
   });
   function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); if (t === "vid") renderVideos(); if (t === "cal") renderCal(); if (t === "pago") renderPagos(); }
-  const campos = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "certVence", "especialidades", "correo", "clavePortal"];
+  const campos = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "certVence", "especialidades", "correo", "cuenta", "clavePortal"];
+  // foto del entrenador: cuadrada de 256 px en JPEG (la ven los usuarios)
+  let kFoto = "";
+  const verFoto = () => { $("#k-foto-v").innerHTML = kFoto ? `<img src="${kFoto}" alt="" style="width:100%;height:100%;object-fit:cover">` : "📷"; };
+  async function fotoCuadrada(f) {
+    const url = URL.createObjectURL(f), img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
+    const l = Math.min(img.width, img.height), c = document.createElement("canvas"); c.width = c.height = 256;
+    c.getContext("2d").drawImage(img, (img.width - l) / 2, (img.height - l) / 2, l, l, 0, 0, 256, 256); URL.revokeObjectURL(url);
+    let q = .84, d = c.toDataURL("image/jpeg", q); while (d.length > 44000 && q > .4) { q -= .08; d = c.toDataURL("image/jpeg", q); } return d;
+  }
+  $("#k-foto-f").onchange = async () => { const f = $("#k-foto-f").files[0]; if (f) { kFoto = await fotoCuadrada(f); verFoto(); } };
+  $("#k-foto-x").onclick = () => { kFoto = ""; $("#k-foto-f").value = ""; verFoto(); };
   const esEst = (k) => /estudiante/i.test(String(k.titulo || ""));
   const esCert = (k) => /certificaci/i.test(String(k.titulo || ""));
   const esPF = (k) => /educaci|preparador/i.test(String(k.titulo || ""));
@@ -327,6 +340,7 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
   $("#k-esp").addEventListener("change", (e) => { const on = $$("#k-esp input:checked"); if (on.length > 4) { e.target.checked = false; } $("#k-especialidades").value = $$("#k-esp input:checked").map(i => i.value).join(", "); });
   function llenar(k, sol) {
     campos.forEach(c => { const el = $("#k-" + c); if (el) el.value = k[c] ?? (c === "plan" ? "Fundador" : ""); });
+    kFoto = k.foto || ""; $("#k-foto-f").value = ""; verFoto();
     $("#k-activo").checked = k.activo === undefined ? true : (k.activo === true || k.activo === "TRUE");
     $("#k-verificado").checked = k.verificado === true || k.verificado === "TRUE"; tipoForm();
     const esp = String(k.especialidades || "").split(",").map(x => x.trim()); $$("#k-esp input").forEach(i => i.checked = esp.includes(i.value));
@@ -347,7 +361,7 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
   const alertar = (e) => { $("#k-err").textContent = ERR[e.message] || "Error: " + e.message; };
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-reg],[data-rev],[data-ed],[data-tog],[data-del]"); if (!b) return;
-    if (b.dataset.reg) { const s = data.solicitudes.find(x => String(x.id) === b.dataset.reg); llenar({ nombre: s.nombre, telefono: s.telefono, titulo: s.titulo, univ: s.univ, registro: s.registro, certVence: s.vence || "", comunas: s.comunas, servicios: s.servicios, especialidades: s.especialidades, bio: "" }, s.id); return; }
+    if (b.dataset.reg) { const s = data.solicitudes.find(x => String(x.id) === b.dataset.reg); llenar({ nombre: s.nombre, telefono: s.telefono, titulo: s.titulo, univ: s.univ, registro: s.registro, certVence: s.vence || "", foto: s.foto || "", cuenta: s.cuenta || s.correo || "", correo: s.correo || "", comunas: s.comunas, servicios: s.servicios, especialidades: s.especialidades, bio: "" }, s.id); return; }
     if (b.dataset.ed) { llenar(data.kines.find(x => String(x.id) === b.dataset.ed)); return; }
     b.disabled = true;
     try {
@@ -360,7 +374,7 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
   $("#k-limpiar").onclick = () => llenar({});
   $("#kf").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const k = {}; campos.forEach(c => k[c] = $("#k-" + c).value.trim()); k.activo = $("#k-activo").checked; k.verificado = $("#k-verificado").checked;
+    const k = {}; campos.forEach(c => k[c] = $("#k-" + c).value.trim()); k.foto = kFoto; k.activo = $("#k-activo").checked; k.verificado = $("#k-verificado").checked;
     k.telefono = k.telefono.replace(/\D/g, ""); if (/^9\d{8}$/.test(k.telefono)) k.telefono = "56" + k.telefono;
     if (!k.nombre || !/^569\d{8}$/.test(k.telefono)) { $("#k-err").textContent = "Revisa el nombre y el WhatsApp (56 9 XXXX XXXX)."; return; }
     if (!k.id) delete k.id;

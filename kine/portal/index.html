@@ -87,6 +87,10 @@ form{display:grid;gap:14px}
   </div>
   <div id="app" hidden style="display:flex;flex-direction:column;gap:22px">
     <h1 id="hola">Hola</h1>
+    <div class="panel"><h2>Tu foto de perfil</h2>
+      <div style="display:flex;gap:14px;align-items:center"><span id="ft-v" style="width:72px;height:72px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:rgba(255,255,255,.06);font-size:26px;flex:none;box-shadow:0 0 0 2px rgba(255,138,101,.55)">📷</span>
+        <div style="display:grid;gap:8px;flex:1"><label class="btn" for="ft-f" style="display:grid;place-items:center;cursor:pointer">Subir o cambiar foto</label><input id="ft-f" type="file" accept="image/*" hidden><p class="tip" style="margin:0">La ven los usuarios cuando eligen entrenador. Mejor de frente y con buena luz.</p></div></div>
+      <p class="err" id="ft-err" role="alert"></p></div>
     <div class="panel"><h2>Este mes <span class="chip" id="mes"></span></h2>
       <div class="big"><div><b id="n-rev">0</b><span>revisiones hechas</span></div><div><b id="monto">$0</b><span>a recibir a fin de mes</span></div></div>
       <p class="tip" id="pago-txt"></p></div>
@@ -119,6 +123,7 @@ form{display:grid;gap:14px}
     datos = j; $("#login").hidden = true; $("#app").hidden = false; $("#salir").hidden = false;
     const k = j.kine, P = j.precios;
     $("#hola").textContent = "Hola, " + String(k.nombre || "").split(" ")[0];
+    $("#ft-v").innerHTML = k.foto ? `<img src="${k.foto}" alt="" style="width:100%;height:100%;object-fit:cover">` : "📷";
     $("#mes").textContent = j.mes.mes; $("#n-rev").textContent = j.mes.revisadas; $("#monto").textContent = clp(j.mes.monto);
     $("#pago-txt").innerHTML = `Recibes <b>${clp(P.pagoKine)} por revisión</b>. Se paga por transferencia a fin de mes. No cuentan las que el usuario reclama porque no recibió respuesta.`;
     const pend = j.revisiones.filter(r => r.estado === "pendiente"), hechas = j.revisiones.filter(r => r.estado === "revisada");
@@ -143,6 +148,15 @@ form{display:grid;gap:14px}
     b.disabled = true; try { pintar(await api({ accion: "revisar", id, respuesta: t })); } catch (x) { document.querySelector(`[data-err="${id}"]`).textContent = ERR[x.message] || "No se pudo enviar."; b.disabled = false; } });
   $("#suscribir").onclick = async () => { $("#perr").textContent = ""; const b = $("#suscribir"); b.disabled = true;
     try { const j = await api({ accion: "suscribir", correo: $("#correo").value.trim() }); location.href = j.url; } catch (x) { $("#perr").textContent = ERR[x.message] || "No se pudo."; b.disabled = false; } };
+  // foto: recorte cuadrado de 256 px en JPEG
+  async function fotoCuadrada(f) {
+    const url = URL.createObjectURL(f), img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
+    const l = Math.min(img.width, img.height), c = document.createElement("canvas"); c.width = c.height = 256;
+    c.getContext("2d").drawImage(img, (img.width - l) / 2, (img.height - l) / 2, l, l, 0, 0, 256, 256); URL.revokeObjectURL(url);
+    let q = .84, d = c.toDataURL("image/jpeg", q); while (d.length > 44000 && q > .4) { q -= .08; d = c.toDataURL("image/jpeg", q); } return d;
+  }
+  $("#ft-f").onchange = async () => { const f = $("#ft-f").files[0]; if (!f) return; $("#ft-err").textContent = "Subiendo…";
+    try { const foto = await fotoCuadrada(f); pintar(await api({ accion: "foto", foto })); $("#ft-err").textContent = "✓ Foto actualizada."; } catch (x) { $("#ft-err").textContent = "No se pudo subir. Prueba con otra imagen."; } $("#ft-f").value = ""; };
   $("#ya-pague").onclick = async () => { $("#perr").textContent = "Revisando…"; try { pintar(await api({ accion: "revisar_pago" })); $("#perr").textContent = ""; } catch (x) { $("#perr").textContent = ERR[x.message] || "No se pudo."; } };
   if (cred) api().then(pintar).catch(() => { sessionStorage.removeItem("gg_kp"); cred = null; });
 })();

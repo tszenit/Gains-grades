@@ -125,6 +125,7 @@ form{display:grid;gap:14px}
       <p class="tip" id="f-cert" hidden style="margin:0"></p>
       <div class="f" id="f-ct" hidden><label for="ct">Certificación</label><select id="ct"><option value="">Elige tu certificación</option><option>NSCA-CSCS</option><option>NSCA-CPT</option><option>ACSM-CPT</option><option>ACSM-EP</option><option>NASM-CPT</option><option>ISSA-CPT</option></select></div>
       <div class="f" id="f-vence" hidden><label for="vence">Vigente hasta</label><input id="vence" type="date"></div>
+      <div class="f"><span class="lbl">Foto de perfil (recomendada)</span><label class="doc-up" for="foto"><span class="doc-ic" id="foto-v" aria-hidden="true" style="border-radius:50%;overflow:hidden;width:44px;height:44px">📷</span><span id="foto-t">Subir una foto tuya</span></label><input id="foto" type="file" accept="image/*" hidden><small class="tip">La ven los usuarios cuando eligen entrenador. Mejor de frente y con buena luz.</small></div>
       <div class="f" id="f-doc" hidden><span class="lbl" id="doc-l">Certificado</span><label class="doc-up" for="doc"><span class="doc-ic" aria-hidden="true">📄</span><span id="doc-t">Subir PDF o foto</span></label><input id="doc" type="file" accept="application/pdf,image/*" hidden><small class="tip">PDF o foto, hasta 5 MB. Solo lo vemos nosotros para verificarte.</small></div>
       <div class="f" id="f-reg"><label for="registro-sis" id="reg-l">N.º de registro en la Superintendencia de Salud</label><input id="registro-sis" maxlength="40" placeholder="Lo usamos para verificar tu título"></div>
       <div class="f"><label for="comunas">Comunas donde atiendes</label><input id="comunas" maxlength="200" placeholder="Ej.: Las Condes, Providencia, Ñuñoa"></div>
@@ -196,6 +197,14 @@ form{display:grid;gap:14px}
     c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
     return { nombre: f.name, tipo: "image/jpeg", b64: c.toDataURL("image/jpeg", .82).split(",")[1] };
   }
+  let foto = "";
+  async function fotoCuadrada(f) {
+    const url = URL.createObjectURL(f), img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
+    const l = Math.min(img.width, img.height), c = document.createElement("canvas"); c.width = c.height = 256;
+    c.getContext("2d").drawImage(img, (img.width - l) / 2, (img.height - l) / 2, l, l, 0, 0, 256, 256); URL.revokeObjectURL(url);
+    let q = .84, d = c.toDataURL("image/jpeg", q); while (d.length > 44000 && q > .4) { q -= .08; d = c.toDataURL("image/jpeg", q); } return d;
+  }
+  $("#foto").addEventListener("change", async () => { const f = $("#foto").files[0]; if (!f) return; try { foto = await fotoCuadrada(f); $("#foto-v").innerHTML = `<img src="${foto}" alt="" style="width:100%;height:100%;object-fit:cover">`; $("#foto-t").textContent = "✓ Foto lista · tocar para cambiar"; } catch (x) { $("#foto-t").textContent = "Esa imagen no sirve, prueba con otra"; } });
   $("#doc").addEventListener("change", async () => { const f = $("#doc").files[0]; doc = null; $("#doc-t").textContent = "Subir PDF o foto"; $("#f-doc").classList.remove("ok"); if (!f) return;
     $("#doc-t").textContent = "Preparando…";
     try { doc = await leerDoc(f); $("#doc-t").textContent = "✓ " + f.name; $("#f-doc").classList.add("ok"); }
@@ -217,7 +226,7 @@ form{display:grid;gap:14px}
     if (!$("#acepto").checked) return err("Necesitamos tu autorización para contactarte y mostrar tu perfil.", $("#acepto"));
     if (!CFG.endpoint) return err("El registro no está disponible en este momento. Inténtalo más tarde.");
     const datos = { nombre: $("#nombre").value.trim(), telefono: "56" + tel, correo: $("#correo").value.trim(), titulo: tit.value, univ: $("#univ").value.trim(),
-      registro: r[1] === "cert" ? `${$("#ct").value} ${$("#registro-sis").value.trim()}` : r[1] === "kine" ? $("#registro-sis").value.trim() : "", vence: r[1] === "cert" ? $("#vence").value : "", doc: r[6] ? doc : null, comunas: $("#comunas").value.trim(),
+      registro: r[1] === "cert" ? `${$("#ct").value} ${$("#registro-sis").value.trim()}` : r[1] === "kine" ? $("#registro-sis").value.trim() : "", vence: r[1] === "cert" ? $("#vence").value : "", doc: r[6] ? doc : null, foto, comunas: $("#comunas").value.trim(),
       servicios: [...document.querySelectorAll("#servicios input:checked")].map(x => x.value).join(", "), especialidades: [...document.querySelectorAll("#especialidades input:checked")].map(x => x.value).slice(0, 4).join(", "), instagram: $("#instagram").value.trim(), mensaje: $("#mensaje").value.trim() };
     const b = $("#enviar"); b.disabled = true; b.textContent = "Enviando…"; err("");
     try {
