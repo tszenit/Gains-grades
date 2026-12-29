@@ -204,6 +204,26 @@ h1:focus{outline:none}
 .tabs[hidden]{display:none}
 [hidden]{display:none!important}
 .view{display:none;flex-direction:column;gap:18px}.view.on{display:flex}
+/* ---------- comparación gratis / Pro ---------- */
+.pv{display:grid;border-radius:18px;overflow:hidden;border:1px solid var(--line);font-size:14px}
+.pv-h,.pv-r{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr) minmax(0,.95fr);align-items:stretch}
+.pv-r span:not(:first-child),.pv-h span:not(:first-child){display:flex;align-items:center;justify-content:center;line-height:1.25}
+.pv-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pv-h span,.pv-r span{padding:10px 10px}
+.pv-r{border-top:1px solid var(--line)}
+.pv-r span:not(:first-child),.pv-h span:not(:first-child){text-align:center}
+.pv-r b{display:block;font-weight:600;font-size:14px;line-height:1.25}.pv-r small{display:block;color:var(--muted);font-size:12px;line-height:1.3;margin-top:2px}
+.pv-pro{background:linear-gradient(180deg,rgba(255,138,101,.13),rgba(244,91,132,.1));font-weight:600}
+.pv-h .pv-pro{color:#ffb39c}
+.pv-no{color:var(--muted)}
+.pv-fin{margin:2px 0 0}.pv-fin summary{cursor:pointer;color:var(--muted);font-size:14px}.pv-fin p{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.45}
+.pl-i.bloq{opacity:.55}.pl-i.bloq .go{font-size:15px}
+.gen-l{display:grid;gap:8px}
+.gen-i{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.gen-i.on{border-color:rgba(255,138,101,.55);background:linear-gradient(180deg,rgba(255,138,101,.1),rgba(244,91,132,.06))}
+.gen-i span{flex:1;min-width:0}.gen-i b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gen-i small{display:block;color:var(--muted);font-size:12.5px}
+.gen-i button{height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;min-height:0}
+.gen-i button.del{border-color:transparent;color:var(--muted)}
 /* ---------- eventos y ofertas de temporada ---------- */
 .ev-l{display:grid;gap:10px}
 .ev-c{position:relative;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;width:100%;text-align:left;padding:14px;border-radius:20px;border:1px solid rgba(255,255,255,.12);color:#fff;font:inherit;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .2s var(--spring)}
@@ -1513,9 +1533,11 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
           <button class="ghost" type="button" id="bq-go" style="align-self:stretch">🧠 Empezar un bloque nuevo <span class="chip pro-ch" style="margin-left:6px">Pro</span></button>
           <p class="tip" id="bq-txt" style="margin:0"></p>
         </div>
+        <div class="panel" id="gen-p"><h2>Rutinas que arma la app <span class="chip" id="gen-chip"></span></h2><div id="gen-body"></div></div>
         <div class="panel" id="qx-p" hidden><h2>Ejercicios que cambiaste</h2><p class="tip" style="margin:0">La rutina de la app ya no los usa. Tócalos para volver a usarlos.</p><div id="qx-l"></div></div>
         <div class="panel">
           <h2>Mis rutinas <span class="chip" id="mr-chip"></span></h2>
+          <p class="tip" id="mr-lim" style="margin:0" hidden></p>
           <div class="pl" id="mr-list"></div>
           <button class="ghost" type="button" id="mr-new">＋ Nueva rutina</button>
           <button class="btn btn--text" type="button" id="mr-copy" style="height:auto;padding:4px 0;justify-content:flex-start">Copiar la rutina de la app para editarla</button>
@@ -1740,12 +1762,19 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
           <p class="tip" id="pl-msg" role="status" style="margin:0"></p>
         </div>
         <div class="panel" id="pro-p"><h2>Gains &amp; Grades Pro <span class="chip" id="pro-chip">Gratis</span></h2>
-          <ul class="pro-l">
-            <li><span>🧠</span><span><b>Bloques nuevos y ajuste automático</b><small>Rota tus ejercicios cada bloque y ajusta series según cómo rindes.</small></span></li>
-            <li><span>📈</span><span><b>Estadísticas</b><small>Tu fuerza estimada por ejercicio y tus series por músculo, semana a semana.</small></span></li>
-            <li><span>🎥</span><span><b>1 revisión de técnica al mes</b><small>Un entrenador revisa tu video y te responde por escrito.</small></span></li>
-            <li><span>🏆</span><span><b>Desafíos con premio</b><small>Compite por premios de auspiciadores en tu U o tu gimnasio.</small></span></li>
-          </ul>
+          <div class="pv" role="table" aria-label="Plan gratis y Pro">
+            <div class="pv-h" role="row"><span role="columnheader"></span><span role="columnheader">Gratis</span><span role="columnheader" class="pv-pro">Pro</span></div>
+            <div class="pv-r" role="row"><span role="cell"><b>Mis rutinas</b><small>Las que armas tú</small></span><span role="cell">3</span><span role="cell" class="pv-pro">Ilimitadas</span></div>
+            <div class="pv-r" role="row"><span role="cell"><b>Rutinas que arma la app</b><small>Según tu objetivo, tus días y tus pruebas</small></span><span role="cell">1 a la vez</span><span role="cell" class="pv-pro">Ilimitadas y guardadas</span></div>
+            <div class="pv-r" role="row"><span role="cell"><b>Cambiar ejercicios</b><small>En la rutina que arma la app</small></span><span role="cell">1 ejercicio</span><span role="cell" class="pv-pro">Todos</span></div>
+            <div class="pv-r" role="row"><span role="cell"><b>Bloques nuevos y ajuste automático</b><small>Rota accesorios y ajusta series según rindes</small></span><span role="cell" class="pv-no">—</span><span role="cell" class="pv-pro">✓</span></div>
+            <div class="pv-r" role="row"><span role="cell"><b>Estadísticas</b><small>Fuerza estimada y series por músculo</small></span><span role="cell" class="pv-no">—</span><span role="cell" class="pv-pro">✓</span></div>
+            <div class="pv-r" role="row"><span role="cell"><b>Revisión de técnica por video</b><small>Un entrenador revisa tu video</small></span><span role="cell" id="pv-rev">Pagas cada una</span><span role="cell" class="pv-pro">1 al mes incluida</span></div>
+            <div class="pv-r" role="row"><span role="cell"><b>Desafíos con premio</b><small>De auspiciadores en tu U o tu gimnasio</small></span><span role="cell" class="pv-no">—</span><span role="cell" class="pv-pro">✓</span></div>
+            <div class="pv-r" role="row"><span role="cell"><b>Registrar entrenos, calendario, amigos y chat</b></span><span role="cell">✓</span><span role="cell" class="pv-pro">✓</span></div>
+          </div>
+          <details class="pv-fin"><summary>¿Qué pasa si se termina mi Pro?</summary>
+            <p>Sigues usando tus <b>3 primeras rutinas</b>; las demás quedan bloqueadas y vuelven si renuevas. De las rutinas que arma la app se queda <b>solo la primera</b> y las demás se borran. Mantienes <b>1 ejercicio cambiado</b>. Tus entrenos guardados nunca se borran.</p></details>
           <p class="tip" id="pro-txt" style="margin:0"></p>
           <button class="btn" type="button" id="pro-go">Hazte Pro</button>
           <button class="ghost" type="button" id="pro-adm" hidden style="align-self:stretch">Administrar o cancelar suscripción</button>
@@ -2270,7 +2299,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
       sesiones: p.g.sesiones.map(s => ({ nombre: s.nombre, min: s.min, ejercicios: s.ejs.map(e => `${e.series}x${repsTxt(e)} ${e.n}`) })), volumen: p.g.vol };
   }
   async function guardar() {
-    st.plan = resumen(plan()); st.creado = st.creado || new Date().toISOString(); keep();
+    st.plan = resumen(plan()); st.creado = st.creado || new Date().toISOString(); anotarPrimera(); keep();
     let nota = "Tu perfil está guardado en este navegador.";
     if (CFG.endpoint && ses && ses.t) {
       try { const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "registro", credential: ses.t, perfil: st }) }); const j = await r.json(); if (j && j.ok) nota = "Tu perfil está guardado en tu cuenta."; } catch (e) {}
@@ -3453,6 +3482,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
       if (b.dataset.rcop || b.dataset.rdes) {
         const j = await api("rutina_abrir", { token: tokenAm(), id: b.dataset.rcop || b.dataset.rdes, aceptar: !!b.dataset.rcop });
         if (!j || !j.ok) throw new Error((j && j.error) || "red");
+        if (j.rutina && j.rutina.ejs && !cupoRutinas(1)) { sinCupo(1); throw new Error("cupo"); }
         if (j.rutina && j.rutina.ejs) { const R = j.rutina; (R.ejPropios || []).forEach(p => { if (p && p.id && !st.ejPropios.some(x => x.id === p.id)) st.ejPropios.push(p); });
           st.rutinas.push({ id: nid("r"), nombre: String(R.nombre || "Rutina de un amigo").slice(0, 40), sc: R.sc || escala(), ejs: R.ejs }); keep(); msg.textContent = `«${R.nombre}» quedó en Rutinas → Mis rutinas.`; }
         await cargarAmigos(false);
@@ -3606,7 +3636,9 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     gusto: "Lo importante es entrenar el mismo músculo con buena técnica y constancia. Estas opciones lo hacen igual de bien:"
   };
   function abrirCambio(id) {
-    const ex = G.BY[id]; if (!ex) return; swId = id;
+    const ex = G.BY[id]; if (!ex) return;
+    if (!esPro() && (st.excluir || []).filter(x => x !== id && G.BY[x]).length >= LIM_CAMBIOS) { pedirPro("Ya cambiaste 1 ejercicio", "Con el plan gratis puedes cambiar 1 ejercicio de la rutina de la app. Con Pro cambias todos. También puedes volver a usar el que cambiaste (Rutinas → Ejercicios que cambiaste) y elegir otro."); return; }
+    swId = id;
     $("#sw-t").textContent = ex.n; $("#sw-por").innerHTML = `<b>Por qué está en tu rutina:</b> ${esc(porQue(ex))}`;
     $$("#sw-mot [data-mo]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#sw-resp").hidden = true; $("#sw-alt-box").hidden = true; $("#sw-quitar").hidden = true;
     $("#sw-dlg").hidden = false;
@@ -3615,6 +3647,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     $("#sw-resp").textContent = SW_RESP[b.dataset.mo]; $("#sw-resp").hidden = false; pintarAlt(G.BY[swId], b.dataset.mo); };
   function aplicarCambio(nuevo) {
     const ex = G.BY[swId]; st.excluir = [...new Set((st.excluir || []).concat([swId]))];
+    st.cambios = (st.cambios || []).filter(c => c.de !== swId).concat([{ de: swId, a: nuevo || "" }]);
     if (nuevo) { st.preferir = [...new Set((st.preferir || []).concat([nuevo]))]; st.excluir = st.excluir.filter(x => x !== nuevo); }
     st.plan = resumen(plan()); keep(); $("#sw-dlg").hidden = true; renderHome();
     if (nuevo && cambioCtx && cambioCtx.log !== undefined && draft && draft.ejs[cambioCtx.log]) { const d = draft.ejs[cambioCtx.log]; d.id = nuevo; d.n = G.BY[nuevo].n; d.sets.forEach(x => { x.kg = ""; x.ok = false; }); save(DRAFT, draft); renderLog(); } cambioCtx = null;
@@ -3629,7 +3662,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     const L = (st.excluir || []).filter(id => G.BY[id]); $("#qx-p").hidden = !L.length;
     $("#qx-l").innerHTML = L.map(id => `<div class="alt"><span><b>${esc(G.BY[id].n)}</b></span><button type="button" data-volver="${esc(id)}">Volver a usar</button></div>`).join("");
   }
-  $("#qx-l").onclick = (e) => { const b = e.target.closest("[data-volver]"); if (!b) return; const id = b.dataset.volver; st.excluir = (st.excluir || []).filter(x => x !== id);
+  $("#qx-l").onclick = (e) => { const b = e.target.closest("[data-volver]"); if (!b) return; const id = b.dataset.volver; st.excluir = (st.excluir || []).filter(x => x !== id); st.cambios = (st.cambios || []).filter(c => c.de !== id);
     const alt = new Set(G.E.filter(x => x.m[Object.keys(G.BY[id].m).find(k => G.BY[id].m[k] === 1)] === 1).map(x => x.id)); st.preferir = (st.preferir || []).filter(x => !alt.has(x)); st.plan = resumen(plan()); keep(); renderHome(); renderQuitados(); };
   // ---------------------------------------------------------------- rangos de fuerza
   // Mejor marca estimada a 1 rep ÷ peso corporal frente a estándares de levantadores (posiciones 5, 20, 50, 80 y 95 de cada 100;
@@ -3730,7 +3763,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     const enLog = cambioCtx.log !== undefined; $("#sw-dlg").hidden = true; cambioCtx = null; if (!enLog) { try { renderEditor(); } catch (x) {} } });
   // ---------------------------------------------------------------- rutinas públicas y entrenar juntos
   const filaRP = (x) => `<div class="am-r">${avatar(x.autor)}<span><b>${esc(x.nombre)}</b><small>${x.autor && x.autor.usuario ? "@" + esc(x.autor.usuario) + " · " : ""}${x.ejercicios} ejercicios${x.musculos ? " · " + esc(x.musculos) : ""}</small>${x.descripcion ? `<small>${esc(x.descripcion)}</small>` : ""}<small>${x.copias} ${x.copias === 1 ? "copia" : "copias"}</small></span><span class="acc"><button class="pri" type="button" data-rpc="${esc(x.id)}">Copiar</button></span></div>`;
-  function agregarRutina(R) { (R.ejPropios || []).forEach(p => { if (p && p.id && !st.ejPropios.some(x => x.id === p.id)) st.ejPropios.push(p); });
+  function agregarRutina(R) { if (!cupoRutinas(1)) { sinCupo(1); throw new Error("cupo"); } (R.ejPropios || []).forEach(p => { if (p && p.id && !st.ejPropios.some(x => x.id === p.id)) st.ejPropios.push(p); });
     st.rutinas.push({ id: nid("r"), nombre: String(R.nombre || "Rutina").slice(0, 40), sc: R.sc || escala(), ejs: R.ejs || [] }); keep(); }
   let exOrd = "top", exT = null;
   async function explorar() {
@@ -3877,17 +3910,68 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     catch (x) { if (extra) throw x; }
     renderPro();
   }
+  // ---------------------------------------------------------------- plan gratis frente a Pro
+  const LIM_RUT = 3, LIM_CAMBIOS = 1;
+  const GEN_K = ["objetivo", "nivel", "exp", "dias", "min", "lugar", "prioridad", "molestias", "fase", "faseElegida", "equipo", "equipoDe", "excluir", "preferir", "cambios", "evitar", "bloque", "creado"];
+  const OBJN = { masa: "Ganar músculo", definir: "Bajar grasa", fuerza: "Fuerza", salud: "Salud", atletico: "Rendimiento" };
+  const fotoGen = () => { const c = {}; GEN_K.forEach(k => { if (st[k] !== undefined) c[k] = JSON.parse(JSON.stringify(st[k])); }); return c; };
+  const firmaGen = (c) => JSON.stringify(GEN_K.map(k => c[k] ?? null));
+  const nombreGen = (c) => `${OBJN[c.objetivo] || "Rutina"} · ${c.dias || 3} días · ${c.min || 45} min`;
+  // la primera rutina que armó la app en esta cuenta (es la que queda si se termina el Pro)
+  function anotarPrimera() { if (!st.genPrimera && st.plan) { st.genPrimera = { id: nid("g"), creada: st.creado || new Date().toISOString(), cfg: fotoGen() }; return true; } return false; }
+  // con Pro, la rutina actual queda guardada antes de rehacerla o de cambiar a otra
+  function guardarGenActual() { if (!esPro() || !st.plan) return; st.generadas = st.generadas || []; const c = fotoGen(), f = firmaGen(c);
+    if (firmaGen((st.genPrimera || {}).cfg || {}) === f || st.generadas.some(x => firmaGen(x.cfg) === f)) return;
+    st.generadas.push({ id: nid("g"), creada: new Date().toISOString(), cfg: c }); }
+  function usarGen(g) { if (!g) return; guardarGenActual(); GEN_K.forEach(k => { delete st[k]; }); Object.assign(st, JSON.parse(JSON.stringify(g.cfg))); st.plan = resumen(plan()); keep(); renderHome(); }
+  const bloqueada = (r) => !esPro() && st.rutinas.indexOf(r) >= LIM_RUT;
+  async function pedirPro(titulo, texto) { if (await confirmar(titulo, texto, "Ver Pro")) irPro(); }
+  const cupoRutinas = (n) => esPro() || st.rutinas.length + (n || 1) <= LIM_RUT;
+  async function sinCupo(n) { if (cupoRutinas(n)) return false;
+    await pedirPro("Llegaste a tus 3 rutinas", n > 1 ? `Esto agrega ${n} rutinas y con el plan gratis puedes tener hasta 3. Con Pro creas todas las que quieras.` : "Con el plan gratis puedes tener hasta 3 rutinas propias. Con Pro creas todas las que quieras, o borra una para hacer espacio."); return true; }
+  // si no hay Pro: rutinas extra bloqueadas (no se borran), y si el Pro se terminó, la rutina de la app vuelve a la primera
+  function aplicarPlanGratis() {
+    let cambio = anotarPrimera(); if (esPro()) { if (cambio) keep(); return; }
+    st.rutinas.forEach((r, i) => { if (i >= LIM_RUT && st.diasPropios.includes(r.id)) { st.diasPropios = st.diasPropios.map(id => id === r.id ? null : id); cambio = true; } });
+    const servidorDijoNo = !!(pro && pro.ok && !pro.pro);
+    if (servidorDijoNo && (st.generadas || []).length) {
+      if (st.genPrimera) { GEN_K.forEach(k => { delete st[k]; }); Object.assign(st, JSON.parse(JSON.stringify(st.genPrimera.cfg))); }
+      st.generadas = []; cambio = true;
+    }
+    if (servidorDijoNo && (st.excluir || []).length > LIM_CAMBIOS) {
+      const prim = (st.cambios || [])[0], de = prim ? prim.de : st.excluir[0];
+      st.excluir = [de]; st.preferir = prim && prim.a ? [prim.a] : (st.preferir || []).slice(0, 1); st.cambios = prim ? [prim] : []; cambio = true;
+    }
+    if (cambio) { st.plan = resumen(plan()); keep(); }
+  }
+  function renderGen() {
+    const si = esPro(), L = (st.genPrimera ? [st.genPrimera] : []).concat(st.generadas || []), act = firmaGen(fotoGen());
+    $("#gen-chip").textContent = si ? `${Math.max(1, L.length)} guardada${L.length === 1 ? "" : "s"}` : "1 a la vez";
+    if (!si) { $("#gen-body").innerHTML = `<p class="tip" style="margin:0">Con el plan gratis tienes <b>una rutina de la app a la vez</b>: si la rehaces, reemplaza la anterior. Con <b>Pro</b> armas todas las que quieras, quedan guardadas y cambias entre ellas con un toque.</p><button class="ghost" type="button" data-irpro style="align-self:flex-start;margin-top:10px">Ver Pro</button>`; return; }
+    const yaGuardada = L.some(g => firmaGen(g.cfg) === act);
+    $("#gen-body").innerHTML = `<div class="gen-l">${L.map((g, i) => { const on = firmaGen(g.cfg) === act;
+      return `<div class="gen-i${on ? " on" : ""}"><span><b>${esc(nombreGen(g.cfg))}</b><small>${i === 0 ? "La primera · " : ""}${esc(fechaCorta(String(g.creada).slice(0, 10)))}${on ? " · la que sigues" : ""}</small></span>${on ? "" : `<button type="button" data-genusar="${esc(g.id)}">Usar</button>`}${i === 0 ? "" : `<button type="button" class="del" data-genbor="${esc(g.id)}" aria-label="Borrar">✕</button>`}</div>`; }).join("")}</div>
+      ${yaGuardada ? "" : `<button class="ghost" type="button" id="gen-guardar" style="align-self:flex-start;margin-top:10px">＋ Guardar la rutina actual</button>`}<p class="tip" style="margin:8px 0 0">Para armar otra: Perfil → <b>Rehacer mi plan</b> o <b>Cambiar mi plan</b>.</p>`;
+  }
+  $("#gen-body").addEventListener("click", (e) => {
+    if (e.target.id === "gen-guardar") { guardarGenActual(); keep(); renderGen(); return; }
+    const u = e.target.closest("[data-genusar]"), b = e.target.closest("[data-genbor]"), L = (st.genPrimera ? [st.genPrimera] : []).concat(st.generadas || []);
+    if (u) { usarGen(L.find(g => g.id === u.dataset.genusar)); return; }
+    if (b) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "¿Borrar?"; return; } st.generadas = (st.generadas || []).filter(g => g.id !== b.dataset.genbor); keep(); renderGen(); } });
   function irPro() { $$("#tabs [data-tab]").forEach(x => { if (x.dataset.tab === "perfil") x.click(); }); setTimeout(() => $("#pro-p").scrollIntoView({ behavior: "smooth", block: "start" }), 80); }
-  document.addEventListener("click", (e) => { if (e.target.closest("[data-irpro]")) irPro(); });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-irpro]")) { e.preventDefault(); irPro(); } });
   function renderPro() {
     const P = pro || {}, pr = P.precios || { proMes: 3990, proAnio: 29990, revision: 4990 }, si = esPro();
     $("#pro-chip").textContent = si ? "Activo" : "Gratis"; $("#pro-chip").classList.toggle("pro-ch", si);
-    $("#pro-txt").innerHTML = si ? `Pro activo hasta el ${fechaCorta(P.hasta)}. Revisiones disponibles: <b>${P.creditos || 0}</b>.` : `${clp(pr.proMes)} al mes o ${clp(pr.proAnio)} al año. Revisión extra: ${clp(pr.revision)}.`;
+    $("#pro-txt").innerHTML = si ? (P.origen === "cortesia" ? `Tienes Pro de cortesía, sin vencimiento. Revisiones disponibles: <b>${P.creditos || 0}</b>.` : `Pro activo hasta el ${fechaCorta(P.hasta)}. Revisiones disponibles: <b>${P.creditos || 0}</b>.`) : `${clp(pr.proMes)} al mes o ${clp(pr.proAnio)} al año. Revisión extra: ${clp(pr.revision)}.`;
+    $("#pv-rev").textContent = `${clp(pr.revision)} c/u`;
+    try { aplicarPlanGratis(); renderGen(); renderRutinas(); } catch (e) {}
     $("#pro-go").hidden = si; $("#pro-adm").hidden = !si;
     renderStats(); renderRevisiones(); renderPremios();
     $("#bq-txt").textContent = si ? (st.bloque ? `Vas en tu bloque ${st.bloque}. Uno nuevo rota los ejercicios accesorios y parte de la semana 1.` : "Un bloque nuevo rota los ejercicios accesorios y parte de la semana 1.") : "";
   }
   $("#pro-adm").onclick = () => {
+    if ((pro || {}).origen === "cortesia") { $("#pro-txt").innerHTML = "Tu Pro es de cortesía: no se cobra ni vence."; return; }
     if ((pro || {}).origen && !/apple|google|tienda/i.test(pro.origen)) { $("#pro-txt").innerHTML = `Tu Pro es de cortesía hasta el ${fechaCorta(pro.hasta)}: no se cobra ni se renueva solo.`; return; }
     const url = plat() === "android" ? "https://play.google.com/store/account/subscriptions?package=cl.tszenit.gainsgrades" : "https://apps.apple.com/account/subscriptions";
     window.open(url, "_blank");
@@ -3972,6 +4056,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   }
   $("#pz-l").onclick = async (e) => { const b = e.target.closest("[data-pz]"); if (!b) return; if (!esPro()) return irPro(); b.disabled = true; $("#pz-msg").textContent = "";
     try { await cargarAmigos(); await cargarPro({ tipo: "premio_unirse", id: b.dataset.pz }); } catch (x) { $("#pz-msg").textContent = x.message === "ambito_uni" ? "Este desafío es para otra universidad." : x.message === "ambito_gym" ? "Este desafío es para otro gimnasio: revisa tu gimnasio en Perfil." : "No se pudo inscribir."; b.disabled = false; } };
+  try { renderPro(); } catch (e) {}
   setTimeout(() => cargarPro(), 3000);
   const OBJ = { definir: "Perder peso y definir", fuerza: "Ser más fuerte", masa: "Ganar masa muscular", atletico: "Ser más atlético", salud: "Cuidar mi salud" };
   const EXPN = ["Nunca he entrenado", "Principiante", "Intermedio", "Avanzado"];
@@ -4100,13 +4185,17 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   }
   const insHTML = (ins) => ins.length ? ins.map(([t, x]) => `<li class="${t}"><span>${x}</span></li>`).join("") : `<li class="ok"><span><b>Todo en orden.</b> Sin alertas para esta rutina.</span></li>`;
   function renderRutinas() {
-    try { renderQuitados(); } catch (e) {}
+    try { renderQuitados(); renderGen(); } catch (e) {}
     const propia = st.modoRutina === "propia";
     $$("#modo [data-modo]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.modo === "propia") === propia)));
     const w = $("#mr-warn"); w.hidden = !(propia && !rutinasActivas());
     w.innerHTML = st.rutinas.length ? "<b>Asigna al menos una rutina a un día</b> para usarla. Mientras, sigues la de la app." : "<b>Crea tu primera rutina</b> para usarla. Mientras, sigues la de la app.";
-    $("#mr-chip").textContent = st.rutinas.length || "Ninguna";
-    $("#mr-list").innerHTML = st.rutinas.map(r => { const c = portada(r), d = diasDe(r);
+    const siPro = esPro(), nb = st.rutinas.filter(bloqueada).length;
+    $("#mr-chip").textContent = siPro ? (st.rutinas.length || "Ninguna") : `${Math.min(st.rutinas.length, LIM_RUT)} de ${LIM_RUT}`;
+    $("#mr-lim").hidden = siPro || (!nb && st.rutinas.length < LIM_RUT);
+    $("#mr-lim").innerHTML = nb ? `🔒 ${nb === 1 ? "1 rutina bloqueada" : nb + " rutinas bloqueadas"}: con el plan gratis usas tus 3 primeras. <a href="#" data-irpro>Ver Pro</a>` : `Usaste tus 3 rutinas del plan gratis. <a href="#" data-irpro>Con Pro son ilimitadas</a>.`;
+    $("#mr-list").innerHTML = st.rutinas.map(r => { const c = portada(r), d = diasDe(r), bq = bloqueada(r);
+      if (bq) return `<button class="pl-i bloq" type="button" data-r="${r.id}"><span class="pl-c" style="background:${c.bg}">${c.ini}</span><span><b>${esc(r.nombre)}</b><small>${resumenR(r)}</small><small>Bloqueada · disponible con Pro</small></span><span class="go">🔒</span></button>`;
       return `<button class="pl-i" type="button" data-r="${r.id}"><span class="pl-c" style="background:${c.bg}">${c.ini}</span><span><b>${esc(r.nombre)}</b><small>${resumenR(r)}</small><small>${d.length ? d.join(" · ") : "Sin día asignado"}</small></span><span class="go">›</span></button>`; }).join("")
       || `<p class="tip">Arma rutinas como playlists: eliges los ejercicios, el orden, las series, las reps y la intensidad.</p>`;
     $("#mr-sem").innerHTML = DIAS.map((d, i) => { const r = st.rutinas.find(x => x.id === st.diasPropios[i]);
@@ -4125,9 +4214,10 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   $("#mr-list").onclick = (e) => { const b = e.target.closest("[data-r]"); if (b) abrirEditor(b.dataset.r); };
   $("#mr-sem").onclick = (e) => { const b = e.target.closest("[data-r]"); if (b) abrirEditor(b.dataset.r); };
   $("#yo-rpub").onclick = () => { $$("#tabs [data-tab]").forEach(x => { if (x.dataset.tab === "rutinas") x.click(); }); setTimeout(() => { const l = $("#mr-list"); if (l) l.scrollIntoView({ behavior: "smooth", block: "center" }); const y = $("#yo-msg"); }, 120); };
-  $("#mr-new").onclick = () => { const r = { id: nid("r"), nombre: `Rutina ${st.rutinas.length + 1}`, sc: escala(), ejs: [] }; st.rutinas.push(r); keep(); abrirEditor(r.id); setTimeout(() => { $("#re-nombre").focus(); $("#re-nombre").select(); }, 50); };
-  $("#mr-copy").onclick = () => {
+  $("#mr-new").onclick = async () => { if (await sinCupo(1)) return; const r = { id: nid("r"), nombre: `Rutina ${st.rutinas.length + 1}`, sc: escala(), ejs: [] }; st.rutinas.push(r); keep(); abrirEditor(r.id); setTimeout(() => { $("#re-nombre").focus(); $("#re-nombre").select(); }, 50); };
+  $("#mr-copy").onclick = async () => {
     const p = plan(), ses = G.semanaDe(p.g, p.perfil, 1, false), sc = escala();
+    if (await sinCupo(ses.length)) return;
     const nuevas = ses.map(x => ({ id: nid("r"), nombre: x.nombre, sc, ejs: x.ejs.map(e => ({ id: e.id, series: e.series, reps: e.reps.slice(), u: e.seg ? "seg" : "reps", int: { t: sc, v: sc === "rpe" ? 10 - e.rir[0] : e.rir[0] }, desc: snap((e.descanso[0] + e.descanso[1]) / 2), nota: "", ss: !!e.ss })) }));
     st.rutinas.push(...nuevas); st.diasPropios = p.semana.map(x => x.k >= 0 ? nuevas[x.k].id : null); st.modoRutina = "propia"; keep(); renderHome();
     $("#mr-list").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -4136,7 +4226,8 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   // editor de una rutina
   let edId = null; const abiertos = new WeakSet();
   const rutina = () => st.rutinas.find(r => r.id === edId);
-  function abrirEditor(id) { edId = id; irTab("rutinas"); verVista("rutina"); renderEditor(); }
+  function abrirEditor(id) { const r = st.rutinas.find(x => x.id === id); if (r && bloqueada(r)) { pedirPro("Rutina bloqueada", "Con el plan gratis usas tus 3 primeras rutinas. Esta vuelve a estar disponible con Pro, o borra una de las primeras para hacerle espacio."); return; }
+    edId = id; irTab("rutinas"); verVista("rutina"); renderEditor(); }
   const opcInt = (t) => t === "rpe" ? [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10].map(v => [v, v === 10 ? "10 · fallo" : coma(v)]) : [0, 1, 2, 3, 4, 5].map(v => [v, v === 0 ? "0 · fallo" : String(v)]);
   function cabeza(x, i, n) {
     const ex = exDe(x.id) || { n: "Ejercicio eliminado", t: "a", m: {} }, sx = sesionPropia({ nombre: "", ejs: [x] }, false).ejs[0] || {};
@@ -4194,7 +4285,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   });
   $("#re-list").addEventListener("input", (e) => { if (e.target.dataset.f === "nota") { const li = e.target.closest(".rx"); rutina().ejs[Number(li.dataset.i)].nota = e.target.value.trim(); keep(); } });
   $("#re-back").onclick = () => { verVista("rutinas"); renderHome(); };
-  $("#re-dup").onclick = () => { const r = rutina(), c = JSON.parse(JSON.stringify(r)); c.id = nid("r"); c.nombre = (r.nombre + " (copia)").slice(0, 40); st.rutinas.push(c); keep(); abrirEditor(c.id); };
+  $("#re-dup").onclick = async () => { if (await sinCupo(1)) return; const r = rutina(), c = JSON.parse(JSON.stringify(r)); c.id = nid("r"); c.nombre = (r.nombre + " (copia)").slice(0, 40); st.rutinas.push(c); keep(); abrirEditor(c.id); };
   $("#re-del").onclick = () => { const b = $("#re-del"); if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Toca otra vez para eliminar"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Eliminar rutina"; }, 3000); return; }
     delete b.dataset.sure; b.textContent = "Eliminar rutina"; st.rutinas = st.rutinas.filter(r => r.id !== edId); st.diasPropios = st.diasPropios.map(id => id === edId ? null : id); keep(); edId = null; verVista("rutinas"); renderHome(); };
 
@@ -4232,7 +4323,9 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
 
   $$("#tabs [data-tab]").forEach(b => b.onclick = () => { clearInterval(reloj); $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b))); $$(".view").forEach(v => v.classList.toggle("on", v.dataset.view === b.dataset.tab)); if (b.dataset.tab === "rutinas") { renderRutinas(); explorar(); } if (b.dataset.tab === "amigos") { abrirAmigos(); cargarPro(); } if (b.dataset.tab === "perfil") { cargarPro(); cargarMisPub(); } window.scrollTo(0, 0); renderMini(); moverPildora(); entrada(); });
   $$("[data-goto]").forEach(b => b.onclick = () => { if (st.plan) volverA = "semestre"; go(b.dataset.goto); });
-  $("#rehacer").onclick = async () => { if (!(await confirmar("¿Rehacer tu plan?", "Vuelves a responder las preguntas y tu rutina se arma de nuevo. Tus entrenos guardados no se borran.", "Sí, rehacer"))) return; volverA = null; go("u"); };
+  $("#rehacer").onclick = async () => { const si = esPro();
+    if (!(await confirmar("¿Rehacer tu plan?", si ? "Vuelves a responder las preguntas y se arma una rutina nueva. La actual queda guardada en Rutinas. Tus entrenos no se borran." : "Vuelves a responder las preguntas y la rutina nueva reemplaza a la actual (con Pro quedan guardadas las dos). Tus entrenos no se borran.", "Sí, rehacer"))) return;
+    anotarPrimera(); guardarGenActual(); keep(); volverA = null; go("u"); };
   $("#logout").onclick = async () => {
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
     const m = load(SYNC);

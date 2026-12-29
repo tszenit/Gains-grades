@@ -673,10 +673,15 @@ function statsKines(admin) {
 function proDe(correo) {
   const R = leerTabla(HOJA_PRO, COLS_PRO), i = R.findIndex(r => String(r[0]).toLowerCase() === correo), r = i >= 0 ? R[i] : [];
   const fch = (v) => v instanceof Date ? Utilities.formatDate(v, "America/Santiago", "yyyy-MM-dd") : String(v || "");
-  return { fila: i >= 0 ? i + 2 : 0, hasta: fch(r[1]), origen: r[2] || "", creditos: Number(r[3]) || 0, mesUsado: String(r[4] || "") };
+  const p = { fila: i >= 0 ? i + 2 : 0, hasta: fch(r[1]), origen: r[2] || "", creditos: Number(r[3]) || 0, mesUsado: String(r[4] || "") };
+  // cuentas con Pro de cortesía sin vencimiento: propiedad PRO_CORTESIA = correos separados por coma
+  const cortesia = String(PropertiesService.getScriptProperties().getProperty("PRO_CORTESIA") || "").toLowerCase().split(/[\s,;]+/).filter(Boolean);
+  if (correo && cortesia.indexOf(String(correo).toLowerCase()) >= 0) { p.hasta = "2099-12-31"; p.origen = "cortesia"; }
+  return p;
 }
 function guardarPro(correo, cambios) {
   const h = obtenerHoja(HOJA_PRO, COLS_PRO), p = Object.assign(proDe(correo), cambios);
+  if (p.origen === "cortesia" && !cambios.hasta) { const R = leerTabla(HOJA_PRO, COLS_PRO).find(r => String(r[0]).toLowerCase() === correo); p.hasta = R ? (R[1] instanceof Date ? Utilities.formatDate(R[1], "America/Santiago", "yyyy-MM-dd") : String(R[1] || "")) : ""; p.origen = R ? String(R[2] || "") : ""; }
   const fila = [correo, p.hasta, p.origen, p.creditos, p.mesUsado, new Date()];
   if (p.fila) h.getRange(p.fila, 1, 1, fila.length).setValues([fila]); else h.appendRow(fila);
 }
