@@ -168,7 +168,12 @@ class GGNativoPlugin : Plugin() {
             val alto = v.rootView.height
             val arriba = maxOf(0, (ins?.top ?: 0) - pos[1])
             val abajo = maxOf(0, (ins?.bottom ?: 0) - (alto - (pos[1] + v.height)))
-            call.resolve(JSObject().put("top", (arriba / d).toDouble()).put("bottom", (abajo / d).toDouble()))
+            // en horizontal la cámara y la barra de gestos quedan a los costados
+            val ancho = v.rootView.width
+            val izq = maxOf(0, (ins?.left ?: 0) - pos[0])
+            val der = maxOf(0, (ins?.right ?: 0) - (ancho - (pos[0] + v.width)))
+            call.resolve(JSObject().put("top", (arriba / d).toDouble()).put("bottom", (abajo / d).toDouble())
+                .put("left", (izq / d).toDouble()).put("right", (der / d).toDouble()))
         }
     }
 

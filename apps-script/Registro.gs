@@ -24,7 +24,7 @@ const COLS = ["Fecha", "Correo", "Nombre", "Objetivo", "Universidad", "Carrera",
 const HOJA_SOL = "Solicitudes kine";
 const COLS_SOL = ["ID", "Fecha", "Nombre", "Teléfono", "Correo", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Instagram", "Mensaje", "Estado", "Especialidades", "Vigente hasta", "Documento", "Foto", "Cuenta app"];
 const HOJA_KINE = "Kinesiólogos";
-const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado", "Certificado vence", "Especialidades", "Correo", "Clave portal (hash)", "Mercado Pago", "Estado pago", "Foto", "Cuenta app"];
+const COLS_KINE = ["ID", "Nombre", "Teléfono", "Título", "Universidad", "Registro SIS", "Comunas", "Servicios", "Bio", "Precio evaluación", "Plan", "Vence", "Activo", "Verificado", "Creado", "Certificado vence", "Especialidades", "Correo", "Clave portal (hash)", "Mercado Pago", "Estado pago", "Foto", "Cuenta app", "Disponible chat"];
 const HOJA_SES = "Sesiones";
 const COLS_SES = ["Token (hash)", "Correo", "Nombre", "Creada", "Último uso", "Dispositivo"];
 const HOJA_CTA = "Cuentas";
@@ -65,7 +65,11 @@ const HOJA_REP = "Reportes amigos";
 const COLS_REP = ["Fecha", "Reporta", "Reportado", "Alias reportado", "Código reportado"];
 const HOJA_RC = "Rutinas compartidas";
 const COLS_RC = ["ID", "De", "Para", "Nombre", "Rutina (JSON)", "Enviada", "Estado"];
-const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado", "certVence", "especialidades", "correo", "claveHash", "mpId", "mpEstado", "foto", "cuenta"];
+const HOJA_CH = "Chats";
+const COLS_CH = ["ID", "Tipo", "A", "B", "Kine ID", "Estado", "Creada", "Último", "Último texto", "Último de", "Leído A", "Leído B"];
+const HOJA_MSG = "Mensajes";
+const COLS_MSG = ["ID", "Chat", "De", "Texto", "Fecha", "Tipo", "Datos (JSON)"];
+const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado", "certVence", "especialidades", "correo", "claveHash", "mpId", "mpEstado", "foto", "cuenta", "disponible"];
 
 function doPost(e) {
   try {
@@ -92,6 +96,9 @@ function doPost(e) {
     if (body.tipo === "kine_mias") return kineMias(body);
     if (["pro_estado", "rev_crear", "rev_confirmar", "premio_unirse"].indexOf(body.tipo) >= 0) return proApi(body);
     if (body.tipo === "kine_portal") return kinePortal(body);
+    if (body.tipo === "chat") return chatApi(body);
+    if (body.tipo === "ent_panel") return entPanel(body);
+    if (body.tipo === "vincular_entrenador") return vincularEntrenador(body);
     if (["amigos", "amigo_agregar", "amigo_responder", "amigo_quitar", "cerca", "desafio_crear", "desafio_salir", "rutina_enviar", "rutina_abrir", "usuario", "usuario_libre", "perfil_ver", "rut_publicar", "rut_despublicar", "rut_explorar", "rut_copiar", "plan_crear", "plan_responder", "plan_cancelar"].indexOf(body.tipo) >= 0) return amigosApi(body);
     return json({ ok: false, error: "tipo" });
   } catch (err) {
@@ -107,7 +114,7 @@ function doGet(e) {
     const gracia = Utilities.formatDate(new Date(Date.now() - 3 * 864e5), "America/Santiago", "yyyy-MM-dd");
     const lista = leerKines().filter(k => (k.activo === true || k.activo === "TRUE" || k.activo === "Sí") && (!k.vence || String(k.vence) >= gracia))
       .map(k => Object.assign({}, est[k.id] || statVacia(), { id: k.id, nombre: k.nombre, telefono: soloNumeros(k.telefono), titulo: k.titulo, univ: k.univ, comunas: k.comunas,
-        servicios: k.servicios, especialidades: k.especialidades || "", bio: k.bio, precio: k.precio, estudiante: esEstudiante(k), foto: fotoOk(k.foto),
+        servicios: k.servicios, especialidades: k.especialidades || "", bio: k.bio, precio: k.precio, estudiante: esEstudiante(k), foto: fotoOk(k.foto), chat: !!normCorreo(k.cuenta) && !esNo(k.disponible),
         // estudiantes y entrenadores certificados: la verificación vale mientras el certificado esté vigente
         verificado: (k.verificado === true || k.verificado === "TRUE" || k.verificado === "Sí") && (!requiereVigencia(k) || (!!k.certVence && String(k.certVence) >= hoyTxt())) }));
     return json({ ok: true, kines: lista });
@@ -342,6 +349,7 @@ function borrarCuenta(body) {
     borrarFilas(HOJA_AMI, COLS_AMI, 1, u.email); borrarFilas(HOJA_AMI, COLS_AMI, 2, u.email);
     borrarFilas(HOJA_RC, COLS_RC, 2, u.email); borrarFilas(HOJA_RC, COLS_RC, 3, u.email);
     borrarFilas(HOJA_RP, COLS_RP, 2, u.email); borrarFilas(HOJA_EJ, COLS_EJ, 2, u.email);
+    borrarChatsDe(u.email);
     cerrarSesiones(u.email, null);
   } finally { lock.releaseLock(); }
   return json({ ok: true });
@@ -497,7 +505,7 @@ function admin(body) {
     const i = ids.indexOf(String(k.id)), antes = i >= 0 ? h.getRange(i + 2, 1, 1, COLS_KINE.length).getValues()[0] : [];
     ["claveHash", "mpId", "mpEstado"].forEach(c => { const j = CAMPOS_KINE.indexOf(c); k[c] = antes[j] || ""; });
     if (k.correo === undefined) k.correo = antes[CAMPOS_KINE.indexOf("correo")] || "";
-    ["foto", "cuenta"].forEach(c => { if (k[c] === undefined) k[c] = antes[CAMPOS_KINE.indexOf(c)] || ""; });
+    ["foto", "cuenta", "disponible"].forEach(c => { if (k[c] === undefined) k[c] = antes[CAMPOS_KINE.indexOf(c)] === undefined ? "" : antes[CAMPOS_KINE.indexOf(c)]; });
     k.foto = fotoOk(k.foto); k.cuenta = normCorreo(k.cuenta);
     if (k.clavePortal) { if (String(k.clavePortal).length < 6) return json({ ok: false, error: "clave_corta" }); k.claveHash = guardarClave(String(k.clavePortal)); }
     const fila = CAMPOS_KINE.map(c => c === "telefono" ? soloNumeros(k[c]) : c === "activo" || c === "verificado" ? !!k[c] : k[c] === undefined ? "" : k[c]);
@@ -601,15 +609,18 @@ function kinesRevisados(email) {
 // estado de entrenador de esta cuenta: su postulación y, si ya fue aprobada, su perfil
 function miEntrenador(body) {
   const u = usuarioDe(body.token); if (!u) return json({ ok: false, error: "sesion" });
-  const k = leerKines().find(x => normCorreo(x.cuenta) === u.email);
-  const sols = leerTabla(HOJA_SOL, COLS_SOL).filter(r => normCorreo(r[17]) === u.email);
+  const K = leerKines();
+  let k = K.find(x => normCorreo(x.cuenta) === u.email);
+  // perfiles creados sin "Cuenta app" (postuló desde la web o con otro correo): se ligan por el correo de contacto
+  if (!k) { const i = K.findIndex(x => !normCorreo(x.cuenta) && normCorreo(x.correo) === u.email); if (i >= 0) { k = K[i]; ligarCuenta(i, u.email); } }
+  const sols = leerTabla(HOJA_SOL, COLS_SOL).filter(r => normCorreo(r[17]) === u.email || (!normCorreo(r[17]) && normCorreo(r[4]) === u.email));
   const s0 = sols[sols.length - 1];
   const gracia = Utilities.formatDate(new Date(Date.now() - 3 * 864e5), "America/Santiago", "yyyy-MM-dd");
   return json({ ok: true,
     solicitud: s0 ? { estado: String(s0[12] || "Nueva"), titulo: s0[5], fecha: s0[1] } : null,
     kine: k ? { id: k.id, nombre: k.nombre, titulo: k.titulo, activo: (k.activo === true || k.activo === "TRUE" || k.activo === "Sí") && (!k.vence || String(k.vence) >= gracia),
       verificado: (k.verificado === true || k.verificado === "TRUE" || k.verificado === "Sí") && (!requiereVigencia(k) || (!!k.certVence && String(k.certVence) >= hoyTxt())),
-      vence: k.vence ? String(k.vence instanceof Date ? Utilities.formatDate(k.vence, "America/Santiago", "yyyy-MM-dd") : k.vence) : "", portal: !!k.claveHash, foto: !!fotoOk(k.foto) } : null });
+      vence: k.vence ? String(k.vence instanceof Date ? Utilities.formatDate(k.vence, "America/Santiago", "yyyy-MM-dd") : k.vence) : "", portal: !!k.claveHash, foto: !!fotoOk(k.foto), disponible: !esNo(k.disponible) } : null });
 }
 // recomendaciones (sí), elogios más repetidos y consultas por la app; con admin, también los "no"
 function statsKines(admin) {
@@ -689,12 +700,17 @@ function kinePortal(body) {
   const h = obtenerHoja(HOJA_KINE, COLS_KINE), K = leerKines(), i = K.findIndex(k => soloNumeros(k.telefono) === tel && tel.length >= 8);
   const k = K[i];
   if (!k || !k.claveHash || !claveOk(String(body.clave || ""), k.claveHash)) { cache.put(kf, String(fallos + 1), 900); return json({ ok: false, error: "clave" }); }
-  const fila = i + 2, a = body.accion, pr = precios(), hv = obtenerHoja(HOJA_RV, COLS_RV);
+  return portalDe(h, K, i, body);
+}
+function portalDe(h, K, i, body) {
+  const k = K[i], fila = i + 2, a = body.accion, pr = precios(), hv = obtenerHoja(HOJA_RV, COLS_RV);
   if (a === "revisar") {
     const R = leerTabla(HOJA_RV, COLS_RV), j = R.findIndex(r => String(r[0]) === String(body.id) && String(r[4]) === String(k.id));
     if (j < 0) return json({ ok: false, error: "revision" });
     if (String(body.respuesta || "").trim().length < 20) return json({ ok: false, error: "respuesta_corta" });
     hv.getRange(j + 2, 9, 1, 5).setValues([["revisada", corto(body.respuesta, 2000), new Date(), R[j][11] || "", mesTxt()]]);
+    // el usuario ve la respuesta también en su chat con el entrenador, si lo tiene
+    try { const ch = buscarChatKine(String(R[j][2]).toLowerCase(), k); if (ch) { escribirMensaje(ch, normCorreo(k.cuenta), "Respondí tu revisión de técnica de " + corto(R[j][6], 80) + ". La ves en Entrenar → Revisión de técnica.", "sistema", null); } } catch (e) {}
   }
   if (a === "foto") {
     const f = fotoOk(body.foto); if (body.foto && !f) return json({ ok: false, error: "foto" });
@@ -999,4 +1015,157 @@ const soloNumeros = (t) => String(t || "").replace(/\D/g, "");
 const corto = (t, n) => String(t || "").slice(0, n);
 function json(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ---------------------------------------------------------------- chat dentro de la app
+// Mismo servidor para web, Android y iPhone: los mensajes viven en la planilla y la app los pide cada pocos segundos.
+// Entre usuarios: solo amigos (nadie ve el correo de otro). Con entrenadores: el usuario manda una solicitud, el entrenador
+// la acepta o la rechaza y puede mandar ofertas (servicio + precio) que el usuario acepta o no.
+const esNo = (v) => v === false || v === "FALSE" || v === "No" || v === "no";
+const verChat = (email) => { const c = CacheService.getScriptCache(), k = "chv_" + email; let v = c.get(k); if (!v) { v = String(Date.now()); c.put(k, v, 21600); } return v; };
+const tocarChat = (emails) => { const c = CacheService.getScriptCache(), v = String(Date.now()); emails.forEach(e => e && c.put("chv_" + e, v, 21600)); };
+function ligarCuenta(i, email) { obtenerHoja(HOJA_KINE, COLS_KINE).getRange(i + 2, CAMPOS_KINE.indexOf("cuenta") + 1).setValue(email); }
+function leerChats() {
+  return leerTabla(HOJA_CH, COLS_CH).map((r, i) => ({ id: String(r[0]), tipo: String(r[1]), a: String(r[2]).toLowerCase(), b: String(r[3]).toLowerCase(), kine: String(r[4] || ""), estado: String(r[5] || ""),
+    creada: r[6], ultimo: r[7] instanceof Date ? r[7].getTime() : Number(r[7]) || 0, texto: String(r[8] || ""), de: String(r[9] || "").toLowerCase(),
+    leidoA: Number(r[10]) || 0, leidoB: Number(r[11]) || 0, fila: i + 2 }));
+}
+function buscarChatKine(email, k) { const c = normCorreo(k.cuenta); if (!c) return null; return leerChats().find(x => x.tipo === "entrenador" && x.a === email && x.kine === String(k.id)) || null; }
+function escribirMensaje(ch, de, texto, tipo, datos) {
+  const ahora = Date.now(), id = "m" + ahora.toString(36) + aleatorio(3);
+  obtenerHoja(HOJA_MSG, COLS_MSG).appendRow([id, ch.id, de, corto(texto, tipo === "solicitud" ? 3000 : 1000), ahora, tipo || "texto", datos ? JSON.stringify(datos) : ""]);
+  const hc = obtenerHoja(HOJA_CH, COLS_CH), resumen = tipo === "oferta" ? "💼 Oferta: " + corto(datos && datos.servicio, 60) : corto(texto, 120);
+  hc.getRange(ch.fila, 8, 1, 3).setValues([[ahora, resumen, de]]);
+  if (de === ch.a) hc.getRange(ch.fila, 11).setValue(ahora); else if (de === ch.b) hc.getRange(ch.fila, 12).setValue(ahora);
+  tocarChat([ch.a, ch.b]);
+  return id;
+}
+function borrarChatsDe(email) {
+  const C = leerChats().filter(x => x.a === email || x.b === email); if (!C.length) return;
+  const ids = {}; C.forEach(x => ids[x.id] = 1);
+  const hm = obtenerHoja(HOJA_MSG, COLS_MSG), n = hm.getLastRow() - 1;
+  if (n > 0) { const v = hm.getRange(2, 2, n, 1).getValues(); for (let i = v.length - 1; i >= 0; i--) if (ids[String(v[i][0])]) hm.deleteRow(i + 2); }
+  const hc = obtenerHoja(HOJA_CH, COLS_CH); C.map(x => x.fila).sort((a, b) => b - a).forEach(f => hc.deleteRow(f));
+}
+function chatApi(body) {
+  const u = usuarioDe(body.token); if (!u) return json({ ok: false, error: "sesion" });
+  const a = body.accion, err = (e) => json({ ok: false, error: e });
+  // consulta liviana: si nada cambió desde la última vez, no se lee la planilla
+  if (a === "bandeja" && body.ver && String(body.ver) === verChat(u.email)) return json({ ok: true, igual: true, ver: String(body.ver) });
+  const K = leerKines(), miKine = K.find(x => normCorreo(x.cuenta) === u.email) || null;
+  const P = leerPerfiles(obtenerHoja(HOJA_AP, COLS_AP)), perf = (e) => P.find(x => x.correo === e) || null;
+  const quien = (ch) => {
+    const soyA = ch.a === u.email, otro = soyA ? ch.b : ch.a;
+    if (ch.tipo === "entrenador") {
+      if (soyA) { const k = K.find(x => String(x.id) === ch.kine) || {}; return { nombre: k.nombre || "Entrenador", foto: fotoOk(k.foto), sub: k.titulo || "Entrenador", kine: ch.kine, rol: "usuario" }; }
+      const o = perf(otro), cta = o ? null : cuentaDe(otro); return { nombre: (o && o.alias) || (cta && String(cta.nombre || "").split(" ")[0]) || "Usuario", foto: (o && o.foto) || "", sub: (o && o.uni) || "Usuario de Gains & Grades", codigo: o && o.codigo, rol: "entrenador" };
+    }
+    const o = perf(otro); return { nombre: (o && o.alias) || "Amigo", foto: (o && o.foto) || "", sub: o && o.usuario ? "@" + o.usuario : (o && o.uni) || "", codigo: o && o.codigo, rol: "amigo" };
+  };
+  const vista = (ch) => { const soyA = ch.a === u.email, leido = soyA ? ch.leidoA : ch.leidoB;
+    return { id: ch.id, tipo: ch.tipo, estado: ch.estado, con: quien(ch), ultimo: ch.ultimo, texto: ch.texto, mio: ch.de === u.email, nuevo: ch.ultimo > leido && ch.de !== u.email }; };
+  const mios = () => leerChats().filter(x => x.a === u.email || x.b === u.email);
+  const bandeja = () => { const L = mios().sort((x, y) => y.ultimo - x.ultimo).map(vista);
+    return json({ ok: true, ver: verChat(u.email), chats: L, noLeidos: L.filter(x => x.nuevo).length, solicitudes: L.filter(x => x.tipo === "entrenador" && x.estado === "solicitud" && x.con.rol === "entrenador").length, entrenador: !!miKine }); };
+  if (a === "bandeja") return bandeja();
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const hc = obtenerHoja(HOJA_CH, COLS_CH);
+    if (a === "abrir") {
+      const C = mios();
+      if (body.kine) {
+        const k = K.find(x => String(x.id) === String(body.kine) && (x.activo === true || x.activo === "TRUE" || x.activo === "Sí"));
+        if (!k) return err("kine"); const cuenta = normCorreo(k.cuenta);
+        if (!cuenta || esNo(k.disponible)) return err("sin_chat");
+        if (cuenta === u.email) return err("yo");
+        let ch = C.find(x => x.tipo === "entrenador" && x.a === u.email && x.kine === String(k.id));
+        if (ch && ch.estado !== "rechazada" && ch.estado !== "cerrada") return json({ ok: true, id: ch.id, chat: vista(ch) });
+        const texto = corto(String(body.texto || "").trim(), 3000) || "Hola, me gustaría entrenar contigo.";
+        if (ch) { hc.getRange(ch.fila, 6).setValue("solicitud"); ch.estado = "solicitud"; }
+        else { const id = "c" + Date.now().toString(36) + aleatorio(3); hc.appendRow([id, "entrenador", u.email, cuenta, k.id, "solicitud", new Date(), Date.now(), "", "", 0, 0]); ch = leerChats().find(x => x.id === id); }
+        escribirMensaje(ch, u.email, texto, "solicitud", { servicio: corto(body.servicio, 80) });
+        return json({ ok: true, id: ch.id, chat: vista(leerChats().find(x => x.id === ch.id)) });
+      }
+      const o = P.find(x => x.codigo === String(body.con || "").toUpperCase()); if (!o) return err("codigo");
+      if (o.correo === u.email) return err("yo");
+      const A = leerTabla(HOJA_AMI, COLS_AMI).map(r => ({ de: String(r[0]).toLowerCase(), para: String(r[1]).toLowerCase(), estado: r[2] }));
+      const par = (x) => (x.de === u.email && x.para === o.correo) || (x.de === o.correo && x.para === u.email);
+      if (A.some(x => par(x) && x.estado === "bloqueado")) return err("bloqueado");
+      if (!A.some(x => par(x) && x.estado === "aceptada")) return err("no_amigo");
+      let ch = C.find(x => x.tipo === "amigo" && (x.a === o.correo || x.b === o.correo));
+      if (!ch) { const id = "c" + Date.now().toString(36) + aleatorio(3); hc.appendRow([id, "amigo", u.email, o.correo, "", "activa", new Date(), Date.now(), "", "", 0, 0]); ch = leerChats().find(x => x.id === id); }
+      return json({ ok: true, id: ch.id, chat: vista(ch) });
+    }
+    const ch = mios().find(x => x.id === String(body.id)); if (!ch) return err("chat");
+    const soyA = ch.a === u.email, soyEnt = ch.tipo === "entrenador" && !soyA;
+    const marcarLeido = () => { hc.getRange(ch.fila, soyA ? 11 : 12).setValue(Date.now()); };
+    if (a === "mensajes") {
+      const desde = Number(body.desde) || 0;
+      const T = leerTabla(HOJA_MSG, COLS_MSG).filter(r => String(r[1]) === ch.id), dat = (r) => { try { return r[6] ? JSON.parse(r[6]) : null; } catch (e) { return null; } };
+      const M = T.filter(r => Number(r[4]) > desde).slice(-200).map(r => ({ id: String(r[0]), mio: String(r[2]).toLowerCase() === u.email, texto: String(r[3]), t: Number(r[4]), tipo: String(r[5] || "texto"), datos: dat(r) }));
+      const ofertas = T.filter(r => String(r[5]) === "oferta").map(r => ({ id: String(r[0]), datos: dat(r) }));
+      if (ch.ultimo > (soyA ? ch.leidoA : ch.leidoB)) marcarLeido();
+      const otroLeido = soyA ? ch.leidoB : ch.leidoA;
+      return json({ ok: true, chat: vista(ch), mensajes: M, ofertas, otroLeido });
+    }
+    // freno contra spam: 40 mensajes por minuto por cuenta
+    const cache = CacheService.getScriptCache(), kf = "chs_" + u.email, nf = Number(cache.get(kf) || 0);
+    if (nf >= 40) return err("espera"); cache.put(kf, String(nf + 1), 60);
+    if (ch.tipo === "amigo") {
+      const A = leerTabla(HOJA_AMI, COLS_AMI).map(r => ({ de: String(r[0]).toLowerCase(), para: String(r[1]).toLowerCase(), estado: r[2] })), otro = soyA ? ch.b : ch.a;
+      if (A.some(x => x.estado === "bloqueado" && ((x.de === u.email && x.para === otro) || (x.de === otro && x.para === u.email)))) return err("bloqueado");
+    }
+    if (a === "enviar") {
+      const t = String(body.texto || "").trim(); if (!t) return err("vacio");
+      if (ch.estado === "rechazada" || ch.estado === "cerrada") return err("cerrada");
+      if (soyEnt && ch.estado === "solicitud") { hc.getRange(ch.fila, 6).setValue("aceptada"); ch.estado = "aceptada"; }
+      const id = escribirMensaje(ch, u.email, t, "texto", null);
+      return json({ ok: true, id, t: Date.now() });
+    }
+    if (a === "responder" && soyEnt) {
+      const si = body.aceptar === true; hc.getRange(ch.fila, 6).setValue(si ? "aceptada" : "rechazada"); ch.estado = si ? "aceptada" : "rechazada";
+      escribirMensaje(ch, u.email, si ? "Aceptó tu solicitud. ¡Conversemos!" : "Por ahora no puede tomar tu solicitud. Puedes escribirle a otro entrenador.", "sistema", null);
+      return json({ ok: true, estado: ch.estado });
+    }
+    if (a === "oferta" && soyEnt) {
+      const servicio = corto(String(body.servicio || "").trim(), 80), precio = corto(String(body.precio || "").trim(), 40);
+      if (!servicio) return err("datos");
+      if (ch.estado === "rechazada" || ch.estado === "cerrada") return err("cerrada");
+      if (ch.estado === "solicitud") { hc.getRange(ch.fila, 6).setValue("aceptada"); ch.estado = "aceptada"; }
+      const id = escribirMensaje(ch, u.email, corto(body.detalle, 400), "oferta", { servicio, precio, detalle: corto(body.detalle, 400), estado: "pendiente" });
+      return json({ ok: true, id });
+    }
+    if (a === "oferta_resp" && !soyEnt && ch.tipo === "entrenador") {
+      const hm = obtenerHoja(HOJA_MSG, COLS_MSG), n = hm.getLastRow() - 1, v = n > 0 ? hm.getRange(2, 1, n, 7).getValues() : [];
+      const i = v.findIndex(r => String(r[0]) === String(body.msg) && String(r[1]) === ch.id && String(r[5]) === "oferta"); if (i < 0) return err("oferta");
+      let d = {}; try { d = JSON.parse(v[i][6] || "{}"); } catch (e) {}
+      if (d.estado !== "pendiente") return err("respondida");
+      d.estado = body.aceptar === true ? "aceptada" : "rechazada"; hm.getRange(i + 2, 7).setValue(JSON.stringify(d));
+      escribirMensaje(ch, u.email, (body.aceptar === true ? "✅ Acepté tu oferta: " : "No tomaré la oferta: ") + d.servicio + (d.precio ? " (" + d.precio + ")" : ""), "sistema", null);
+      return json({ ok: true, estado: d.estado });
+    }
+    if (a === "cerrar") { hc.getRange(ch.fila, 6).setValue("cerrada"); escribirMensaje(ch, u.email, "Cerró la conversación.", "sistema", null); return json({ ok: true }); }
+    return err("accion");
+  } finally { lock.releaseLock(); }
+}
+// Modo entrenador dentro de la app: lo mismo que el portal, pero entrando con la cuenta ligada (sin teléfono ni clave)
+function entPanel(body) {
+  const u = usuarioDe(body.token); if (!u) return json({ ok: false, error: "sesion" });
+  const h = obtenerHoja(HOJA_KINE, COLS_KINE), K = leerKines(), i = K.findIndex(x => normCorreo(x.cuenta) === u.email);
+  if (i < 0) return json({ ok: false, error: "no_entrenador" });
+  if (body.accion === "disponible") { h.getRange(i + 2, CAMPOS_KINE.indexOf("disponible") + 1).setValue(body.on === true ? "Sí" : "No"); K[i].disponible = body.on === true ? "Sí" : "No"; tocarChat([u.email]); body = Object.assign({}, body, { accion: "" }); }
+  const out = JSON.parse(portalDe(h, K, i, body).getContent());
+  if (out.kine) out.kine.disponible = !esNo(leerKines()[i].disponible);
+  return json(out);
+}
+// Liga un perfil de entrenador ya creado a esta cuenta, con el teléfono y la clave del portal
+function vincularEntrenador(body) {
+  const u = usuarioDe(body.token); if (!u) return json({ ok: false, error: "sesion" });
+  const cache = CacheService.getScriptCache(), tel = soloNumeros(body.telefono), kf = "kv_" + tel, fallos = Number(cache.get(kf) || 0);
+  if (fallos >= 6) return json({ ok: false, error: "bloqueado" });
+  const K = leerKines(), i = K.findIndex(k => soloNumeros(k.telefono) === tel && tel.length >= 8), k = K[i];
+  if (!k || !k.claveHash || !claveOk(String(body.clave || ""), k.claveHash)) { cache.put(kf, String(fallos + 1), 900); return json({ ok: false, error: "clave" }); }
+  const otra = normCorreo(k.cuenta); if (otra && otra !== u.email) return json({ ok: false, error: "otra_cuenta" });
+  ligarCuenta(i, u.email);
+  return miEntrenador(body);
 }

@@ -727,6 +727,224 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
   .tab-pill,.rg-bar i,.lg .ck path{transition:none!important}.today img{transform:none!important}
 }
 @media (prefers-reduced-motion:reduce){.step,.orbit .sat{animation:none}.bar i{transition:none}}
+/* ================= tema 2026-12-29: mensajes, modo entrenador, celebración y pantallas grandes/horizontales ================= */
+:root{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--kb:0px}
+.app{padding-left:calc(20px + var(--sal));padding-right:calc(20px + var(--sar))}
+/* cabecera: mensajes + racha */
+.hh-acts{display:flex;align-items:center;gap:8px}
+.hh-chat{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .14s var(--suave),border-color .2s,box-shadow .25s}
+.hh-chat svg,.tabs .ch-svg{width:20px;height:20px}
+.hh-chat:active{transform:scale(.94)}
+.hh-chat.vivo{border-color:rgba(255,138,101,.7);box-shadow:0 0 18px -3px rgba(255,138,101,.6)}
+.ch-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--grad);color:#fff;font:700 11px/18px var(--font);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg),0 0 12px rgba(244,91,132,.7);animation:gg-pop .42s var(--suave)}
+.tabs button .ch-badge{top:2px;right:calc(50% - 22px)}
+.ch-fil .ch-badge{position:static;display:inline-block;margin-left:6px;box-shadow:none}
+/* atajo para empezar: aparece arriba cuando la tarjeta de hoy ya no se ve */
+.qs{position:fixed;z-index:8;top:calc(10px + var(--sat));left:50%;display:flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:99px;border:1px solid rgba(255,138,101,.35);
+  background:rgba(18,20,28,.82);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);color:var(--ink);cursor:pointer;text-align:left;
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.9),0 0 26px -8px rgba(244,91,132,.55);transform:translate(-50%,-160%);opacity:0;transition:transform .5s var(--spring),opacity .3s;pointer-events:none}
+.qs.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.qs:active{transform:translate(-50%,0) scale(.96)}
+.qs-ic{width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:0 0 16px rgba(244,91,132,.6);animation:gg-pulso 2.4s infinite}
+.qs-ic svg{width:16px;height:16px;margin-left:2px}
+.qs b{display:block;font-size:14.5px;line-height:1.2}.qs small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+/* lista de conversaciones */
+.ch-head{display:flex;align-items:center;justify-content:space-between;padding-top:6px}
+.ch-h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-.02em}
+.ch-lista{padding:6px!important}
+.ch-it{position:relative;width:100%;display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px;border:0;border-radius:18px;background:none;color:var(--ink);text-align:left;cursor:pointer;transition:background .2s,transform .14s var(--suave)}
+.ch-it:hover{background:rgba(255,255,255,.035)}.ch-it:active{transform:scale(.985)}
+.ch-it .am-av{width:48px;height:48px;font-size:18px}
+.ch-it b{display:flex;gap:6px;align-items:center;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-it small{display:block;color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-it time{font-size:12px;color:var(--dim);align-self:start;margin-top:4px;font-variant-numeric:tabular-nums}
+.ch-it.nuevo b{color:#fff}.ch-it.nuevo small{color:var(--ink)}
+.ch-it.nuevo::after{content:"";position:absolute;right:14px;bottom:16px;width:9px;height:9px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px rgba(244,91,132,.8)}
+.ch-tag{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:rgba(255,138,101,.15);color:#ffb08a;flex:none}
+.ch-tag.t{background:rgba(20,184,166,.15);color:#5eead4}
+.ch-vacio{display:grid;justify-items:center;gap:6px;padding:28px 12px;text-align:center;color:var(--muted)}
+.ch-vacio i{font-size:34px;font-style:normal;animation:gg-flota 3.2s ease-in-out infinite}
+@keyframes gg-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* conversación: pantalla completa, sin barra inferior */
+body.en-chat .tabs,body.en-chat .mini,body.en-chat .hh,body.en-chat .qs{display:none!important}
+body.en-chat .app{padding-bottom:0}
+.view[data-view=chat]{gap:0;min-height:calc(100svh - var(--sat));position:relative}
+.cv-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(8px + var(--sat)) 0 10px;margin-top:calc(-1 * var(--sat));background:linear-gradient(var(--bg) 70%,rgba(9,10,15,0))}
+.cv-av{width:40px;height:40px}.cv-who{flex:1;min-width:0}.cv-who b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cv-who small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-of{min-height:38px!important;padding:4px 12px!important;font-size:14px}
+.cv-sol{margin:4px 0 8px;padding:14px;border-radius:18px;border:1px solid rgba(255,138,101,.35);background:linear-gradient(180deg,rgba(255,138,101,.12),rgba(244,91,132,.04));animation:gg-sube .5s var(--suave) both}
+.cv-sol p{margin:0 0 10px;font-size:14.5px}.cv-sol-b{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}.cv-sol-b .btn,.cv-sol-b .ghost{height:44px;min-height:44px;align-self:stretch}
+.cv-msgs{flex:1;display:flex;flex-direction:column;gap:4px;padding:8px 0 calc(86px + var(--sab) + var(--kb))}
+.cv-dia{align-self:center;margin:12px 0 6px;font-size:12px;color:var(--dim);padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.04)}
+.bb{max-width:min(78%,520px);padding:9px 13px 7px;border-radius:20px;font-size:15.5px;line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere;position:relative;animation:gg-burbuja .38s var(--spring) both;transform-origin:bottom left}
+.bb time{display:block;text-align:right;font-size:11px;opacity:.6;margin-top:2px;font-variant-numeric:tabular-nums}
+.bb.yo{align-self:flex-end;background:linear-gradient(135deg,#FF8A65,#F45B84);color:#fff;border-bottom-right-radius:6px;transform-origin:bottom right;box-shadow:0 8px 22px -12px rgba(244,91,132,.8)}
+.bb.el{align-self:flex-start;background:rgba(30,33,45,.85);border:1px solid rgba(255,255,255,.07);border-bottom-left-radius:6px}
+.bb.pend{opacity:.65}
+.bb.sis{align-self:center;max-width:88%;background:none;border:1px dashed rgba(255,255,255,.14);color:var(--muted);font-size:13.5px;text-align:center;border-radius:14px}
+.bb.sis time{text-align:center}
+@keyframes gg-burbuja{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+.of-card{align-self:flex-start;width:min(86%,380px);border-radius:22px;padding:16px;display:grid;gap:8px;animation:gg-burbuja .45s var(--spring) both;
+  border:1px solid transparent;background:linear-gradient(rgba(24,26,36,.95),rgba(24,26,36,.95)) padding-box,linear-gradient(135deg,#FF8A65,#F45B84 50%,#14b8a6) border-box;box-shadow:0 18px 40px -20px rgba(244,91,132,.6)}
+.of-card.yo{align-self:flex-end}
+.of-card .k{font-size:11px;font-weight:700;letter-spacing:.08em;color:#ffb08a;text-transform:uppercase}
+.of-card h3{margin:0;font-size:18px;font-weight:600}.of-card .pr{font-size:26px;font-weight:700;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.of-card p{margin:0;color:var(--muted);font-size:14px;white-space:pre-wrap}
+.of-card .acts{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:4px}.of-card .acts .btn,.of-card .acts .ghost{height:42px;min-height:42px;align-self:stretch}
+.of-est{font-size:13px;font-weight:600;color:var(--muted)}.of-est.ok{color:var(--ok)}
+.cv-comp{position:fixed;z-index:9;left:0;right:0;bottom:var(--kb);display:flex;gap:8px;align-items:flex-end;padding:10px calc(12px + var(--sar)) calc(10px + var(--sab)) calc(12px + var(--sal));
+  background:linear-gradient(rgba(9,10,15,0),rgba(9,10,15,.92) 30%);max-width:560px;margin:0 auto}
+.cv-comp textarea{flex:1;resize:none;max-height:140px;min-height:46px;padding:12px 16px;border-radius:24px;border:1px solid rgba(255,255,255,.12);background:rgba(22,24,34,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);font:inherit;font-size:16px;line-height:1.35;outline:0;transition:border-color .2s,box-shadow .2s}
+.cv-comp textarea:focus{border-color:rgba(255,138,101,.6);box-shadow:0 0 0 4px rgba(255,138,101,.12)}
+.cv-send{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px -8px rgba(244,91,132,.8);transition:transform .16s var(--spring),opacity .2s}
+.cv-send svg{width:20px;height:20px}.cv-send:active{transform:scale(.9)}.cv-send:disabled{opacity:.45}
+.coach-wa2{align-self:stretch}
+.bb-k{display:block;font-weight:700;opacity:.85;margin-bottom:3px;font-size:12px;letter-spacing:.02em}
+.bb.larga .bb-t{display:block;max-height:9.6em;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.bb.larga.abierta .bb-t{max-height:none;-webkit-mask:none;mask:none}
+.bb-mas{display:block;margin:6px 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.9}
+body.modo-ent .tabs [data-ent-tab]{display:grid}
+@media (max-width:380px){.hh .logo{white-space:nowrap;font-size:18px;gap:6px}.hh .logo svg{width:24px;height:24px}.streak{font-size:0!important;padding:0 10px!important}.streak i,.streak span{font-size:15px}.hh-chat{width:34px;height:34px}}
+@media (min-width:700px){.fi-in{width:min(680px,100%)}.fi-fx{grid-template-columns:1fr 1fr}.fiesta .btn{max-width:420px}}
+.cv-cerrada{position:fixed;left:0;right:0;bottom:calc(14px + var(--sab));text-align:center;margin:0}
+/* aviso de mensaje nuevo (desliza desde arriba) */
+.toast-ch{position:fixed;z-index:95;top:calc(10px + var(--sat));left:50%;width:min(440px,calc(100% - 24px));display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:10px 14px 10px 10px;border-radius:22px;color:var(--ink);text-align:left;cursor:pointer;
+  border:1px solid transparent;background:linear-gradient(rgba(20,22,32,.92),rgba(20,22,32,.92)) padding-box,linear-gradient(120deg,rgba(255,138,101,.7),rgba(244,91,132,.4),rgba(20,184,166,.5)) border-box;
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 18px 44px -14px rgba(0,0,0,.9),0 0 30px -10px rgba(244,91,132,.6);transform:translate(-50%,-140%);transition:transform .55s var(--spring)}
+.toast-ch.on{transform:translate(-50%,0)}
+.toast-ch b{display:block;font-size:14.5px}.toast-ch small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* modo entrenador */
+.ep-hero{position:relative;overflow:hidden;border-radius:28px;padding:20px;display:grid;gap:18px;border:1px solid transparent;
+  background:linear-gradient(160deg,rgba(26,30,42,.92),rgba(14,16,24,.92)) padding-box,linear-gradient(135deg,rgba(20,184,166,.7),rgba(255,138,101,.35) 55%,rgba(244,91,132,.5)) border-box;box-shadow:0 26px 60px -30px rgba(20,184,166,.5)}
+.ep-aura{position:absolute;inset:-40%;background:conic-gradient(from 0deg,rgba(20,184,166,.0),rgba(20,184,166,.22),rgba(255,138,101,.18),rgba(244,91,132,.2),rgba(20,184,166,0));filter:blur(40px);animation:gg-gira 14s linear infinite;pointer-events:none}
+@keyframes gg-gira{to{transform:rotate(1turn)}}
+.ep-yo{position:relative;display:flex;gap:14px;align-items:center}.ep-yo b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em}.ep-yo small{display:block;color:var(--muted);font-size:13.5px}
+.ep-av{width:58px!important;height:58px!important;font-size:22px;box-shadow:0 0 0 2px rgba(20,184,166,.6),0 0 20px rgba(20,184,166,.4)}
+.ep-on{position:relative;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);cursor:pointer}
+.ep-on input{position:absolute;opacity:0;pointer-events:none}
+.ep-sw{width:52px;height:30px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;transition:background .3s}
+.ep-sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .45s var(--spring)}
+.ep-on input:checked+.ep-sw{background:linear-gradient(90deg,#14b8a6,#22C55E);box-shadow:0 0 16px rgba(34,197,94,.55)}
+.ep-on input:checked+.ep-sw i{transform:translateX(22px)}
+.ep-on input:focus-visible+.ep-sw{outline:2px solid #5eead4;outline-offset:2px}
+.ep-on b{display:block;font-size:15px}.ep-on small{display:block;color:var(--muted);font-size:13px}
+.ep-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ep-stats div{border-radius:20px;padding:14px;border:1px solid transparent;background:linear-gradient(var(--glass),var(--glass)) padding-box,var(--borde) border-box}
+.ep-stats b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ep-stats small{color:var(--muted);font-size:12.5px}
+.ep-stats div:first-child b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ep-req{display:grid;gap:10px;padding:14px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);margin-top:10px;animation:gg-sube .5s var(--suave) both}
+.ep-req .who{display:flex;gap:10px;align-items:center}.ep-req .who b{display:block}.ep-req .who small{display:block;color:var(--muted);font-size:12.5px}
+.ep-req p{margin:0;font-size:14px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.ep-req .acts{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}.ep-req .acts>*{height:42px;min-height:42px;align-self:stretch;padding:0 10px}
+.ep-req.nueva{border-color:rgba(255,138,101,.45);box-shadow:0 0 0 1px rgba(255,138,101,.1),0 0 26px -12px rgba(255,138,101,.8)}
+.ep-req textarea{width:100%;min-height:90px;border-radius:14px;border:1px solid var(--line2);background:rgba(0,0,0,.25);color:var(--ink);font:inherit;font-size:15px;padding:10px 12px;resize:vertical}
+body.modo-ent .tabs [data-tab=entrenar],body.modo-ent .tabs [data-tab=rutinas],body.modo-ent .tabs [data-tab=semestre],body.modo-ent .tabs [data-tab=amigos],.tabs [data-ent-tab]{display:none}
+body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
+.tabs .in{grid-template-columns:repeat(var(--tab-n,5),1fr)}
+.tab-pill{width:calc(100% / var(--tab-n,5))}
+/* celebración: cuenta de entrenador lista */
+.fiesta{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:calc(20px + var(--sat)) calc(20px + var(--sar)) calc(20px + var(--sab)) calc(20px + var(--sal));overflow-y:auto;background:rgba(6,7,11,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:gg-aparece .4s ease both}
+.fiesta.sale{animation:gg-desaparece .35s ease both}
+@keyframes gg-aparece{from{opacity:0}to{opacity:1}}@keyframes gg-desaparece{to{opacity:0}}
+.fi-aura{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.fi-aura i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.5;mix-blend-mode:screen;animation:gg-deriva 12s ease-in-out infinite alternate}
+.fi-aura i:nth-child(1){background:radial-gradient(circle,#FF8A65,transparent 62%);left:-25vmax;top:-20vmax}
+.fi-aura i:nth-child(2){background:radial-gradient(circle,#F45B84,transparent 62%);right:-30vmax;top:10vmax;animation-delay:-4s}
+.fi-aura i:nth-child(3){background:radial-gradient(circle,#14b8a6,transparent 62%);left:5vmax;bottom:-40vmax;animation-delay:-8s}
+@keyframes gg-deriva{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(8vmax,-6vmax,0) scale(1.15)}}
+.fi-chispas{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fi-chispas i{position:absolute;top:42%;left:50%;width:var(--s,8px);height:var(--s,8px);border-radius:var(--r,2px);background:var(--c);opacity:0;animation:gg-chispa var(--t,1.6s) cubic-bezier(.15,.7,.3,1) var(--d,0s) forwards}
+@keyframes gg-chispa{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--g))}}
+.fi-in{position:relative;width:min(460px,100%);display:grid;gap:12px;justify-items:center;text-align:center}
+.fi-medalla{position:relative;width:132px;height:132px;display:grid;place-items:center;animation:gg-medalla .9s var(--spring) .1s both}
+.fi-medalla svg{width:120px;height:120px;filter:drop-shadow(0 0 24px rgba(244,91,132,.6))}
+.fi-c{stroke-dasharray:277;stroke-dashoffset:277;animation:gg-dibuja 1s var(--suave) .35s forwards;transform:rotate(-90deg);transform-origin:50% 50%}
+.fi-v{stroke-dasharray:70;stroke-dashoffset:70;animation:gg-dibuja .55s var(--suave) 1.05s forwards}
+.fi-anillo{position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,#FF8A65,#F45B84,#14b8a6,#FF8A65);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 66%,transparent 67%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 66%,transparent 67%);animation:gg-gira 6s linear infinite;opacity:.9}
+@keyframes gg-medalla{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes gg-dibuja{to{stroke-dashoffset:0}}
+.fi-k{margin:6px 0 0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5eead4;animation:gg-sube .6s var(--suave) .5s both}
+.fiesta h2{margin:0;font-size:clamp(26px,6.4vw,34px);line-height:1.1;font-weight:700;letter-spacing:-.025em;background:linear-gradient(100deg,#fff 20%,#ffc9b5 50%,#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gg-sube .6s var(--suave) .6s both,gg-brilla-txt 3.5s linear 1.4s infinite}
+@keyframes gg-brilla-txt{to{background-position:-250% 0}}
+.fi-p{margin:0;color:var(--muted);animation:gg-sube .6s var(--suave) .7s both}
+.fi-fx{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:8px;width:100%;text-align:left}
+.fi-fx li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:12px;border-radius:18px;border:1px solid transparent;background:linear-gradient(rgba(22,24,34,.8),rgba(22,24,34,.8)) padding-box,var(--borde) border-box;animation:gg-sube .55s var(--suave) both;animation-delay:calc(.85s + var(--i) * 90ms)}
+.fi-fx .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,rgba(255,138,101,.22),rgba(20,184,166,.18))}
+.fi-fx b{display:block;font-size:15px}.fi-fx small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.fiesta .btn{width:100%;animation:gg-sube .55s var(--suave) 1.4s both}.fiesta .btn--text{animation-delay:1.5s}
+/* ---------- tablets en vertical (iPad, Android de 8"+) ---------- */
+@media (min-width:700px){
+  .app{max-width:760px}
+  .tabs{max-width:600px}
+  .view[data-view=entrenar],.view[data-view=perfil],.view[data-view=amigos],.view[data-view=rutinas],.view[data-view=semestre],.view[data-view=entpanel]{display:none}
+  .view.on[data-view=entrenar],.view.on[data-view=perfil],.view.on[data-view=amigos],.view.on[data-view=rutinas],.view.on[data-view=entpanel]{display:block;columns:2;column-gap:18px}
+  .view.on[data-view=entrenar]>*,.view.on[data-view=perfil]>*,.view.on[data-view=amigos]>*,.view.on[data-view=rutinas]>*,.view.on[data-view=entpanel]>*{break-inside:avoid;margin:0 0 18px;display:block}
+  .view.on>[hidden]{display:none!important}
+  .view.on>.today,.view.on>.ep-hero,.view.on>.ep-stats,.view.on>#entreno,.view.on>#done,.view.on>.ch-head,.view.on>#yo-p,.view.on>.seg,.view.on>.btn,.view.on>.btn--text,.view.on>.err{column-span:all}
+  .view.on>.ep-stats{display:grid;grid-template-columns:repeat(4,1fr)}
+  .today{display:grid!important;grid-template-columns:1.05fr 1fr;align-items:stretch}
+  .today img{height:100%!important;max-height:none!important;object-fit:cover;grid-row:1 / span 9}
+  .today>*:not(img){grid-column:2}
+  .mini{width:min(560px,calc(100% - 24px))}
+  .dlg{place-items:center}
+  .cv-msgs{padding-bottom:calc(96px + var(--sab) + var(--kb))}
+}
+/* ---------- pantallas anchas: iPad horizontal, tablets Android horizontales, escritorio ---------- */
+@media (min-width:1000px) and (min-height:560px){
+  .app{max-width:1180px;padding-left:calc(132px + var(--sal));padding-right:calc(32px + var(--sar));padding-bottom:calc(40px + var(--sab))}
+  .tabs{left:calc(16px + var(--sal));right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:96px;max-width:none;margin:0;padding:10px 8px;border-radius:30px}
+  .tabs .in{grid-template-columns:1fr!important;grid-auto-rows:72px}
+  .tabs button{flex-direction:column;justify-content:center;font-size:12px}
+  .tab-pill{width:100%!important;height:72px;bottom:auto;transform:translateY(calc(var(--tab-i) * 72px))}
+  .tabs button .ch-badge{right:14px;top:6px}
+  .view.on[data-view=entrenar],.view.on[data-view=perfil],.view.on[data-view=amigos],.view.on[data-view=rutinas],.view.on[data-view=entpanel]{columns:3;column-gap:20px}
+  .view.on[data-view=entrenar]{columns:2}
+  .today{min-height:340px}
+  .mini,.timer{bottom:calc(20px + var(--sab))}
+  .mini{left:calc(50% + 58px)}
+  body.con-mini .app{padding-bottom:calc(120px + var(--sab))}
+  .view[data-view=log],.view[data-view=rutina],.view[data-view=chats],.view[data-view=chat],.view[data-view=biblio],.view[data-view=kine]{max-width:820px;margin:0 auto;width:100%}
+  .cv-comp{left:calc(132px + var(--sal));right:calc(32px + var(--sar));max-width:820px}
+  .qs{left:calc(50% + 50px)}
+}
+/* ---------- celular en horizontal: barra lateral compacta, todo a lo ancho ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  .app{max-width:none;padding-left:calc(96px + var(--sal));padding-right:calc(16px + var(--sar));padding-bottom:calc(24px + var(--sab))}
+  .tabs{left:calc(8px + var(--sal));right:auto;top:calc(8px + var(--sat));bottom:calc(8px + var(--sab));width:76px;max-width:none;margin:0;padding:6px;border-radius:24px;display:flex;align-items:center}
+  .tabs .in{width:100%;grid-template-columns:1fr!important;grid-auto-rows:1fr;height:100%;max-height:340px}
+  .tabs button{flex-direction:column;justify-content:center;font-size:10.5px;padding:2px 0;gap:1px}
+  .tabs button svg{width:20px;height:20px}
+  .tab-pill{width:100%!important;height:calc(100% / var(--tab-n,5));bottom:auto;transform:translateY(calc(var(--tab-i) * 100%))}
+  .tabs button .ch-badge{right:6px;top:0}
+  .hh{padding-top:8px}
+  .view.on[data-view=entrenar],.view.on[data-view=perfil],.view.on[data-view=amigos],.view.on[data-view=rutinas],.view.on[data-view=entpanel]{display:block;columns:2;column-gap:14px}
+  .view.on[data-view=entrenar]>*,.view.on[data-view=perfil]>*,.view.on[data-view=amigos]>*,.view.on[data-view=rutinas]>*,.view.on[data-view=entpanel]>*{break-inside:avoid;margin:0 0 14px;display:block}
+  .view.on>[hidden]{display:none!important}
+  .view.on>.today,.view.on>.ep-hero,.view.on>.ep-stats,.view.on>#entreno,.view.on>#done,.view.on>.ch-head,.view.on>#yo-p{column-span:all}
+  .view.on>.ep-stats{display:grid;grid-template-columns:repeat(4,1fr)}
+  .today{display:grid!important;grid-template-columns:minmax(0,.9fr) 1fr;min-height:0!important;align-items:stretch}
+  .today img{height:100%!important;max-height:280px!important;object-fit:cover;grid-row:1 / span 9}
+  .today>*:not(img){grid-column:2}
+  .mini{left:calc(50% + 44px);bottom:calc(10px + var(--sab));width:min(480px,calc(100% - 120px))}
+  .timer{bottom:calc(10px + var(--sab));padding-left:calc(96px + var(--sal))}
+  body.con-mini .app{padding-bottom:calc(100px + var(--sab))}
+  .dlg{place-items:center;padding-top:calc(10px + var(--sat))}
+  .dlg-in{max-height:calc(100svh - 24px);overflow-y:auto}
+  .cv-comp{left:calc(88px + var(--sal));max-width:none}
+  body.en-chat .app{padding-left:calc(16px + var(--sal))}
+  body.en-chat .cv-comp{left:0}
+  .cv-msgs{padding-bottom:calc(76px + var(--sab) + var(--kb))}
+  .fiesta .fi-fx{grid-template-columns:1fr 1fr}
+  .fi-medalla{width:96px;height:96px}.fi-medalla svg{width:88px;height:88px}
+  .step:not(.home){max-width:620px;margin-left:auto;margin-right:auto;width:100%}
+  .cta .in{max-width:620px;margin:0 auto}
+  .qs{left:calc(50% + 40px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ch-badge,.qs-ic,.ch-vacio i,.bb,.of-card,.ep-aura,.ep-req,.cv-sol,.fi-aura i,.fi-chispas i,.fi-anillo,.fi-medalla,.fiesta h2,.fi-k,.fi-p,.fi-fx li,.fiesta .btn{animation:none!important}
+  .fi-c,.fi-v{stroke-dashoffset:0!important;animation:none!important}
+  .qs,.toast-ch,.ep-sw i{transition:none!important}
+}
 </style>
 <script src="../config.js"></script>
 <script src="motor.js"></script>
@@ -1127,7 +1345,8 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
     </section>
 
     <section class="step home" data-step="home" data-cta="">
-      <div class="hh"><span class="logo"><svg class="gg-logo" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb08a"/><stop offset=".5" stop-color="#f4777a"/><stop offset="1" stop-color="#e2547f"/></linearGradient><linearGradient id="lg-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc3a0"/><stop offset="1" stop-color="#f27a78"/></linearGradient></defs><rect x="17" y="40" width="30" height="4.6" rx="2.3" fill="url(#lg-a)"/><rect x="3" y="34.5" width="5.2" height="15.6" rx="2.4" fill="url(#lg-a)"/><rect x="9.6" y="29.5" width="6.4" height="25.6" rx="2.8" fill="url(#lg-a)"/><rect x="48" y="29.5" width="6.4" height="25.6" rx="2.8" fill="url(#lg-a)"/><rect x="55.8" y="34.5" width="5.2" height="15.6" rx="2.4" fill="url(#lg-a)"/><path d="M22.5 22.2v7.4c0 2.6 4.3 4.7 9.5 4.7s9.5-2.1 9.5-4.7v-7.4L32 26.4z" fill="url(#lg-a)"/><path d="M32 8.6 52 17.4 32 26.2 12 17.4z" fill="url(#lg-b)"/><path d="M48.2 19.1v8.2" stroke="#ffb08a" stroke-width="1.6" stroke-linecap="round"/><rect x="46.6" y="26.6" width="3.2" height="4.6" rx="1.3" fill="#ffb08a"/></svg>Gains &amp; Grades</span><span class="streak" title="Semanas seguidas entrenando" tabindex="0"><i class="fuego" aria-hidden="true">🔥</i> <span>0</span> racha</span></div>
+      <div class="hh"><span class="logo"><svg class="gg-logo" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb08a"/><stop offset=".5" stop-color="#f4777a"/><stop offset="1" stop-color="#e2547f"/></linearGradient><linearGradient id="lg-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc3a0"/><stop offset="1" stop-color="#f27a78"/></linearGradient></defs><rect x="17" y="40" width="30" height="4.6" rx="2.3" fill="url(#lg-a)"/><rect x="3" y="34.5" width="5.2" height="15.6" rx="2.4" fill="url(#lg-a)"/><rect x="9.6" y="29.5" width="6.4" height="25.6" rx="2.8" fill="url(#lg-a)"/><rect x="48" y="29.5" width="6.4" height="25.6" rx="2.8" fill="url(#lg-a)"/><rect x="55.8" y="34.5" width="5.2" height="15.6" rx="2.4" fill="url(#lg-a)"/><path d="M22.5 22.2v7.4c0 2.6 4.3 4.7 9.5 4.7s9.5-2.1 9.5-4.7v-7.4L32 26.4z" fill="url(#lg-a)"/><path d="M32 8.6 52 17.4 32 26.2 12 17.4z" fill="url(#lg-b)"/><path d="M48.2 19.1v8.2" stroke="#ffb08a" stroke-width="1.6" stroke-linecap="round"/><rect x="46.6" y="26.6" width="3.2" height="4.6" rx="1.3" fill="#ffb08a"/></svg>Gains &amp; Grades</span><span class="hh-acts"><button type="button" class="hh-chat" id="hh-chat" aria-label="Mensajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a7.5 7.5 0 0 1-11.2 6.5L4 20l1.1-4.3A7.5 7.5 0 1 1 20 12.5z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg><i class="ch-badge" id="hh-badge" hidden></i></button><span class="streak" title="Semanas seguidas entrenando" tabindex="0"><i class="fuego" aria-hidden="true">🔥</i> <span>0</span> racha</span></span></div>
+      <button type="button" class="qs" id="qs" hidden aria-label="Empezar el entreno de hoy"><span class="qs-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b id="qs-t">Empezar entreno</b><small id="qs-s"></small></span></button>
       <div class="view on" data-view="entrenar">
         <div class="today">
           <img src="../img/estudio.webp" alt="">
@@ -1196,6 +1415,7 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
             <button type="button" data-h="Fines de semana" aria-pressed="false">Fines de semana</button>
           </div>
           <div class="field" style="margin:0"><label for="coach-msg">¿Algo más? (opcional)</label><textarea id="coach-msg" rows="3" placeholder="Ej.: me molesta el hombro en el press, quiero mejorar mi sentadilla"></textarea></div>
+          <button class="btn" type="button" id="coach-chat" hidden>Enviar solicitud por el chat</button>
           <a class="btn" id="coach-go" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
           <p class="tip">Se abre WhatsApp con tu perfil, tu rutina y tus horarios ya escritos. Te responde con su disponibilidad para agendar.</p>
           <details><summary>Ver el mensaje</summary><pre id="coach-pre"></pre></details>
@@ -1383,6 +1603,32 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
           <p class="tip">Te escribiremos por WhatsApp para verificar tu título o certificación y activar tu perfil.</p>
         </div>
       </div>
+      <div class="view" data-view="chats">
+        <div class="ch-head"><button type="button" class="back" id="ch-back" aria-label="Volver"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4 6 9l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 class="ch-h1">Mensajes</h1><span class="chip" id="ch-chip"></span></div>
+        <div class="seg ch-fil" id="ch-fil" hidden><button type="button" data-chf="todos" aria-pressed="true">Todos</button><button type="button" data-chf="sol" aria-pressed="false">Solicitudes <i class="ch-badge" id="ch-fil-n" hidden></i></button></div>
+        <div class="panel ch-lista"><div id="ch-list"></div></div>
+        <p class="tip ch-pie" id="ch-pie">Escríbele a tus amigos desde Amigos y a un entrenador desde Entrenar → Entrenadores. Funciona igual en iPhone, Android y la web.</p>
+      </div>
+      <div class="view" data-view="chat">
+        <div class="cv-top"><button type="button" class="back cv-back" id="cv-back" aria-label="Volver a mensajes"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4 6 9l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="am-av cv-av" id="cv-av"></span><span class="cv-who"><b id="cv-n"></b><small id="cv-s"></small></span><button type="button" class="ghost cv-of" id="cv-of" hidden>💼 Oferta</button></div>
+        <div class="cv-sol" id="cv-sol" hidden><p id="cv-sol-t">Te mandó una solicitud.</p><div class="cv-sol-b"><button type="button" class="ghost" id="cv-no">Rechazar</button><button type="button" class="btn" id="cv-si">Aceptar</button></div></div>
+        <div class="cv-msgs" id="cv-msgs" role="log" aria-live="polite"></div>
+        <form class="cv-comp" id="cv-comp" autocomplete="off"><textarea id="cv-in" rows="1" maxlength="1000" placeholder="Escribe un mensaje" aria-label="Mensaje"></textarea><button type="submit" class="cv-send" id="cv-send" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
+        <p class="tip cv-cerrada" id="cv-cerrada" hidden></p>
+      </div>
+      <div class="view" data-view="entpanel">
+        <div class="ep-hero"><span class="ep-aura" aria-hidden="true"></span>
+          <div class="ep-yo"><span class="am-av ep-av" id="ep-av"></span><span><small class="label" style="margin:0">Modo entrenador</small><b id="ep-n">Entrenador</b><small id="ep-t"></small></span></div>
+          <label class="ep-on"><input type="checkbox" id="ep-disp" checked><span class="ep-sw" aria-hidden="true"><i></i></span><span><b id="ep-disp-t">Recibiendo solicitudes</b><small id="ep-disp-s">Los usuarios pueden escribirte por el chat.</small></span></label>
+        </div>
+        <div class="ep-stats"><div><b id="ep-s1">0</b><small>Solicitudes nuevas</small></div><div><b id="ep-s2">0</b><small>Chats sin leer</small></div><div><b id="ep-s3">0</b><small>Revisiones por hacer</small></div><div><b id="ep-s4">$0</b><small>Ganado este mes</small></div></div>
+        <div class="panel"><h2>Solicitudes <span class="chip" id="ep-sol-n"></span></h2><div id="ep-sol"></div></div>
+        <div class="panel"><h2>Revisiones de técnica <span class="chip" id="ep-rv-n"></span></h2><div id="ep-rv"></div></div>
+        <div class="panel"><h2>Tu perfil y tu plan</h2><p class="tip" id="ep-plan"></p><div class="ent-acts"><a class="ghost" id="ep-portal" href="#" target="_blank" rel="noopener">Foto, plan y pagos en el portal</a><button class="ghost" type="button" id="ep-como">Cómo funciona</button></div></div>
+        <button class="btn btn--text" type="button" id="ep-atleta">Cambiar a modo atleta (mis entrenos)</button>
+        <p class="err" id="ep-err" role="alert"></p>
+      </div>
       <div class="view" data-view="perfil">
         <div class="panel" id="yo-p" hidden><h2>Tu perfil <span class="chip" id="yo-cod"></span></h2>
           <div class="yo-h"><button class="ft" type="button" id="yo-ft" aria-label="Cambiar foto de perfil">📷</button><span><b id="yo-n"></b><small id="yo-u"></small><small id="yo-ca"></small><span class="dest" id="yo-dest" hidden></span></span></div>
@@ -1476,7 +1722,8 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
         <div class="panel ent-p" id="ent-p" hidden><h2>Tu cuenta de entrenador <span class="chip" id="ent-chip"></span></h2><div id="ent-body"></div></div>
         <div class="panel" id="ent-post"><h2>¿Eres entrenador? <span class="chip">Plan Fundador</span></h2>
           <p class="tip">Aparece en la app y recibe alumnos que ya entrenan, directo a tu WhatsApp. Sin comisión por alumno.</p>
-          <button class="btn" type="button" data-kine>Quiero postular</button></div>
+          <button class="btn" type="button" data-kine>Quiero postular</button>
+          <button class="btn btn--text" type="button" id="vin-abrir">Ya tengo perfil de entrenador · ligar esta cuenta</button></div>
         <p class="note" id="save-note"></p>
         <button class="ghost" type="button" id="rehacer">Rehacer mi plan</button>
         <button class="ghost" type="button" id="logout">Cerrar sesión</button>
@@ -1579,6 +1826,37 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
   <p class="tip" id="cf2-p"></p>
   <div class="cf2-acts"><button class="ghost" type="button" id="cf2-no">Cancelar</button><button class="btn" type="button" id="cf2-si">Sí, continuar</button></div>
 </div></div>
+<div class="fiesta" id="fiesta" hidden role="dialog" aria-modal="true" aria-labelledby="fi-t">
+  <div class="fi-aura" aria-hidden="true"><i></i><i></i><i></i></div><div class="fi-chispas" id="fi-chispas" aria-hidden="true"></div>
+  <div class="fi-in">
+    <div class="fi-medalla" aria-hidden="true"><span class="fi-anillo"></span><svg viewBox="0 0 120 120"><defs><linearGradient id="fi-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A65"/><stop offset=".55" stop-color="#F8737A"/><stop offset="1" stop-color="#F45B84"/></linearGradient></defs><circle cx="60" cy="60" r="44" fill="none" stroke="url(#fi-g)" stroke-width="5" class="fi-c"/><path d="M41 61l13 13 26-28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="fi-v"/></svg></div>
+    <p class="fi-k" id="fi-k">Cuenta actualizada</p>
+    <h2 id="fi-t">Tu cuenta ahora es de kinesiólogo</h2>
+    <p class="fi-p" id="fi-p">Desde hoy Gains &amp; Grades funciona distinto para ti.</p>
+    <ul class="fi-fx" id="fi-fx"></ul>
+    <button class="btn" type="button" id="fi-ok">Entrar al modo entrenador</button>
+    <button class="btn btn--text" type="button" id="fi-luego">Más tarde</button>
+  </div>
+</div>
+<div class="dlg" id="of-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="of-t">
+  <h2 id="of-t">Mandar una oferta</h2>
+  <p class="tip">Llega al chat como una tarjeta que el usuario puede aceptar o rechazar. El pago lo coordinan entre ustedes.</p>
+  <div class="seg wrap" id="of-pres"><button type="button" aria-pressed="false">Evaluación presencial</button><button type="button" aria-pressed="false">Coaching online · 1 mes</button><button type="button" aria-pressed="false">Sesión presencial</button><button type="button" aria-pressed="false">Plan de rehabilitación</button></div>
+  <div class="field"><label for="of-serv">Servicio</label><input id="of-serv" maxlength="80" placeholder="Ej: Coaching online · 1 mes"></div>
+  <div class="field"><label for="of-pre">Precio</label><input id="of-pre" maxlength="40" inputmode="text" placeholder="Ej: $35.000"></div>
+  <div class="field"><label for="of-det">Qué incluye (opcional)</label><textarea id="of-det" maxlength="400" rows="3" placeholder="Ej: plan semanal, 2 revisiones de técnica y chat"></textarea></div>
+  <p class="err" id="of-err" role="alert"></p>
+  <div class="cf2-acts"><button class="ghost" type="button" id="of-no">Cancelar</button><button class="btn" type="button" id="of-ok">Enviar oferta</button></div>
+</div></div>
+<div class="dlg" id="vin-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="vin-t">
+  <h2 id="vin-t">Ligar mi perfil de entrenador</h2>
+  <p class="tip">Si ya tienes perfil (o postulaste con otro correo), entra con el teléfono y la clave del portal del entrenador. Tu cuenta pasa a ser de entrenador al instante.</p>
+  <div class="field"><label for="vin-tel">Teléfono del perfil</label><input id="vin-tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+56 9 1234 5678"></div>
+  <div class="field"><label for="vin-cl">Clave del portal</label><input id="vin-cl" type="password" autocomplete="current-password" maxlength="64"></div>
+  <p class="err" id="vin-err" role="alert"></p>
+  <div class="cf2-acts"><button class="ghost" type="button" id="vin-no">Cancelar</button><button class="btn" type="button" id="vin-ok">Ligar cuenta</button></div>
+</div></div>
+<button type="button" class="toast-ch" id="toast-ch" hidden><span class="am-av" id="tc-av"></span><span><b id="tc-n"></b><small id="tc-s"></small></span></button>
 <div class="mini" id="mini" hidden role="region" aria-label="Entreno en curso">
   <button type="button" class="mini-x" id="mini-x" aria-label="Descartar entreno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
   <button type="button" class="mini-b" id="mini-b"><small><i class="mini-dot" aria-hidden="true"></i>Entrenando · <span id="mini-t">0:00</span></small><b id="mini-e"></b><span id="mini-s"></span></button>
@@ -1610,6 +1888,8 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
   <button type="button" role="tab" data-tab="rutinas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6.5h11M4 11.5h11M4 16.5h7"/><circle cx="17.5" cy="17" r="2.5"/><path d="M20 17V6.5l-2.5.8"/></svg>Rutinas</button>
   <button type="button" role="tab" data-tab="semestre" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Semestre</button>
   <button type="button" role="tab" data-tab="amigos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="3.5"/><path d="M2.5 19.5c.8-3 3.4-4.8 6.5-4.8s5.7 1.8 6.5 4.8"/><path d="M16 5.5a3.3 3.3 0 0 1 0 6.5M18.5 14.8c1.6.7 2.7 2.4 3 4.7"/></svg>Amigos</button>
+  <button type="button" role="tab" data-tab="entpanel" aria-selected="false" data-ent-tab><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5h4l2-5 4 10 2-5h4"/></svg>Panel</button>
+  <button type="button" role="tab" data-tab="chats" aria-selected="false" data-ent-tab><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a7.5 7.5 0 0 1-11.2 6.5L4 20l1.1-4.3A7.5 7.5 0 1 1 20 12.5z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg>Mensajes<i class="ch-badge" id="tab-badge" hidden></i></button>
   <button type="button" role="tab" data-tab="perfil" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c1.2-3.6 4.2-5.5 8-5.5s6.8 1.9 8 5.5"/></svg>Perfil</button>
 </div></nav>
 
@@ -1646,9 +1926,11 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
     if (!NATIVA) return;
     try { const r = await window.Capacitor.nativePromise("GGNativo", "insets", {}); const R = document.documentElement.style;
       if (r && r.top >= 0) R.setProperty("--sat", `max(env(safe-area-inset-top, 0px), ${Math.round(r.top)}px)`);
-      if (r && r.bottom >= 0) R.setProperty("--sab", `max(env(safe-area-inset-bottom, 0px), ${Math.round(r.bottom)}px)`); } catch (e) {}
+      if (r && r.bottom >= 0) R.setProperty("--sab", `max(env(safe-area-inset-bottom, 0px), ${Math.round(r.bottom)}px)`);
+      if (r && r.left >= 0) R.setProperty("--sal", `max(env(safe-area-inset-left, 0px), ${Math.round(r.left)}px)`);
+      if (r && r.right >= 0) R.setProperty("--sar", `max(env(safe-area-inset-right, 0px), ${Math.round(r.right)}px)`); } catch (e) {}
   }
-  bordes(); window.addEventListener("resize", () => setTimeout(bordes, 150)); setTimeout(bordes, 1200);
+  bordes(); window.addEventListener("resize", () => setTimeout(bordes, 150)); window.addEventListener("orientationchange", () => { setTimeout(bordes, 250); setTimeout(bordes, 700); }); setTimeout(bordes, 1200);
   const params = new URLSearchParams(location.search);
   const ORDER = $$(".step").map(s => s.dataset.step);
   const Q0 = ORDER.indexOf("u"), QN = ORDER.indexOf("firma");
@@ -1723,7 +2005,7 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
     if (!valid(name)) return;
     if (volverA) return volverInicio();
     if (name === "intro3") return go(ses ? "u" : "google");
-    if (name === "firma") { st.firmado = true; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} keep(); }
+    if (name === "firma") { st.firmado = true; try { (!navigator.userActivation || navigator.userActivation.hasBeenActive) && navigator.vibrate && navigator.vibrate(30); } catch (e) {} keep(); }
     if (name === "notif") { try { if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission(); } catch (e) {} }
     if (name === "pro") { keep(); await guardar(); return go("home"); }
     show(cur + 1);
@@ -2025,8 +2307,8 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
   const PASOS_ENT = [
     ["Revisamos tus documentos", "Validamos tu título, registro o certificado. Cuando está bien, tu perfil muestra el sello ✔ verificado."],
     ["Activamos tu perfil", "Apareces en Entrenar → Entrenadores. Los usuarios te ven primero si calzas con su objetivo, comuna y especialidades."],
-    ["Te escriben por WhatsApp", "Llegan con su rutina, sus objetivos y sus horarios ya escritos. Tú respondes con tu disponibilidad y tu precio, sin comisión."],
-    ["Revisiones de técnica en tu portal", "Los usuarios Pro te mandan videos; respondes por escrito desde el portal del entrenador y te pagamos $2.500 por revisión a fin de mes."],
+    ["Te llegan solicitudes al chat", "Los usuarios te escriben desde la app con su rutina, objetivos y horarios ya escritos. Aceptas, conversas y mandas tu oferta con precio, sin comisión."],
+    ["Revisiones de técnica en tu panel", "Los usuarios Pro te mandan videos; respondes por escrito desde tu panel de entrenador (o el portal) y te pagamos $2.500 por revisión a fin de mes."],
     ["Recomendaciones reales", "Solo pueden recomendarte (👍) quienes ya recibieron una revisión tuya. Así las recomendaciones valen."],
     ["Tu plan", "Partes con meses gratis del Plan Fundador; después son $9.990 al mes con tarjeta, desde el portal. Si tu certificado vence, dejas de aparecer como verificado hasta renovarlo."],
   ];
@@ -2043,20 +2325,23 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
   function renderEnt(recien) {
     const k = ENT && ENT.kine, sol = ENT && ENT.solicitud, tiene = !!(k || sol);
     $$("[data-kine]").forEach(b => { b.hidden = tiene; }); $("#ent-post").hidden = tiene; $("#ent-p").hidden = !tiene;
+    if (!k && modoEnt()) ponerModo(false, true);
     if (!tiene) return;
     const chip = $("#ent-chip");
     if (k) {
       chip.textContent = k.activo ? (k.verificado ? "✔ Activo y verificado" : "Activo") : "En revisión"; chip.className = "chip" + (k.activo ? " ok" : "");
       $("#ent-body").innerHTML = `<p class="tip">${esc(k.titulo || "Entrenador")}${k.vence ? ` · plan vigente hasta ${esc(new Date(k.vence + "T12:00:00").toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }))}` : ""}.${k.foto ? "" : " <b>Aún no tienes foto de perfil:</b> súbela en el portal para que te elijan más."}</p>
-        <div class="ent-acts"><a class="btn" href="${esc((CFG.portalUrl || "https://tszenit.cl/Gains-grades/kine/portal/"))}" target="_blank" rel="noopener">Abrir portal del entrenador</a><button class="ghost" type="button" id="ent-como">Cómo funciona</button></div>`;
+        <div class="ent-acts"><button class="btn" type="button" id="ent-modo">Entrar al modo entrenador</button><a class="ghost" href="${esc((CFG.portalUrl || "https://tszenit.cl/Gains-grades/kine/portal/"))}" target="_blank" rel="noopener">Portal del entrenador</a><button class="ghost" type="button" id="ent-como">Cómo funciona</button></div>`;
     } else {
       chip.textContent = sol.estado === "Revisada" ? "Revisada" : "En revisión"; chip.className = "chip";
       $("#ent-body").innerHTML = `<p class="tip">Postulaste como <b>${esc(sol.titulo || "entrenador")}</b>. La estamos revisando: cuando tu perfil esté listo, esta cuenta se convierte en cuenta de entrenador y te avisamos aquí.</p><div class="ent-acts"><button class="ghost" type="button" id="ent-como">Cómo funciona la aprobación</button></div>`;
     }
     const cm = $("#ent-como"); if (cm) cm.onclick = () => avisoEnt(k ? "kine" : "sol");
+    const em = $("#ent-modo"); if (em) em.onclick = () => ponerModo(true, true);
+    if (k && load(MODOK) === "ent" && !modoEnt() && !modoAplicado) { modoAplicado = true; ponerModo(true, !document.querySelector('.view.on[data-view="log"]')); }
     // aviso una sola vez por cada cambio de estado (postulación recibida → cuenta de entrenador)
     const est = k ? "kine" : "sol", visto = load("gg_ent_aviso");
-    if (visto !== est) { save("gg_ent_aviso", est); if (recien || visto !== null || est === "kine") avisoEnt(est); }
+    if (visto !== est) { save("gg_ent_aviso", est); if (est === "kine") fiesta(); else if (recien || visto !== null) avisoEnt(est); }
   }
   async function cargarEnt() {
     const m = load(SYNC); if (!m || !m.token) return;
@@ -2070,7 +2355,9 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
   // un entreno empezado hace más de 8 horas no se "continúa": si tiene series anotadas se guarda en su día; si no, se descarta
   let avisoBorrador = "";
   function revisarBorrador() {
-    if (!draft || Date.now() - (draft.inicio || 0) < 8 * 3600e3) return;
+    if (!draft) return;
+    const edad = Date.now() - (draft.inicio || 0), otroDia = new Date(draft.inicio || 0).toLocaleDateString("en-CA") !== diaLocal();
+    if (edad < 8 * 3600e3 && !(otroDia && edad > 3 * 3600e3)) return;
     const viejo = draft; draft = null; localStorage.removeItem(DRAFT);
     if (viejo.editIdx !== undefined) return;
     const ejs = (viejo.ejs || []).map(e => ({ id: e.id, n: e.n, m: e.m, seg: e.seg, u: e.u, sets: (e.sets || []).filter(x => x.ok && num(x.reps) > 0).map(x => e.sc === "rpe" ? { kg: num(x.kg), reps: Math.round(num(x.reps)), rir: Math.max(0, 10 - Number(x.rir)), rpe: Number(x.rir) } : { kg: num(x.kg), reps: Math.round(num(x.reps)), rir: Number(x.rir) }) })).filter(e => e.sets.length);
@@ -2142,12 +2429,12 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
         sets: Array.from({ length: e.series }, (_, j) => ({ kg: kgInicial(e, j), reps: "", rir: String(sc === "rpe" ? 10 - r0 : r0), ok: false })) }; }) };
     save(DRAFT, draft); abrirLog();
   }
-  function verVista(v) { $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === v)); window.scrollTo(0, 0); try { renderMini(); } catch (e) {} entrada(); }
+  function verVista(v) { $$(".view").forEach(x => x.classList.toggle("on", x.dataset.view === v)); document.body.classList.toggle("en-chat", v === "chat"); try { if (v !== "chat") salirChat(); } catch (e) {} window.scrollTo(0, 0); try { renderMini(); } catch (e) {} entrada(); try { atajo(); } catch (e) {} }
   // entrada escalonada: cada bloque de la vista sube y aparece con 60 ms de desfase
   function entrada() { const v = document.querySelector(".view.on"); if (!v) return; let i = 0;
     [...v.children].forEach(c => { if (c.hidden || c.offsetParent === null) return; c.classList.remove("entra"); c.style.setProperty("--d", Math.min(i++, 8) * 60 + "ms"); void c.offsetWidth; c.classList.add("entra"); }); }
   // píldora luminosa de la barra inferior: se desliza a la pestaña activa
-  function moverPildora() { const bs = $$("#tabs [data-tab]"), k = bs.findIndex(b => b.getAttribute("aria-selected") === "true"); $("#tabs .in").style.setProperty("--tab-i", Math.max(0, k)); }
+  function moverPildora() { const bs = $$("#tabs [data-tab]").filter(b => getComputedStyle(b).display !== "none"), k = bs.findIndex(b => b.getAttribute("aria-selected") === "true"), I = $("#tabs .in"); I.style.setProperty("--tab-n", bs.length || 5); I.style.setProperty("--tab-i", Math.max(0, k)); }
 
   // ---------------------------------------------------------------- videos de técnica (los agrega el creador desde su panel)
   const VIDK = "gg_videos_v1";
@@ -2676,7 +2963,7 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
   });
   function abrirLog() {
     verVista("log"); renderLog();
-    clearInterval(reloj); const tick = () => { if (!draft) return clearInterval(reloj); const t = Math.floor((Date.now() - draft.inicio) / 1000); $("#lg-clock").textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+    clearInterval(reloj); const tick = () => { if (!draft) return clearInterval(reloj); const t = Math.floor((Date.now() - draft.inicio) / 1000); $("#lg-clock").textContent = t >= 3600 ? `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}` : `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
     tick(); reloj = setInterval(tick, 1000);
   }
   let animarOk = null, animarNueva = null;
@@ -2714,7 +3001,7 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
       if (!s.kg && kgI.placeholder !== "kg") s.kg = kgI.placeholder;
       if (!s.reps && /^\d+$/.test(rpI.placeholder)) s.reps = rpI.placeholder;
       if (!s.reps) { rpI.focus(); $("#lg-err").textContent = `Anota las ${e.seg ? "segundos" : "repeticiones"} de esa serie.`; return; }
-      s.ok = true; animarOk = [r.dataset.i, r.dataset.j]; try { navigator.vibrate && navigator.vibrate(12); } catch (x) {} descanso(Math.round(e.descanso[0] * 60));
+      s.ok = true; animarOk = [r.dataset.i, r.dataset.j]; try { (!navigator.userActivation || navigator.userActivation.hasBeenActive) && navigator.vibrate && navigator.vibrate(12); } catch (x) {} descanso(Math.round(e.descanso[0] * 60));
     } else s.ok = false;
     $("#lg-err").textContent = ""; save(DRAFT, draft); renderLog();
   });
@@ -2723,7 +3010,7 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
     clearInterval(rt); rfin = Date.now() + seg * 1000; $("#rest").hidden = false;
     const tick = () => { const r = Math.max(0, Math.round((rfin - Date.now()) / 1000));
       $("#rest-t").textContent = r > 0 ? `Descanso ${Math.floor(r / 60)}:${String(r % 60).padStart(2, "0")}` : "¡A la siguiente serie!";
-      if (r <= 0) { clearInterval(rt); try { navigator.vibrate && navigator.vibrate([80, 60, 80]); } catch (e) {} setTimeout(() => { if (rfin <= Date.now()) $("#rest").hidden = true; }, 4000); } };
+      if (r <= 0) { clearInterval(rt); try { (!navigator.userActivation || navigator.userActivation.hasBeenActive) && navigator.vibrate && navigator.vibrate([80, 60, 80]); } catch (e) {} setTimeout(() => { if (rfin <= Date.now()) $("#rest").hidden = true; }, 4000); } };
     tick(); rt = setInterval(tick, 500);
   }
   $("#rest-mas").onclick = () => { rfin = Math.max(rfin, Date.now()) + 30000; };
@@ -2758,7 +3045,7 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
     if (!CFG.endpoint || !ses || !ses.t) return;
     try { await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ tipo: "registro", credential: ses.t, perfil: Object.assign({}, st, { entrenos: log.slice(-10) }) }) }); } catch (e) {}
   }
-  $("#empezar").onclick = () => draft ? abrirLog() : empezar();
+  $("#empezar").onclick = () => { try { const antes = draft; revisarBorrador(); if (antes && !draft) { renderHome(); if (avisoBorrador) $("#t-meta").textContent = avisoBorrador; } } catch (e) {} draft ? abrirLog() : empezar(); };
   $("#nd-in").addEventListener("input", () => { $("#nd-c").textContent = `${$("#nd-in").value.length}/${NOMBRE_MAX}`; });
   $("#nd-in").addEventListener("change", () => { const v = $("#nd-in").value.replace(/\s+/g, " ").trim().slice(0, NOMBRE_MAX); st.nombresDia = Object.assign({}, st.nombresDia); if (v) st.nombresDia[diaSel] = v; else delete st.nombresDia[diaSel]; keep(); renderHome(); });
   $("#nd-in").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#nd-in").blur(); });
@@ -2897,7 +3184,7 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
         + `<span>${c && c.p > 0 && varios ? `<span class="nv para">✨ Para ti: ${esc(c.por.join(", "))}</span>` : ""}${el.map(e => `<span class="nv el">${esc(e.t)} · ${e.n}</span>`).join("")}${cons ? `<span class="nv">${cons}</span>` : ""}</span>`
         + `${k.verificado ? `<span class="ver">${TIPOK[tipoK(k)].ver}</span>` : ""}</span>${k.precio ? `<span class="pr">${esc(k.precio)}</span>` : "<span></span>"}</button>`; }
   }
-  // estilo Uber: después de escribirle a alguien, la app te pregunta si lo recomendarías
+  // después de recibir una revisión del entrenador, la app te pregunta si lo recomendarías
   function renderCal() {
     const ids = Object.keys(contactos).concat(revisados).filter((id, i, a) => a.indexOf(id) === i && revisados.includes(id) && kines.some(k => k.id === id)).sort((a, b) => contactos[b] - contactos[a]).slice(0, 3);
     $("#coach-cal").innerHTML = ids.map(id => { const k = kines.find(x => x.id === id), mia = misRec[id], nom = esc(pri(k));
@@ -3028,7 +3315,7 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
     // ranking
     opcionesRanking(); renderRanking(); try { renderPlanes(); } catch (e) {}
     // amigos
-    $("#am-l").innerHTML = amigos.map(o => filaPersona(o, `<button class="mut" data-quitar="${esc(o.codigo)}">Quitar</button><button class="mut" data-bloq="${esc(o.codigo)}" aria-label="Bloquear y reportar a ${esc(o.alias)}">Bloquear</button>`, [o.destacado || "", `${o.nAmigos || 0} ${o.nAmigos === 1 ? "amigo" : "amigos"}`, o.racha ? `🔥 ${o.racha} sem.` : "", o.semana ? `${o.semana} ${o.semana === 1 ? "día" : "días"} esta semana` : ""].filter(Boolean).map(esc).join(" · "))).join("")
+    $("#am-l").innerHTML = amigos.map(o => filaPersona(o, `<button class="pri" data-msg="${esc(o.codigo)}" aria-label="Escribirle a ${esc(o.alias)}">💬</button><button class="mut" data-quitar="${esc(o.codigo)}">Quitar</button><button class="mut" data-bloq="${esc(o.codigo)}" aria-label="Bloquear y reportar a ${esc(o.alias)}">Bloquear</button>`, [o.destacado || "", `${o.nAmigos || 0} ${o.nAmigos === 1 ? "amigo" : "amigos"}`, o.racha ? `🔥 ${o.racha} sem.` : "", o.semana ? `${o.semana} ${o.semana === 1 ? "día" : "días"} esta semana` : ""].filter(Boolean).map(esc).join(" · "))).join("")
       || `<p class="tip" style="margin:0">Todavía no tienes amigos. Comparte tu código o activa «Cerca de ti».</p>`;
     // cerca
     const menor = !!yo.menor || edadMenor(); $("#am-cerca").checked = !!yo.visible && !menor; $("#am-cerca").disabled = menor;
@@ -3657,6 +3944,8 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
     go.href = k ? `https://wa.me/${String(k.telefono).replace(/\D/g, "")}?text=${encodeURIComponent(m)}` : "#";
     go.classList.toggle("off", !k); go.setAttribute("aria-disabled", String(!k));
     go.textContent = k ? (k.nombre ? `Escribir a ${String(k.nombre).split(" ")[0]} por WhatsApp` : "Escribir al entrenador por WhatsApp") : "Elige un entrenador arriba";
+    const conChat = !!(k && k.chat), cc = $("#coach-chat"); cc.hidden = !conChat; go.classList.toggle("btn", !conChat); go.classList.toggle("ghost", conChat); go.classList.toggle("coach-wa2", conChat);
+    if (conChat) { cc.textContent = `Enviar solicitud a ${String(k.nombre || "").split(" ")[0] || "este entrenador"} por el chat`; go.textContent = "O escríbele por WhatsApp"; }
   }
   $("#coach-k").onclick = (e) => { if (e.target.closest("#kf-limpiar")) return limpiarFiltros(); const b = e.target.closest("[data-k]"); if (!b) return; kineId = b.dataset.k; renderCoach(); };
   setTimeout(cargarKines, 800);
@@ -3890,6 +4179,282 @@ body.con-mini .app{padding-bottom:calc(220px + var(--sab))}
     localStorage.removeItem(SYNC); ses = null; localStorage.removeItem(SES); localStorage.removeItem("gg_amigos_v1"); respaldar(true); go("google");
   };
 
+  // ---------------------------------------------------------------- mensajes: chat entre amigos y con entrenadores
+  // Es el mismo código en la web, Android y iPhone y el mismo servidor, así que se conversa entre cualquier teléfono.
+  // La app pregunta cada pocos segundos si hay algo nuevo (consulta liviana: si nada cambió, el servidor no lee la planilla).
+  const CHK = "gg_chat_v1", MODOK = "gg_modo_v1";
+  let CH = Object.assign({ chats: [], ver: "", noLeidos: 0, solicitudes: 0 }, load(CHK) || {});
+  let chatAbierto = null, chatMsgs = [], chatDesde = 0, tChat = null, tBandeja = null, chFil = "todos", bandejaLista = false, volverDeChat = "chats", modoAplicado = false, panel = null, tToast = null;
+  const modoEnt = () => document.body.classList.contains("modo-ent");
+  const horaTxt = (t) => new Date(t).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
+  const cuandoTxt = (t) => { if (!t) return ""; const d = new Date(t), h = new Date(); if (d.toDateString() === h.toDateString()) return horaTxt(t); if (d.toDateString() === new Date(Date.now() - 864e5).toDateString()) return "Ayer"; return d.toLocaleDateString("es-CL", { day: "numeric", month: "short" }); };
+  const diaTxt = (t) => { const d = new Date(t), h = new Date(); if (d.toDateString() === h.toDateString()) return "Hoy"; if (d.toDateString() === new Date(Date.now() - 864e5).toDateString()) return "Ayer"; return d.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" }); };
+  const CH_ERR = { sesion: "Tu sesión se cerró. Entra de nuevo desde Perfil.", no_amigo: "Solo puedes escribirle a tus amigos.", bloqueado: "No puedes escribirle a esta persona.", sin_chat: "Este entrenador todavía no recibe mensajes por la app: escríbele por WhatsApp.",
+    kine: "Ese entrenador ya no está disponible.", cerrada: "Esta conversación está cerrada.", espera: "Vas muy rápido. Espera un momento.", tipo: "Falta actualizar el servidor (Apps Script) para usar el chat.", yo: "Ese eres tú 😄", red: "Sin conexión. Inténtalo de nuevo." };
+  const chErr = (x) => CH_ERR[x && x.message] || "No se pudo. Inténtalo de nuevo.";
+  async function chApi(accion, extra) {
+    const t = tokenAm(); if (!t) throw new Error("sesion");
+    const j = await api("chat", Object.assign({ token: t, accion }, extra || {}));
+    if (!j || !j.ok) throw new Error((j && j.error) || "red"); return j;
+  }
+  const avatarCh = (c, cls) => avatar({ foto: c && c.foto, alias: c && c.nombre }, cls);
+  function pintarBadges() {
+    const n = CH.noLeidos || 0, txt = n > 9 ? "9+" : String(n);
+    [["#hh-badge", n], ["#tab-badge", n]].forEach(([s, v]) => { const b = $(s); if (!b) return; const antes = b.hidden; b.hidden = !v; if (v && b.textContent !== txt) { b.textContent = txt; if (!antes) { b.style.animation = "none"; void b.offsetWidth; b.style.animation = ""; } } });
+    $("#hh-chat").classList.toggle("vivo", n > 0);
+    const sn = CH.solicitudes || 0, fb = $("#ch-fil-n"); fb.hidden = !sn; fb.textContent = sn;
+  }
+  async function bandeja(forzar) {
+    if (!tokenAm()) return;
+    try {
+      const j = await chApi("bandeja", forzar || !CH.ver ? {} : { ver: CH.ver }); if (j.igual) return false;
+      const antes = {}; (CH.chats || []).forEach(c => antes[c.id] = c.ultimo);
+      CH = { chats: j.chats || [], ver: j.ver, noLeidos: j.noLeidos || 0, solicitudes: j.solicitudes || 0 }; save(CHK, CH);
+      if (bandejaLista) CH.chats.forEach(c => { if (!c.nuevo || (chatAbierto && chatAbierto.id === c.id)) return; if (antes[c.id] === undefined || c.ultimo > antes[c.id]) avisar(c); });
+      bandejaLista = true; pintarBadges();
+      if (document.querySelector('.view.on[data-view="chats"]')) renderChats();
+      if (document.querySelector('.view.on[data-view="entpanel"]')) renderPanel();
+      if (chatAbierto) { const c = CH.chats.find(x => x.id === chatAbierto.id); if (c) { const subio = c.ultimo > chatDesde; chatAbierto = c; if (subio) pedirMensajes(); else pintarCabecera(); } }
+      return true;
+    } catch (x) { return false; }
+  }
+  function programarBandeja() {
+    clearTimeout(tBandeja); if (!tokenAm() || document.hidden) return;
+    const ms = chatAbierto ? 3500 : modoEnt() ? 10000 : 25000;
+    tBandeja = setTimeout(async () => { await bandeja(); programarBandeja(); }, ms);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { clearTimeout(tBandeja); return; }
+    bandeja().then(programarBandeja);
+    try { const antes = draft; revisarBorrador(); if (antes && !draft && document.querySelector(".step.home.is-on")) renderHome(); } catch (e) {}
+  });
+  // aviso que baja desde arriba cuando llega algo y no estás en esa conversación
+  function avisar(c) {
+    const t = $("#toast-ch"), sol = c.tipo === "entrenador" && c.estado === "solicitud" && c.con.rol === "entrenador";
+    $("#tc-av").outerHTML = avatarCh(c.con).replace(/class="am-av"/, 'class="am-av" id="tc-av"');
+    $("#tc-n").textContent = sol ? `Nueva solicitud · ${c.con.nombre}` : c.con.nombre; $("#tc-s").textContent = c.texto || "Te escribió";
+    t.hidden = false; void t.offsetWidth; t.classList.add("on"); t.onclick = () => { ocultarToast(); abrirChat(c.id); };
+    try { (!navigator.userActivation || navigator.userActivation.hasBeenActive) && navigator.vibrate && navigator.vibrate(sol ? [30, 60, 30] : 25); } catch (e) {}
+    clearTimeout(tToast); tToast = setTimeout(ocultarToast, 4800);
+  }
+  function ocultarToast() { const t = $("#toast-ch"); t.classList.remove("on"); setTimeout(() => { if (!t.classList.contains("on")) t.hidden = true; }, 600); }
+  // lista de conversaciones
+  function etiqueta(c) {
+    if (c.tipo !== "entrenador") return "";
+    if (c.con.rol === "entrenador") return c.estado === "solicitud" ? `<span class="ch-tag">Solicitud</span>` : `<span class="ch-tag t">Alumno</span>`;
+    return c.estado === "solicitud" ? `<span class="ch-tag">Enviada</span>` : c.estado === "rechazada" ? `<span class="ch-tag">No disponible</span>` : `<span class="ch-tag t">Entrenador</span>`;
+  }
+  function renderChats() {
+    const ent = modoEnt() || CH.chats.some(c => c.con && c.con.rol === "entrenador");
+    $("#ch-fil").hidden = !ent; $("#ch-back").hidden = modoEnt();
+    $$("#ch-fil [data-chf]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.chf === chFil)));
+    const L = (CH.chats || []).filter(c => chFil !== "sol" || (c.tipo === "entrenador" && c.estado === "solicitud" && c.con.rol === "entrenador"));
+    $("#ch-chip").textContent = CH.noLeidos ? `${CH.noLeidos} sin leer` : "";
+    if (!tokenAm()) { $("#ch-list").innerHTML = `<div class="ch-vacio"><i>💬</i><b>Entra con tu cuenta para chatear</b><span>Así tus conversaciones te siguen en cualquier teléfono.</span><button class="btn" type="button" id="ch-entrar" style="margin-top:8px">Entrar</button></div>`; const b = $("#ch-entrar"); if (b) b.onclick = () => { volverA = "entrenar"; go("google"); }; return; }
+    $("#ch-list").innerHTML = L.map((c, i) => `<button type="button" class="ch-it${c.nuevo ? " nuevo" : ""} entra" style="--d:${Math.min(i, 8) * 45}ms" data-ch="${esc(c.id)}">${avatarCh(c.con)}<span style="min-width:0"><b><span style="overflow:hidden;text-overflow:ellipsis">${esc(c.con.nombre)}</span>${etiqueta(c)}</b><small>${c.texto ? (c.mio ? "Tú: " : "") + esc(c.texto) : esc(c.con.sub || "")}</small></span><time>${cuandoTxt(c.ultimo)}</time></button>`).join("")
+      || `<div class="ch-vacio"><i>${chFil === "sol" ? "📥" : "💬"}</i><b>${chFil === "sol" ? "No tienes solicitudes nuevas" : "Todavía no tienes conversaciones"}</b><span>${modoEnt() ? "Cuando un usuario te escriba desde Entrenadores, te llega acá con un aviso." : "Escríbele a un amigo desde Amigos (💬) o a un entrenador desde Entrenar."}</span></div>`;
+  }
+  function abrirMensajes() { volverDeChat = "chats"; if (modoEnt()) { irTab("chats"); } verVista("chats"); renderChats(); bandeja(true); }
+  $("#hh-chat").onclick = abrirMensajes;
+  $("#ch-back").onclick = () => { verVista("entrenar"); irTab("entrenar"); renderHome(); };
+  $("#ch-list").onclick = (e) => { const b = e.target.closest("[data-ch]"); if (b) abrirChat(b.dataset.ch); };
+  $("#ch-fil").onclick = (e) => { const b = e.target.closest("[data-chf]"); if (!b) return; chFil = b.dataset.chf; renderChats(); };
+  // una conversación
+  function pintarCabecera() {
+    const c = chatAbierto; if (!c) return;
+    const av = $("#cv-av"); av.outerHTML = avatarCh(c.con, "am-av cv-av").replace(/class="am-av cv-av"/, 'class="am-av cv-av" id="cv-av"');
+    $("#cv-n").textContent = c.con.nombre; $("#cv-s").textContent = c.con.sub || "";
+    const soyEnt = c.tipo === "entrenador" && c.con.rol === "entrenador", cerrada = c.estado === "rechazada" || c.estado === "cerrada";
+    $("#cv-of").hidden = !soyEnt || cerrada;
+    $("#cv-sol").hidden = !(soyEnt && c.estado === "solicitud");
+    $("#cv-sol-t").textContent = `${c.con.nombre} quiere entrenar contigo. Si aceptas, conversan acá y puedes mandarle una oferta.`;
+    $("#cv-comp").hidden = cerrada; $("#cv-cerrada").hidden = !cerrada;
+    $("#cv-cerrada").textContent = c.estado === "rechazada" ? (soyEnt ? "Rechazaste esta solicitud." : "Este entrenador no tomó la solicitud. Prueba con otro en Entrenar → Entrenadores.") : "Conversación cerrada.";
+    if (c.tipo === "entrenador" && !soyEnt && c.estado === "solicitud") $("#cv-s").textContent = "Solicitud enviada · te avisamos cuando responda";
+  }
+  async function abrirChat(id, c) {
+    chatAbierto = c || (CH.chats || []).find(x => x.id === id) || { id, con: { nombre: "Conversación" }, tipo: "amigo", estado: "activa" };
+    chatMsgs = []; chatDesde = 0; volverDeChat = document.querySelector('.view.on[data-view="entpanel"]') ? "entpanel" : document.querySelector('.view.on[data-view="chats"]') ? "chats" : document.querySelector('.view.on[data-view="amigos"]') ? "amigos" : document.querySelector('.view.on[data-view="entrenar"]') ? "entrenar" : "chats";
+    verVista("chat"); chatAbierto = c || (CH.chats || []).find(x => x.id === id) || chatAbierto;
+    $("#cv-msgs").innerHTML = `<div class="ch-vacio"><i>💬</i><span>Cargando…</span></div>`; pintarCabecera();
+    await pedirMensajes(true); programarBandeja();
+  }
+  function salirChat() { if (!chatAbierto) return; chatAbierto = null; document.body.classList.remove("en-chat"); programarBandeja(); }
+  $("#cv-back").onclick = () => { const v = volverDeChat; chatAbierto = null; verVista(v); if (v === "chats") renderChats(); if (v === "entpanel") renderPanel(); bandeja(); };
+  async function pedirMensajes(primera) {
+    const c = chatAbierto; if (!c) return;
+    try {
+      const j = await chApi("mensajes", { id: c.id, desde: chatDesde }); if (!chatAbierto || chatAbierto.id !== c.id) return;
+      if (j.chat) { chatAbierto = j.chat; const i = CH.chats.findIndex(x => x.id === j.chat.id); if (i >= 0) { if (CH.chats[i].nuevo) CH.noLeidos = Math.max(0, (CH.noLeidos || 0) - 1); CH.chats[i] = Object.assign({}, j.chat, { nuevo: false }); } else CH.chats.unshift(j.chat); save(CHK, CH); pintarBadges(); }
+      const nuevos = (j.mensajes || []).filter(m => !chatMsgs.some(x => x.id === m.id));
+      chatMsgs = chatMsgs.filter(m => !m.pend || !nuevos.some(n => n.mio && n.texto === m.texto)).concat(nuevos);
+      if (j.mensajes && j.mensajes.length) chatDesde = Math.max(chatDesde, ...j.mensajes.map(m => m.t));
+      // ofertas respondidas: se actualiza su estado en las dos puntas
+      let cambio = false; (j.ofertas || []).forEach(of => { const o = chatMsgs.find(x => x.id === of.id); if (o && of.datos && JSON.stringify(o.datos) !== JSON.stringify(of.datos)) { o.datos = of.datos; cambio = true; } });
+      pintarCabecera(); if (primera || nuevos.length || cambio) renderMsgs(!primera);
+    } catch (x) { if (primera) $("#cv-msgs").innerHTML = `<div class="ch-vacio"><i>⚠️</i><span>${esc(chErr(x))}</span></div>`; }
+  }
+  function renderMsgs(suave) {
+    const box = $("#cv-msgs"), abajo = window.innerHeight + window.scrollY >= document.body.scrollHeight - 160;
+    let dia = "", html = "";
+    const soyEnt = chatAbierto && chatAbierto.tipo === "entrenador" && chatAbierto.con.rol === "entrenador";
+    chatMsgs.forEach(m => {
+      const d = new Date(m.t).toDateString(); if (d !== dia) { dia = d; html += `<div class="cv-dia">${esc(diaTxt(m.t))}</div>`; }
+      if (m.tipo === "sistema") { html += `<div class="bb sis" data-id="${esc(m.id)}">${esc(m.texto)}<time>${horaTxt(m.t)}</time></div>`; return; }
+      if (m.tipo === "oferta") { const o = m.datos || {}, pend = o.estado === "pendiente";
+        html += `<div class="of-card${m.mio ? " yo" : ""}" data-id="${esc(m.id)}"><span class="k">💼 Oferta${m.mio ? " enviada" : ""}</span><h3>${esc(o.servicio || "")}</h3>${o.precio ? `<span class="pr">${esc(o.precio)}</span>` : ""}${o.detalle ? `<p>${esc(o.detalle)}</p>` : ""}`
+          + (pend && !m.mio && !soyEnt ? `<div class="acts"><button type="button" class="ghost" data-ofno="${esc(m.id)}">No, gracias</button><button type="button" class="btn" data-ofsi="${esc(m.id)}">Aceptar oferta</button></div>` : `<span class="of-est${o.estado === "aceptada" ? " ok" : ""}">${o.estado === "aceptada" ? "✓ Aceptada" : o.estado === "rechazada" ? "No aceptada" : "Esperando respuesta"}</span>`) + `</div>`; return; }
+      const larga = m.tipo === "solicitud" && m.texto.length > 260;
+      html += `<div class="bb ${m.mio ? "yo" : "el"}${m.pend ? " pend" : ""}${larga ? " larga" : ""}" data-id="${esc(m.id)}">${m.tipo === "solicitud" ? `<small class="bb-k">📥 Solicitud${m.mio ? " enviada" : ""}</small>` : ""}<span class="bb-t">${esc(m.texto)}</span>${larga ? `<button type="button" class="bb-mas" data-mas>Ver todo</button>` : ""}<time>${m.pend ? "Enviando…" : horaTxt(m.t)}</time></div>`;
+    });
+    // sin animación para lo que ya estaba: solo lo nuevo entra con resorte
+    const vistos = new Set($$("[data-id]", box).map(x => x.dataset.id));
+    box.innerHTML = html || `<div class="ch-vacio"><i>👋</i><b>Escribe el primer mensaje</b><span>${chatAbierto && chatAbierto.tipo === "amigo" ? "¿Entrenan juntos esta semana?" : "Cuéntale tu objetivo y tus horarios."}</span></div>`;
+    if (suave) $$("[data-id]", box).forEach(x => { if (vistos.has(x.dataset.id)) x.style.animation = "none"; });
+    if (!suave || abajo) requestAnimationFrame(() => window.scrollTo({ top: document.body.scrollHeight, behavior: suave ? "smooth" : "auto" }));
+  }
+  const cvIn = $("#cv-in");
+  const ajustarIn = () => { cvIn.style.height = "auto"; cvIn.style.height = Math.min(140, cvIn.scrollHeight) + "px"; };
+  cvIn.addEventListener("input", ajustarIn);
+  cvIn.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); $("#cv-comp").requestSubmit(); } });
+  $("#cv-comp").onsubmit = async (e) => {
+    e.preventDefault(); const t = cvIn.value.trim(), c = chatAbierto; if (!t || !c) return;
+    const tmp = { id: "tmp" + Date.now(), mio: true, texto: t, t: Date.now(), tipo: "texto", pend: true };
+    chatMsgs.push(tmp); cvIn.value = ""; ajustarIn(); renderMsgs(true); cvIn.focus();
+    try { await chApi("enviar", { id: c.id, texto: t }); await pedirMensajes(); }
+    catch (x) { chatMsgs = chatMsgs.filter(m => m !== tmp); renderMsgs(true); cvIn.value = t; ajustarIn(); $("#cv-cerrada").hidden = false; $("#cv-cerrada").textContent = chErr(x); setTimeout(() => pintarCabecera(), 3500); }
+  };
+  $("#cv-msgs").onclick = async (e) => { const mas = e.target.closest("[data-mas]"); if (mas) { const bb = mas.closest(".bb"); bb.classList.toggle("abierta"); mas.textContent = bb.classList.contains("abierta") ? "Ver menos" : "Ver todo"; return; }
+    const b = e.target.closest("[data-ofsi],[data-ofno]"); if (!b || !chatAbierto) return; b.disabled = true;
+    const id = b.dataset.ofsi || b.dataset.ofno, si = !!b.dataset.ofsi;
+    try { await chApi("oferta_resp", { id: chatAbierto.id, msg: id, aceptar: si }); const o = chatMsgs.find(x => x.id === id); if (o && o.datos) o.datos.estado = si ? "aceptada" : "rechazada"; if (si) chispas(40); renderMsgs(true); await pedirMensajes(); } catch (x) { b.disabled = false; alert(chErr(x)); } };
+  async function responderSol(id, si) { await chApi("responder", { id, aceptar: si }); await bandeja(true); }
+  $("#cv-si").onclick = async () => { const b = $("#cv-si"); b.disabled = true; try { await responderSol(chatAbierto.id, true); chatAbierto.estado = "aceptada"; pintarCabecera(); await pedirMensajes(); } catch (x) { alert(chErr(x)); } b.disabled = false; };
+  $("#cv-no").onclick = async () => { if (!(await confirmar("¿Rechazar la solicitud?", "El usuario verá que por ahora no puedes tomarla.", "Sí, rechazar"))) return; try { await responderSol(chatAbierto.id, false); chatAbierto.estado = "rechazada"; pintarCabecera(); await pedirMensajes(); } catch (x) { alert(chErr(x)); } };
+  // teclado del teléfono: la barra de escribir sube con él
+  if (window.visualViewport) { const vv = window.visualViewport, kb = () => { const h = Math.max(0, window.innerHeight - vv.height - vv.offsetTop); document.documentElement.style.setProperty("--kb", (h > 60 ? Math.round(h) : 0) + "px"); };
+    vv.addEventListener("resize", kb); vv.addEventListener("scroll", kb); }
+  // ofertas del entrenador
+  $("#cv-of").onclick = () => { $("#of-serv").value = ""; $("#of-pre").value = ""; $("#of-det").value = ""; $("#of-err").textContent = ""; $$("#of-pres button").forEach(b => b.setAttribute("aria-pressed", "false")); $("#of-dlg").hidden = false; setTimeout(() => $("#of-serv").focus(), 60); };
+  $("#of-pres").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; $$("#of-pres button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#of-serv").value = b.textContent; };
+  $("#of-no").onclick = () => { $("#of-dlg").hidden = true; };
+  $("#of-dlg").addEventListener("click", (e) => { if (e.target.id === "of-dlg") $("#of-dlg").hidden = true; });
+  $("#of-ok").onclick = async () => { const serv = $("#of-serv").value.trim(); if (!serv) { $("#of-err").textContent = "Escribe el servicio."; return; }
+    const b = $("#of-ok"); b.disabled = true; b.textContent = "Enviando…";
+    try { await chApi("oferta", { id: chatAbierto.id, servicio: serv, precio: $("#of-pre").value.trim(), detalle: $("#of-det").value.trim() }); $("#of-dlg").hidden = true; await pedirMensajes(); renderMsgs(true); } catch (x) { $("#of-err").textContent = chErr(x); }
+    b.disabled = false; b.textContent = "Enviar oferta"; };
+  // entradas al chat: amigos y entrenadores
+  async function chatCon(extra, boton) {
+    if (!tokenAm()) { volverA = "entrenar"; return go("google"); }
+    const txt0 = boton && boton.textContent; if (boton) { boton.disabled = true; boton.textContent = "Abriendo…"; }
+    try { const j = await chApi("abrir", extra); if (j.chat) { const i = CH.chats.findIndex(x => x.id === j.id); if (i >= 0) CH.chats[i] = j.chat; else CH.chats.unshift(j.chat); save(CHK, CH); } await abrirChat(j.id, j.chat); return j; }
+    catch (x) { alert(chErr(x)); } finally { if (boton) { boton.disabled = false; boton.textContent = txt0; } }
+  }
+  $("#am-l").addEventListener("click", (e) => { const b = e.target.closest("[data-msg]"); if (!b) return; e.stopPropagation(); chatCon({ con: b.dataset.msg }, null); }, true);
+  $("#coach-chat").onclick = async () => { const k = kine(); if (!k) return;
+    const serv = ($$("#coach-s [aria-pressed=true]")[0] || {}).dataset; contactos[k.id] = Date.now(); save(CONT, contactos);
+    const j = await chatCon({ kine: k.id, texto: mensajeCoach(), servicio: serv && serv.c }, $("#coach-chat"));
+    if (j) { const m = load(SYNC); if (m && m.token) api("kine_contacto", { token: m.token, kine: k.id }).catch(() => {}); } };
+  // ---------------------------------------------------------------- modo entrenador: la app cambia para quien es kine o entrenador
+  function ponerModo(ent, ir) {
+    document.body.classList.toggle("modo-ent", !!ent); save(MODOK, ent ? "ent" : "atleta");
+    if (ir && !$("#tabs").hidden) { const b = $(`#tabs [data-tab="${ent ? "entpanel" : "entrenar"}"]`); if (b) b.click(); }
+    moverPildora(); programarBandeja(); atajo();
+  }
+  async function cargarPanel() {
+    const t = tokenAm(); if (!t) return;
+    try { const j = await api("ent_panel", { token: t }); if (!j || !j.ok) throw new Error((j && j.error) || "red"); panel = j; $("#ep-err").textContent = ""; renderPanel(); }
+    catch (x) { $("#ep-err").textContent = x.message === "no_entrenador" ? "Esta cuenta ya no está ligada a un perfil de entrenador." : x.message === "tipo" ? CH_ERR.tipo : ""; renderPanel(); }
+  }
+  function renderPanel() {
+    const P = panel || {}, k = P.kine || {}, e0 = (ENT && ENT.kine) || {};
+    const nom = k.nombre || e0.nombre || "Entrenador"; $("#ep-n").textContent = nom; $("#ep-t").textContent = e0.titulo || "";
+    $("#ep-av").outerHTML = avatar({ foto: k.foto, alias: nom }, "am-av ep-av").replace(/class="am-av ep-av"/, 'class="am-av ep-av" id="ep-av"');
+    const disp = k.disponible !== false && e0.disponible !== false; $("#ep-disp").checked = disp;
+    $("#ep-disp-t").textContent = disp ? "Recibiendo solicitudes" : "En pausa"; $("#ep-disp-s").textContent = disp ? "Los usuarios pueden escribirte por el chat." : "No apareces para chatear; tus alumnos actuales siguen escribiéndote.";
+    const sol = (CH.chats || []).filter(c => c.tipo === "entrenador" && c.con.rol === "entrenador" && c.estado === "solicitud");
+    const rv = (P.revisiones || []).filter(r => r.estado !== "revisada");
+    $("#ep-s1").textContent = sol.length; $("#ep-s2").textContent = CH.noLeidos || 0; $("#ep-s3").textContent = rv.length; $("#ep-s4").textContent = clp((P.mes || {}).monto || 0);
+    $("#ep-sol-n").textContent = sol.length ? `${sol.length} ${sol.length === 1 ? "nueva" : "nuevas"}` : "";
+    $("#ep-sol").innerHTML = sol.map(c => `<div class="ep-req${c.nuevo ? " nueva" : ""}"><div class="who">${avatarCh(c.con)}<span><b>${esc(c.con.nombre)}</b><small>${esc(c.con.sub || "")} · ${cuandoTxt(c.ultimo)}</small></span></div><p>${esc(c.texto || "")}</p>`
+      + `<div class="acts"><button class="ghost" type="button" data-epno="${esc(c.id)}">Rechazar</button><button class="ghost" type="button" data-epver="${esc(c.id)}">Ver</button><button class="btn" type="button" data-epsi="${esc(c.id)}">Aceptar</button></div></div>`).join("")
+      || `<div class="ch-vacio"><i>📥</i><span>${disp ? "Cuando alguien te escriba desde Entrenadores, aparece acá al instante." : "Estás en pausa: activa «Recibiendo solicitudes» para que te escriban."}</span></div>`;
+    $("#ep-rv-n").textContent = rv.length ? `${rv.length} por hacer` : "";
+    $("#ep-rv").innerHTML = rv.map(r => `<div class="ep-req"><div class="who"><span class="am-av">🎥</span><span><b>${esc(r.ejercicio)}</b><small>${esc(r.alias || "Usuario")} · ${fechaCorta(r.fecha)} · #${esc(r.id)}</small></span></div>${r.nota ? `<p>${esc(r.nota)}</p>` : ""}`
+      + `<textarea data-rvtxt="${esc(r.id)}" maxlength="2000" placeholder="Tu revisión: qué está bien, qué corregir y cómo (mínimo 20 caracteres)"></textarea><button class="btn" type="button" data-rvsend="${esc(r.id)}">Enviar revisión</button></div>`).join("")
+      || `<div class="ch-vacio"><i>✅</i><span>No tienes revisiones pendientes.</span></div>`;
+    const pv = k.vence ? new Date(String(k.vence) + "T12:00:00").toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }) : "";
+    $("#ep-plan").textContent = `${k.plan || "Plan Fundador"}${pv ? ` · vigente hasta ${pv}` : ""}. ${k.foto ? "Tu foto ya se ve en la lista de entrenadores." : "Sube tu foto en el portal: te eligen más."}`;
+    $("#ep-portal").href = CFG.portalUrl || "https://tszenit.cl/Gains-grades/kine/portal/";
+  }
+  $("#ep-disp").onchange = async () => { const on = $("#ep-disp").checked; panel = panel || {}; panel.kine = Object.assign({}, panel.kine || {}, { disponible: on }); if (ENT && ENT.kine) ENT.kine.disponible = on; renderPanel();
+    try { const j = await api("ent_panel", { token: tokenAm(), accion: "disponible", on }); if (j && j.ok) { panel = j; renderPanel(); } } catch (e) {} };
+  document.querySelector('[data-view="entpanel"]').addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-epsi],[data-epno],[data-epver],[data-rvsend]"); if (!b) return;
+    if (b.dataset.epver) return abrirChat(b.dataset.epver);
+    if (b.dataset.epsi) { b.disabled = true; try { await responderSol(b.dataset.epsi, true); chispas(28); renderPanel(); abrirChat(b.dataset.epsi); } catch (x) { b.disabled = false; alert(chErr(x)); } return; }
+    if (b.dataset.epno) { if (!(await confirmar("¿Rechazar la solicitud?", "El usuario verá que por ahora no puedes tomarla.", "Sí, rechazar"))) return; try { await responderSol(b.dataset.epno, false); renderPanel(); } catch (x) { alert(chErr(x)); } return; }
+    if (b.dataset.rvsend) { const id = b.dataset.rvsend, t = $(`[data-rvtxt="${id}"]`).value.trim(); if (t.length < 20) { $("#ep-err").textContent = "La revisión debe tener al menos 20 caracteres."; return; }
+      b.disabled = true; b.textContent = "Enviando…"; try { const j = await api("ent_panel", { token: tokenAm(), accion: "revisar", id, respuesta: t }); if (!j || !j.ok) throw new Error((j && j.error) || "red"); panel = j; chispas(24); renderPanel(); } catch (x) { b.disabled = false; b.textContent = "Enviar revisión"; $("#ep-err").textContent = "No se pudo enviar la revisión."; } }
+  });
+  $("#ep-como").onclick = () => avisoEnt("kine");
+  $("#ep-atleta").onclick = () => ponerModo(false, true);
+  // pestañas extra: al entrar a Panel o Mensajes se cargan
+  $$("#tabs [data-tab]").forEach(b => b.addEventListener("click", () => { document.body.classList.remove("en-chat"); chatAbierto = null;
+    if (b.dataset.tab === "chats") { volverDeChat = "chats"; renderChats(); bandeja(true); }
+    if (b.dataset.tab === "entpanel") { renderPanel(); cargarPanel(); bandeja(true); }
+    atajo(); }));
+  // ligar un perfil ya creado (postuló desde la web o con otro correo)
+  $("#vin-abrir").onclick = () => { if (!tokenAm()) { volverA = "perfil"; return go("google"); } $("#vin-err").textContent = ""; $("#vin-dlg").hidden = false; };
+  $("#vin-no").onclick = () => { $("#vin-dlg").hidden = true; };
+  $("#vin-ok").onclick = async () => { const b = $("#vin-ok"); b.disabled = true; $("#vin-err").textContent = "";
+    try { const j = await api("vincular_entrenador", { token: tokenAm(), telefono: $("#vin-tel").value, clave: $("#vin-cl").value }); if (!j || !j.ok) throw new Error((j && j.error) || "red");
+      ENT = { kine: j.kine, solicitud: j.solicitud }; save(ENTK, ENT); $("#vin-dlg").hidden = true; $("#vin-cl").value = ""; renderEnt(true); }
+    catch (x) { $("#vin-err").textContent = x.message === "clave" ? "El teléfono o la clave no coinciden." : x.message === "bloqueado" ? "Demasiados intentos. Prueba en 15 minutos." : x.message === "otra_cuenta" ? "Ese perfil ya está ligado a otra cuenta. Escríbenos para cambiarlo." : x.message === "tipo" ? CH_ERR.tipo : "No se pudo. Revisa tu conexión."; }
+    b.disabled = false; };
+  // ---------------------------------------------------------------- celebración: tu cuenta de entrenador está lista
+  function chispas(n) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let box = $("#fi-chispas"); if ($("#fiesta").hidden) { box = document.createElement("div"); box.className = "fi-chispas"; box.style.zIndex = 130; document.body.appendChild(box); setTimeout(() => box.remove(), 2600); }
+    const C = ["#FF8A65", "#F45B84", "#14b8a6", "#22C55E", "#ffd29a", "#ffffff", "#F8737A"];
+    let h = ""; for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, r = 120 + Math.random() * Math.min(innerWidth, 520) * .7, s = 5 + Math.random() * 7;
+      h += `<i style="--c:${C[i % C.length]};--x:${Math.round(Math.cos(a) * r)}px;--y:${Math.round(Math.sin(a) * r - 60)}px;--g:${Math.round(Math.random() * 720 - 360)}deg;--s:${s.toFixed(1)}px;--r:${Math.random() > .5 ? "50%" : "2px"};--t:${(1.1 + Math.random() * .9).toFixed(2)}s;--d:${(Math.random() * .25).toFixed(2)}s"></i>`; }
+    box.insertAdjacentHTML("beforeend", h); setTimeout(() => { if (box.isConnected) box.innerHTML = ""; }, 2400);
+  }
+  function fiesta() {
+    const k = (ENT && ENT.kine) || {}, kineT = /kinesi/i.test(k.titulo || "") && !/estudiante/i.test(k.titulo || "");
+    $("#fi-t").textContent = `Tu cuenta ahora es de ${kineT ? "kinesiólogo" : "entrenador"}`;
+    $("#fi-p").textContent = k.activo ? "Ya apareces en Entrenadores. Desde hoy Gains & Grades funciona distinto para ti:" : "Tu perfil está creado y lo activamos apenas terminemos de revisarlo. Así funciona tu modo entrenador:";
+    const FX = [["📥", "Solicitudes en vivo", "Los usuarios te escriben desde la app y te llega un aviso al instante."], ["💬", "Chat con tus alumnos", "Conversan dentro de Gains & Grades, desde iPhone, Android o la web."],
+      ["💼", "Ofertas con precio", "Mandas tu propuesta (servicio y precio) y el alumno la acepta con un toque."], ["🎥", "Revisiones de técnica", "Respondes videos desde tu panel y te pagamos $2.500 por cada una."]];
+    $("#fi-fx").innerHTML = FX.map(([i, t, d], n) => `<li style="--i:${n}"><span class="ic">${i}</span><span><b>${t}</b><small>${d}</small></span></li>`).join("");
+    const f = $("#fiesta"); f.classList.remove("sale"); f.hidden = false; $("#fi-chispas").innerHTML = "";
+    setTimeout(() => chispas(70), 650); setTimeout(() => chispas(30), 1300);
+    try { (!navigator.userActivation || navigator.userActivation.hasBeenActive) && navigator.vibrate && navigator.vibrate([20, 80, 40]); } catch (e) {}
+    setTimeout(() => $("#fi-ok").focus(), 1500);
+  }
+  const cerrarFiesta = () => { const f = $("#fiesta"); f.classList.add("sale"); setTimeout(() => { f.hidden = true; f.classList.remove("sale"); }, 340); };
+  $("#fi-ok").onclick = () => { cerrarFiesta(); ponerModo(true, true); };
+  $("#fi-luego").onclick = cerrarFiesta;
+  // ---------------------------------------------------------------- atajo para empezar: aparece arriba al bajar por la pantalla
+  let hoyVisible = true;
+  function atajo() {
+    const q = $("#qs"), on = !hoyVisible && !modoEnt() && !$("#tabs").hidden && !!document.querySelector('.view.on[data-view="entrenar"]') && !$("#empezar").hidden && !!$("#empezar").textContent.trim();
+    if (on) { q.hidden = false; $("#qs-t").textContent = $("#empezar").textContent.replace(" ✓", ""); $("#qs-s").textContent = $("#t-tit").textContent || ""; }
+    q.classList.toggle("on", on);
+  }
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { hoyVisible = es[0].isIntersecting; atajo(); }, { threshold: 0, rootMargin: "-40px 0px 0px 0px" }).observe($(".today"));
+  $("#qs").onclick = () => { $("#qs").classList.remove("on"); $("#empezar").click(); };
+  // botón atrás de Android: sale del chat y de los diálogos antes de cerrar la app
+  try { const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (A && esNat() && plat() === "android") A.addListener("backButton", () => {
+      if (!$("#fiesta").hidden) return cerrarFiesta();
+      const d = $$(".dlg").find(x => !x.hidden); if (d) { d.hidden = true; return; }
+      if (document.querySelector('.view.on[data-view="chat"]')) return $("#cv-back").click();
+      const v = document.querySelector(".view.on"); if (v && ["chats", "log", "rutina", "biblio", "kine"].includes(v.dataset.view) && !modoEnt()) { if (v.dataset.view === "log") return $("#lg-back").click(); verVista("entrenar"); irTab("entrenar"); return renderHome(); }
+      if (A.minimizeApp) A.minimizeApp(); else if (A.exitApp) A.exitApp();
+    }); } catch (e) {}
+  pintarBadges(); setTimeout(() => { bandeja().then(programarBandeja); }, 2500);
   const jwt = (t) => { try { const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return {}; } };
   function saludo() { $("#hola").textContent = ses ? `Hola, ${ses.n || ses.e}` : ""; }
   function alEntrar(resp) {
