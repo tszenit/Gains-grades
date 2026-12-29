@@ -114,7 +114,7 @@ function doGet(e) {
     const gracia = Utilities.formatDate(new Date(Date.now() - 3 * 864e5), "America/Santiago", "yyyy-MM-dd");
     const lista = leerKines().filter(k => (k.activo === true || k.activo === "TRUE" || k.activo === "Sí") && (!k.vence || String(k.vence) >= gracia))
       .map(k => Object.assign({}, est[k.id] || statVacia(), { id: k.id, nombre: k.nombre, telefono: soloNumeros(k.telefono), titulo: k.titulo, univ: k.univ, comunas: k.comunas,
-        servicios: k.servicios, especialidades: k.especialidades || "", bio: k.bio, precio: k.precio, estudiante: esEstudiante(k), foto: fotoOk(k.foto), chat: !!normCorreo(k.cuenta) && !esNo(k.disponible),
+        servicios: k.servicios, especialidades: k.especialidades || "", bio: k.bio, precio: k.precio, estudiante: esEstudiante(k), foto: fotoOk(k.foto), chat: !esNo(k.disponible), enApp: !!normCorreo(k.cuenta),
         // estudiantes y entrenadores certificados: la verificación vale mientras el certificado esté vigente
         verificado: (k.verificado === true || k.verificado === "TRUE" || k.verificado === "Sí") && (!requiereVigencia(k) || (!!k.certVence && String(k.certVence) >= hoyTxt())) }));
     return json({ ok: true, kines: lista });
@@ -680,7 +680,7 @@ function proApi(body) {
     }
     const fch = (v) => v instanceof Date ? Utilities.formatDate(v, "America/Santiago", "yyyy-MM-dd") : String(v || "");
     const kn = {}; leerKines().forEach(k => kn[String(k.id)] = soloNumeros(k.telefono));
-    const revisiones = leerTabla(HOJA_RV, COLS_RV).filter(r => String(r[2]).toLowerCase() === u.email).map(r => ({ id: r[0], fecha: fch(r[1]), kine: r[5], telefono: kn[String(r[4])] || "", ejercicio: r[6], estado: r[8], respuesta: r[9], confirmacion: r[11] })).reverse().slice(0, 20);
+    const revisiones = leerTabla(HOJA_RV, COLS_RV).filter(r => String(r[2]).toLowerCase() === u.email).map(r => ({ id: r[0], fecha: fch(r[1]), kine: r[5], kineId: String(r[4]), telefono: kn[String(r[4])] || "", ejercicio: r[6], estado: r[8], respuesta: r[9], confirmacion: r[11] })).reverse().slice(0, 20);
     const P = leerPerfiles(obtenerHoja(HOJA_AP, COLS_AP)), porCorreo = (e) => P.find(x => x.correo === e), IP = leerTabla(HOJA_IP, COLS_IP), hace14 = Utilities.formatDate(new Date(Date.now() - 14 * 864e5), "America/Santiago", "yyyy-MM-dd");
     const premios = leerTabla(HOJA_DP, COLS_DP).filter(r => (r[12] === true || r[12] === "TRUE") && fch(r[6]) >= hace14).map(r => {
       const ini = fch(r[5]), fin = fch(r[6]), ins = IP.filter(x => String(x[0]) === String(r[0])).map(x => String(x[1]).toLowerCase());
@@ -1024,7 +1024,11 @@ function json(o) {
 const esNo = (v) => v === false || v === "FALSE" || v === "No" || v === "no";
 const verChat = (email) => { const c = CacheService.getScriptCache(), k = "chv_" + email; let v = c.get(k); if (!v) { v = String(Date.now()); c.put(k, v, 21600); } return v; };
 const tocarChat = (emails) => { const c = CacheService.getScriptCache(), v = String(Date.now()); emails.forEach(e => e && c.put("chv_" + e, v, 21600)); };
-function ligarCuenta(i, email) { obtenerHoja(HOJA_KINE, COLS_KINE).getRange(i + 2, CAMPOS_KINE.indexOf("cuenta") + 1).setValue(email); }
+function ligarCuenta(i, email) {
+  obtenerHoja(HOJA_KINE, COLS_KINE).getRange(i + 2, CAMPOS_KINE.indexOf("cuenta") + 1).setValue(email);
+  const id = String(leerKines()[i].id), hc = obtenerHoja(HOJA_CH, COLS_CH), C = leerChats().filter(x => x.tipo === "entrenador" && x.kine === id && !x.b);
+  C.forEach(x => hc.getRange(x.fila, 4).setValue(email)); if (C.length) tocarChat([email]);
+}
 function leerChats() {
   return leerTabla(HOJA_CH, COLS_CH).map((r, i) => ({ id: String(r[0]), tipo: String(r[1]), a: String(r[2]).toLowerCase(), b: String(r[3]).toLowerCase(), kine: String(r[4] || ""), estado: String(r[5] || ""),
     creada: r[6], ultimo: r[7] instanceof Date ? r[7].getTime() : Number(r[7]) || 0, texto: String(r[8] || ""), de: String(r[9] || "").toLowerCase(),
@@ -1034,16 +1038,24 @@ function buscarChatKine(email, k) { const c = normCorreo(k.cuenta); if (!c) retu
 function escribirMensaje(ch, de, texto, tipo, datos) {
   const ahora = Date.now(), id = "m" + ahora.toString(36) + aleatorio(3);
   obtenerHoja(HOJA_MSG, COLS_MSG).appendRow([id, ch.id, de, corto(texto, tipo === "solicitud" ? 3000 : 1000), ahora, tipo || "texto", datos ? JSON.stringify(datos) : ""]);
-  const hc = obtenerHoja(HOJA_CH, COLS_CH), resumen = tipo === "oferta" ? "💼 Oferta: " + corto(datos && datos.servicio, 60) : corto(texto, 120);
+  const hc = obtenerHoja(HOJA_CH, COLS_CH), resumen = tipo === "oferta" ? "💼 Oferta: " + corto(datos && datos.servicio, 60) : tipo === "video" ? "🎥 Video" : tipo === "foto" ? "📷 Foto" : corto(texto, 120);
   hc.getRange(ch.fila, 8, 1, 3).setValues([[ahora, resumen, de]]);
   if (de === ch.a) hc.getRange(ch.fila, 11).setValue(ahora); else if (de === ch.b) hc.getRange(ch.fila, 12).setValue(ahora);
   tocarChat([ch.a, ch.b]);
   return id;
 }
+// carpeta privada (solo tú la ves en tu Drive) con las fotos y videos de los chats, en partes
+function carpetaChat() {
+  const props = PropertiesService.getScriptProperties();
+  try { const id = props.getProperty("CARPETA_CHAT"); if (id) return DriveApp.getFolderById(id); } catch (e) {}
+  const c = DriveApp.createFolder("Gains & Grades · Archivos del chat"); props.setProperty("CARPETA_CHAT", c.getId()); return c;
+}
 function borrarChatsDe(email) {
   const C = leerChats().filter(x => x.a === email || x.b === email); if (!C.length) return;
   const ids = {}; C.forEach(x => ids[x.id] = 1);
   const hm = obtenerHoja(HOJA_MSG, COLS_MSG), n = hm.getLastRow() - 1;
+  if (n > 0) hm.getRange(2, 1, n, 7).getValues().forEach(r => { if (!ids[String(r[1])] || (r[5] !== "video" && r[5] !== "foto")) return;
+    try { const d = JSON.parse(r[6] || "{}"), dir = carpetaChat(); for (let i = 0; i < (d.partes || 0); i++) { const f = dir.getFilesByName(d.up + "_" + i); while (f.hasNext()) f.next().setTrashed(true); } } catch (e) {} });
   if (n > 0) { const v = hm.getRange(2, 2, n, 1).getValues(); for (let i = v.length - 1; i >= 0; i--) if (ids[String(v[i][0])]) hm.deleteRow(i + 2); }
   const hc = obtenerHoja(HOJA_CH, COLS_CH); C.map(x => x.fila).sort((a, b) => b - a).forEach(f => hc.deleteRow(f));
 }
@@ -1064,10 +1076,38 @@ function chatApi(body) {
   };
   const vista = (ch) => { const soyA = ch.a === u.email, leido = soyA ? ch.leidoA : ch.leidoB;
     return { id: ch.id, tipo: ch.tipo, estado: ch.estado, con: quien(ch), ultimo: ch.ultimo, texto: ch.texto, mio: ch.de === u.email, nuevo: ch.ultimo > leido && ch.de !== u.email }; };
-  const mios = () => leerChats().filter(x => x.a === u.email || x.b === u.email);
+  const mios = () => leerChats().filter(x => x.a === u.email || x.b === u.email || (miKine && x.tipo === "entrenador" && !x.b && x.kine === String(miKine.id)));
   const bandeja = () => { const L = mios().sort((x, y) => y.ultimo - x.ultimo).map(vista);
     return json({ ok: true, ver: verChat(u.email), chats: L, noLeidos: L.filter(x => x.nuevo).length, solicitudes: L.filter(x => x.tipo === "entrenador" && x.estado === "solicitud" && x.con.rol === "entrenador").length, entrenador: !!miKine }); };
   if (a === "bandeja") return bandeja();
+  if (a === "subir" || a === "bajar") {
+    const ch = mios().find(x => x.id === String(body.id)); if (!ch) return err("chat");
+    if (a === "bajar") {
+      const up = String(body.up || ""), n = Number(body.n) || 0;
+      const m = leerTabla(HOJA_MSG, COLS_MSG).find(r => String(r[1]) === ch.id && (String(r[5]) === "video" || String(r[5]) === "foto") && String(r[6]).indexOf('"' + up + '"') >= 0);
+      if (!m) return err("archivo");
+      const f = carpetaChat().getFilesByName(up + "_" + n); if (!f.hasNext()) return err("archivo");
+      return json({ ok: true, b64: Utilities.base64Encode(f.next().getBlob().getBytes()) });
+    }
+    if (a === "subir") {
+      if (ch.estado === "rechazada" || ch.estado === "cerrada") return err("cerrada");
+      const up = String(body.up || ""), n = Number(body.n), total = Number(body.total), tipo = String(body.mime || "");
+      if (!/^u[a-z0-9]{8,24}$/.test(up) || !(n >= 0) || !(total >= 1) || total > 26 || n >= total) return err("datos");
+      if (!/^(image\/(jpeg|png|webp)|video\/(mp4|quicktime|webm|3gpp|x-m4v))$/.test(tipo)) return err("formato");
+      const bytes = Utilities.base64Decode(String(body.b64 || "")); if (!bytes.length || bytes.length > 2.2 * 1024 * 1024) return err("grande");
+      const dir = carpetaChat(), viejo = dir.getFilesByName(up + "_" + n); while (viejo.hasNext()) viejo.next().setTrashed(true);
+      dir.createFile(Utilities.newBlob(bytes, "application/octet-stream", up + "_" + n));
+      const cache = CacheService.getScriptCache(), kc = "up_" + up, hechas = JSON.parse(cache.get(kc) || "[]");
+      if (hechas.indexOf(n) < 0) hechas.push(n); cache.put(kc, JSON.stringify(hechas), 21600);
+      if (hechas.length < total) return json({ ok: true, parte: n, faltan: total - hechas.length });
+      const esVideo = tipo.indexOf("video") === 0;
+      const id = escribirMensaje(ch, u.email, corto(body.texto, 300) || (esVideo ? "🎥 Video" : "📷 Foto"), esVideo ? "video" : "foto",
+        { up, partes: total, mime: tipo, peso: Number(body.peso) || 0, dur: Number(body.dur) || 0, ancho: Number(body.ancho) || 0, alto: Number(body.alto) || 0 });
+      cache.remove(kc);
+      return json({ ok: true, id, listo: true });
+    }
+    return err("accion");
+  }
   const lock = LockService.getScriptLock(); lock.waitLock(15000);
   try {
     const hc = obtenerHoja(HOJA_CH, COLS_CH);
@@ -1076,14 +1116,24 @@ function chatApi(body) {
       if (body.kine) {
         const k = K.find(x => String(x.id) === String(body.kine) && (x.activo === true || x.activo === "TRUE" || x.activo === "Sí"));
         if (!k) return err("kine"); const cuenta = normCorreo(k.cuenta);
-        if (!cuenta || esNo(k.disponible)) return err("sin_chat");
         if (cuenta === u.email) return err("yo");
+        // revisión de técnica pagada: el chat queda abierto de inmediato para mandar el video
+        let rv = null;
+        if (body.revision) { rv = leerTabla(HOJA_RV, COLS_RV).find(r => String(r[0]) === String(body.revision) && String(r[2]).toLowerCase() === u.email && String(r[4]) === String(k.id)); if (!rv) return err("revision"); }
         let ch = C.find(x => x.tipo === "entrenador" && x.a === u.email && x.kine === String(k.id));
+        if (ch && rv) {
+          if (ch.estado !== "aceptada") { hc.getRange(ch.fila, 6).setValue("aceptada"); ch.estado = "aceptada"; }
+          if (!leerTabla(HOJA_MSG, COLS_MSG).some(r => String(r[1]) === ch.id && String(r[5]) === "sistema" && String(r[3]).indexOf("#" + rv[0]) >= 0))
+            escribirMensaje(ch, u.email, "Revisión de técnica #" + rv[0] + " · " + rv[6] + ". Manda tu video acá 🎥", "sistema", { revision: String(rv[0]) });
+          return json({ ok: true, id: ch.id, chat: vista(leerChats().find(x => x.id === ch.id)) });
+        }
         if (ch && ch.estado !== "rechazada" && ch.estado !== "cerrada") return json({ ok: true, id: ch.id, chat: vista(ch) });
+        if (!rv && esNo(k.disponible)) return err("sin_chat");
         const texto = corto(String(body.texto || "").trim(), 3000) || "Hola, me gustaría entrenar contigo.";
-        if (ch) { hc.getRange(ch.fila, 6).setValue("solicitud"); ch.estado = "solicitud"; }
-        else { const id = "c" + Date.now().toString(36) + aleatorio(3); hc.appendRow([id, "entrenador", u.email, cuenta, k.id, "solicitud", new Date(), Date.now(), "", "", 0, 0]); ch = leerChats().find(x => x.id === id); }
-        escribirMensaje(ch, u.email, texto, "solicitud", { servicio: corto(body.servicio, 80) });
+        if (ch) { hc.getRange(ch.fila, 6).setValue(rv ? "aceptada" : "solicitud"); ch.estado = rv ? "aceptada" : "solicitud"; }
+        else { const id = "c" + Date.now().toString(36) + aleatorio(3); hc.appendRow([id, "entrenador", u.email, cuenta, k.id, rv ? "aceptada" : "solicitud", new Date(), Date.now(), "", "", 0, 0]); ch = leerChats().find(x => x.id === id); }
+        if (rv) escribirMensaje(ch, u.email, "Revisión de técnica #" + rv[0] + " · " + rv[6] + ". Manda tu video acá 🎥", "sistema", { revision: String(rv[0]) });
+        else escribirMensaje(ch, u.email, texto, "solicitud", { servicio: corto(body.servicio, 80) });
         return json({ ok: true, id: ch.id, chat: vista(leerChats().find(x => x.id === ch.id)) });
       }
       const o = P.find(x => x.codigo === String(body.con || "").toUpperCase()); if (!o) return err("codigo");
@@ -1097,6 +1147,7 @@ function chatApi(body) {
       return json({ ok: true, id: ch.id, chat: vista(ch) });
     }
     const ch = mios().find(x => x.id === String(body.id)); if (!ch) return err("chat");
+    if (!ch.b && ch.a !== u.email) { hc.getRange(ch.fila, 4).setValue(u.email); ch.b = u.email; }
     const soyA = ch.a === u.email, soyEnt = ch.tipo === "entrenador" && !soyA;
     const marcarLeido = () => { hc.getRange(ch.fila, soyA ? 11 : 12).setValue(Date.now()); };
     if (a === "mensajes") {

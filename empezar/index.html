@@ -471,7 +471,7 @@ h1{font-weight:700;letter-spacing:-.03em}
 .today{min-height:0;padding:0;justify-content:flex-start;border-radius:24px;border:1px solid var(--line);
   background:radial-gradient(70% 55% at 55% 18%,rgba(255,150,90,.28),transparent 70%),linear-gradient(180deg,#232833,#171b22 70%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 26px 50px -28px rgba(0,0,0,.9)}
-.today img{position:relative;display:block;top:auto;left:auto;transform:none;width:118%;max-width:none;margin:8px -9% -18px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.65)) saturate(1.05)}
+.today img{position:relative;display:block;top:auto;left:auto;transform:none;width:118%;max-width:none;margin:8px -9% 6px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.65)) saturate(1.05)}
 .today .k,.today h2,.today p,.today .acts{padding:0 22px}
 .today .k{color:#ff9a86;font-size:13px;font-weight:700;letter-spacing:.09em;margin-top:6px}
 .today h2{font-size:40px;font-weight:700;letter-spacing:-.03em;margin:2px 0 4px}
@@ -799,11 +799,30 @@ body.en-chat .app{padding-bottom:0}
 .cv-send{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px -8px rgba(244,91,132,.8);transition:transform .16s var(--spring),opacity .2s}
 .cv-send svg{width:20px;height:20px}.cv-send:active{transform:scale(.9)}.cv-send:disabled{opacity:.45}
 .coach-wa2{align-self:stretch}
+.today .k,.today h2,.today p,.today .acts{position:relative;z-index:1}
+#coach-chat.off{opacity:.55}
+.pf-msg{height:40px;padding:0 18px;border-radius:99px;border:0;background:var(--grad);color:#fff;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px -10px rgba(244,91,132,.8)}
+.cv-adj{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(22,24,34,.9);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .16s var(--spring),border-color .2s}
+.cv-adj svg{width:22px;height:22px}.cv-adj:active{transform:scale(.9) rotate(90deg)}
+.cv-adj.brilla{border-color:rgba(255,138,101,.9);animation:gg-pulso 1.2s 2}
+.bb.md{padding:4px 4px 6px;width:min(72%,340px)}
+.bb.md time{padding:0 8px}
+.md-in{position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.35);cursor:pointer;max-height:62vh}
+.md-in img,.md-in video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.md-carga{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.03) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.03) 70%);background-size:250% 100%;animation:gg-brilla-txt 1.4s linear infinite}
+.md-play{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;border:0;background:radial-gradient(circle at 50% 45%,rgba(255,138,101,.25),rgba(0,0,0,.55));color:#fff;font:inherit;cursor:pointer}
+.md-play i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;padding-left:4px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35)}
+.md-play span{font-size:13px;opacity:.9;font-variant-numeric:tabular-nums}
+.visor{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:calc(50px + var(--sat)) 12px calc(20px + var(--sab));animation:gg-aparece .25s ease both}
+.visor img{max-width:100%;max-height:calc(100svh - 90px);border-radius:12px}
+.visor-x{position:absolute;top:calc(10px + var(--sat));right:calc(12px + var(--sar));width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
 .bb-k{display:block;font-weight:700;opacity:.85;margin-bottom:3px;font-size:12px;letter-spacing:.02em}
 .bb.larga .bb-t{display:block;max-height:9.6em;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
 .bb.larga.abierta .bb-t{max-height:none;-webkit-mask:none;mask:none}
 .bb-mas{display:block;margin:6px 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.9}
 body.modo-ent .tabs [data-ent-tab]{display:grid}
+.hh .logo{white-space:nowrap;min-width:0}
+@media (max-width:430px){.hh .logo{font-size:19px;gap:7px}.hh .logo svg{width:26px;height:26px}}
 @media (max-width:380px){.hh .logo{white-space:nowrap;font-size:18px;gap:6px}.hh .logo svg{width:24px;height:24px}.streak{font-size:0!important;padding:0 10px!important}.streak i,.streak span{font-size:15px}.hh-chat{width:34px;height:34px}}
 @media (min-width:700px){.fi-in{width:min(680px,100%)}.fi-fx{grid-template-columns:1fr 1fr}.fiesta .btn{max-width:420px}}
 .cv-cerrada{position:fixed;left:0;right:0;bottom:calc(14px + var(--sab));text-align:center;margin:0}
@@ -883,7 +902,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   .view.on>.today,.view.on>.ep-hero,.view.on>.ep-stats,.view.on>#entreno,.view.on>#done,.view.on>.ch-head,.view.on>#yo-p,.view.on>.seg,.view.on>.btn,.view.on>.btn--text,.view.on>.err{column-span:all}
   .view.on>.ep-stats{display:grid;grid-template-columns:repeat(4,1fr)}
   .today{display:grid!important;grid-template-columns:1.05fr 1fr;align-items:stretch}
-  .today img{height:100%!important;max-height:none!important;object-fit:cover;grid-row:1 / span 9}
+  .today img{height:100%!important;max-height:none!important;object-fit:cover;grid-row:1 / span 9;width:100%!important;margin:0!important;transform:none!important;object-position:58% 50%;align-self:stretch;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
   .today>*:not(img){grid-column:2}
   .mini{width:min(560px,calc(100% - 24px))}
   .dlg{place-items:center}
@@ -923,7 +942,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   .view.on>.today,.view.on>.ep-hero,.view.on>.ep-stats,.view.on>#entreno,.view.on>#done,.view.on>.ch-head,.view.on>#yo-p{column-span:all}
   .view.on>.ep-stats{display:grid;grid-template-columns:repeat(4,1fr)}
   .today{display:grid!important;grid-template-columns:minmax(0,.9fr) 1fr;min-height:0!important;align-items:stretch}
-  .today img{height:100%!important;max-height:280px!important;object-fit:cover;grid-row:1 / span 9}
+  .today img{height:100%!important;max-height:280px!important;object-fit:cover;grid-row:1 / span 9;width:100%!important;margin:0!important;transform:none!important;object-position:58% 50%;align-self:stretch;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
   .today>*:not(img){grid-column:2}
   .mini{left:calc(50% + 44px);bottom:calc(10px + var(--sab));width:min(480px,calc(100% - 120px))}
   .timer{bottom:calc(10px + var(--sab));padding-left:calc(96px + var(--sal))}
@@ -1375,7 +1394,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
           </div>
         </div>
         <div class="panel coach" id="coach">
-          <h2><span id="coach-t">Evaluación con un entrenador</span> <span class="chip">WhatsApp</span></h2>
+          <h2><span id="coach-t">Evaluación con un entrenador</span> <span class="chip">Chat en la app</span></h2>
           <div class="kfil" id="kfil" hidden>
             <div class="seg" id="kf-orden"><button type="button" data-o="para" aria-pressed="true">✨ Para ti</button><button type="button" data-o="rec" aria-pressed="false">👍 Más recomendados</button></div>
             <div class="kfil-r">
@@ -1416,7 +1435,8 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
           </div>
           <div class="field" style="margin:0"><label for="coach-msg">¿Algo más? (opcional)</label><textarea id="coach-msg" rows="3" placeholder="Ej.: me molesta el hombro en el press, quiero mejorar mi sentadilla"></textarea></div>
           <button class="btn" type="button" id="coach-chat" hidden>Enviar solicitud por el chat</button>
-          <a class="btn" id="coach-go" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn" id="coach-go" href="#" hidden aria-hidden="true" tabindex="-1"></a>
+          <p class="tip" id="coach-nota" style="margin:-4px 0 0"></p>
           <p class="tip">Se abre WhatsApp con tu perfil, tu rutina y tus horarios ya escritos. Te responde con su disponibilidad para agendar.</p>
           <details><summary>Ver el mensaje</summary><pre id="coach-pre"></pre></details>
           <button class="kine-link" type="button" data-kine>¿Eres entrenador? Súmate a Gains &amp; Grades →</button>
@@ -1569,11 +1589,11 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
       <div class="view" data-view="kine">
         <div class="lg-top"><button class="ghost" type="button" id="kn-back">‹ Perfil</button><span class="chip">Entrenadores</span></div>
         <h2 class="lg-t">Súmate a Gains &amp; Grades</h2>
-        <p class="tip">Para kinesiólogos, estudiantes de último año de Kinesiología, profesores de Educación Física, preparadores físicos y entrenadores certificados. Los usuarios te escriben por WhatsApp con su rutina, sus objetivos y sus horarios. Tú pones tu precio.</p>
+        <p class="tip">Para kinesiólogos, estudiantes de último año de Kinesiología, profesores de Educación Física, preparadores físicos y entrenadores certificados. Los usuarios te escriben por el chat de la app con su rutina, sus objetivos y sus horarios. Tú pones tu precio.</p>
         <div class="kp"><span>Plan Fundador · primeros 10</span><b>3 meses gratis</b><span>Luego $9.990 al mes. Sin comisión por alumno.</span></div>
         <form class="panel kf" id="kn-form" novalidate>
           <div class="field"><label for="kn-nombre">Nombre y apellido</label><input id="kn-nombre" autocomplete="name" maxlength="80"></div>
-          <div class="field"><label for="kn-tel">WhatsApp</label><div class="tel"><span>+56</span><input id="kn-tel" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678" maxlength="16"></div></div>
+          <div class="field"><label for="kn-tel">Teléfono</label><div class="tel"><span>+56</span><input id="kn-tel" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678" maxlength="16"></div></div>
           <div class="field"><label for="kn-correo">Correo</label><input id="kn-correo" type="email" autocomplete="email" maxlength="120"></div>
           <div class="field"><label for="kn-titulo">¿Cómo postulas?</label><select id="kn-titulo"><option value="Kinesiólogo/a titulado/a">Kinesiólogo/a titulado/a</option><option value="Estudiante de Kinesiología de último año">Estudiante de último año de Kinesiología</option><option value="Estudiante de Educación Física de último año">Estudiante de último año de Educación Física</option><option value="Profesor/a de Educación Física o preparador/a físico">Profesor/a de Educación Física o preparador/a físico (título)</option><option value="Entrenador/a con certificación internacional">Entrenador/a con certificación internacional</option></select></div>
           <div class="field"><label for="kn-univ" id="kn-univ-l">Universidad</label><input id="kn-univ" maxlength="120" placeholder="Ej.: Universidad de los Andes"></div>
@@ -1593,7 +1613,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
           <div class="field"><label>Especialidades (hasta 4)</label><div class="chks" id="kn-esp"><label class="chk"><input type="checkbox" value="Hombro">Hombro</label><label class="chk"><input type="checkbox" value="Rodilla">Rodilla</label><label class="chk"><input type="checkbox" value="Espalda baja">Espalda baja</label><label class="chk"><input type="checkbox" value="Codo y muñeca">Codo y muñeca</label><label class="chk"><input type="checkbox" value="Técnica de ejercicios">Técnica de ejercicios</label><label class="chk"><input type="checkbox" value="Fuerza e hipertrofia">Fuerza e hipertrofia</label><label class="chk"><input type="checkbox" value="Movilidad">Movilidad</label><label class="chk"><input type="checkbox" value="Deportistas">Deportistas</label><label class="chk"><input type="checkbox" value="Principiantes">Principiantes</label><label class="chk"><input type="checkbox" value="Prevención de lesiones">Prevención de lesiones</label></div></div>
           <div class="field"><label for="kn-ig">Instagram (opcional)</label><input id="kn-ig" maxlength="80" placeholder="@tu_usuario"></div>
           <div class="field"><label for="kn-msg">Cuéntanos de ti (opcional)</label><textarea id="kn-msg" maxlength="1000" placeholder="Experiencia, especialidad, precio de tu evaluación…"></textarea></div>
-          <label class="ok"><input type="checkbox" id="kn-ok">Acepto que Gains &amp; Grades me contacte por WhatsApp y muestre en la app mi nombre, título, comunas, servicios y número.</label>
+          <label class="ok"><input type="checkbox" id="kn-ok">Acepto que Gains &amp; Grades me contacte por teléfono o por el chat de la app y muestre en la app mi nombre, título, comunas, servicios y número.</label>
           <button class="btn" type="submit" id="kn-env">Enviar postulación</button>
           <p class="err" id="kn-err" role="alert"></p>
         </form>
@@ -1614,7 +1634,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
           <span class="am-av cv-av" id="cv-av"></span><span class="cv-who"><b id="cv-n"></b><small id="cv-s"></small></span><button type="button" class="ghost cv-of" id="cv-of" hidden>💼 Oferta</button></div>
         <div class="cv-sol" id="cv-sol" hidden><p id="cv-sol-t">Te mandó una solicitud.</p><div class="cv-sol-b"><button type="button" class="ghost" id="cv-no">Rechazar</button><button type="button" class="btn" id="cv-si">Aceptar</button></div></div>
         <div class="cv-msgs" id="cv-msgs" role="log" aria-live="polite"></div>
-        <form class="cv-comp" id="cv-comp" autocomplete="off"><textarea id="cv-in" rows="1" maxlength="1000" placeholder="Escribe un mensaje" aria-label="Mensaje"></textarea><button type="submit" class="cv-send" id="cv-send" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
+        <form class="cv-comp" id="cv-comp" autocomplete="off"><button type="button" class="cv-adj" id="cv-adj" aria-label="Adjuntar foto o video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><input type="file" id="cv-file" accept="image/*,video/*" hidden><textarea id="cv-in" rows="1" maxlength="1000" placeholder="Escribe un mensaje" aria-label="Mensaje"></textarea><button type="submit" class="cv-send" id="cv-send" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
         <p class="tip cv-cerrada" id="cv-cerrada" hidden></p>
       </div>
       <div class="view" data-view="entpanel">
@@ -1640,7 +1660,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
               <div class="field full"><label for="yo-us">Nombre de usuario</label><div class="us-in"><span>@</span><input id="yo-us" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false"></div><small class="tip" id="yo-us-tip"></small></div>
               <div class="field full"><label for="yo-al">Nombre</label><input id="yo-al" maxlength="24"></div>
               <div class="field full"><label for="yo-de">Lo que muestras en tu perfil</label><select id="yo-de"></select></div>
-              <div class="field"><label for="yo-wa">WhatsApp</label><input id="yo-wa" inputmode="tel" maxlength="16" placeholder="9 1234 5678"></div>
+              <div class="field" hidden><label for="yo-wa">WhatsApp</label><input id="yo-wa" inputmode="tel" maxlength="16" placeholder="9 1234 5678"></div>
               <div class="field"><label for="yo-ig">Instagram</label><input id="yo-ig" maxlength="31" placeholder="@usuario" autocapitalize="none"></div>
               <p class="tip full" style="margin:0">Tu WhatsApp e Instagram solo los ven tus amigos.</p>
               <button class="btn full" type="submit">Guardar perfil</button>
@@ -1721,7 +1741,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
           <button class="btn btn--text" type="button" id="salud-aj" hidden style="height:auto;padding:4px 0;justify-content:flex-start">Abrir los ajustes de permisos</button></div>
         <div class="panel ent-p" id="ent-p" hidden><h2>Tu cuenta de entrenador <span class="chip" id="ent-chip"></span></h2><div id="ent-body"></div></div>
         <div class="panel" id="ent-post"><h2>¿Eres entrenador? <span class="chip">Plan Fundador</span></h2>
-          <p class="tip">Aparece en la app y recibe alumnos que ya entrenan, directo a tu WhatsApp. Sin comisión por alumno.</p>
+          <p class="tip">Aparece en la app y recibe alumnos que ya entrenan, directo a tu chat en Gains &amp; Grades. Sin comisión por alumno.</p>
           <button class="btn" type="button" data-kine>Quiero postular</button>
           <button class="btn btn--text" type="button" id="vin-abrir">Ya tengo perfil de entrenador · ligar esta cuenta</button></div>
         <p class="note" id="save-note"></p>
@@ -1856,6 +1876,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   <p class="err" id="vin-err" role="alert"></p>
   <div class="cf2-acts"><button class="ghost" type="button" id="vin-no">Cancelar</button><button class="btn" type="button" id="vin-ok">Ligar cuenta</button></div>
 </div></div>
+<div class="visor" id="visor" hidden><button type="button" class="visor-x" id="visor-x" aria-label="Cerrar">✕</button><div id="visor-in"></div></div>
 <button type="button" class="toast-ch" id="toast-ch" hidden><span class="am-av" id="tc-av"></span><span><b id="tc-n"></b><small id="tc-s"></small></span></button>
 <div class="mini" id="mini" hidden role="region" aria-label="Entreno en curso">
   <button type="button" class="mini-x" id="mini-x" aria-label="Descartar entreno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
@@ -2381,7 +2402,8 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   // parallax suave de la ilustración de la tarjeta de hoy (solo transform; respeta "reducir movimiento")
   { let pend = false; const quieto = matchMedia("(prefers-reduced-motion: reduce)");
     addEventListener("scroll", () => { if (pend || quieto.matches) return; pend = true; requestAnimationFrame(() => { pend = false; const im = document.querySelector('.view.on .today img'); if (!im) return;
-      const y = Math.min(Math.max(scrollY, 0), 400); im.style.transform = `translate3d(0, ${(y * 0.14).toFixed(1)}px, 0) scale(${(1 + y / 2600).toFixed(4)})`; }); }, { passive: true }); }
+      // sube un poco más lento que la página (nunca baja hacia el texto) y crece apenas
+      const y = Math.min(Math.max(scrollY, 0), 400); im.style.transform = `translate3d(0, ${(-y * 0.06).toFixed(1)}px, 0) scale(${(1 + y / 3200).toFixed(4)})`; }); }, { passive: true }); }
   // el peso de la vez anterior queda anotado; si completaste el tope del rango en todas las series, ya viene con el aumento
   function kgInicial(e, j) {
     const prev = previo(e.id); if (!prev) return ""; const pv = prev.sets[j] || prev.sets[prev.sets.length - 1]; if (!pv || !num(pv.kg)) return "";
@@ -3778,7 +3800,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
       $("#pf-n").textContent = o.alias; $("#pf-u").textContent = [o.usuario ? "@" + o.usuario : "", o.uni, o.gimnasio].filter(Boolean).join(" · ");
       $("#pf-dest").hidden = !o.destacado; $("#pf-dest").textContent = o.destacado || "";
       $("#pf-am").textContent = o.nAmigos; $("#pf-ga").textContent = o.ganados; $("#pf-ra").textContent = o.racha;
-      $("#pf-c").innerHTML = (o.whatsapp ? `<a href="https://wa.me/${esc(o.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : "") + (o.instagram ? `<a href="https://instagram.com/${esc(o.instagram)}" target="_blank" rel="noopener">Instagram</a>` : "") + (!o.esAmigo ? `<p class="tip" style="margin:0">Su WhatsApp e Instagram se ven cuando son amigos.</p>` : "");
+      $("#pf-c").innerHTML = (o.esAmigo ? `<button type="button" class="pf-msg" data-msgpf="${esc(codigo)}">💬 Enviar mensaje</button>` : "") + (o.instagram ? `<a href="https://instagram.com/${esc(o.instagram)}" target="_blank" rel="noopener">Instagram</a>` : "") + (!o.esAmigo ? `<p class="tip" style="margin:0">Cuando sean amigos pueden escribirse por el chat de la app.</p>` : "");
       $("#pf-rut").innerHTML = (o.rutinas || []).length ? `<p class="label" style="margin:6px 0">Sus rutinas</p>` + o.rutinas.map(filaRP).join("") : "";
       $("#pf-dlg").hidden = false; } catch (x) { $("#am-msg").textContent = "No se pudo abrir ese perfil."; }
   }
@@ -3875,10 +3897,9 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     $("#rv-go").textContent = !con ? "Entra con tu cuenta para pedir" : n ? "Pedir revisión" : esPro() ? `Comprar revisión extra (${clp((P.precios || {}).revision || 4990)})` : "Pedir revisión (incluida en Pro)";
     const EST = { pendiente: "Esperando al entrenador", revisada: "Revisada" };
     $("#rv-l").innerHTML = (P.revisiones || []).map(r => `<div class="rv"><b>${esc(r.ejercicio)} · ${esc(r.kine)}</b><small>${fechaCorta(r.fecha)} · ${EST[r.estado] || esc(r.estado)} · #${esc(r.id)}</small>`
-      + (r.respuesta ? `<div class="resp">${esc(r.respuesta)}</div>` : `<div class="acts"><button type="button" data-rvwa="${esc(r.id)}">Mandar video por WhatsApp</button></div>`)
+      + (r.respuesta ? `<div class="resp">${esc(r.respuesta)}</div>` : `<div class="acts"><button type="button" data-rvwa="${esc(r.id)}">🎥 Mandar video por el chat</button></div>`)
       + (r.estado === "revisada" && !r.confirmacion ? `<div class="acts"><button type="button" data-rvok="${esc(r.id)}">Recibí la revisión ✅</button><button type="button" data-rvno="${esc(r.id)}">No me sirvió</button></div>` : r.confirmacion === "reclamo" ? `<small>Lo revisaremos con el kine.</small>` : "") + `</div>`).join("");
   }
-  const waRev = (r) => `https://wa.me/${String(r.telefono || "").replace(/\D/g, "")}?text=${encodeURIComponent(`Hola ${String(r.kine || "").split(" ")[0]}! Te escribo desde Gains & Grades por la revisión de técnica #${r.id}: ${r.ejercicio}. Te mando mi video 🎥`)}`;
   function abrirWA(url) { if (esNat() && plat() === "android") nat("GGNativo", "abrirWhatsApp", { url }).catch(() => window.open(url, "_blank")); else window.open(url, "_blank"); }
   $("#rv-go").onclick = async () => {
     const msg = $("#rv-msg"); msg.textContent = "";
@@ -3887,12 +3908,12 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     if (!$("#rv-kine").value) { msg.textContent = "Aún no hay entrenadores para revisiones."; return; }
     const b = $("#rv-go"); b.disabled = true;
     try { await cargarPro({ tipo: "rev_crear", kine: $("#rv-kine").value, ejercicio: $("#rv-ej").value, nota: $("#rv-nota").value.trim() }); $("#rv-nota").value = "";
-      const r = (pro.revisiones || [])[0]; if (r) abrirWA(waRev(r)); msg.textContent = "Listo. Manda tu video en WhatsApp: la respuesta te llega acá."; }
+      const r = (pro.revisiones || [])[0]; msg.textContent = "Listo. Manda tu video en el chat que se abrió: la respuesta te llega acá."; if (r) chatRevision(r); }
     catch (x) { msg.textContent = x.message === "sin_creditos" ? "No te quedan revisiones este mes." : x.message === "kine" ? "Ese entrenador ya no está disponible." : "No se pudo. Revisa tu conexión."; }
     b.disabled = false;
   };
   $("#rv-l").onclick = async (e) => { const b = e.target.closest("[data-rvwa],[data-rvok],[data-rvno]"); if (!b) return;
-    if (b.dataset.rvwa) { const r = (pro.revisiones || []).find(x => x.id === b.dataset.rvwa); if (r) abrirWA(waRev(r)); return; }
+    if (b.dataset.rvwa) { const r = (pro.revisiones || []).find(x => x.id === b.dataset.rvwa); if (r) chatRevision(r); return; }
     b.disabled = true; try { await cargarPro({ tipo: "rev_confirmar", id: b.dataset.rvok || b.dataset.rvno, ok: !!b.dataset.rvok }); } catch (x) { b.disabled = false; } };
   // 6 · desafíos con premio (auspiciados; sin pago por participar)
   function renderPremios() {
@@ -3941,11 +3962,13 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   function renderCoach() {
     opcionesComuna(); renderKines(); textosCoach(); const k = kine(), m = mensajeCoach(), go = $("#coach-go");
     $("#coach-pre").textContent = m;
-    go.href = k ? `https://wa.me/${String(k.telefono).replace(/\D/g, "")}?text=${encodeURIComponent(m)}` : "#";
+    go.href = "#";
     go.classList.toggle("off", !k); go.setAttribute("aria-disabled", String(!k));
     go.textContent = k ? (k.nombre ? `Escribir a ${String(k.nombre).split(" ")[0]} por WhatsApp` : "Escribir al entrenador por WhatsApp") : "Elige un entrenador arriba";
-    const conChat = !!(k && k.chat), cc = $("#coach-chat"); cc.hidden = !conChat; go.classList.toggle("btn", !conChat); go.classList.toggle("ghost", conChat); go.classList.toggle("coach-wa2", conChat);
-    if (conChat) { cc.textContent = `Enviar solicitud a ${String(k.nombre || "").split(" ")[0] || "este entrenador"} por el chat`; go.textContent = "O escríbele por WhatsApp"; }
+    const cc = $("#coach-chat"), pri0 = k ? String(k.nombre || "").split(" ")[0] || "este entrenador" : ""; go.hidden = true; cc.hidden = false;
+    cc.disabled = !!(k && k.chat === false); cc.classList.toggle("off", !k);
+    cc.textContent = !k ? "Elige un entrenador arriba" : k.chat === false ? `${pri0} está en pausa: elige otro` : `Enviar solicitud a ${pri0} por el chat`;
+    $("#coach-nota").textContent = !k ? "Todo pasa dentro de Gains & Grades: le escribes, te responde y te manda su oferta por el chat." : k.chat === false ? "Por ahora no recibe solicitudes nuevas." : k.enApp ? "Te responde acá. Te avisamos con una notificación dentro de la app." : "Todavía no abre su cuenta en la app: tu solicitud le llega apenas entre.";
   }
   $("#coach-k").onclick = (e) => { if (e.target.closest("#kf-limpiar")) return limpiarFiltros(); const b = e.target.closest("[data-k]"); if (!b) return; kineId = b.dataset.k; renderCoach(); };
   setTimeout(cargarKines, 800);
@@ -4190,7 +4213,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   const cuandoTxt = (t) => { if (!t) return ""; const d = new Date(t), h = new Date(); if (d.toDateString() === h.toDateString()) return horaTxt(t); if (d.toDateString() === new Date(Date.now() - 864e5).toDateString()) return "Ayer"; return d.toLocaleDateString("es-CL", { day: "numeric", month: "short" }); };
   const diaTxt = (t) => { const d = new Date(t), h = new Date(); if (d.toDateString() === h.toDateString()) return "Hoy"; if (d.toDateString() === new Date(Date.now() - 864e5).toDateString()) return "Ayer"; return d.toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" }); };
   const CH_ERR = { sesion: "Tu sesión se cerró. Entra de nuevo desde Perfil.", no_amigo: "Solo puedes escribirle a tus amigos.", bloqueado: "No puedes escribirle a esta persona.", sin_chat: "Este entrenador todavía no recibe mensajes por la app: escríbele por WhatsApp.",
-    kine: "Ese entrenador ya no está disponible.", cerrada: "Esta conversación está cerrada.", espera: "Vas muy rápido. Espera un momento.", tipo: "Falta actualizar el servidor (Apps Script) para usar el chat.", yo: "Ese eres tú 😄", red: "Sin conexión. Inténtalo de nuevo." };
+    kine: "Ese entrenador ya no está disponible.", cerrada: "Esta conversación está cerrada.", espera: "Vas muy rápido. Espera un momento.", tipo: "Falta actualizar el servidor (Apps Script) para usar el chat.", yo: "Ese eres tú 😄", red: "Sin conexión. Inténtalo de nuevo.", revision: "No encontramos esa revisión.", formato: "Ese formato no se puede mandar." };
   const chErr = (x) => CH_ERR[x && x.message] || "No se pudo. Inténtalo de nuevo.";
   async function chApi(accion, extra) {
     const t = tokenAm(); if (!t) throw new Error("sesion");
@@ -4304,15 +4327,76 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
       if (m.tipo === "oferta") { const o = m.datos || {}, pend = o.estado === "pendiente";
         html += `<div class="of-card${m.mio ? " yo" : ""}" data-id="${esc(m.id)}"><span class="k">💼 Oferta${m.mio ? " enviada" : ""}</span><h3>${esc(o.servicio || "")}</h3>${o.precio ? `<span class="pr">${esc(o.precio)}</span>` : ""}${o.detalle ? `<p>${esc(o.detalle)}</p>` : ""}`
           + (pend && !m.mio && !soyEnt ? `<div class="acts"><button type="button" class="ghost" data-ofno="${esc(m.id)}">No, gracias</button><button type="button" class="btn" data-ofsi="${esc(m.id)}">Aceptar oferta</button></div>` : `<span class="of-est${o.estado === "aceptada" ? " ok" : ""}">${o.estado === "aceptada" ? "✓ Aceptada" : o.estado === "rechazada" ? "No aceptada" : "Esperando respuesta"}</span>`) + `</div>`; return; }
+      if (m.tipo === "foto" || m.tipo === "video") { html += medioHTML(m); return; }
       const larga = m.tipo === "solicitud" && m.texto.length > 260;
-      html += `<div class="bb ${m.mio ? "yo" : "el"}${m.pend ? " pend" : ""}${larga ? " larga" : ""}" data-id="${esc(m.id)}">${m.tipo === "solicitud" ? `<small class="bb-k">📥 Solicitud${m.mio ? " enviada" : ""}</small>` : ""}<span class="bb-t">${esc(m.texto)}</span>${larga ? `<button type="button" class="bb-mas" data-mas>Ver todo</button>` : ""}<time>${m.pend ? "Enviando…" : horaTxt(m.t)}</time></div>`;
+      html += `<div class="bb ${m.mio ? "yo" : "el"}${m.pend ? " pend" : ""}${larga ? " larga" : ""}" data-id="${esc(m.id)}">${m.tipo === "solicitud" ? `<small class="bb-k">📥 Solicitud${m.mio ? " enviada" : ""}</small>` : ""}<span class="bb-t">${negritas(esc(m.texto))}</span>${larga ? `<button type="button" class="bb-mas" data-mas>Ver todo</button>` : ""}<time>${m.pend ? "Enviando…" : horaTxt(m.t)}</time></div>`;
     });
     // sin animación para lo que ya estaba: solo lo nuevo entra con resorte
     const vistos = new Set($$("[data-id]", box).map(x => x.dataset.id));
     box.innerHTML = html || `<div class="ch-vacio"><i>👋</i><b>Escribe el primer mensaje</b><span>${chatAbierto && chatAbierto.tipo === "amigo" ? "¿Entrenan juntos esta semana?" : "Cuéntale tu objetivo y tus horarios."}</span></div>`;
     if (suave) $$("[data-id]", box).forEach(x => { if (vistos.has(x.dataset.id)) x.style.animation = "none"; });
     if (!suave || abajo) requestAnimationFrame(() => window.scrollTo({ top: document.body.scrollHeight, behavior: suave ? "smooth" : "auto" }));
+    cargarFotos();
   }
+  // fotos y videos: se suben en partes de 2 MB y se bajan solo dentro de la conversación (nada queda con link público)
+  const PARTE = 2 * 1024 * 1024, MEDIA = {}, negritas = (h) => h.replace(/\*([^*\n]{1,80})\*/g, "<b>$1</b>");
+  const pesoTxt = (b) => b >= 1048576 ? `${(b / 1048576).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
+  const durTxt = (s) => s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : "";
+  function medioHTML(m) {
+    const d = m.datos || {}, url = MEDIA[d.up], pend = m.pend, prog = m.prog != null ? Math.round(m.prog * 100) : null, rat = d.ancho && d.alto ? Math.min(1.6, Math.max(.56, d.alto / d.ancho)) : (m.tipo === "video" ? .75 : 1);
+    const pie = `<time>${pend ? (prog != null ? `Subiendo… ${prog}%` : "Subiendo…") : horaTxt(m.t)}</time>`;
+    if (m.tipo === "foto") return `<div class="bb md ${m.mio ? "yo" : "el"}${pend ? " pend" : ""}" data-id="${esc(m.id)}"><button type="button" class="md-in" data-ver="${esc(d.up || "")}" style="aspect-ratio:${(1 / rat).toFixed(3)}">${url ? `<img src="${url}" alt="Foto">` : `<span class="md-carga" data-cargar="${esc(d.up || "")}"></span>`}</button>${pie}</div>`;
+    return `<div class="bb md ${m.mio ? "yo" : "el"}${pend ? " pend" : ""}" data-id="${esc(m.id)}"><div class="md-in" style="aspect-ratio:${(1 / rat).toFixed(3)}">${url ? `<video src="${url}" controls playsinline preload="metadata"></video>`
+      : `<button type="button" class="md-play" data-play="${esc(d.up || "")}" ${pend ? "disabled" : ""}><i>▶</i><span>${pend ? (prog != null ? prog + "%" : "") : [durTxt(d.dur), d.peso ? pesoTxt(d.peso) : ""].filter(Boolean).join(" · ") || "Video"}</span></button>`}</div>${pie}</div>`;
+  }
+  async function bajarMedio(up) {
+    if (MEDIA[up]) return MEDIA[up]; const m = chatMsgs.find(x => x.datos && x.datos.up === up); if (!m || !chatAbierto) return null;
+    const d = m.datos, partes = [];
+    for (let n = 0; n < d.partes; n++) { const j = await chApi("bajar", { id: chatAbierto.id, up, n }); const bin = atob(j.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); partes.push(u8);
+      const b = document.querySelector(`[data-play="${up}"] span`); if (b) b.textContent = `Cargando… ${Math.round((n + 1) / d.partes * 100)}%`; }
+    return (MEDIA[up] = URL.createObjectURL(new Blob(partes, { type: d.mime || (m.tipo === "foto" ? "image/jpeg" : "video/mp4") })));
+  }
+  const cargarFotos = () => $$("[data-cargar]", $("#cv-msgs")).forEach(async (el) => { const up = el.dataset.cargar; if (!up || el.dataset.pidiendo) return; el.dataset.pidiendo = "1";
+    try { const url = await bajarMedio(up); if (url && el.isConnected) el.outerHTML = `<img src="${url}" alt="Foto">`; } catch (e) { el.removeAttribute("data-pidiendo"); } });
+  function verFoto(url) { $("#visor-in").innerHTML = `<img src="${url}" alt="Foto">`; $("#visor").hidden = false; }
+  $("#visor-x").onclick = () => { $("#visor").hidden = true; $("#visor-in").innerHTML = ""; };
+  $("#visor").addEventListener("click", (e) => { if (e.target.id === "visor") $("#visor-x").click(); });
+  const leerB64 = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = no; r.readAsDataURL(blob); });
+  function mimeDe(f) { if (f.type) return f.type === "video/x-m4v" ? "video/mp4" : f.type; const e = (f.name.split(".").pop() || "").toLowerCase(); return { mov: "video/quicktime", mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", "3gp": "video/3gpp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", heic: "image/heic" }[e] || ""; }
+  // fotos: se achican en el teléfono (máx. 1600 px) para que lleguen al tiro
+  function achicarFoto(f) { return new Promise((ok, no) => { const im = new Image(), u = URL.createObjectURL(f); im.onload = () => { const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+    c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+    c.toBlob(b => b ? ok({ blob: b, ancho: c.width, alto: c.height }) : no(new Error("formato")), "image/jpeg", .84); }; im.onerror = () => { URL.revokeObjectURL(u); no(new Error("formato")); }; im.src = u; }); }
+  const datosVideo = (f) => new Promise((ok) => { const v = document.createElement("video"), u = URL.createObjectURL(f); v.preload = "metadata"; v.muted = true;
+    const fin = (o) => { URL.revokeObjectURL(u); ok(o); }; v.onloadedmetadata = () => fin({ dur: isFinite(v.duration) ? v.duration : 0, ancho: v.videoWidth, alto: v.videoHeight }); v.onerror = () => fin({ dur: 0, ancho: 0, alto: 0 }); setTimeout(() => fin({ dur: 0, ancho: 0, alto: 0 }), 4000); v.src = u; });
+  $("#cv-adj").onclick = () => $("#cv-file").click();
+  $("#cv-file").onchange = async () => {
+    const f = $("#cv-file").files[0]; $("#cv-file").value = ""; const c = chatAbierto; if (!f || !c) return;
+    const aviso = (t) => { $("#cv-cerrada").hidden = false; $("#cv-cerrada").textContent = t; setTimeout(() => pintarCabecera(), 4000); };
+    let mime = mimeDe(f), blob = f, extra = {};
+    try {
+      if (mime.indexOf("image/") === 0) { const r = await achicarFoto(f); blob = r.blob; mime = "image/jpeg"; extra = { ancho: r.ancho, alto: r.alto }; }
+      else if (mime.indexOf("video/") === 0) { if (f.size > 48 * 1024 * 1024) return aviso("El video pesa más de 48 MB. Grábalo más corto (unos 30 s) o en 720p."); extra = await datosVideo(f); if (extra.dur > 120) return aviso("El video dura más de 2 minutos. Recórtalo a la parte del ejercicio."); }
+      else return aviso("Solo puedes mandar fotos o videos.");
+    } catch (x) { return aviso("No pudimos leer ese archivo. Prueba con otro."); }
+    const up = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), total = Math.max(1, Math.ceil(blob.size / PARTE)), tipo = mime.indexOf("video/") === 0 ? "video" : "foto";
+    const tmp = { id: "tmp" + up, mio: true, texto: "", t: Date.now(), tipo, pend: true, prog: 0, datos: Object.assign({ up, partes: total, mime, peso: blob.size }, extra) };
+    if (tipo === "foto") MEDIA[up] = URL.createObjectURL(blob);
+    chatMsgs.push(tmp); renderMsgs(true);
+    try {
+      for (let n = 0; n < total; n++) {
+        const b64 = await leerB64(blob.slice(n * PARTE, (n + 1) * PARTE));
+        let j = null; for (let intento = 0; intento < 3 && !j; intento++) { try { j = await chApi("subir", Object.assign({ id: c.id, up, n, total, b64, mime, peso: blob.size }, extra)); } catch (x) { if (intento === 2 || x.message === "formato" || x.message === "cerrada") throw x; await new Promise(r => setTimeout(r, 1200)); } }
+        tmp.prog = (n + 1) / total; const el = document.querySelector(`[data-id="${tmp.id}"] time`), pl = document.querySelector(`[data-id="${tmp.id}"] .md-play span`);
+        if (el) el.textContent = `Subiendo… ${Math.round(tmp.prog * 100)}%`; if (pl) pl.textContent = Math.round(tmp.prog * 100) + "%";
+      }
+      if (tipo === "video") MEDIA[up] = URL.createObjectURL(blob);
+      chatMsgs = chatMsgs.filter(m => m !== tmp); await pedirMensajes(); renderMsgs(true);
+    } catch (x) { chatMsgs = chatMsgs.filter(m => m !== tmp); renderMsgs(true); aviso(x.message === "formato" ? "Ese formato no se puede mandar. Usa JPG, PNG, MP4 o MOV." : x.message === "tipo" ? CH_ERR.tipo : "No se pudo mandar el archivo. Revisa tu conexión e intenta de nuevo."); }
+  };
+  // revisión de técnica: abre el chat con el entrenador, ya aceptado, para mandar el video ahí
+  async function chatRevision(r) { if (!r || !r.kineId) return; await chatCon({ kine: r.kineId, revision: r.id }, null); setTimeout(() => { const a = $("#cv-adj"); if (a) { a.classList.add("brilla"); setTimeout(() => a.classList.remove("brilla"), 2600); } }, 600); }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-msgpf]"); if (!b) return; $("#pf-dlg").hidden = true; chatCon({ con: b.dataset.msgpf }, null); });
   const cvIn = $("#cv-in");
   const ajustarIn = () => { cvIn.style.height = "auto"; cvIn.style.height = Math.min(140, cvIn.scrollHeight) + "px"; };
   cvIn.addEventListener("input", ajustarIn);
@@ -4324,6 +4408,11 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     try { await chApi("enviar", { id: c.id, texto: t }); await pedirMensajes(); }
     catch (x) { chatMsgs = chatMsgs.filter(m => m !== tmp); renderMsgs(true); cvIn.value = t; ajustarIn(); $("#cv-cerrada").hidden = false; $("#cv-cerrada").textContent = chErr(x); setTimeout(() => pintarCabecera(), 3500); }
   };
+  $("#cv-msgs").addEventListener("click", async (e) => {
+    const v = e.target.closest("[data-ver]"); if (v) { const url = MEDIA[v.dataset.ver] || await bajarMedio(v.dataset.ver).catch(() => null); if (url) verFoto(url); return; }
+    const p = e.target.closest("[data-play]"); if (!p || p.disabled) return; p.disabled = true;
+    try { const url = await bajarMedio(p.dataset.play); if (url && p.isConnected) { const box = p.parentElement; box.innerHTML = `<video src="${url}" controls playsinline autoplay></video>`; } } catch (x) { p.disabled = false; const s = p.querySelector("span"); if (s) s.textContent = "No se pudo cargar · toca para reintentar"; }
+  });
   $("#cv-msgs").onclick = async (e) => { const mas = e.target.closest("[data-mas]"); if (mas) { const bb = mas.closest(".bb"); bb.classList.toggle("abierta"); mas.textContent = bb.classList.contains("abierta") ? "Ver menos" : "Ver todo"; return; }
     const b = e.target.closest("[data-ofsi],[data-ofno]"); if (!b || !chatAbierto) return; b.disabled = true;
     const id = b.dataset.ofsi || b.dataset.ofno, si = !!b.dataset.ofsi;
@@ -4351,7 +4440,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     catch (x) { alert(chErr(x)); } finally { if (boton) { boton.disabled = false; boton.textContent = txt0; } }
   }
   $("#am-l").addEventListener("click", (e) => { const b = e.target.closest("[data-msg]"); if (!b) return; e.stopPropagation(); chatCon({ con: b.dataset.msg }, null); }, true);
-  $("#coach-chat").onclick = async () => { const k = kine(); if (!k) return;
+  $("#coach-chat").onclick = async () => { const k = kine(); if (!k) { $("#coach-k").scrollIntoView({ behavior: "smooth", block: "center" }); $("#kf-n").textContent = "Primero toca un entrenador de la lista."; return; }
     const serv = ($$("#coach-s [aria-pressed=true]")[0] || {}).dataset; contactos[k.id] = Date.now(); save(CONT, contactos);
     const j = await chatCon({ kine: k.id, texto: mensajeCoach(), servicio: serv && serv.c }, $("#coach-chat"));
     if (j) { const m = load(SYNC); if (m && m.token) api("kine_contacto", { token: m.token, kine: k.id }).catch(() => {}); } };
