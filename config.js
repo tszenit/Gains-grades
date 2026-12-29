@@ -8,5 +8,7 @@ window.GG_CONFIG = {
   // ID de cliente de Google para iPhone (Google Cloud > Credenciales > Crear ID de cliente > iOS, bundle cl.tszenit.gainsgrades).
   // Mientras esté vacío, en iPhone se entra con correo y contraseña.
   iosClientId: "646234191968-q6cijqoepstamih4nu5gp5odff2acvjt.apps.googleusercontent.com",
+  // ID numérico de la app en App Store Connect (Información de la app > Apple ID). Sirve para abrir los códigos de oferta.
+  appleId: "",
   endpoint: "https://script.google.com/macros/s/AKfycbyxFwfTV17afJwuHdMyktGXpknBP9a36jYvAf1n-gNj5rCnJApqQPXCIFsXmI5GICYn/exec"
 };

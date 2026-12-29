@@ -50,6 +50,18 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
 .it .acts{display:flex;gap:6px;flex-wrap:wrap}
 .login{max-width:380px;margin:12vh auto 0;width:100%}
 @media (max-width:560px){.g2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:22px}}
+.ev-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.ev-t{display:grid;gap:2px;justify-items:start;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.1);color:#fff;font:inherit;cursor:pointer;transition:transform .15s}
+.ev-t:active{transform:scale(.96)}.ev-t span{font-size:22px}.ev-t b{font-size:13.5px}.ev-t small{font-size:11.5px;opacity:.75}
+#ev-form{align-items:start}
+.ev-prev{margin:14px 0}
+.ev-card{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);color:#fff}
+.ev-card .ev-em{font-size:30px;line-height:1}.ev-card small{font-size:11px;letter-spacing:.08em;font-weight:700;opacity:.85}.ev-card b{display:block;font-size:17px;margin:2px 0}.ev-card p{margin:0;font-size:13.5px;opacity:.85}
+.ev-anio_nuevo{background:linear-gradient(135deg,#3b2a6b,#8a6a1f)}.ev-verano{background:linear-gradient(135deg,#b45309,#0e7490)}.ev-san_valentin{background:linear-gradient(135deg,#9d174d,#e11d48)}
+.ev-vuelta_clases{background:linear-gradient(135deg,#c2410c,#0f766e)}.ev-dia_mujer{background:linear-gradient(135deg,#6d28d9,#a21caf)}.ev-pascua{background:linear-gradient(135deg,#a16207,#65a30d)}
+.ev-dia_madre{background:linear-gradient(135deg,#be185d,#f472b6)}.ev-cyber{background:linear-gradient(135deg,#0e7490,#6d28d9)}.ev-dia_padre{background:linear-gradient(135deg,#1e3a8a,#0f766e)}
+.ev-fiestas_patrias{background:linear-gradient(135deg,#1d4ed8,#b91c1c)}.ev-halloween{background:linear-gradient(135deg,#c2410c,#4c1d95)}.ev-black_friday{background:linear-gradient(135deg,#0a0a0a,#78350f)}
+.ev-navidad{background:linear-gradient(135deg,#991b1b,#166534)}.ev-aniversario{background:linear-gradient(135deg,#ea580c,#db2777)}.ev-otro{background:linear-gradient(135deg,#334155,#1e293b)}
 </style>
 </head>
 <body>
@@ -86,7 +98,7 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       <div class="stat"><b id="n-kin">0</b><span>Entrenadores activos</span></div>
       <div class="stat"><b id="n-sol">0</b><span>Solicitudes nuevas</span></div>
     </div>
-    <div class="seg" id="tabs"><button type="button" data-t="sol" aria-pressed="true">Solicitudes</button><button type="button" data-t="kin" aria-pressed="false">Entrenadores</button><button type="button" data-t="form" aria-pressed="false">＋ Registrar</button><button type="button" data-t="vid" aria-pressed="false">Videos</button><button type="button" data-t="cal" aria-pressed="false">👍 Recomendaciones</button><button type="button" data-t="pago" aria-pressed="false">💳 Pro y pagos</button><button type="button" id="recargar">↻ Actualizar</button></div>
+    <div class="seg" id="tabs"><button type="button" data-t="sol" aria-pressed="true">Solicitudes</button><button type="button" data-t="kin" aria-pressed="false">Entrenadores</button><button type="button" data-t="form" aria-pressed="false">＋ Registrar</button><button type="button" data-t="vid" aria-pressed="false">Videos</button><button type="button" data-t="cal" aria-pressed="false">👍 Recomendaciones</button><button type="button" data-t="pago" aria-pressed="false">💳 Pro y pagos</button><button type="button" data-t="ev" aria-pressed="false">🎉 Eventos y ofertas</button><button type="button" id="recargar">↻ Actualizar</button></div>
 
     <section class="panel" data-v="sol"><h2>Solicitudes <span class="chip g" id="c-sol"></span></h2><div class="list" id="l-sol"></div></section>
     <section class="panel" data-v="kin" hidden><h2>Entrenadores <span class="chip g" id="c-kin"></span></h2><div class="list" id="l-kin"></div></section>
@@ -124,6 +136,34 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       <button class="btn" type="button" id="pz-ok">Guardar desafío</button><button class="ghost" type="button" id="pz-limpiar">Limpiar</button><p class="err" id="pz-err"></p>
       <div class="list" id="l-pz"></div>
       <h2 style="margin-top:8px">Últimas revisiones</h2><div class="list" id="l-rv"></div>
+    </section>
+    <section class="panel" data-v="ev" hidden>
+      <h2>Eventos y ofertas <span class="chip g" id="c-ev"></span></h2>
+      <p class="tip">Programa lo que quieres que aparezca en la sección <b>Eventos</b> de la app. Aparece solo desde «Publicar desde» y desaparece al día siguiente de «Termina».</p>
+      <p class="label" style="margin:12px 0 6px">Celebraciones (toca una para partir con fechas y texto sugeridos)</p>
+      <div class="ev-temas" id="ev-temas"></div>
+      <div class="g2" id="ev-form" style="margin-top:14px">
+        <input type="hidden" id="ev-id">
+        <div class="f"><label for="ev-tipo">Qué es</label><select id="ev-tipo"><option value="oferta">Oferta / descuento</option><option value="evento">Evento</option></select></div>
+        <div class="f"><label for="ev-tema">Celebración</label><select id="ev-tema"></select></div>
+        <div class="f full"><label for="ev-titulo">Título</label><input id="ev-titulo" maxlength="90" placeholder="Ej.: Año Nuevo, nueva versión de ti"></div>
+        <div class="f full"><label for="ev-texto">Descripción</label><textarea id="ev-texto" rows="4" maxlength="1200" placeholder="Qué es, cómo participar y qué ganan."></textarea></div>
+        <div class="f"><label for="ev-pub">Publicar desde</label><input id="ev-pub" type="date"><small class="tip">Antes de esta fecha nadie lo ve. Vacío: una semana antes de empezar.</small></div>
+        <div class="f"><label for="ev-ini">Empieza</label><input id="ev-ini" type="date"></div>
+        <div class="f"><label for="ev-fin">Termina</label><input id="ev-fin" type="date"></div>
+        <div class="f"><label for="ev-hora">Hora (opcional)</label><input id="ev-hora" type="time"></div>
+        <div class="f ev-solo-ev"><label for="ev-mod">Modalidad</label><select id="ev-mod"><option value="">—</option><option value="presencial">Presencial</option><option value="online">Online</option><option value="app">Dentro de la app</option></select></div>
+        <div class="f ev-solo-ev"><label for="ev-lugar">Lugar</label><input id="ev-lugar" maxlength="120" placeholder="Ej.: Parque Bustamante, Providencia"></div>
+        <div class="f ev-solo-of"><label for="ev-desc">Descuento (%)</label><input id="ev-desc" type="number" min="0" max="90" step="5" placeholder="Ej.: 30"></div>
+        <div class="f ev-solo-of"><label for="ev-apl">Aplica a</label><select id="ev-apl"><option value="pro">Gains &amp; Grades Pro</option><option value="revision">Revisión de técnica</option><option value="entrenadores">Entrenadores participantes</option><option value="todo">Todo</option></select></div>
+        <div class="f ev-solo-of"><label for="ev-cod">Código de oferta (opcional)</label><input id="ev-cod" maxlength="30" placeholder="Ej.: NUEVO2027" style="text-transform:uppercase"><small class="tip">Para Pro: créalo antes como <b>código de oferta</b> en App Store Connect y Google Play. La app abre la tienda con el código listo.</small></div>
+        <div class="f"><label for="ev-link">Link (opcional, https)</label><input id="ev-link" maxlength="300" placeholder="https://…"></div>
+        <label class="chk full"><input type="checkbox" id="ev-activo" checked>Visible en la app</label>
+      </div>
+      <div class="ev-prev" id="ev-prev" aria-label="Vista previa"></div>
+      <button class="btn" type="button" id="ev-ok">Guardar y programar</button><button class="ghost" type="button" id="ev-limpiar">Limpiar</button><p class="err" id="ev-err"></p>
+      <h2 style="margin-top:14px">Programados</h2>
+      <div class="list" id="l-ev"></div>
     </section>
     <section class="panel" data-v="cal" hidden>
       <h2>Recomendaciones <span class="chip g" id="c-cal"></span></h2>
@@ -206,7 +246,66 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       <div class="acts"><button class="ghost" type="button" data-ed="${esc(k.id)}">Editar</button><button class="ghost" type="button" data-tog="${esc(k.id)}">${on ? "Ocultar" : "Activar"}</button><a class="ghost" target="_blank" rel="noopener" href="${wa(k.telefono)}">WhatsApp</a>${esEst(k) ? "" : `<a class="ghost" target="_blank" rel="noopener" href="https://rnpi.superdesalud.gob.cl/">Verificar ↗</a>`}<button class="ghost del" type="button" data-del="${esc(k.id)}">Eliminar</button></div></div>`; }).join("") || `<p class="tip">Todavía no registras kinesiólogos.</p>`;
     if (!document.querySelector('[data-v="cal"]').hidden) renderCal();
     if (!document.querySelector('[data-v="pago"]').hidden) renderPagos();
+    if (!document.querySelector('[data-v="ev"]').hidden) renderEv();
   }
+  // ---------------- eventos y ofertas de temporada
+  // fechas sugeridas: la próxima vez que cae cada celebración (en Chile)
+  const EV_TEMAS = {
+    anio_nuevo: { n: "Año Nuevo", e: "🎆", ini: "12-26", fin: "01-10", t: "Año Nuevo, nueva versión de ti", d: "Parte el año con tu plan listo: Pro con descuento solo hasta el 10 de enero." },
+    verano: { n: "Verano", e: "☀️", ini: "01-11", fin: "02-28", t: "Entrena en vacaciones", d: "Rutinas cortas para no perder lo avanzado durante el verano." },
+    san_valentin: { n: "San Valentín", e: "💘", ini: "02-10", fin: "02-15", t: "Entrena con tu pareja o tu mejor amig@", d: "Invita a alguien a entrenar juntos y compartan su racha." },
+    vuelta_clases: { n: "Vuelta a clases", e: "📚", ini: "02-25", fin: "03-20", t: "Vuelta a clases sin dejar el gym", d: "Sube tu horario del semestre y tu rutina se acomoda a tus pruebas." },
+    dia_mujer: { n: "Día de la Mujer", e: "💜", ini: "03-06", fin: "03-09", t: "Día de la Mujer", d: "Una semana dedicada a la fuerza femenina." },
+    pascua: { n: "Pascua", e: "🐣", ini: "04-01", fin: "04-07", t: "Semana Santa activa", d: "Fin de semana largo: rutina express para no cortar la racha." },
+    dia_madre: { n: "Día de la Madre", e: "💐", ini: "05-05", fin: "05-12", t: "Día de la Madre", d: "Regálale a tu mamá un mes de Pro." },
+    cyber: { n: "CyberDay", e: "💻", ini: "06-01", fin: "06-04", t: "CyberDay Gains & Grades", d: "Los mejores precios del año, solo por 3 días." },
+    dia_padre: { n: "Día del Padre", e: "👔", ini: "06-14", fin: "06-21", t: "Día del Padre", d: "Entrena con tu papá esta semana." },
+    fiestas_patrias: { n: "Fiestas Patrias", e: "🇨🇱", ini: "09-12", fin: "09-21", t: "Dieciocho sin culpa", d: "Disfruta las fondas y vuelve a tu rutina el lunes con una semana de descarga." },
+    halloween: { n: "Halloween", e: "🎃", ini: "10-27", fin: "11-01", t: "Desafío de Halloween", d: "Un entreno de piernas que da miedo." },
+    black_friday: { n: "Black Friday", e: "🖤", ini: "11-24", fin: "12-01", t: "Black Friday", d: "El descuento más grande del año en Pro." },
+    navidad: { n: "Navidad", e: "🎄", ini: "12-15", fin: "12-25", t: "Regala Pro esta Navidad", d: "El regalo para quien entrena y estudia." },
+    aniversario: { n: "Aniversario", e: "🎉", ini: "", fin: "", t: "Aniversario de Gains & Grades", d: "Gracias por entrenar con nosotros." },
+    otro: { n: "Otro", e: "✨", ini: "", fin: "", t: "", d: "" }
+  };
+  const isoD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  function fechasTema(k) {
+    const T = EV_TEMAS[k]; if (!T || !T.ini) return null; const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    for (const y of [hoy.getFullYear() - 1, hoy.getFullYear(), hoy.getFullYear() + 1]) {
+      const ini = new Date(`${y}-${T.ini}T00:00:00`), fin = new Date(`${T.fin < T.ini ? y + 1 : y}-${T.fin}T00:00:00`);
+      if (fin >= hoy) { const pub = new Date(ini); pub.setDate(pub.getDate() - 3); return { ini: isoD(ini), fin: isoD(fin), pub: isoD(pub < hoy ? hoy : pub) }; }
+    }
+    return null;
+  }
+  $("#ev-tema").innerHTML = Object.entries(EV_TEMAS).map(([k, t]) => `<option value="${k}">${t.e} ${t.n}</option>`).join("");
+  $("#ev-temas").innerHTML = Object.entries(EV_TEMAS).filter(([k]) => k !== "otro").map(([k, t]) => { const f = fechasTema(k);
+    return `<button type="button" class="ev-t ev-${k}" data-evt="${k}"><span>${t.e}</span><b>${t.n}</b><small>${f ? fechaTxt(f.ini + "T12:00:00").replace(/ de \d{4}$/, "") : "Tú eliges"}</small></button>`; }).join("");
+  const evCampos = { id: "ev-id", tipo: "ev-tipo", tema: "ev-tema", titulo: "ev-titulo", texto: "ev-texto", publicar: "ev-pub", inicio: "ev-ini", fin: "ev-fin", hora: "ev-hora", modalidad: "ev-mod", lugar: "ev-lugar", descuento: "ev-desc", aplica: "ev-apl", codigo: "ev-cod", link: "ev-link" };
+  function llenarEv(d) { Object.entries(evCampos).forEach(([k, id]) => $("#" + id).value = d[k] != null && d[k] !== 0 ? d[k] : (k === "tipo" ? "oferta" : k === "tema" ? "otro" : k === "aplica" ? "pro" : "")); $("#ev-activo").checked = d.activo !== false; tipoEv(); prevEv(); }
+  function tipoEv() { const of = $("#ev-tipo").value === "oferta"; $$(".ev-solo-of").forEach(x => x.hidden = !of); $$(".ev-solo-ev").forEach(x => x.hidden = of); }
+  function leerEv() { const d = {}; Object.entries(evCampos).forEach(([k, id]) => d[k] = $("#" + id).value.trim()); d.activo = $("#ev-activo").checked; return d; }
+  function prevEv() { const d = leerEv(), T = EV_TEMAS[d.tema] || EV_TEMAS.otro;
+    $("#ev-prev").innerHTML = d.titulo ? `<p class="label" style="margin:0 0 6px">Así se verá en la app</p><div class="ev-card ev-${esc(d.tema)}"><span class="ev-em">${T.e}</span><div><small>${d.tipo === "oferta" ? (d.descuento ? `−${esc(d.descuento)}% · ` : "") + "OFERTA" : "EVENTO"}${d.inicio ? " · " + esc(fechaTxt(d.inicio + "T12:00:00")) : ""}</small><b>${esc(d.titulo)}</b><p>${esc(d.texto).slice(0, 160)}</p></div></div>` : ""; }
+  $("#ev-temas").onclick = (e) => { const b = e.target.closest("[data-evt]"); if (!b) return; const k = b.dataset.evt, T = EV_TEMAS[k], f = fechasTema(k) || {};
+    llenarEv({ tipo: $("#ev-tipo").value || "oferta", tema: k, titulo: T.t, texto: T.d, inicio: f.ini || "", fin: f.fin || "", publicar: f.pub || "", aplica: "pro", descuento: $("#ev-tipo").value === "oferta" ? 30 : "" }); $("#ev-titulo").focus(); };
+  $("#ev-form").addEventListener("input", prevEv); $("#ev-tipo").addEventListener("change", () => { tipoEv(); prevEv(); });
+  $("#ev-limpiar").onclick = () => { llenarEv({}); $("#ev-err").textContent = ""; };
+  $("#ev-ok").onclick = async () => { const d = leerEv();
+    if (!d.titulo || !d.inicio || !d.fin) { $("#ev-err").textContent = "Completa título, fecha de inicio y de término."; return; }
+    if (d.fin < d.inicio) { $("#ev-err").textContent = "La fecha de término es antes del inicio."; return; }
+    if (d.link && !/^https:\/\//.test(d.link)) { $("#ev-err").textContent = "El link tiene que empezar con https://"; return; }
+    try { await api("ev_guardar", { evento: d }); llenarEv({}); $("#ev-err").textContent = "Guardado. Aparece en la app desde la fecha de publicación."; await cargar(); } catch (x) { $("#ev-err").textContent = ERR[x.message] || "Error: " + x.message; } };
+  function estadoEv(x) { const hoy = isoD(new Date()); if (!x.activo) return ["Oculto", ""]; if (x.fin < hoy) return ["Terminado", ""]; if ((x.publicar || x.inicio) > hoy) return ["Programado · se publica " + fechaTxt((x.publicar || x.inicio) + "T12:00:00"), "g"]; return ["En la app ahora", "g"]; }
+  function renderEv() { const L = data.eventos || []; $("#c-ev").textContent = L.length;
+    $("#l-ev").innerHTML = L.length ? L.map(x => { const T = EV_TEMAS[x.tema] || EV_TEMAS.otro, [st, c] = estadoEv(x);
+      return `<div class="it"><div class="h"><div><b>${T.e} ${esc(x.titulo)}</b><small>${x.tipo === "oferta" ? `Oferta${x.descuento ? " −" + x.descuento + "%" : ""}${x.codigo ? " · código " + esc(x.codigo) : ""}` : "Evento" + (x.lugar ? " · " + esc(x.lugar) : "")} · ${esc(x.inicio)} → ${esc(x.fin)}</small></div><span class="chip ${c}">${esc(st)}</span></div>
+      <div class="acts"><button class="ghost" type="button" data-eved="${esc(x.id)}">Editar</button><button class="ghost" type="button" data-evdup="${esc(x.id)}">Duplicar</button><button class="ghost del" type="button" data-evdel="${esc(x.id)}">Eliminar</button></div></div>`; }).join("")
+      : `<p class="tip">Todavía no programas nada. En la app, la sección Eventos dice «Próximamente».</p>`; }
+  document.addEventListener("click", async (e) => { const b = e.target.closest("[data-eved],[data-evdup],[data-evdel]"); if (!b) return; const id = b.dataset.eved || b.dataset.evdup || b.dataset.evdel, x = (data.eventos || []).find(y => y.id === id); if (!x) return;
+    if (b.dataset.eved) { llenarEv(x); $("#ev-titulo").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (b.dataset.evdup) { llenarEv(Object.assign({}, x, { id: "", activo: true })); $("#ev-err").textContent = "Copia lista: cambia las fechas y guarda."; $("#ev-titulo").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "¿Seguro? Toca otra vez"; return; }
+    try { await api("ev_borrar", { id }); await cargar(); } catch (x2) { $("#ev-err").textContent = "No se pudo eliminar."; } });
+  llenarEv({});
   // ---------------- Pro y pagos
   const clp = (n) => "$" + Math.round(n || 0).toLocaleString("es-CL");
   function renderPagos() {
@@ -310,7 +409,7 @@ h1{font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0;line-height:1.1
       renderVideos();
     } catch (x) { $("#v-err").textContent = ERR[x.message] || (x.message === "video_link" ? "El link no es válido." : "Error: " + x.message); b.disabled = false; }
   });
-  function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); if (t === "vid") renderVideos(); if (t === "cal") renderCal(); if (t === "pago") renderPagos(); }
+  function vista(t) { $$("#tabs [data-t]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t))); $$("[data-v]").forEach(v => v.hidden = v.dataset.v !== t); if (t === "vid") renderVideos(); if (t === "cal") renderCal(); if (t === "pago") renderPagos(); if (t === "ev") renderEv(); }
   const campos = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "certVence", "especialidades", "correo", "cuenta", "clavePortal"];
   // foto del entrenador: cuadrada de 256 px en JPEG (la ven los usuarios)
   let kFoto = "";

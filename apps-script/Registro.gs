@@ -52,6 +52,19 @@ const HOJA_RV = "Revisiones";
 const COLS_RV = ["ID", "Fecha", "Correo", "Alias", "Kine ID", "Kine", "Ejercicio", "Nota", "Estado", "Respuesta", "Revisada", "Confirmación", "Mes de pago", "Pagada"];
 const HOJA_DP = "Desafíos premio";
 const COLS_DP = ["ID", "Título", "Tipo", "Ejercicio (id)", "Ejercicio", "Inicio", "Fin", "Ámbito", "Ámbito valor", "Premio", "Auspiciador", "Bases", "Activo", "Creado"];
+// eventos y ofertas de temporada que se programan desde el panel privado
+const HOJA_EV = "Eventos";
+const COLS_EV = ["ID", "Tipo", "Celebración", "Título", "Descripción", "Publicar desde", "Inicio", "Fin", "Hora", "Lugar", "Modalidad", "Descuento %", "Aplica a", "Código", "Link", "Activo", "Creado"];
+const TEMAS_EV = ["anio_nuevo", "verano", "san_valentin", "vuelta_clases", "dia_mujer", "pascua", "dia_madre", "cyber", "dia_padre", "fiestas_patrias", "halloween", "black_friday", "navidad", "aniversario", "otro"];
+// sin fecha de publicación, el evento se anuncia una semana antes (o desde hoy si falta menos)
+function unaSemanaAntes(iso) { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() - 7); const t = Utilities.formatDate(d, "America/Santiago", "yyyy-MM-dd"); return t < hoyTxt() ? hoyTxt() : t; }
+function leerEventos() {
+  const f = (v) => v instanceof Date ? Utilities.formatDate(v, "America/Santiago", "yyyy-MM-dd") : String(v || "");
+  const hh = (v) => v instanceof Date ? Utilities.formatDate(v, "America/Santiago", "HH:mm") : String(v || "");
+  return leerTabla(HOJA_EV, COLS_EV).map(r => ({ id: String(r[0]), tipo: r[1] === "oferta" ? "oferta" : "evento", tema: String(r[2] || "otro"), titulo: String(r[3] || ""), texto: String(r[4] || ""),
+    publicar: f(r[5]), inicio: f(r[6]), fin: f(r[7]), hora: hh(r[8]), lugar: String(r[9] || ""), modalidad: String(r[10] || ""), descuento: Number(r[11]) || 0, aplica: String(r[12] || ""),
+    codigo: String(r[13] || ""), link: String(r[14] || ""), activo: r[15] === true || r[15] === "TRUE" }));
+}
 const HOJA_IP = "Inscritos premio";
 const COLS_IP = ["Desafío", "Correo", "Fecha"];
 // precios en pesos chilenos; se pueden cambiar con propiedades del script del mismo nombre
@@ -120,6 +133,12 @@ function doGet(e) {
     return json({ ok: true, kines: lista });
   }
   if (tipo === "videos") return json({ ok: true, videos: leerVideos() });
+  if (tipo === "eventos") {
+    // solo lo que ya se puede mostrar: activo, con fecha de publicación cumplida y sin terminar
+    const hoy = hoyTxt(), L = leerEventos().filter(x => x.activo && x.titulo && (!x.publicar || x.publicar <= hoy) && (!x.fin || x.fin >= hoy))
+      .sort((a, b) => String(a.inicio).localeCompare(String(b.inicio))).map(x => { delete x.activo; delete x.publicar; return x; });
+    return json({ ok: true, hoy, eventos: L });
+  }
   return json({ ok: true });
 }
 
@@ -495,7 +514,7 @@ function admin(body) {
     const revisiones = leerTabla(HOJA_RV, COLS_RV).map(r => ({ id: r[0], fecha: fch(r[1]), correo: r[2], alias: r[3], kine: String(r[4]), kineN: r[5], ejercicio: r[6], estado: r[8], respuesta: r[9], revisada: fch(r[10]), confirmacion: r[11], mes: r[12], pagada: r[13] === true || r[13] === "TRUE" })).reverse().slice(0, 400);
     const premios = leerTabla(HOJA_DP, COLS_DP).map(r => ({ id: r[0], titulo: r[1], tipo: r[2], ej: r[3], ejN: r[4], inicio: fch(r[5]), fin: fch(r[6]), ambito: r[7], ambitoV: r[8], premio: r[9], auspiciador: r[10], bases: r[11], activo: r[12] === true || r[12] === "TRUE",
       inscritos: leerTabla(HOJA_IP, COLS_IP).filter(x => String(x[0]) === String(r[0])).length }));
-    return json({ ok: true, solicitudes: sol.reverse(), kines, usuarios, videos: leerVideos(), recomendaciones: rec, pro, revisiones, premios, precios: precios(), mp: !!PropertiesService.getScriptProperties().getProperty("MP_ACCESS_TOKEN") });
+    return json({ ok: true, solicitudes: sol.reverse(), kines, usuarios, videos: leerVideos(), recomendaciones: rec, pro, revisiones, premios, eventos: leerEventos().reverse(), precios: precios(), mp: !!PropertiesService.getScriptProperties().getProperty("MP_ACCESS_TOKEN") });
   }
   if (a === "guardar_kine") {
     const k = body.kine || {}, h = obtenerHoja(HOJA_KINE, COLS_KINE);
@@ -538,6 +557,20 @@ function admin(body) {
     const i = R.findIndex(r => String(r[0]) === String(id)); if (i >= 0) h.getRange(i + 2, 1, 1, fila.length).setValues([fila]); else h.appendRow(fila);
     return json({ ok: true, id });
   }
+  if (a === "ev_guardar") {
+    const d = body.evento || {}, h = obtenerHoja(HOJA_EV, COLS_EV), R = leerTabla(HOJA_EV, COLS_EV), id = String(d.id || "e" + Date.now().toString(36) + aleatorio(3));
+    const fecha = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : "";
+    if (!corto(d.titulo, 90) || !fecha(d.inicio) || !fecha(d.fin) || fecha(d.fin) < fecha(d.inicio)) return json({ ok: false, error: "datos" });
+    const link = /^https:\/\/[^\s"<>]+$/.test(String(d.link || "")) ? corto(d.link, 300) : "";
+    const fila = [id, d.tipo === "oferta" ? "oferta" : "evento", TEMAS_EV.indexOf(d.tema) >= 0 ? d.tema : "otro", corto(d.titulo, 90), corto(d.texto, 1200),
+      fecha(d.publicar) || unaSemanaAntes(fecha(d.inicio)), fecha(d.inicio), fecha(d.fin), /^\d{2}:\d{2}$/.test(String(d.hora || "")) ? "'" + d.hora : "", corto(d.lugar, 120),
+      ["presencial", "online", "app"].indexOf(d.modalidad) >= 0 ? d.modalidad : "", Math.max(0, Math.min(90, Math.round(Number(d.descuento) || 0))),
+      ["pro", "revision", "entrenadores", "todo"].indexOf(d.aplica) >= 0 ? d.aplica : "", corto(String(d.codigo || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), 30), link, d.activo !== false, new Date()];
+    const i = R.findIndex(r => String(r[0]) === id);
+    if (i >= 0) { fila[16] = R[i][16] || new Date(); h.getRange(i + 2, 1, 1, fila.length).setValues([fila]); } else h.appendRow(fila);
+    return json({ ok: true, id });
+  }
+  if (a === "ev_borrar") { const h = obtenerHoja(HOJA_EV, COLS_EV), R = leerTabla(HOJA_EV, COLS_EV), i = R.findIndex(r => String(r[0]) === String(body.id)); if (i >= 0) h.deleteRow(i + 2); return json({ ok: true }); }
   if (a === "premio_borrar") { const h = obtenerHoja(HOJA_DP, COLS_DP), R = leerTabla(HOJA_DP, COLS_DP), i = R.findIndex(r => String(r[0]) === String(body.id)); if (i >= 0) h.deleteRow(i + 2); return json({ ok: true }); }
   if (a === "revisar_pagos") return json({ ok: true, revisados: revisarSuscripciones() });
   if (a === "ocultar_rec") {

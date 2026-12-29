@@ -204,6 +204,43 @@ h1:focus{outline:none}
 .tabs[hidden]{display:none}
 [hidden]{display:none!important}
 .view{display:none;flex-direction:column;gap:18px}.view.on{display:flex}
+/* ---------- eventos y ofertas de temporada ---------- */
+.ev-l{display:grid;gap:10px}
+.ev-c{position:relative;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;width:100%;text-align:left;padding:14px;border-radius:20px;border:1px solid rgba(255,255,255,.12);color:#fff;font:inherit;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .2s var(--spring)}
+.ev-c:active{transform:scale(.98)}
+.ev-c::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 100% 0,rgba(255,255,255,.18),transparent 55%)}
+.ev-c .em{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ev-c small{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;opacity:.85;text-transform:uppercase}
+.ev-c b{display:block;font-size:17px;line-height:1.2;margin:3px 0 2px}
+.ev-c .tx{margin:0;font-size:14px;opacity:.88;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev-c.abierto .tx{-webkit-line-clamp:unset;display:block}
+.ev-c .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ev-c .meta span{font-size:12px;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.25)}
+.ev-c .acc{display:none;gap:8px;margin-top:10px;flex-wrap:wrap}.ev-c.abierto .acc{display:flex}
+.ev-c .acc a,.ev-c .acc span[role=button]{height:38px;padding:0 14px;border-radius:99px;background:#fff;color:#111;font-weight:600;font-size:14px;display:inline-flex;align-items:center;text-decoration:none}
+.ev-c .acc .cod{background:rgba(0,0,0,.3);color:#fff;border:1px dashed rgba(255,255,255,.5);letter-spacing:.08em}
+.ev-pronto{position:relative;display:grid;justify-items:center;text-align:center;gap:6px;padding:26px 16px 22px;border-radius:20px;overflow:hidden;border:1px dashed rgba(255,255,255,.14);background:radial-gradient(80% 70% at 50% 0,rgba(255,138,101,.14),transparent 70%)}
+.ev-pronto .orb{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:conic-gradient(from var(--g,0deg),#FF8A65,#F45B84,#14b8a6,#FF8A65);animation:gg-gira 6s linear infinite;position:relative}
+.ev-pronto .orb::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#15171f}
+.ev-pronto .orb span{position:relative}
+.ev-pronto b{font-size:18px;margin-top:6px}.ev-pronto p{margin:0;color:var(--muted);font-size:14px;max-width:34ch}
+@property --g{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes gg-gira{to{--g:360deg}}
+.of-cinta{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.16);color:#fff;font:inherit;text-align:left;cursor:pointer;overflow:hidden;animation:gg-sube .6s var(--suave) both}
+.of-cinta .em{font-size:26px;flex:none}
+.of-cinta .t{flex:1;min-width:0}.of-cinta .t b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.of-cinta .t small{display:block;font-size:12.5px;opacity:.85}
+.of-cinta .pct{flex:none;font-weight:800;font-size:15px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.18)}
+.of-cinta .x{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.25);font-size:13px}
+.of-cinta::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:250% 100%;animation:gg-brilla-txt 3.5s linear infinite;pointer-events:none}
+.ev-anio_nuevo{background:linear-gradient(135deg,#3b2a6b,#8a6a1f)}.ev-verano{background:linear-gradient(135deg,#b45309,#0e7490)}.ev-san_valentin{background:linear-gradient(135deg,#9d174d,#e11d48)}
+.ev-vuelta_clases{background:linear-gradient(135deg,#c2410c,#0f766e)}.ev-dia_mujer{background:linear-gradient(135deg,#6d28d9,#a21caf)}.ev-pascua{background:linear-gradient(135deg,#a16207,#65a30d)}
+.ev-dia_madre{background:linear-gradient(135deg,#be185d,#f472b6)}.ev-cyber{background:linear-gradient(135deg,#0e7490,#6d28d9)}.ev-dia_padre{background:linear-gradient(135deg,#1e3a8a,#0f766e)}
+.ev-fiestas_patrias{background:linear-gradient(135deg,#1d4ed8,#b91c1c)}.ev-halloween{background:linear-gradient(135deg,#c2410c,#4c1d95)}.ev-black_friday{background:linear-gradient(135deg,#0a0a0a,#78350f)}
+.ev-navidad{background:linear-gradient(135deg,#991b1b,#166534)}.ev-aniversario{background:linear-gradient(135deg,#ea580c,#db2777)}.ev-otro{background:linear-gradient(135deg,#334155,#1e293b)}
+@media (prefers-reduced-motion:reduce){.ev-pronto .orb,.of-cinta::before{animation:none}}
+.pf-cols{display:flex;flex-direction:column;gap:18px}.pf-cols>[hidden]{display:none!important}
+#del-go{margin-top:6px}
+#vin-abrir{height:auto!important;min-height:46px;white-space:normal;line-height:1.25;padding:10px 16px;text-align:center}
 .eqg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .eqg .opt{min-height:58px;padding:10px 14px;font-size:15px;gap:10px;line-height:1.2}
 .eqg .opt .em{font-size:20px;width:24px}
@@ -895,11 +932,13 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
 @media (min-width:700px){
   .app{max-width:760px}
   .tabs{max-width:600px}
-  .view[data-view=entrenar],.view[data-view=perfil],.view[data-view=amigos],.view[data-view=rutinas],.view[data-view=semestre],.view[data-view=entpanel]{display:none}
-  .view.on[data-view=entrenar],.view.on[data-view=perfil],.view.on[data-view=amigos],.view.on[data-view=rutinas],.view.on[data-view=entpanel]{display:block;columns:2;column-gap:18px}
-  .view.on[data-view=entrenar]>*,.view.on[data-view=perfil]>*,.view.on[data-view=amigos]>*,.view.on[data-view=rutinas]>*,.view.on[data-view=entpanel]>*{break-inside:avoid;margin:0 0 18px;display:block}
+  .view[data-view=entrenar],.view[data-view=amigos],.view[data-view=rutinas],.view[data-view=semestre],.view[data-view=entpanel]{display:none}
+  .view.on[data-view=entrenar],.view.on[data-view=amigos],.view.on[data-view=rutinas],.view.on[data-view=entpanel],.view.on[data-view=perfil]>.pf-cols{display:block;columns:2;column-gap:18px}
+  .view.on[data-view=entrenar]>*,.view.on[data-view=amigos]>*,.view.on[data-view=rutinas]>*,.view.on[data-view=entpanel]>*,.pf-cols>*{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 18px;display:block}
+  .pf-cols>.ghost{display:inline-flex;margin-right:10px}
+  .view.on[data-view=perfil]>#del-go{width:100%}
   .view.on>[hidden]{display:none!important}
-  .view.on>.today,.view.on>.ep-hero,.view.on>.ep-stats,.view.on>#entreno,.view.on>#done,.view.on>.ch-head,.view.on>#yo-p,.view.on>.seg,.view.on>.btn,.view.on>.btn--text,.view.on>.err{column-span:all}
+  .view.on>.today,.view.on>.of-cinta,.view.on>.ep-hero,.view.on>.ep-stats,.view.on>#entreno,.view.on>#done,.view.on>.ch-head,.view.on>#yo-p,.view.on>.seg,.view.on>.btn,.view.on>.btn--text,.view.on>.err{column-span:all}
   .view.on>.ep-stats{display:grid;grid-template-columns:repeat(4,1fr)}
   .today{display:grid!important;grid-template-columns:1.05fr 1fr;align-items:stretch}
   .today img{height:100%!important;max-height:none!important;object-fit:cover;grid-row:1 / span 9;width:100%!important;margin:0!important;transform:none!important;object-position:58% 50%;align-self:stretch;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
@@ -916,7 +955,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   .tabs button{flex-direction:column;justify-content:center;font-size:12px}
   .tab-pill{width:100%!important;height:72px;bottom:auto;transform:translateY(calc(var(--tab-i) * 72px))}
   .tabs button .ch-badge{right:14px;top:6px}
-  .view.on[data-view=entrenar],.view.on[data-view=perfil],.view.on[data-view=amigos],.view.on[data-view=rutinas],.view.on[data-view=entpanel]{columns:3;column-gap:20px}
+  .view.on[data-view=entrenar],.view.on[data-view=amigos],.view.on[data-view=rutinas],.view.on[data-view=entpanel],.view.on[data-view=perfil]>.pf-cols{columns:3;column-gap:20px}
   .view.on[data-view=entrenar]{columns:2}
   .today{min-height:340px}
   .mini,.timer{bottom:calc(20px + var(--sab))}
@@ -936,8 +975,9 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   .tab-pill{width:100%!important;height:calc(100% / var(--tab-n,5));bottom:auto;transform:translateY(calc(var(--tab-i) * 100%))}
   .tabs button .ch-badge{right:6px;top:0}
   .hh{padding-top:8px}
-  .view.on[data-view=entrenar],.view.on[data-view=perfil],.view.on[data-view=amigos],.view.on[data-view=rutinas],.view.on[data-view=entpanel]{display:block;columns:2;column-gap:14px}
-  .view.on[data-view=entrenar]>*,.view.on[data-view=perfil]>*,.view.on[data-view=amigos]>*,.view.on[data-view=rutinas]>*,.view.on[data-view=entpanel]>*{break-inside:avoid;margin:0 0 14px;display:block}
+  .view.on[data-view=entrenar],.view.on[data-view=amigos],.view.on[data-view=rutinas],.view.on[data-view=entpanel],.view.on[data-view=perfil]>.pf-cols{display:block;columns:2;column-gap:14px}
+  .view.on[data-view=entrenar]>*,.view.on[data-view=amigos]>*,.view.on[data-view=rutinas]>*,.view.on[data-view=entpanel]>*,.pf-cols>*{break-inside:avoid;margin:0 0 14px;display:block}
+  .pf-cols>.ghost{display:inline-flex;margin-right:10px}
   .view.on>[hidden]{display:none!important}
   .view.on>.today,.view.on>.ep-hero,.view.on>.ep-stats,.view.on>#entreno,.view.on>#done,.view.on>.ch-head,.view.on>#yo-p{column-span:all}
   .view.on>.ep-stats{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -1367,6 +1407,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
       <div class="hh"><span class="logo"><svg class="gg-logo" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb08a"/><stop offset=".5" stop-color="#f4777a"/><stop offset="1" stop-color="#e2547f"/></linearGradient><linearGradient id="lg-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc3a0"/><stop offset="1" stop-color="#f27a78"/></linearGradient></defs><rect x="17" y="40" width="30" height="4.6" rx="2.3" fill="url(#lg-a)"/><rect x="3" y="34.5" width="5.2" height="15.6" rx="2.4" fill="url(#lg-a)"/><rect x="9.6" y="29.5" width="6.4" height="25.6" rx="2.8" fill="url(#lg-a)"/><rect x="48" y="29.5" width="6.4" height="25.6" rx="2.8" fill="url(#lg-a)"/><rect x="55.8" y="34.5" width="5.2" height="15.6" rx="2.4" fill="url(#lg-a)"/><path d="M22.5 22.2v7.4c0 2.6 4.3 4.7 9.5 4.7s9.5-2.1 9.5-4.7v-7.4L32 26.4z" fill="url(#lg-a)"/><path d="M32 8.6 52 17.4 32 26.2 12 17.4z" fill="url(#lg-b)"/><path d="M48.2 19.1v8.2" stroke="#ffb08a" stroke-width="1.6" stroke-linecap="round"/><rect x="46.6" y="26.6" width="3.2" height="4.6" rx="1.3" fill="#ffb08a"/></svg>Gains &amp; Grades</span><span class="hh-acts"><button type="button" class="hh-chat" id="hh-chat" aria-label="Mensajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a7.5 7.5 0 0 1-11.2 6.5L4 20l1.1-4.3A7.5 7.5 0 1 1 20 12.5z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg><i class="ch-badge" id="hh-badge" hidden></i></button><span class="streak" title="Semanas seguidas entrenando" tabindex="0"><i class="fuego" aria-hidden="true">🔥</i> <span>0</span> racha</span></span></div>
       <button type="button" class="qs" id="qs" hidden aria-label="Empezar el entreno de hoy"><span class="qs-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span><b id="qs-t">Empezar entreno</b><small id="qs-s"></small></span></button>
       <div class="view on" data-view="entrenar">
+        <button type="button" class="of-cinta" id="of-cinta" hidden></button>
         <div class="today">
           <img src="../img/estudio.webp" alt="">
           <span class="k">ENTRENAMIENTO INICIAL</span>
@@ -1377,6 +1418,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
         <div class="panel done-p" id="done" hidden></div>
         <div class="panel" id="entreno" hidden><h2>Ejercicios <span class="chip" id="e-chip"></span></h2><div class="nd"><label for="nd-in" id="nd-l">Nombre del día</label><div class="nd-r"><input id="nd-in" maxlength="18" autocomplete="off" enterkeyhint="done"><small id="nd-c">0/18</small></div><small class="tip">Déjalo vacío para usar el que pone la app según el entreno.</small></div><div class="seg" id="wk"></div><ul class="ex exd" id="e-list"></ul><p class="tip" id="e-tip"></p></div>
         <div class="panel"><h2>Tu semana</h2><ul class="week dias7" id="week2"></ul><p class="dias7-pie" id="week2-pie"></p><span class="rg-bar sem-bar"><i id="week2-bar"></i></span></div>
+        <div class="panel ev-p" id="ev-p"><h2>Eventos <span class="chip" id="ev-chip"></span></h2><div id="ev-l"></div></div>
         <div class="panel"><h2>Tus entrenos <span class="chip" id="h-chip"></span></h2><ul class="week" id="hist"></ul></div>
         <div class="panel"><h2>Tus rangos <span class="chip" id="rg-chip"></span></h2>
           <p class="tip" style="margin:0" id="rg-tip">Comparamos tu mejor marca con la de otras personas que entrenan, según tu peso y sexo.</p>
@@ -1650,6 +1692,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
         <p class="err" id="ep-err" role="alert"></p>
       </div>
       <div class="view" data-view="perfil">
+        <div class="pf-cols">
         <div class="panel" id="yo-p" hidden><h2>Tu perfil <span class="chip" id="yo-cod"></span></h2>
           <div class="yo-h"><button class="ft" type="button" id="yo-ft" aria-label="Cambiar foto de perfil">📷</button><span><b id="yo-n"></b><small id="yo-u"></small><small id="yo-ca"></small><span class="dest" id="yo-dest" hidden></span></span></div>
           <input type="file" id="yo-file" accept="image/*" hidden>
@@ -1747,6 +1790,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
         <p class="note" id="save-note"></p>
         <button class="ghost" type="button" id="rehacer">Rehacer mi plan</button>
         <button class="ghost" type="button" id="logout">Cerrar sesión</button>
+        </div>
         <button class="btn btn--text" type="button" id="del-go" hidden style="color:#ff8d9c">Eliminar mi cuenta</button>
       </div>
     </section>
@@ -2458,7 +2502,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   // píldora luminosa de la barra inferior: se desliza a la pestaña activa
   function moverPildora() { const bs = $$("#tabs [data-tab]").filter(b => getComputedStyle(b).display !== "none"), k = bs.findIndex(b => b.getAttribute("aria-selected") === "true"), I = $("#tabs .in"); I.style.setProperty("--tab-n", bs.length || 5); I.style.setProperty("--tab-i", Math.max(0, k)); }
 
-  // ---------------------------------------------------------------- videos de técnica (los agrega el creador desde su panel)
+  // ---------------------------------------------------------------- videos de técnica
   const VIDK = "gg_videos_v1";
   let videos = (() => { try { return JSON.parse(localStorage.getItem(VIDK) || "{}") || {}; } catch (e) { return {}; } })();
   function btnVideo(e) { try { return e && videos[e.id] ? ` <button class="vbtn" type="button" data-video="${esc(e.id)}" data-vn="${esc(e.n)}">▶ Técnica</button>` : ""; } catch (x) { return ""; } }
@@ -3105,7 +3149,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     $("#empezar").textContent = draft ? (draft.editIdx !== undefined ? "Seguir editando" : "Continuar entreno") : hechoHoy() >= 0 ? "Editar el entreno de hoy ✓" : "Empezar entreno";
   }
   // ---------------------------------------------------------------- profesional por WhatsApp
-  // kinesiólogos: la lista activa viene del panel de creador; si no hay conexión, se usa la guardada o la base
+  // kinesiólogos: la lista activa viene del servidor; si no hay conexión, se usa la guardada o la base
   const KINE_BASE = [{ id: "k0", nombre: "", titulo: "Estudiante de 5.º año de Kinesiología", univ: "Universidad de los Andes", telefono: "56999019210", servicios: "Revisión de técnica presencial, Coaching online", especialidades: "Técnica de ejercicios, Fuerza e hipertrofia, Principiantes", comunas: "", precio: "", verificado: false, estudiante: true, rec: 0, elogios: [], consultas: 0 }];
   let kines = load("gg_kines_v1") || KINE_BASE, kineId = null; // nadie elegido por defecto: el usuario escoge
   const CONT = "gg_contactos_v1", RECK = "gg_recom_v1";
@@ -3967,7 +4011,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     go.textContent = k ? (k.nombre ? `Escribir a ${String(k.nombre).split(" ")[0]} por WhatsApp` : "Escribir al entrenador por WhatsApp") : "Elige un entrenador arriba";
     const cc = $("#coach-chat"), pri0 = k ? String(k.nombre || "").split(" ")[0] || "este entrenador" : ""; go.hidden = true; cc.hidden = false;
     cc.disabled = !!(k && k.chat === false); cc.classList.toggle("off", !k);
-    cc.textContent = !k ? "Elige un entrenador arriba" : k.chat === false ? `${pri0} está en pausa: elige otro` : `Enviar solicitud a ${pri0} por el chat`;
+    cc.textContent = !k ? "Elige un entrenador arriba" : k.chat === false ? `${pri0} no está recibiendo solicitudes` : `Enviar solicitud a ${pri0}`;
     $("#coach-nota").textContent = !k ? "Todo pasa dentro de Gains & Grades: le escribes, te responde y te manda su oferta por el chat." : k.chat === false ? "Por ahora no recibe solicitudes nuevas." : k.enApp ? "Te responde acá. Te avisamos con una notificación dentro de la app." : "Todavía no abre su cuenta en la app: tu solicitud le llega apenas entre.";
   }
   $("#coach-k").onclick = (e) => { if (e.target.closest("#kf-limpiar")) return limpiarFiltros(); const b = e.target.closest("[data-k]"); if (!b) return; kineId = b.dataset.k; renderCoach(); };
@@ -4397,6 +4441,46 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   // revisión de técnica: abre el chat con el entrenador, ya aceptado, para mandar el video ahí
   async function chatRevision(r) { if (!r || !r.kineId) return; await chatCon({ kine: r.kineId, revision: r.id }, null); setTimeout(() => { const a = $("#cv-adj"); if (a) { a.classList.add("brilla"); setTimeout(() => a.classList.remove("brilla"), 2600); } }, 600); }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-msgpf]"); if (!b) return; $("#pf-dlg").hidden = true; chatCon({ con: b.dataset.msgpf }, null); });
+  // ---------------------------------------------------------------- eventos y ofertas de temporada
+  const EMO = { anio_nuevo: "🎆", verano: "☀️", san_valentin: "💘", vuelta_clases: "📚", dia_mujer: "💜", pascua: "🐣", dia_madre: "💐", cyber: "💻", dia_padre: "👔", fiestas_patrias: "🇨🇱", halloween: "🎃", black_friday: "🖤", navidad: "🎄", aniversario: "🎉", otro: "✨" };
+  const APL = { pro: "en Pro", revision: "en revisiones de técnica", entrenadores: "con entrenadores participantes", todo: "en todo" };
+  let EVS = (() => { try { return JSON.parse(localStorage.getItem("gg_ev_v1") || "null"); } catch (e) { return null; } })();
+  const hoyIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const diasA = (iso) => Math.round((new Date(iso + "T12:00:00") - new Date(hoyIso() + "T12:00:00")) / 864e5);
+  function cuandoEv(x) { const a = diasA(x.inicio), b = diasA(x.fin);
+    if (a > 0) return a === 1 ? "Mañana" : a < 7 ? `En ${a} días` : `Desde el ${fechaCorta(x.inicio)}`;
+    return b === 0 ? "Termina hoy" : b === 1 ? "Termina mañana" : b < 7 ? `Quedan ${b} días` : `Hasta el ${fechaCorta(x.fin)}`; }
+  function canjeUrl(c) { const id = CFG.appleId || ""; return plat() === "android" ? `https://play.google.com/redeem?code=${encodeURIComponent(c)}` : id ? `https://apps.apple.com/redeem?ctx=offercodes&id=${encodeURIComponent(id)}&code=${encodeURIComponent(c)}` : `https://apps.apple.com/redeem?code=${encodeURIComponent(c)}`; }
+  function renderEventos() {
+    const hoy = hoyIso(), L = ((EVS && EVS.eventos) || []).filter(x => !x.fin || x.fin >= hoy);
+    $("#ev-chip").textContent = L.length ? (L.length === 1 ? "1 activo" : `${L.length} activos`) : "Próximamente";
+    $("#ev-l").className = "ev-l";
+    $("#ev-l").innerHTML = L.length ? L.map(x => { const oferta = x.tipo === "oferta";
+      const meta = [cuandoEv(x), x.hora ? x.hora.slice(0, 5) + " h" : "", x.modalidad === "online" ? "Online" : x.modalidad === "app" ? "En la app" : "", x.lugar].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("");
+      const acc = (x.codigo ? `<span role="button" class="cod" data-evcod="${esc(x.codigo)}" title="Copiar">${esc(x.codigo)}</span>` + (x.aplica === "pro" ? `<a href="${esc(canjeUrl(x.codigo))}" target="_blank" rel="noopener" data-evext>Canjear en la tienda</a>` : "") : "")
+        + (x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener" data-evext>${oferta ? "Ver oferta" : "Más información"}</a>` : "")
+        + (oferta && x.aplica === "pro" && !x.codigo ? `<span role="button" data-irpro>Ver Pro</span>` : "");
+      return `<div class="ev-c ev-${esc(x.tema)}" role="button" tabindex="0" data-ev="${esc(x.id)}"><span class="em">${EMO[x.tema] || "✨"}</span><div>
+        <small>${oferta ? (x.descuento ? `−${x.descuento}% ${APL[x.aplica] || ""}` : "Oferta") : "Evento"}</small><b>${esc(x.titulo)}</b>${x.texto ? `<p class="tx">${esc(x.texto)}</p>` : ""}
+        <div class="meta">${meta}</div>${acc ? `<div class="acc">${acc}</div>` : ""}</div></div>`; }).join("")
+      : `<div class="ev-pronto"><span class="orb"><span>🎉</span></span><b>Próximamente</b><p>Estamos preparando entrenamientos en grupo, desafíos y ofertas de temporada. Van a aparecer acá.</p></div>`;
+    // franja arriba: la oferta activa con mayor descuento que no hayas cerrado
+    const cerradas = JSON.parse(localStorage.getItem("gg_ev_cerradas") || "[]"), of = L.filter(x => x.tipo === "oferta" && diasA(x.inicio) <= 0 && cerradas.indexOf(x.id) < 0).sort((a, b) => b.descuento - a.descuento)[0], c = $("#of-cinta");
+    c.hidden = !of; if (!of) return;
+    c.className = `of-cinta ev-${of.tema}`; c.dataset.id = of.id;
+    c.innerHTML = `<span class="em">${EMO[of.tema] || "✨"}</span><span class="t"><b>${esc(of.titulo)}</b><small>${esc(cuandoEv(of))}${of.codigo ? " · código " + esc(of.codigo) : ""}</small></span>${of.descuento ? `<span class="pct">−${of.descuento}%</span>` : ""}<span class="x" data-ofx aria-label="Cerrar">✕</span>`;
+  }
+  async function cargarEventos() { try { const j = await (await fetch(`${CFG.endpoint}?tipo=eventos`)).json(); if (j && j.ok) { EVS = { eventos: j.eventos, t: Date.now() }; localStorage.setItem("gg_ev_v1", JSON.stringify(EVS)); } } catch (e) {} renderEventos(); }
+  $("#ev-l").addEventListener("click", (e) => {
+    const cod = e.target.closest("[data-evcod]"); if (cod) { e.stopPropagation(); (navigator.clipboard ? navigator.clipboard.writeText(cod.dataset.evcod) : Promise.reject()).then(() => { const t = cod.textContent; cod.textContent = "¡Copiado!"; setTimeout(() => cod.textContent = t, 1400); }).catch(() => {}); return; }
+    if (e.target.closest("[data-evext],[data-irpro]")) return;
+    const c = e.target.closest("[data-ev]"); if (c) c.classList.toggle("abierto"); });
+  $("#ev-l").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-ev]")) { e.preventDefault(); e.target.classList.toggle("abierto"); } });
+  $("#of-cinta").onclick = (e) => { const id = $("#of-cinta").dataset.id;
+    if (e.target.closest("[data-ofx]")) { const L = JSON.parse(localStorage.getItem("gg_ev_cerradas") || "[]"); L.push(id); localStorage.setItem("gg_ev_cerradas", JSON.stringify(L.slice(-40))); $("#of-cinta").hidden = true; return; }
+    const card = document.querySelector(`[data-ev="${CSS.escape(id)}"]`); if (card) { card.classList.add("abierto"); card.scrollIntoView({ behavior: "smooth", block: "center" }); } };
+  renderEventos(); cargarEventos();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && (!EVS || Date.now() - (EVS.t || 0) > 30 * 60e3)) cargarEventos(); });
   const cvIn = $("#cv-in");
   const ajustarIn = () => { cvIn.style.height = "auto"; cvIn.style.height = Math.min(140, cvIn.scrollHeight) + "px"; };
   cvIn.addEventListener("input", ajustarIn);
