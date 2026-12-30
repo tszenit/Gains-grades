@@ -80,12 +80,17 @@ const HOJA_RC = "Rutinas compartidas";
 const COLS_RC = ["ID", "De", "Para", "Nombre", "Rutina (JSON)", "Enviada", "Estado"];
 const HOJA_CH = "Chats";
 const COLS_CH = ["ID", "Tipo", "A", "B", "Kine ID", "Estado", "Creada", "Último", "Último texto", "Último de", "Leído A", "Leído B"];
+const HOJA_RCID = "Tiendas";
+const COLS_RCID = ["ID RevenueCat", "Correo", "Actualizado"];
+const HOJA_CP = "Compras";
+const COLS_CP = ["Transacción", "Correo", "Producto", "Fecha", "Tienda"];
 const HOJA_MSG = "Mensajes";
 const COLS_MSG = ["ID", "Chat", "De", "Texto", "Fecha", "Tipo", "Datos (JSON)"];
 const CAMPOS_KINE = ["id", "nombre", "telefono", "titulo", "univ", "registro", "comunas", "servicios", "bio", "precio", "plan", "vence", "activo", "verificado", "creado", "certVence", "especialidades", "correo", "claveHash", "mpId", "mpEstado", "foto", "cuenta", "disponible"];
 
 function doPost(e) {
   try {
+    if (e && e.parameter && e.parameter.rc) return rcWebhook(e);
     const body = JSON.parse(e.postData.contents);
     if (body.tipo === "registro") return registro(body);
     if (body.tipo === "kine_solicitud") return solicitud(body.datos || {}, body);
@@ -107,7 +112,7 @@ function doPost(e) {
     if (body.tipo === "kine_recomendar") return kineRecomendar(body);
     if (body.tipo === "mi_entrenador") return miEntrenador(body);
     if (body.tipo === "kine_mias") return kineMias(body);
-    if (["pro_estado", "rev_crear", "rev_confirmar", "premio_unirse"].indexOf(body.tipo) >= 0) return proApi(body);
+    if (["pro_estado", "rc_sync", "rev_crear", "rev_confirmar", "premio_unirse"].indexOf(body.tipo) >= 0) return proApi(body);
     if (body.tipo === "kine_portal") return kinePortal(body);
     if (body.tipo === "chat") return chatApi(body);
     if (body.tipo === "ent_panel") return entPanel(body);
@@ -363,7 +368,7 @@ function borrarCuenta(body) {
     borrarFilas(HOJA_REC, COLS_REC, 3, u.email);
     borrarFilas(HOJA_CON, COLS_CON, 2, u.email);
     borrarFilas(HOJA_AP, COLS_AP, 1, u.email);
-    borrarFilas(HOJA_PRO, COLS_PRO, 1, u.email); borrarFilas(HOJA_IP, COLS_IP, 2, u.email);
+    borrarFilas(HOJA_PRO, COLS_PRO, 1, u.email); borrarFilas(HOJA_IP, COLS_IP, 2, u.email); rcBorrar(u.email);
     { const hv = obtenerHoja(HOJA_RV, COLS_RV), n = hv.getLastRow() - 1; if (n > 0) hv.getRange(2, 3, n, 1).getValues().forEach((v, i) => { if (String(v[0]).toLowerCase() === u.email) hv.getRange(i + 2, 3, 1, 2).setValues([["cuenta eliminada", "—"]]); }); } // se guardan para pagar al kine
     borrarFilas(HOJA_AMI, COLS_AMI, 1, u.email); borrarFilas(HOJA_AMI, COLS_AMI, 2, u.email);
     borrarFilas(HOJA_RC, COLS_RC, 2, u.email); borrarFilas(HOJA_RC, COLS_RC, 3, u.email);
@@ -686,12 +691,81 @@ function guardarPro(correo, cambios) {
   if (p.fila) h.getRange(p.fila, 1, 1, fila.length).setValues([fila]); else h.appendRow(fila);
 }
 const esPro = (p) => !!p.hasta && p.hasta >= hoyTxt();
+
+// ---------------------------------------------------------------- App Store y Google Play (RevenueCat)
+// Todo lo que se paga dentro de la app va por Apple o Google, a través de RevenueCat:
+//   · Pro (derecho «pro»): suscripción mensual o anual de los usuarios.
+//   · Plan Entrenador (derecho «entrenador»): suscripción mensual del entrenador ligado a la cuenta.
+//   · Revisión de técnica extra (producto consumible «gg_revision_extra»): suma 1 crédito por compra.
+// Propiedades del script: RC_SECRET (clave secreta v1 de RevenueCat, empieza con sk_) y RC_WEBHOOK (texto largo
+// al azar que va en la URL del webhook: .../exec?rc=ESE_TEXTO). Nunca se confía en lo que dice el webhook:
+// solo avisa, y el script le pregunta a RevenueCat el estado real del usuario.
+const RC_PRO = "pro", RC_KINE = "entrenador", RC_REV = "gg_revision_extra";
+function rcIdDe(correo) {
+  const d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, "gg-rc:" + normCorreo(correo), Utilities.Charset.UTF_8);
+  return "gg" + d.slice(0, 12).map(b => ("0" + ((b + 256) % 256).toString(16)).slice(-2)).join("");
+}
+function rcRecordar(id, correo) {
+  const h = obtenerHoja(HOJA_RCID, COLS_RCID), R = leerTabla(HOJA_RCID, COLS_RCID), i = R.findIndex(r => String(r[0]) === id);
+  if (i < 0) h.appendRow([id, correo, new Date()]); else h.getRange(i + 2, 3).setValue(new Date());
+}
+const rcFecha = (iso) => iso ? Utilities.formatDate(new Date(iso), "America/Santiago", "yyyy-MM-dd") : "2099-12-31";
+function rcSync(correo) {
+  const key = PropertiesService.getScriptProperties().getProperty("RC_SECRET"); if (!key) return { error: "sin_rc" };
+  const id = rcIdDe(correo); rcRecordar(id, correo);
+  const res = UrlFetchApp.fetch("https://api.revenuecat.com/v1/subscribers/" + encodeURIComponent(id), { muteHttpExceptions: true, headers: { Authorization: "Bearer " + key } });
+  if (res.getResponseCode() !== 200) return { error: "tienda" };
+  const sub = (JSON.parse(res.getContentText()) || {}).subscriber || {}, ent = sub.entitlements || {}, out = {};
+  // Pro: la fecha de vencimiento la pone la tienda (si se cancela, simplemente no se renueva)
+  const p = proDe(correo);
+  if (ent[RC_PRO] && p.origen !== "cortesia") {
+    const hasta = rcFecha(ent[RC_PRO].expires_date), tienda = /^rc_promo|^promo/.test(String(ent[RC_PRO].product_identifier || "")) ? "promo" : "tienda";
+    if (hasta !== p.hasta || p.origen !== tienda) guardarPro(correo, { hasta, origen: tienda });
+  }
+  // revisiones extra: cada transacción suma 1 crédito, una sola vez
+  const compras = ((sub.non_subscriptions || {})[RC_REV] || []);
+  if (compras.length) {
+    const hc = obtenerHoja(HOJA_CP, COLS_CP), ya = {}; leerTabla(HOJA_CP, COLS_CP).forEach(r => ya[String(r[0])] = 1);
+    const nuevas = compras.filter(c => c.id && !ya[String(c.id)]);
+    if (nuevas.length) { nuevas.forEach(c => hc.appendRow([String(c.id), correo, RC_REV, new Date(c.purchase_date || Date.now()), c.store || ""])); const q = proDe(correo); guardarPro(correo, { creditos: (q.creditos || 0) + nuevas.length }); }
+  }
+  // plan Entrenador: extiende la vigencia del perfil ligado a esta cuenta
+  if (ent[RC_KINE]) {
+    const K = leerKines(), i = K.findIndex(k => normCorreo(k.cuenta) === correo);
+    if (i >= 0) {
+      const vence = rcFecha(ent[RC_KINE].expires_date), h = obtenerHoja(HOJA_KINE, COLS_KINE), fila = i + 2;
+      if (String(K[i].vence || "") !== vence) h.getRange(fila, CAMPOS_KINE.indexOf("vence") + 1).setValue(vence);
+      if (String(K[i].plan || "") !== "Entrenador") h.getRange(fila, CAMPOS_KINE.indexOf("plan") + 1).setValue("Entrenador");
+      out.kineVence = vence;
+    }
+  }
+  return out;
+}
+function rcWebhook(e) {
+  const tok = PropertiesService.getScriptProperties().getProperty("RC_WEBHOOK");
+  if (!tok || String(e.parameter.rc) !== tok) return json({ ok: false });
+  let ev = {}; try { ev = (JSON.parse(e.postData.contents) || {}).event || {}; } catch (x) {}
+  const ids = [ev.app_user_id, ev.original_app_user_id].concat(ev.aliases || [], ev.transferred_to || [], ev.transferred_from || []).filter(Boolean).map(String);
+  const mapa = {}; leerTabla(HOJA_RCID, COLS_RCID).forEach(r => mapa[String(r[0])] = normCorreo(r[1]));
+  const correos = [...new Set(ids.map(i => mapa[i]).filter(Boolean))]; if (!correos.length) return json({ ok: true });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { correos.forEach(c => rcSync(c)); } finally { lock.releaseLock(); }
+  return json({ ok: true });
+}
+// al eliminar la cuenta también se borran sus datos en RevenueCat (la suscripción se cancela en la tienda)
+function rcBorrar(correo) {
+  const key = PropertiesService.getScriptProperties().getProperty("RC_SECRET"), id = rcIdDe(correo);
+  try { if (key) UrlFetchApp.fetch("https://api.revenuecat.com/v1/subscribers/" + encodeURIComponent(id), { method: "delete", muteHttpExceptions: true, headers: { Authorization: "Bearer " + key } }); } catch (x) {}
+  const h = obtenerHoja(HOJA_RCID, COLS_RCID), R = leerTabla(HOJA_RCID, COLS_RCID);
+  for (let i = R.length - 1; i >= 0; i--) if (String(R[i][0]) === id) h.deleteRow(i + 2);
+}
 const mesTxt = () => hoyTxt().slice(0, 7);
 function proApi(body) {
   const u = usuarioDe(body.token); if (!u) return json({ ok: false, error: "sesion" });
   const lock = LockService.getScriptLock(); lock.waitLock(15000);
   try {
-    const t = body.tipo; let p = proDe(u.email);
+    const t = body.tipo; let p = proDe(u.email), tienda = null;
+    if (t === "rc_sync") { tienda = rcSync(u.email); if (tienda.error && tienda.error !== "sin_rc") return json({ ok: false, error: tienda.error }); p = proDe(u.email); }
     const disponibles = (p) => p.creditos + (esPro(p) && p.mesUsado !== mesTxt() ? 1 : 0);
     if (t === "rev_crear") {
       const k = leerKines().find(x => String(x.id) === String(body.kine) && (x.activo === true || x.activo === "TRUE"));
@@ -726,7 +800,8 @@ function proApi(body) {
       const yo = rk.findIndex(x => x.yo);
       return { id: r[0], titulo: r[1], tipo: r[2], ejN: r[4], inicio: ini, fin, ambito: r[7], ambitoV: r[8], premio: r[9], auspiciador: r[10], bases: r[11], inscritos: ins.length, unido: ins.indexOf(u.email) >= 0, top: rk.slice(0, 10).map((x, i) => Object.assign({ pos: i + 1 }, x)), miPos: yo >= 0 ? yo + 1 : 0, miValor: yo >= 0 ? rk[yo].valor : 0 };
     });
-    return json({ ok: true, pro: esPro(p), hasta: p.hasta, origen: p.origen, creditos: disponibles(p), precios: precios(), revisiones, premios });
+    return json({ ok: true, pro: esPro(p), hasta: p.hasta, origen: p.origen, creditos: disponibles(p), precios: precios(), revisiones, premios,
+      rcId: rcIdDe(u.email), tienda: !!PropertiesService.getScriptProperties().getProperty("RC_SECRET"), kineVence: tienda && tienda.kineVence || "" });
   } finally { lock.releaseLock(); }
 }
 

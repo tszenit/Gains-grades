@@ -136,8 +136,8 @@ form{display:grid;gap:14px}
     const conTarjeta = k.mpEstado === "authorized";
     $("#plan-chip").textContent = conTarjeta ? "Pago con tarjeta activo" : k.plan || "Sin plan";
     $("#plan-txt").innerHTML = conTarjeta ? `Se cobra ${clp(P.kineMes)} al mes de forma automática. Próximo cobro: ${k.vence ? fch(k.vence) : "—"}. Para cancelar, hazlo desde tu Mercado Pago.`
-      : `${k.vence ? `Apareces en la app hasta el <b>${fch(k.vence)}</b>. ` : ""}Activa el pago con tarjeta (${clp(P.kineMes)} al mes, renovación automática). ${k.vence ? "El primer cobro se hace cuando terminan tus meses gratis." : ""} Si no lo activas, dejas de aparecer cuando vence tu plan.`;
-    $("#f-correo").hidden = conTarjeta; $("#suscribir").hidden = conTarjeta; if (!$("#correo").value) $("#correo").value = k.correo || "";
+      : `${k.vence ? `Apareces en la app hasta el <b>${fch(k.vence)}</b>. ` : ""}Tu plan se activa y se renueva desde la app Gains &amp; Grades: entra a tu cuenta, abre el modo entrenador y toca «Activar plan Entrenador». Se paga con tu cuenta de App Store o Google Play.`;
+    $("#f-correo").hidden = true; $("#suscribir").hidden = true; $("#ya-pague").hidden = !conTarjeta;
   }
   $("#lf").addEventListener("submit", async (e) => { e.preventDefault(); $("#lerr").textContent = "";
     cred = { telefono: "56" + $("#tel").value.replace(/\D/g, "").replace(/^56/, ""), clave: $("#clave").value };

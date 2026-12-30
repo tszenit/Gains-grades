@@ -408,6 +408,48 @@ img.am-av{object-fit:cover;padding:0}
 .vid{place-self:center;max-width:520px}.vid-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.vid-h b{font-weight:500;font-size:17px}
 .vid-box{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}.vid-box.alto{aspect-ratio:9/16;max-height:70svh;margin:0 auto;width:auto}
 .vid-box iframe,.vid-box video{width:100%;height:100%;border:0;display:block}
+/* ---------- paywall (Pro y plan Entrenador) */
+.pwl{position:fixed;inset:0;z-index:90;display:grid;place-items:end center;background:rgba(5,6,9,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .28s ease}
+.pwl.on{opacity:1}.pwl[hidden],.pwl [hidden]{display:none!important}
+.pwl-in{position:relative;width:100%;max-width:520px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:28px 28px 0 0;background:radial-gradient(120% 60% at 50% -10%,rgba(247,140,108,.28),transparent 60%),linear-gradient(180deg,#1c2029,#111419 70%);border:1px solid var(--line2);border-bottom:0;padding:calc(18px + var(--sat)) 22px calc(18px + var(--sab));display:grid;gap:16px;transform:translateY(40px);transition:transform .38s cubic-bezier(.2,.9,.25,1)}
+.pwl.on .pwl-in{transform:none}
+@media (min-width:700px){.pwl{place-items:center;padding:24px}.pwl-in{border-radius:28px;border-bottom:1px solid var(--line2);max-height:calc(100svh - 48px);padding:26px 28px}}
+.pwl-x{position:absolute;top:calc(12px + var(--sat));right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+@media (min-width:700px){.pwl-x{top:14px}}
+.pwl-hero{text-align:center;display:grid;gap:8px;justify-items:center;padding-top:6px}
+.pwl-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--grad);color:#fff;font-size:12px;font-weight:600;letter-spacing:.14em}
+.pwl-hero h2{margin:0;font-size:clamp(24px,7vw,30px);line-height:1.12;letter-spacing:-.02em;font-weight:600}
+.pwl-hero p{margin:0;color:var(--muted);font-size:15px;line-height:1.45;max-width:38ch}
+.pwl-ben{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pwl-ben li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:9px 10px;border-radius:14px}
+.pwl-ben li i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);font-size:17px}
+.pwl-ben li b{display:block;font-weight:500;font-size:15px}.pwl-ben li small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.pwl-ben li.foco{background:rgba(247,140,108,.12);box-shadow:inset 0 0 0 1px rgba(247,140,108,.35)}.pwl-ben li.foco i{background:var(--grad)}
+.pwl-planes{display:grid;gap:10px}
+.pwl-plan{position:relative;display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 16px;border-radius:18px;border:1.5px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.pwl-plan[aria-checked="true"]{border-color:#f78c6c;background:rgba(247,140,108,.09)}
+.pwl-plan .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center}
+.pwl-plan[aria-checked="true"] .rd{border-color:#f78c6c}.pwl-plan[aria-checked="true"] .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:#f78c6c}
+.pwl-plan b{display:block;font-weight:600;font-size:16px}.pwl-plan small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.pwl-plan .pr{text-align:right}.pwl-plan .pr b{font-size:16px}
+.pwl-plan .ah{position:absolute;top:-10px;right:14px;padding:3px 9px;border-radius:99px;background:var(--grad);color:#fff;font-size:11px;font-weight:600}
+.pwl-go{position:relative}.pwl-go[aria-busy="true"]{color:transparent!important}
+.pwl-go[aria-busy="true"]::after{content:"";position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:pwlgira .8s linear infinite}
+@keyframes pwlgira{to{transform:rotate(360deg)}}
+.pwl-sub{margin:0;text-align:center;color:var(--muted);font-size:13px;min-height:1.2em}
+.pwl-cta{position:sticky;bottom:0;z-index:2;display:grid;gap:8px;margin:0 -22px;padding:14px 22px 10px;background:linear-gradient(180deg,rgba(17,20,25,0),#111419 26%)}.pwl-cta .btn{width:100%}
+@media (min-width:700px){.pwl-cta{margin:0 -28px;padding:14px 28px 10px}}
+@media (min-width:700px){.pwl-ben{grid-template-columns:1fr 1fr;gap:4px 8px}}
+.pwl-ben li:not(.foco) small{display:none}.pwl-ben li{padding:7px 10px}
+.pwl-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.pwl-links button,.pwl-links a{background:none;border:0;padding:4px 0;color:var(--muted);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pwl-legal{margin:0;color:var(--dim);font-size:11.5px;line-height:1.5;text-align:center}
+.pwl-ok{display:grid;justify-items:center;text-align:center;gap:12px;padding:24px 0 8px}
+.pwl-ok .ck{width:84px;height:84px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 12px 40px rgba(239,111,122,.45);animation:pwpop .6s cubic-bezier(.2,1.4,.4,1) both}
+.pwl-ok .ck svg{width:40px;height:40px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:40;stroke-dashoffset:40;animation:pwtic .45s .3s ease forwards}
+@keyframes pwpop{from{transform:scale(.4);opacity:0}}@keyframes pwtic{to{stroke-dashoffset:0}}
+.pwl-ok h2{margin:6px 0 0;font-size:28px;font-weight:600}.pwl-ok p{margin:0;color:var(--muted);max-width:34ch;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.pwl,.pwl-in{transition:none}.pwl-ok .ck,.pwl-ok .ck svg{animation:none;stroke-dashoffset:0}}
 .dlg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.65);display:grid;place-items:end center;padding:calc(16px + var(--sat)) 16px calc(16px + var(--sab));overflow-y:auto}
 .dlg-in{width:100%;max-width:480px;border-radius:26px;background:var(--card);border:1px solid var(--line);padding:22px;display:grid;gap:12px}
 .dlg-in h2{margin:0;font-size:22px;font-weight:500}
@@ -1456,7 +1498,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
             <p class="tip" id="st-txt" style="margin:0"></p>
             <p class="label" style="margin:8px 0 4px">Series por músculo · últimas 6 semanas</p>
             <div class="vt" id="st-vol"></div>
-            <div class="velo" id="st-velo" hidden><div><b>Desbloquea tu progreso con Pro</b><p class="tip" style="margin:6px 0 10px">Fuerza estimada por ejercicio y series por músculo, semana a semana.</p><button class="ghost" type="button" data-irpro>Ver Pro</button></div></div>
+            <div class="velo" id="st-velo" hidden><div><b>Desbloquea tu progreso con Pro</b><p class="tip" style="margin:6px 0 10px">Fuerza estimada por ejercicio y series por músculo, semana a semana.</p><button class="ghost" type="button" data-irpro="stats">Ver Pro</button></div></div>
           </div>
         </div>
         <div class="panel coach" id="coach">
@@ -1713,7 +1755,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
         <div class="ep-stats"><div><b id="ep-s1">0</b><small>Solicitudes nuevas</small></div><div><b id="ep-s2">0</b><small>Chats sin leer</small></div><div><b id="ep-s3">0</b><small>Revisiones por hacer</small></div><div><b id="ep-s4">$0</b><small>Ganado este mes</small></div></div>
         <div class="panel"><h2>Solicitudes <span class="chip" id="ep-sol-n"></span></h2><div id="ep-sol"></div></div>
         <div class="panel"><h2>Revisiones de técnica <span class="chip" id="ep-rv-n"></span></h2><div id="ep-rv"></div></div>
-        <div class="panel"><h2>Tu perfil y tu plan</h2><p class="tip" id="ep-plan"></p><div class="ent-acts"><a class="ghost" id="ep-portal" href="#" target="_blank" rel="noopener">Foto, plan y pagos en el portal</a><button class="ghost" type="button" id="ep-como">Cómo funciona</button></div></div>
+        <div class="panel"><h2>Tu perfil y tu plan</h2><p class="tip" id="ep-plan"></p><div class="ent-acts"><button class="btn" type="button" id="ep-pagar" hidden>Activar plan Entrenador</button><a class="ghost" id="ep-portal" href="#" target="_blank" rel="noopener">Cambiar mi foto</a><button class="ghost" type="button" id="ep-como">Cómo funciona</button></div></div>
         <button class="btn btn--text" type="button" id="ep-atleta">Cambiar a modo atleta (mis entrenos)</button>
         <p class="err" id="ep-err" role="alert"></p>
       </div>
@@ -1871,6 +1913,19 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   <div class="pf-c" id="pf-c"></div>
   <div id="pf-rut" style="text-align:left"></div>
   <button class="ghost" type="button" id="pf-x" style="align-self:stretch">Cerrar</button>
+</div></div>
+<div class="pwl" id="pyw" hidden><div class="pwl-in" role="dialog" aria-modal="true" aria-labelledby="pyw-t">
+  <button class="pwl-x" type="button" id="pyw-x" aria-label="Cerrar">×</button>
+  <div id="pyw-main" style="display:grid;gap:16px">
+    <div class="pwl-hero"><span class="pwl-badge" id="pyw-badge">PRO</span><h2 id="pyw-t">Entrena sin límites</h2><p id="pyw-why"></p></div>
+    <ul class="pwl-ben" id="pyw-ben"></ul>
+    <div class="pwl-planes" id="pyw-planes" role="radiogroup" aria-label="Elige tu plan"></div>
+    <div class="pwl-cta"><button class="btn pwl-go" type="button" id="pyw-go">Continuar</button><p class="pwl-sub" id="pyw-sub"></p></div>
+    <p class="err" id="pyw-err" role="alert" style="margin:0;text-align:center"></p>
+    <div class="pwl-links"><button type="button" id="pyw-rest">Restaurar compras</button><a href="../terminos.html" target="_blank" rel="noopener">Términos de uso</a><a href="../privacidad.html" target="_blank" rel="noopener">Privacidad</a></div>
+    <p class="pwl-legal" id="pyw-legal"></p>
+  </div>
+  <div class="pwl-ok" id="pyw-ok" hidden><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="pyw-ok-t">¡Ya eres Pro!</h2><p id="pyw-ok-p"></p><button class="btn" type="button" id="pyw-ok-go" style="width:100%;margin-top:8px">Empezar</button></div>
 </div></div>
 <div class="dlg" id="sw-dlg" hidden><div class="dlg-in" role="dialog" aria-modal="true" aria-labelledby="sw-t">
   <h2 id="sw-t">Ejercicio</h2>
@@ -2415,7 +2470,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     ["Te llegan solicitudes al chat", "Los usuarios te escriben desde la app con su rutina, objetivos y horarios ya escritos. Aceptas, conversas y mandas tu oferta con precio, sin comisión."],
     ["Revisiones de técnica en tu panel", "Los usuarios Pro te mandan videos; respondes por escrito desde tu panel de entrenador (o el portal) y te pagamos $2.500 por revisión a fin de mes."],
     ["Recomendaciones reales", "Solo pueden recomendarte (👍) quienes ya recibieron una revisión tuya. Así las recomendaciones valen."],
-    ["Tu plan", "Partes con meses gratis del Plan Fundador; después son $9.990 al mes con tarjeta, desde el portal. Si tu certificado vence, dejas de aparecer como verificado hasta renovarlo."],
+    ["Tu plan", "Partes con meses gratis del Plan Fundador; después lo activas en tu panel de entrenador, con tu cuenta de App Store o Google Play. Si tu certificado vence, dejas de aparecer como verificado hasta renovarlo."],
   ];
   function avisoEnt(tipo) {
     const k = ENT && ENT.kine;
@@ -3648,7 +3703,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   };
   function abrirCambio(id) {
     const ex = G.BY[id]; if (!ex) return;
-    if (!esPro() && (st.excluir || []).filter(x => x !== id && G.BY[x]).length >= LIM_CAMBIOS) { pedirPro("Ya cambiaste 1 ejercicio", "Con el plan gratis puedes cambiar 1 ejercicio de la rutina de la app. Con Pro cambias todos. También puedes volver a usar el que cambiaste (Rutinas → Ejercicios que cambiaste) y elegir otro."); return; }
+    if (!esPro() && (st.excluir || []).filter(x => x !== id && G.BY[x]).length >= LIM_CAMBIOS) { pedirPro("Ya cambiaste 1 ejercicio", "Con el plan gratis puedes cambiar 1 ejercicio de la rutina de la app. Con Pro cambias todos. También puedes volver a usar el que cambiaste (Rutinas → Ejercicios que cambiaste) y elegir otro.", "cambios"); return; }
     swId = id;
     $("#sw-t").textContent = ex.n; $("#sw-por").innerHTML = `<b>Por qué está en tu rutina:</b> ${esc(porQue(ex))}`;
     $$("#sw-mot [data-mo]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#sw-resp").hidden = true; $("#sw-alt-box").hidden = true; $("#sw-quitar").hidden = true;
@@ -3925,6 +3980,145 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     catch (x) { if (extra) throw x; }
     renderPro();
   }
+
+  // ---------------------------------------------------------------- compras: App Store y Google Play (RevenueCat)
+  // Pro, el plan Entrenador y las revisiones extra se pagan solo dentro de la app, con Apple o Google.
+  // El servidor le pregunta a RevenueCat el estado real (rc_sync); la app nunca se activa sola.
+  const RC = { pro: "pro", kine: "entrenador", rev: "gg_revision_extra" };
+  let rcId = null, rcOfs = null;
+  const rcKey = () => { const k = CFG.rc || {}; return plat() === "ios" ? k.ios : plat() === "android" ? k.android : ""; };
+  const rcPuede = () => esNat() && !!rcKey();
+  const tiendaN = () => plat() === "android" ? "Google Play" : "App Store";
+  async function rcIniciar() {
+    if (!rcPuede()) throw new Error("sin_tienda"); if (!tokenAm()) throw new Error("sesion");
+    if (!(pro && pro.rcId)) await cargarPro({ tipo: "pro_estado" });
+    if (!(pro && pro.rcId)) throw new Error("red");
+    if (rcId === pro.rcId) return;
+    if (rcId === null) await nat("Purchases", "configure", { apiKey: rcKey(), appUserID: pro.rcId }); else await nat("Purchases", "logIn", { appUserID: pro.rcId });
+    rcId = pro.rcId; rcOfs = null;
+  }
+  async function rcOfertas() { await rcIniciar(); if (!rcOfs) rcOfs = await nat("Purchases", "getOfferings"); return rcOfs; }
+  const rcCancelo = (x) => !!x && (x.userCancelled || (x.data && x.data.userCancelled) || String(x.code) === "1" || /cancel/i.test(String(x.message || "")));
+  const rcErr = (x) => x && x.message === "sesion" ? "Entra con tu cuenta para comprar." : x && x.message === "sin_tienda" ? "Las compras se hacen desde la app de iPhone o Android." : String((x && x.code) || "") === "2" || /store problem|network/i.test(String(x && x.message)) ? `No pudimos conectar con ${tiendaN()}. Revisa tu conexión e inténtalo de nuevo.` : /pending|deferred/i.test(String(x && x.message)) ? "Tu compra quedó pendiente de aprobación. Se activa sola cuando se apruebe." : "No se pudo completar la compra. No se hizo ningún cobro.";
+  async function rcSincronizar() { for (let i = 0; i < 3; i++) { try { await cargarPro({ tipo: "rc_sync" }); return; } catch (x) { await new Promise(r => setTimeout(r, 1200 * (i + 1))); } } }
+  const fmtPrecio = (n, cur) => { try { return new Intl.NumberFormat("es-CL", { style: "currency", currency: cur || "CLP", maximumFractionDigits: (cur || "CLP") === "CLP" ? 0 : 2 }).format(n); } catch (e) { return clp(n); } };
+  const periodoTxt = (u, n) => { const N = Number(n) || 1, M = { DAY: ["día", "días"], WEEK: ["semana", "semanas"], MONTH: ["mes", "meses"], YEAR: ["año", "años"] }[String(u).toUpperCase()] || ["día", "días"]; return `${N} ${N === 1 ? M[0] : M[1]}`; };
+
+  // beneficios del paywall; el que gatilló el aviso aparece destacado arriba
+  const PW_PRO = [
+    ["rutinas", "∞", "Rutinas propias ilimitadas", "Con el plan gratis: 3"],
+    ["gen", "🧠", "Rutinas de la app ilimitadas y guardadas", "Gratis: 1 a la vez"],
+    ["cambios", "⇄", "Cambia todos los ejercicios que quieras", "Gratis: 1 cambio"],
+    ["stats", "📈", "Tu progreso: fuerza y series por músculo", "Semana a semana, por ejercicio"],
+    ["bloques", "🔁", "Bloques nuevos y ajuste automático", "La rutina se adapta a cómo rindes"],
+    ["rev", "🎥", "1 revisión de técnica al mes", "Un entrenador mira tu video y te corrige"],
+    ["premios", "🏆", "Desafíos con premio", "En tu universidad y tu gimnasio"]];
+  const PW_KINE = [
+    ["", "📍", "Apareces en la lista de entrenadores", "Te encuentran por comuna y especialidad"],
+    ["", "💬", "Recibes solicitudes y chateas con alumnos", "Todo dentro de Gains & Grades"],
+    ["", "🎥", "Revisiones de técnica pagadas", "Respondes videos y te pagamos por cada una"],
+    ["", "🤝", "Sin comisión por alumno", "Lo que cobras por tus clases es tuyo"]];
+  let pwModo = "pro", pwSel = null, pwPk = {}, pwVolver = null, pwCompr = false;
+  const pwPrecios = () => (pro && pro.precios) || { proMes: 3990, proAnio: 29990, kineMes: 9990 };
+  function pwLegal() {
+    const g = plat() === "android";
+    $("#pyw-legal").textContent = `El pago se carga a tu cuenta de ${g ? "Google Play" : "Apple ID"} al confirmar la compra. La suscripción se renueva automáticamente al mismo precio, salvo que la canceles al menos 24 horas antes de que termine el período. Puedes administrarla o cancelarla en ${g ? "Play Store → Pagos y suscripciones" : "Ajustes → tu nombre → Suscripciones"}. Si hay una prueba gratis, la parte no usada se pierde al suscribirte.`;
+  }
+  function pwPlanes() {
+    const pr = pwPrecios(), L = [];
+    if (pwModo === "kine") { const k = pwPk.kine; L.push({ id: "kine", t: "Plan Entrenador", s: "Mensual · cancela cuando quieras", p: k ? k.product.priceString : clp(pr.kineMes || 9990), u: "/mes" }); }
+    else {
+      const a = pwPk.anual, m = pwPk.mensual, pa = a ? a.product.price : pr.proAnio, pm = m ? m.product.price : pr.proMes, cur = (a || m) ? (a || m).product.currencyCode : "CLP";
+      const ahorro = pm ? Math.round((1 - pa / (pm * 12)) * 100) : 0;
+      if (a || !rcPuede()) L.push({ id: "anual", t: "Anual", s: `${fmtPrecio(pa / 12, cur)} al mes · se cobra una vez al año`, p: a ? a.product.priceString : clp(pa), u: "/año", ah: ahorro > 0 ? `Ahorra ${ahorro}%` : "", trial: a && a.trial });
+      if (m || !rcPuede()) L.push({ id: "mensual", t: "Mensual", s: "Cancela cuando quieras", p: m ? m.product.priceString : clp(pm), u: "/mes", trial: m && m.trial });
+    }
+    if (!pwSel || !L.some(x => x.id === pwSel)) pwSel = L[0] && L[0].id;
+    $("#pyw-planes").innerHTML = L.map(x => `<button type="button" class="pwl-plan" role="radio" aria-checked="${x.id === pwSel}" data-pl="${x.id}">${x.ah ? `<span class="ah">${x.ah}</span>` : ""}<span class="rd"></span><span><b>${x.t}</b><small>${x.trial ? `${x.trial} gratis, después ` : ""}${esc(x.s)}</small></span><span class="pr"><b>${esc(x.p)}</b><small>${x.u}</small></span></button>`).join("");
+    const sel = L.find(x => x.id === pwSel) || {};
+    pwBoton(sel);
+  }
+  function pwBoton(sel) {
+    const b = $("#pyw-go"); b.disabled = false; $("#pyw-sub").textContent = "";
+    if (!esNat()) { b.textContent = "Disponible en la app"; b.disabled = true; $("#pyw-sub").textContent = "Descarga Gains & Grades en App Store o Google Play para suscribirte."; return; }
+    if (!rcKey()) { b.textContent = "Muy pronto"; b.disabled = true; $("#pyw-sub").textContent = `Las suscripciones se abren cuando la app esté en ${tiendaN()}.`; return; }
+    if (!tokenAm()) { b.textContent = "Entra con tu cuenta para seguir"; $("#pyw-sub").textContent = "Tu suscripción queda en tu cuenta y la usas en todos tus dispositivos."; return; }
+    b.textContent = sel.trial ? `Empezar ${sel.trial} gratis` : pwModo === "kine" ? "Activar plan Entrenador" : "Hazte Pro";
+    $("#pyw-sub").textContent = sel.trial ? `Gratis por ${sel.trial}, después ${sel.p}${sel.u}. Cancela cuando quieras.` : "Sin compromiso: cancela cuando quieras.";
+  }
+  async function pwCargarPrecios() {
+    if (!rcPuede() || !tokenAm()) return;
+    try {
+      const o = await rcOfertas(), all = (o && o.all) || {};
+      if (pwModo === "kine") { const of = all[RC.kine]; pwPk.kine = of && of.availablePackages && of.availablePackages[0]; }
+      else {
+        const of = all.default || o.current || {}, P = of.availablePackages || [];
+        pwPk.anual = of.annual || P.find(x => x.packageType === "ANNUAL"); pwPk.mensual = of.monthly || P.find(x => x.packageType === "MONTHLY");
+        const ids = [pwPk.anual, pwPk.mensual].filter(Boolean).map(x => x.product.identifier);
+        let eleg = {}; if (plat() === "ios" && ids.length) { try { eleg = await nat("Purchases", "checkTrialOrIntroductoryPriceEligibility", { productIdentifiers: ids }); } catch (e) {} }
+        [pwPk.anual, pwPk.mensual].filter(Boolean).forEach(x => { const ip = x.product.introPrice, e = eleg[x.product.identifier]; x.trial = ip && ip.price === 0 && !(e && e.status === 1) ? periodoTxt(ip.periodUnit, ip.periodNumberOfUnits) : ""; });
+      }
+      pwPlanes();
+    } catch (x) { $("#pyw-err").textContent = x && x.message === "red" ? "Sin conexión: los precios se cargan cuando vuelvas a tener internet." : ""; }
+  }
+  function abrirPaywall(o) {
+    o = o || {}; pwModo = o.modo || "pro"; pwVolver = o.despues || null; pwSel = pwModo === "kine" ? "kine" : (pwSel === "kine" ? null : pwSel);
+    const k = pwModo === "kine", B = k ? PW_KINE : PW_PRO.slice().sort((a, b) => (b[0] === o.foco) - (a[0] === o.foco));
+    $("#pyw-badge").textContent = k ? "PLAN ENTRENADOR" : "PRO";
+    $("#pyw-t").textContent = o.titulo || (k ? "Recibe alumnos en Gains & Grades" : "Entrena sin límites");
+    $("#pyw-why").textContent = o.texto || (k ? "Activa tu plan para aparecer en la app y que te escriban." : "Todo lo que necesitas para progresar semestre a semestre, sin descuidar tus notas.");
+    $("#pyw-ben").innerHTML = B.map(([id, ic, t, sub]) => `<li class="${o.foco && id === o.foco ? "foco" : ""}"><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${sub}</small></span></li>`).join("");
+    $("#pyw-err").textContent = ""; $("#pyw-main").hidden = false; $("#pyw-ok").hidden = true; $("#pyw-rest").hidden = !esNat();
+    pwLegal(); pwPlanes();
+    const d = $("#pyw"); d.hidden = false; document.body.style.overflow = "hidden"; requestAnimationFrame(() => d.classList.add("on"));
+    setTimeout(() => $("#pyw-x").focus(), 60);
+    pwCargarPrecios();
+  }
+  function cerrarPaywall() { const d = $("#pyw"); if (d.hidden || pwCompr) return; d.classList.remove("on"); document.body.style.overflow = ""; setTimeout(() => { d.hidden = true; }, 260); }
+  function pwExito() {
+    const k = pwModo === "kine";
+    $("#pyw-ok-t").textContent = k ? "Plan Entrenador activo" : "¡Ya eres Pro!";
+    $("#pyw-ok-p").textContent = k ? "Ya apareces en la lista de entrenadores. Las solicitudes te llegan al chat." : "Todo desbloqueado. Tu suscripción se renueva sola y la puedes cancelar cuando quieras.";
+    $("#pyw-main").hidden = true; $("#pyw-ok").hidden = false; try { navigator.vibrate && navigator.vibrate([12, 40, 18]); } catch (e) {}
+  }
+  $("#pyw-planes").onclick = (e) => { const b = e.target.closest("[data-pl]"); if (!b) return; pwSel = b.dataset.pl; pwPlanes(); };
+  $("#pyw-x").onclick = cerrarPaywall;
+  $("#pyw").addEventListener("click", (e) => { if (e.target.id === "pyw") cerrarPaywall(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#pyw").hidden) cerrarPaywall(); });
+  $("#pyw-ok-go").onclick = () => { pwCompr = false; cerrarPaywall(); const f = pwVolver; pwVolver = null; if (typeof f === "function") setTimeout(f, 300); };
+  $("#pyw-go").onclick = async () => {
+    const b = $("#pyw-go"), err = $("#pyw-err"); err.textContent = "";
+    if (esNat() && rcKey() && !tokenAm()) { cerrarPaywall(); volverA = "perfil"; return go("google"); }
+    const pk = pwModo === "kine" ? pwPk.kine : pwPk[pwSel];
+    if (!pk) { b.setAttribute("aria-busy", "true"); await pwCargarPrecios(); b.removeAttribute("aria-busy"); if (!(pwModo === "kine" ? pwPk.kine : pwPk[pwSel])) { err.textContent = err.textContent || `No pudimos cargar los planes desde ${tiendaN()}. Inténtalo en un momento.`; return; } return $("#pyw-go").click(); }
+    b.setAttribute("aria-busy", "true"); b.disabled = true; pwCompr = true;
+    try {
+      const r = await nat("Purchases", "purchasePackage", { aPackage: pk });
+      const act = ((r && r.customerInfo && r.customerInfo.entitlements) || {}).active || {};
+      await rcSincronizar();
+      if (pwModo === "kine" ? act[RC.kine] : (act[RC.pro] || esPro())) { pwExito(); if (pwModo === "kine") { try { await cargarPanel(); } catch (e) {} } else { renderPro(); try { renderHome(); } catch (e) {} } }
+      else err.textContent = "Tu compra quedó pendiente de aprobación. Se activa sola cuando se apruebe.";
+    } catch (x) { if (!rcCancelo(x)) err.textContent = rcErr(x); }
+    pwCompr = false; b.removeAttribute("aria-busy"); b.disabled = false;
+  };
+  $("#pyw-rest").onclick = async () => {
+    const b = $("#pyw-rest"), err = $("#pyw-err"); err.textContent = ""; b.disabled = true; b.textContent = "Buscando tus compras…";
+    try { await rcIniciar(); const r = await nat("Purchases", "restorePurchases"); await rcSincronizar();
+      const act = ((r && r.customerInfo && r.customerInfo.entitlements) || {}).active || {};
+      if (pwModo === "kine" ? act[RC.kine] : esPro()) { pwExito(); if (pwModo !== "kine") renderPro(); else try { await cargarPanel(); } catch (e) {} }
+      else err.textContent = `No encontramos ${pwModo === "kine" ? "un plan Entrenador" : "una suscripción Pro"} activa en esta cuenta de ${plat() === "android" ? "Google" : "Apple"}.`;
+    } catch (x) { err.textContent = rcErr(x); }
+    b.disabled = false; b.textContent = "Restaurar compras";
+  };
+  // revisión de técnica extra: compra única (consumible)
+  async function comprarRevision() {
+    await rcIniciar();
+    const r = await nat("Purchases", "getProducts", { productIdentifiers: [RC.rev], type: "NON_SUBSCRIPTION" }), prod = ((r && r.products) || [])[0];
+    if (!prod) throw new Error("sin_producto");
+    await nat("Purchases", "purchaseStoreProduct", { product: prod }); await rcSincronizar();
+  }
+  // con la app abierta, el estado de la tienda se revisa una vez al día (renovaciones, cancelaciones)
+  setTimeout(() => { if (!rcPuede() || !tokenAm()) return; const k = "gg_rc_sync", t = Number(localStorage.getItem(k) || 0); if (Date.now() - t < 864e5) return; localStorage.setItem(k, String(Date.now())); cargarPro({ tipo: "rc_sync" }).catch(() => {}); }, 6000);
   // ---------------------------------------------------------------- plan gratis frente a Pro
   const LIM_RUT = 3, LIM_CAMBIOS = 1;
   const GEN_K = ["objetivo", "nivel", "exp", "dias", "min", "lugar", "prioridad", "molestias", "fase", "faseElegida", "equipo", "equipoDe", "excluir", "preferir", "cambios", "evitar", "bloque", "creado"];
@@ -3940,10 +4134,10 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     st.generadas.push({ id: nid("g"), creada: new Date().toISOString(), cfg: c }); }
   function usarGen(g) { if (!g) return; guardarGenActual(); GEN_K.forEach(k => { delete st[k]; }); Object.assign(st, JSON.parse(JSON.stringify(g.cfg))); st.plan = resumen(plan()); keep(); renderHome(); }
   const bloqueada = (r) => !esPro() && st.rutinas.indexOf(r) >= LIM_RUT;
-  async function pedirPro(titulo, texto) { if (await confirmar(titulo, texto, "Ver Pro")) irPro(); }
+  function pedirPro(titulo, texto, foco) { abrirPaywall({ titulo, texto, foco }); }
   const cupoRutinas = (n) => esPro() || st.rutinas.length + (n || 1) <= LIM_RUT;
   async function sinCupo(n) { if (cupoRutinas(n)) return false;
-    await pedirPro("Llegaste a tus 3 rutinas", n > 1 ? `Esto agrega ${n} rutinas y con el plan gratis puedes tener hasta 3. Con Pro creas todas las que quieras.` : "Con el plan gratis puedes tener hasta 3 rutinas propias. Con Pro creas todas las que quieras, o borra una para hacer espacio."); return true; }
+    await pedirPro("Llegaste a tus 3 rutinas", n > 1 ? `Esto agrega ${n} rutinas y con el plan gratis puedes tener hasta 3. Con Pro creas todas las que quieras.` : "Con el plan gratis puedes tener hasta 3 rutinas propias. Con Pro creas todas las que quieras, o borra una para hacer espacio.", "rutinas"); return true; }
   // si no hay Pro: rutinas extra bloqueadas (no se borran), y si el Pro se terminó, la rutina de la app vuelve a la primera
   function aplicarPlanGratis() {
     let cambio = anotarPrimera(); if (esPro()) { if (cambio) keep(); return; }
@@ -3962,7 +4156,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   function renderGen() {
     const si = esPro(), L = (st.genPrimera ? [st.genPrimera] : []).concat(st.generadas || []), act = firmaGen(fotoGen());
     $("#gen-chip").textContent = si ? `${Math.max(1, L.length)} guardada${L.length === 1 ? "" : "s"}` : "1 a la vez";
-    if (!si) { $("#gen-body").innerHTML = `<p class="tip" style="margin:0">Con el plan gratis tienes <b>una rutina de la app a la vez</b>: si la rehaces, reemplaza la anterior. Con <b>Pro</b> armas todas las que quieras, quedan guardadas y cambias entre ellas con un toque.</p><button class="ghost" type="button" data-irpro style="align-self:flex-start;margin-top:10px">Ver Pro</button>`; return; }
+    if (!si) { $("#gen-body").innerHTML = `<p class="tip" style="margin:0">Con el plan gratis tienes <b>una rutina de la app a la vez</b>: si la rehaces, reemplaza la anterior. Con <b>Pro</b> armas todas las que quieras, quedan guardadas y cambias entre ellas con un toque.</p><button class="ghost" type="button" data-irpro="gen" style="align-self:flex-start;margin-top:10px">Ver Pro</button>`; return; }
     const yaGuardada = L.some(g => firmaGen(g.cfg) === act);
     $("#gen-body").innerHTML = `<div class="gen-l">${L.map((g, i) => { const on = firmaGen(g.cfg) === act;
       return `<div class="gen-i${on ? " on" : ""}"><span><b>${esc(nombreGen(g.cfg))}</b><small>${i === 0 ? "La primera · " : ""}${esc(fechaCorta(String(g.creada).slice(0, 10)))}${on ? " · la que sigues" : ""}</small></span>${on ? "" : `<button type="button" data-genusar="${esc(g.id)}">Usar</button>`}${i === 0 ? "" : `<button type="button" class="del" data-genbor="${esc(g.id)}" aria-label="Borrar">✕</button>`}</div>`; }).join("")}</div>
@@ -3973,8 +4167,8 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     const u = e.target.closest("[data-genusar]"), b = e.target.closest("[data-genbor]"), L = (st.genPrimera ? [st.genPrimera] : []).concat(st.generadas || []);
     if (u) { usarGen(L.find(g => g.id === u.dataset.genusar)); return; }
     if (b) { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "¿Borrar?"; return; } st.generadas = (st.generadas || []).filter(g => g.id !== b.dataset.genbor); keep(); renderGen(); } });
-  function irPro() { $$("#tabs [data-tab]").forEach(x => { if (x.dataset.tab === "perfil") x.click(); }); setTimeout(() => $("#pro-p").scrollIntoView({ behavior: "smooth", block: "start" }), 80); }
-  document.addEventListener("click", (e) => { if (e.target.closest("[data-irpro]")) { e.preventDefault(); irPro(); } });
+  function irPro(foco) { if (!esPro()) return abrirPaywall({ foco }); $$("#tabs [data-tab]").forEach(x => { if (x.dataset.tab === "perfil") x.click(); }); setTimeout(() => $("#pro-p").scrollIntoView({ behavior: "smooth", block: "start" }), 80); }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-irpro]"); if (b) { e.preventDefault(); irPro(b.dataset.irpro || ""); } });
   function renderPro() {
     const P = pro || {}, pr = P.precios || { proMes: 3990, proAnio: 29990, revision: 4990 }, si = esPro();
     $("#pro-chip").textContent = si ? "Activo" : "Gratis"; $("#pro-chip").classList.toggle("pro-ch", si);
@@ -3987,15 +4181,15 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   }
   $("#pro-adm").onclick = () => {
     if ((pro || {}).origen === "cortesia") { $("#pro-txt").innerHTML = "Tu Pro es de cortesía: no se cobra ni vence."; return; }
-    if ((pro || {}).origen && !/apple|google|tienda/i.test(pro.origen)) { $("#pro-txt").innerHTML = `Tu Pro es de cortesía hasta el ${fechaCorta(pro.hasta)}: no se cobra ni se renueva solo.`; return; }
+    if ((pro || {}).origen && !/apple|google|tienda|promo/i.test(pro.origen)) { $("#pro-txt").innerHTML = `Tu Pro es de cortesía hasta el ${fechaCorta(pro.hasta)}: no se cobra ni se renueva solo.`; return; }
     const url = plat() === "android" ? "https://play.google.com/store/account/subscriptions?package=cl.tszenit.gainsgrades" : "https://apps.apple.com/account/subscriptions";
     window.open(url, "_blank");
     $("#pro-txt").innerHTML = "Ahí puedes cancelar la renovación automática o la prueba gratis. Sigues con Pro hasta el final del período que ya pagaste.";
   };
-  $("#pro-go").onclick = () => { $("#pro-txt").innerHTML = `Pro se compra con tu cuenta de App Store o Google Play y se activa cuando la app esté publicada en las tiendas. ${tokenAm() ? "" : "Entra con tu cuenta para que quede asociado a ti."}`; };
+  $("#pro-go").onclick = () => abrirPaywall({});
   // 1 · bloque nuevo (rota ejercicios) y ajuste automático de series según rendimiento
   $("#bq-go").onclick = () => {
-    if (!esPro()) return irPro();
+    if (!esPro()) return irPro("bloques");
     const b = $("#bq-go"); if (!b.dataset.sure) { b.dataset.sure = 1; $("#bq-txt").textContent = "Toca otra vez para confirmar: rotan tus accesorios y vuelves a la semana 1."; return; } delete b.dataset.sure;
     const g = plan().g; st.evitar = [...new Set(g.sesiones.flatMap(x => x.ejs.filter(e => !e.main && !(st.preferir || []).includes(e.id)).map(e => e.id)))];
     st.creado = new Date().toISOString(); st.bloque = (st.bloque || 1) + 1; st.plan = resumen(plan()); keep(); wkSel = null; renderHome(); renderPro();
@@ -4047,7 +4241,14 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   $("#rv-go").onclick = async () => {
     const msg = $("#rv-msg"); msg.textContent = "";
     if (!tokenAm()) { volverA = "entrenar"; return go("google"); }
-    if (!(pro && pro.creditos)) { if (!esPro()) return irPro(); msg.textContent = "Las revisiones extra se compran en la App Store o Google Play cuando la app esté publicada."; return; }
+    if (!(pro && pro.creditos)) {
+      if (!esPro()) return pedirPro("Revisión de técnica con Pro", "Con Pro tienes 1 revisión de técnica al mes: un entrenador mira tu video y te dice qué corregir.", "rev");
+      if (!rcPuede()) { msg.textContent = esNat() ? "Las revisiones extra se abren cuando la app esté en la tienda." : "Las revisiones extra se compran desde la app de iPhone o Android."; return; }
+      const b0 = $("#rv-go"); b0.disabled = true; msg.textContent = "Abriendo la compra…";
+      try { await comprarRevision(); msg.textContent = (pro && pro.creditos) ? "¡Listo! Ya tienes tu revisión extra. Elige entrenador y ejercicio, y toca «Pedir revisión»." : "Tu compra quedó registrada. Si no aparece en un momento, vuelve a abrir la app."; }
+      catch (x) { msg.textContent = rcCancelo(x) ? "" : x.message === "sin_producto" ? "La revisión extra no está disponible ahora. Inténtalo más tarde." : rcErr(x); }
+      b0.disabled = false; renderRevisiones(); return;
+    }
     if (!$("#rv-kine").value) { msg.textContent = "Aún no hay entrenadores para revisiones."; return; }
     const b = $("#rv-go"); b.disabled = true;
     try { await cargarPro({ tipo: "rev_crear", kine: $("#rv-kine").value, ejercicio: $("#rv-ej").value, nota: $("#rv-nota").value.trim() }); $("#rv-nota").value = "";
@@ -4069,7 +4270,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
       + (!d.unido && d.fin >= hoy ? `<button class="ghost" type="button" data-pz="${esc(d.id)}">${esPro() ? "Inscribirme" : "Inscribirme (Pro)"}</button>` : "")
       + `<details><summary style="color:var(--muted);cursor:pointer;font-size:13.5px">Bases</summary><p class="tip" style="white-space:pre-wrap;margin:6px 0 0">${esc(d.bases || "")}\n\nApple y Google no patrocinan ni participan de este desafío. Participar es gratis para usuarios Pro; no se paga por inscribirse.</p></details></div>`).join("");
   }
-  $("#pz-l").onclick = async (e) => { const b = e.target.closest("[data-pz]"); if (!b) return; if (!esPro()) return irPro(); b.disabled = true; $("#pz-msg").textContent = "";
+  $("#pz-l").onclick = async (e) => { const b = e.target.closest("[data-pz]"); if (!b) return; if (!esPro()) return irPro("premios"); b.disabled = true; $("#pz-msg").textContent = "";
     try { await cargarAmigos(); await cargarPro({ tipo: "premio_unirse", id: b.dataset.pz }); } catch (x) { $("#pz-msg").textContent = x.message === "ambito_uni" ? "Este desafío es para otra universidad." : x.message === "ambito_gym" ? "Este desafío es para otro gimnasio: revisa tu gimnasio en Perfil." : "No se pudo inscribir."; b.disabled = false; } };
   try { renderPro(); } catch (e) {}
   setTimeout(() => cargarPro(), 3000);
@@ -4218,7 +4419,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     const siPro = esPro(), nb = st.rutinas.filter(bloqueada).length;
     $("#mr-chip").textContent = siPro ? (st.rutinas.length || "Ninguna") : `${Math.min(st.rutinas.length, LIM_RUT)} de ${LIM_RUT}`;
     $("#mr-lim").hidden = siPro || (!nb && st.rutinas.length < LIM_RUT);
-    $("#mr-lim").innerHTML = nb ? `🔒 ${nb === 1 ? "1 rutina bloqueada" : nb + " rutinas bloqueadas"}: con el plan gratis usas tus 3 primeras. <a href="#" data-irpro>Ver Pro</a>` : `Usaste tus 3 rutinas del plan gratis. <a href="#" data-irpro>Con Pro son ilimitadas</a>.`;
+    $("#mr-lim").innerHTML = nb ? `🔒 ${nb === 1 ? "1 rutina bloqueada" : nb + " rutinas bloqueadas"}: con el plan gratis usas tus 3 primeras. <a href="#" data-irpro="rutinas">Ver Pro</a>` : `Usaste tus 3 rutinas del plan gratis. <a href="#" data-irpro="rutinas">Con Pro son ilimitadas</a>.`;
     $("#mr-list").innerHTML = st.rutinas.map(r => { const c = portada(r), d = diasDe(r), bq = bloqueada(r);
       if (bq) return `<button class="pl-i bloq" type="button" data-r="${r.id}"><span class="pl-c" style="background:${c.bg}">${c.ini}</span><span><b>${esc(r.nombre)}</b><small>${resumenR(r)}</small><small>Bloqueada · disponible con Pro</small></span><span class="go">🔒</span></button>`;
       return `<button class="pl-i" type="button" data-r="${r.id}"><span class="pl-c" style="background:${c.bg}">${c.ini}</span><span><b>${esc(r.nombre)}</b><small>${resumenR(r)}</small><small>${d.length ? d.join(" · ") : "Sin día asignado"}</small></span><span class="go">›</span></button>`; }).join("")
@@ -4251,7 +4452,7 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
   // editor de una rutina
   let edId = null; const abiertos = new WeakSet();
   const rutina = () => st.rutinas.find(r => r.id === edId);
-  function abrirEditor(id) { const r = st.rutinas.find(x => x.id === id); if (r && bloqueada(r)) { pedirPro("Rutina bloqueada", "Con el plan gratis usas tus 3 primeras rutinas. Esta vuelve a estar disponible con Pro, o borra una de las primeras para hacerle espacio."); return; }
+  function abrirEditor(id) { const r = st.rutinas.find(x => x.id === id); if (r && bloqueada(r)) { pedirPro("Rutina bloqueada", "Con el plan gratis usas tus 3 primeras rutinas. Esta vuelve a estar disponible con Pro, o borra una de las primeras para hacerle espacio.", "rutinas"); return; }
     edId = id; irTab("rutinas"); verVista("rutina"); renderEditor(); }
   const opcInt = (t) => t === "rpe" ? [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10].map(v => [v, v === 10 ? "10 · fallo" : coma(v)]) : [0, 1, 2, 3, 4, 5].map(v => [v, v === 0 ? "0 · fallo" : String(v)]);
   function cabeza(x, i, n) {
@@ -4677,7 +4878,17 @@ body.modo-ent .hh-chat,body.modo-ent .streak{display:none}
     const pv = k.vence ? new Date(String(k.vence) + "T12:00:00").toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" }) : "";
     $("#ep-plan").textContent = `${k.plan || "Plan Fundador"}${pv ? ` · vigente hasta ${pv}` : ""}. ${k.foto ? "Tu foto ya se ve en la lista de entrenadores." : "Sube tu foto en el portal: te eligen más."}`;
     $("#ep-portal").href = CFG.portalUrl || "https://tszenit.cl/Gains-grades/kine/portal/";
+    const hoyK = diaLocal(), vig = k.vence && String(k.vence) >= hoyK, porVencer = vig && (new Date(String(k.vence) + "T12:00:00") - Date.now()) < 10 * 864e5, pagado = k.plan === "Entrenador";
+    const bp = $("#ep-pagar"); bp.hidden = false;
+    bp.className = pagado && vig ? "ghost" : "btn";
+    bp.textContent = pagado && vig ? "Administrar mi plan" : vig ? "Activar plan Entrenador" : "Reactivar mi plan";
+    if (!vig) $("#ep-plan").textContent = "Tu plan venció: no apareces en la lista de entrenadores. Reactívalo para volver a recibir solicitudes. Tus alumnos actuales pueden seguir escribiéndote.";
   }
+  $("#ep-pagar").onclick = () => {
+    const k = (panel && panel.kine) || {};
+    if (k.plan === "Entrenador" && k.vence && String(k.vence) >= diaLocal()) { window.open(plat() === "android" ? "https://play.google.com/store/account/subscriptions?package=cl.tszenit.gainsgrades" : "https://apps.apple.com/account/subscriptions", "_blank"); return; }
+    abrirPaywall({ modo: "kine", texto: k.vence && String(k.vence) >= diaLocal() ? `Tu plan actual dura hasta el ${fechaCorta(String(k.vence))}. Actívalo para seguir apareciendo sin cortes.` : "" });
+  };
   $("#ep-disp").onchange = async () => { const on = $("#ep-disp").checked; panel = panel || {}; panel.kine = Object.assign({}, panel.kine || {}, { disponible: on }); if (ENT && ENT.kine) ENT.kine.disponible = on; renderPanel();
     try { const j = await api("ent_panel", { token: tokenAm(), accion: "disponible", on }); if (j && j.ok) { panel = j; renderPanel(); } } catch (e) {} };
   document.querySelector('[data-view="entpanel"]').addEventListener("click", async (e) => {

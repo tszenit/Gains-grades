@@ -10,5 +10,8 @@ window.GG_CONFIG = {
   iosClientId: "646234191968-q6cijqoepstamih4nu5gp5odff2acvjt.apps.googleusercontent.com",
   // ID numérico de la app en App Store Connect (Información de la app > Apple ID). Sirve para abrir los códigos de oferta.
   appleId: "",
+  // Claves PÚBLICAS de RevenueCat (Project settings > API keys). La de Apple empieza con appl_ y la de Google con goog_.
+  // Mientras estén vacías, la app muestra los planes pero el botón de compra dice «Muy pronto».
+  rc: { ios: "", android: "" },
   endpoint: "https://script.google.com/macros/s/AKfycbyxFwfTV17afJwuHdMyktGXpknBP9a36jYvAf1n-gNj5rCnJApqQPXCIFsXmI5GICYn/exec"
 };
